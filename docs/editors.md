@@ -20,6 +20,9 @@ it mounts the editor. A change applies to nodes added and workflows opened after
 workflow. Values, `widgets_values` and the API prompt are the same in both states. The forms, lists, number fields, name
 lists, colour pickers and file pickers below are always there.
 
+`Code2Video.ModelScripts` (Code2Video > 3D applications, on by default) lets agents run scripts in Blender through `c2v_model`; the server reads it from
+`comfy.settings.json`.
+
 ## In ComfyUI
 
 Vue nodes mode (Node 2.0). With its setting on, each editor reads and writes the node's own widgets, so undo / redo, saving and the API

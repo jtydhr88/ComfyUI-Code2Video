@@ -22,5 +22,9 @@
   "Code2Video_Editors_Code": {
     "name": "显示 GLSL 代码编辑器",
     "tooltip": "用于着色器图层和自定义效果。关闭时，代码是普通文本框。对之后添加的节点和打开的工作流生效；刷新页面可更新当前工作流。"
+  },
+  "Code2Video_ModelScripts": {
+    "name": "允许 Agent 用脚本在 3D 软件里建模",
+    "tooltip": "Agent 把脚本交给 c2v_model 工具，由这台电脑上的 Blender 运行，建好的模型和片子放在一起。关闭后，工具会回答它已在设置里关闭。"
   }
 }
