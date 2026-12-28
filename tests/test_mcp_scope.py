@@ -13,7 +13,9 @@ from code2video.agent.client import Stopped
 from code2video.catalogue import _comfy_on_path
 
 _comfy_on_path()
-from code2video.mcp import canvas, changes, edit_route, editing, films, jobs, looking, pages, scope, server, tools  # noqa: E402
+from code2video.agent.work import target  # noqa: E402
+from code2video.mcp import canvas, changes, edit_route, editing, films, jobs, looking, modelling, pages, scope, server, tools  # noqa: E402
+from code2video.preview.fields import in_section  # noqa: E402
 from tests.test_mcp_page import INFO, Page, edited, film, opened, same  # noqa: E402
 
 pytestmark = pytest.mark.neutral
@@ -213,6 +215,49 @@ def test_work_reads_what_is_upstream_of_what_it_is_asked_for():
     assert scope.of_work(wf, {"part": ""}) == ("", wf, {"section": None}) and scope.of_work(wf, {}) == (None, wf, {})
     with pytest.raises(ValueError, match="no part 'Three'"):
         scope.of_work(wf, {"part": "Three"})
+
+
+def played(*parts: str) -> dict:
+    wf = {f"r{i}": {"class_type": "C2V_RenderComposition", "_meta": {"part": part}, "inputs": {"composition": [f"c{i}", 0]}} for i, part in enumerate(parts)}
+    wf |= {f"c{i}": {"class_type": "C2V_Composition", "_meta": {"part": part}, "inputs": {"duration": i + 1, "fps": 10, "layers.layer0": [f"t{i}", 0]}} for i, part in enumerate(parts)}
+    wf |= {f"t{i}": text(part + "/Words/Deep") for i, part in enumerate(parts)}
+    return wf | {"join": {"class_type": "ConcatenateVideo", "_meta": {"part": ""}, "inputs": {f"videos.video{i}": [f"r{i}", 0] for i in range(len(parts))}}}
+
+
+NESTED = ("intro", "rover/DIF", "rover/MST", "rover/arm/TUR", "a/b", "a/bc", "q1", "q1/s2")
+
+
+@pytest.mark.parametrize("i", range(len(NESTED)))
+def test_a_part_at_any_depth_is_in_its_own_section(i):
+    wf, name = played(*NESTED) | {"loose": text("rover/Common")}, NESTED[i]
+    for part in (name, name + "/Words", name + "/Words/Deep"):
+        assert scope.of_work(wf, {"part": part}) == (part, scope.reached(wf, f"r{i}"), {"section": str(i + 1)})
+    assert scope.of_work(wf, {"section": name})[0] == scope.of_work(wf, {"section": str(i + 1)})[0] == name
+    assert target(wf, None, name)[2] == f"r{i}" and set(films.pick(wf, None, name)) == {f"r{i}", f"c{i}", f"t{i}"}
+    assert in_section(wf, [f"t{i}"])(f"t{i}") == {"part": name}
+
+
+def test_a_part_of_several_sections_or_of_none_is_the_whole_film():
+    wf = played(*NESTED) | {"loose": text("rover/Common")}
+    assert [scope.section_of(wf, part) for part in ("rover", "a", "rover/Common", "rover/New", "")] == [None] * 5 and scope.section_of(wf, "rover/arm") == "4"
+    begun = played("intro", "rover/DIF") | {"next": text("rover/MST")}
+    assert (scope.section_of(begun, "rover/MST"), scope.section_of(begun, "rover")) == (None, "2")
+    beside = played("intro", "One/Render")
+    beside["t1"]["_meta"]["part"] = "One/Words"
+    assert scope.section_of(beside, "One/Words") == "2" and target(beside, None, "One")[2] == "r1"
+
+
+def test_a_section_named_by_a_path_above_several_is_refused_with_the_names():
+    with pytest.raises(ValueError, match=r"3 sections are 'rover' or inside it, name one of them; the film's sections are 1 \(intro\), 2 \(rover/DIF\)"):
+        target(played(*NESTED), None, "rover")
+
+
+@pytest.mark.parametrize("part, frames", [("rover/DIF", 20), ("rover/DIF/New", 20), ("rover/New", None), ("rover", 360), ("assets/prop/cup", None), ("New", None)])
+def test_a_script_is_told_the_length_of_the_section_its_part_is_in(page, monkeypatch, part, frames):
+    page.answers = False
+    films.save(films.Film("f"), played(*NESTED), None)
+    monkeypatch.setattr(server.Place, "described", lambda self, wf, links: [{"canvas": {"fps": 10, "duration": wf[k]["inputs"]["duration"]}} for k, _ in links], raising=False)
+    assert modelling._facts(films.open_film("f"), part) == {"fps": 10, "frames": frames}
 
 
 @pytest.fixture

@@ -18,7 +18,7 @@ from ..preview.fields import Film
 from ..render.backend import PER_SCENE, drawn_with
 from ..speech import NotHeard, known_only, language_findings
 from .build import unknown_inputs
-from .client import TOOL, Comfy, film_renders, film_sections, root_composition, transparent_renders, ui_items, ui_text, upstream, with_tools
+from .client import TOOL, Comfy, film_renders, film_sections, levels, root_composition, transparent_renders, ui_items, ui_text, upstream, with_tools
 from .steady import Expected
 from .workflow import render_engine, sections, unknown_findings
 
@@ -137,11 +137,11 @@ def target(wf: dict, node: str | None = None, section: str | None = None) -> tup
     parts = sections(wf)
     if node or not parts or section is None:
         return root_composition(wf, node), section, None
-    hit = next((p for p in parts if section in (str(p["n"]), p["name"])), None)
-    if hit is None:
-        raise ValueError(f"no section {section!r}; the film's sections are " +
+    hits = [p for p in parts if section == str(p["n"])] or [p for p in parts if section == p["name"]] or [p for p in parts if section in levels(p["name"])]
+    if len(hits) != 1:
+        raise ValueError((f"{len(hits)} sections are {section!r} or inside it, name one of them" if hits else f"no section {section!r}") + "; the film's sections are " +
                          ", ".join(f"{p['n']} ({p['name']})" for p in parts))
-    return hit["path"], None, hit["render"]
+    return hits[0]["path"], None, hits[0]["render"]
 
 
 def code_layers(wf: dict) -> list[str]:

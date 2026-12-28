@@ -23,7 +23,7 @@ def _list(item: dict, text: str) -> dict:
 
 
 FILM = _s("The film's name.")
-SECTION = _s("One section of a film of sections (a top-level part with its own render), or one scene of the top-level Sequence: its number or name.")
+SECTION = _s("One section of a film of sections (a part with its own render; the part's path is its name), or one scene of the top-level Sequence: its number or name.")
 OFFSET = _s("Where the next page starts: next_offset of the previous answer.", {"type": "integer"}, minimum=0)
 WAIT = _s(f"Seconds to wait for the result, default {jobs.WAIT}. After that the answer is state running; the same call again joins "
           "the work.", N, minimum=0, maximum=jobs.WAIT)
@@ -135,6 +135,9 @@ def _model_props() -> dict:
         "back": _s("Take the script and modules of this run (its number) and run them again.", {"type": "integer"}, minimum=1),
         "publish": _s("The name of an asset: keeps the model of its last good run as the next version of that asset, input:code2video/assets/<asset>/<asset>.v<n>.blend with a .glb "
                       "beside it. A version never changes and stays when the film is deleted; scenes, other films and apps name it in src. Give it with film, part and name alone."),
+        "remove": _list(S, "Runs nothing: takes away models of this part and the parts inside it, each with its script, runs, file and caches. A model is named by the path below "
+                        "part, \"<name>\" or \"<part inside>/<name>\"; with part \"\" any model of the film, \"<part>/<name>\". A script that runs for it is stopped first. One that "
+                        "a node of the film or a delivered workflow shows is refused. Published versions stay. Give it with film and part alone."),
         "pin": _s("With part \"\": the film goes on with the versions of the application and the pack that are here today. A run with others than "
                   "the film began with says so.", YES),
         "offset": OFFSET, "wait": WAIT}
@@ -218,11 +221,11 @@ def table() -> dict[str, dict]:
             "papers keeps texts with the film, for work that several agents share or another session takes up.",
             _film_props(), ["op"], editing.run),
         "c2v_model": _spec(
-            "Build a 3D model with a script", "代码视频：建模", WORKS,
+            "Build a 3D model with a script", "代码视频：建模", _hints(destroys=True),
             "Runs your script in a 3D application on this machine (c2v_guide's server facts: applications_3d, with its script language) and keeps what it built "
             "with the film: geometry, materials, textures, instances, baked animation. The answer has src, for the src of a C2V_3DModel node, and what is in "
             "the file: objects with box, triangles and instances, what the film will not use. An error comes with its line and the last output. Look at "
-            "it through the film's camera with c2v_frames, then change the script with replace: the node reads the new file, src stays the same. Every run is kept (back). publish makes a version for other scenes to use. "
+            "it through the film's camera with c2v_frames, then change the script with replace: the node reads the new file, src stays the same. Every run is kept (back); remove takes a model away. publish makes a version for other scenes to use. "
             "Another script for the same part stops the one that runs; two run at once. A long bake goes on in the background: state running, call again.",
             _model_props(), ["film", "part"], modelling.run),
         "c2v_check": _spec(

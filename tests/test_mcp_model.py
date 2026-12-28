@@ -107,7 +107,7 @@ def test_an_error_names_the_line_and_leaves_the_last_model(paper):
     ({"name": "stand"}, "has no script yet"), ({"script": "x"}, "give the new one a name"), ({"name": "a b", "script": "x"}, "letters, digits"),
     ({"name": "stand", "script": "x", "back": 1}, "give one of them"), ({"name": "stand", "script": "x", "modules": {"random": "x"}}, "a module of its own"),
     ({"name": "stand", "script": "x", "modules": {"../x": "x"}}, "as Python imports it"), ({"name": "stand", "script": "x", "app": "chisel"}, "found: paper"),
-    ({"part": "", "script": "x"}, "nothing runs there"), ({"part": ""}, "give modules")])
+    ({"part": "", "script": "x"}, "nothing runs there"), ({"part": ""}, "give modules"), ({"part": "Attic", "read": True}, "no part 'Attic'")])
 def test_what_is_asked_wrongly_is_told(paper, a, said):
     with pytest.raises(ValueError, match=said):
         call(**a)
@@ -254,6 +254,63 @@ def test_a_film_takes_its_models_along_and_a_delivered_one_leaves_them(home, pap
         call(film=name, name="stand", script="legs")
         r = editing._delete(films.Film(name))
         assert not (films.root() / name).exists() and films.produced(name).is_dir() == bool(delivered) and ("models" in r.get("stays", "")) == bool(delivered)
+
+
+def left(home) -> list[str]:
+    return sorted(p.relative_to(home).as_posix() for top in (films.root() / "stall" / "models", films.produced("stall")) for p in top.rglob("*") if p.is_file())
+
+
+def test_models_are_removed_by_their_part_and_by_the_lead(home, paper):
+    for part, name in (("rover/DIF", "a"), ("rover/DIF", "b"), ("rover/DIF/Bolt: 1", "a"), ("rover/DIFF", "a"), ("rover", "DIF"), ("rover/DIF/a.old", "a"), ("Port", "c")):
+        call(part=part, name=name, script="legs", modules={"cloth": "red"})
+    cache = films.produced("stall") / "rover/DIF/a.files/1"
+    cache.mkdir(parents=True)
+    (cache / "bake.vdb").write_text("x")
+    before = left(home)
+    with pytest.raises(ValueError, match="no model 'c' in part 'rover/DIF'; it has: "):
+        call(part="rover/DIF", remove=["a", "c"])
+    with pytest.raises(ValueError, match="give it without name"):
+        call(part="rover/DIF", name="a", remove=["a"])
+    assert left(home) == before
+    call(part="rover", remove=["DIF"])
+    assert left(home) == [p for p in before if "/rover/DIF.blend" not in p and not p.partition("/models/rover/DIF/")[2].startswith(("script", "cloth", "runs", "result"))]
+    before = left(home)
+    r = call(part="rover/DIF", remove=["a", "Bolt: 1/a"])
+    assert r["removed"] == [{"name": "a", "part": "rover/DIF"}, {"name": "a", "part": "rover/DIF/Bolt: 1"}] and [(m["part"], m["name"]) for m in r["models"]] == [("rover/DIF/a.old", "a"), ("rover/DIF", "b")]
+    assert left(home) == [p for p in before if "Bolt" not in p and not p.partition("/rover/DIF/")[2].startswith(("a/", "a.blend", "a.files"))]
+    assert len(call(part="", remove=["rover/DIF/b", "rover/DIF/a.old/a", "rover/DIFF/a", "Port/c"])["removed"]) == 4
+    assert left(home) == [] and not films.produced("stall").exists() and call(part="", read=True)["models"] == []
+    assert call(part="Port", name="c", script="legs")["run"] == 1
+
+
+def test_a_model_that_is_shown_is_not_removed(home, paper):
+    for name in ("stand", "spare"):
+        call(name=name, script="legs")
+    film = films.Film("stall")
+    node = {"class_type": "C2V_3DModel", "_meta": {"part": "Port"}, "inputs": {"src": "code2video\\stall\\models\\Market\\Stall\\stand.blend [input]"}}
+    film = films.save(film, {**film.workflow(), "m": node}, film.rev)
+    before = left(home)
+    with pytest.raises(ValueError, match=r"stand is shown by node m \(C2V_3DModel\) in part 'Port'. Nothing was removed"):
+        call(remove=["spare", "stand"])
+    films._put(films.deliveries("stall") / "Stall_v1.json", json.dumps(film.workflow()))
+    films.save(film, {k: n for k, n in film.workflow().items() if k != "m"}, film.rev)
+    with pytest.raises(ValueError, match="stand is shown by the delivered Stall_v1.json"):
+        call(remove=["stand"])
+    assert left(home) == before and call(remove=["spare"])["removed"] == [{"name": "spare", "part": "Market/Stall"}]
+
+
+def test_a_script_that_runs_is_stopped_before_its_model_is_removed(home, paper):
+    assert call(name="stand", script="legs\nwait", wait=0.3)["state"] == "running"
+    assert call(remove=["stand"])["removed"] == [{"name": "stand", "part": "Market/Stall", "stopped": "its script was running"}]
+    assert len(paper.stopped) == 1 and left(home) == []
+
+
+def test_a_published_version_stays_when_its_model_is_removed(home, library):
+    call(name="stand", script="legs")
+    call(name="stand", publish="stall")
+    kept = sorted(publishing.folder("stall").rglob("*"))
+    assert call(remove=["stand"])["removed"][0]["published_versions_stay"] == {"stall": 1}
+    assert kept and sorted(publishing.folder("stall").rglob("*")) == kept
 
 
 def test_a_render_is_old_when_a_model_was_built_again(paper):

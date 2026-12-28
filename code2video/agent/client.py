@@ -101,8 +101,30 @@ def film_sections(wf: dict) -> list[tuple[str, str, str]]:
     for nid in as_played(wf, film_renders(wf)):
         link = (wf[nid].get("inputs") or {}).get("composition")
         if isinstance(link, list):
-            out.append((nid, str(link[0]), part_of(wf[nid]).split("/")[0] or nid))
+            out.append((nid, str(link[0]), part_of(wf[nid]) or nid))
     return out if any(n["class_type"] == "ConcatenateVideo" for n in wf.values()) else []
+
+
+def reached(wf: dict, *roots: str) -> dict:
+    out, todo = {}, [*roots]
+    while todo:
+        k = todo.pop()
+        if k in wf and k not in out:
+            out[k] = wf[k]
+            todo += [v[0] for _, v in _links(wf[k])]
+    return out
+
+
+def section_of(wf: dict, renders: list[str], part: str) -> str | None:
+    for path in reversed(levels(part)):
+        within = [r for r in renders if path in levels(part_of(wf[r]))]
+        own = [r for r in within if part_of(wf[r]) == path]
+        if len(own) == 1:
+            return own[0]
+        if within:
+            alone = len(within) == 1 and (path == part or any(part in levels(part_of(n)) for n in reached(wf, within[0]).values()))
+            return within[0] if alone else None
+    return None
 
 
 def transparent_renders(wf: dict) -> list[str]:

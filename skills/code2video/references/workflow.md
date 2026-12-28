@@ -158,7 +158,7 @@ In the answers of `c2v_film` each of these fields has its section as `part`. The
 
 A film of several scenes that lasts 20 s or more (`long-film`): each scene, or chapter, is a section with its own Composition, Composition Params and
 Render Composition, and core nodes join the videos. A change renders its own section; the others are reused and the join takes seconds. A section is a
-part at the top that holds its render; its name is the part's name. Layers every section uses stay on the outer canvas.
+part that holds its render; its name is the part's path (`"2 Vote"`, `"Act 1/Vote"`). Layers every section uses stay on the outer canvas.
 Between sections the film cuts; scenes that overlap in a transition are a Sequence inside one section.
 
 ```json
