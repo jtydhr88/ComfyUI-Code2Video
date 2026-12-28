@@ -216,7 +216,7 @@ def _scenes(item):
 
 def film_pad(item, p: dict) -> float:
     st, scope = item.st, item.node.scope
-    return 0 if st.w >= scope.W and st.h >= scope.H else lens_film.reach(p) * st.h
+    return 0 if st.w >= scope.W and st.h >= scope.H else min(lens_film.reach(p) * st.h, max(scope.W, scope.H))
 
 
 def run_film(shown, light, p: dict, item, pad: int):

@@ -12,6 +12,7 @@ from .three_d.scene import color_lin
 MIDDLE = 0.18
 SPREAD = ((0.125, 0.4), (0.25, 0.3), (0.5, 0.2), (1.0, 0.1))
 BARREL = 0.35
+FLAT = 100
 FULL, KNEE = 0.5, 3.0
 OWN_COLOUR = 0.25
 CRISP, WIDE = 0.5, 1.5
@@ -31,8 +32,9 @@ def decode(c):
 def blurred(img, sigma: float):
     if sigma < 0.2:
         return img
-    k = 2 ** max(int(math.log2(max(sigma, 1.0) / 3)), 0)
     h, w = img.shape[-2:]
+    sigma = min(sigma, FLAT * max(h, w))
+    k = 2 ** max(int(math.log2(min(max(sigma, 1.0) / 3, max(h, w)))), 0)
     small = F.avg_pool2d(F.pad(img, (0, -w % k, 0, -h % k), mode="replicate"), k) if k > 1 else img
     s = sigma / k
     r = max(math.ceil(3 * s), 1)
@@ -80,7 +82,7 @@ def grains(h: int, w: int, size: float, frame: int, dev):
     noise = torch.randn((1, 3, h, w), generator=torch.Generator().manual_seed(frame)).to(dev)
     noise = blurred(noise, size / 2.5)
     noise = math.sqrt(1 - OWN_COLOUR) * noise[:, :1] + math.sqrt(OWN_COLOUR) * noise
-    return noise / noise.std().clamp_min(1e-6)
+    return noise / noise.square().mean().sqrt().clamp_min(1e-6)
 
 
 def reach(p: dict) -> float:

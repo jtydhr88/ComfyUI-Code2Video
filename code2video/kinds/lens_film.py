@@ -11,17 +11,17 @@ register("chain", "lensFilm", [
       "light, -1 half of it."),
     P("glare", "number", 0.0, "Share of the light the lens scatters around: bright places glow and the shadows near them lift. "
       "0.03 is a clean lens, 0.15 a hazy one.", min=0, max=1, unit="share"),
-    P("glare_size", "number", 0.12, "How far that glow reaches, fraction of the layer height.", min=0, max=1, unit="lh"),
+    P("glare_size", "number", 0.12, "How far that glow reaches, fraction of the layer height.", min=0, unit="lh"),
     P("softness", "number", 0.0, "Radius of the fine blur of an old or wide open lens, fraction of the layer height; 0.001 is one "
-      "pixel at 1080.", min=0, max=0.05, unit="lh"),
+      "pixel at 1080.", min=0, unit="lh"),
     P("chromatic_aberration", "number", 0.0, "Distance between the red and the blue picture in the corners, fraction of the layer "
-      "height; none in the middle.", min=0, max=0.05, unit="lh"),
+      "height; none in the middle.", min=0, unit="lh"),
     P("distortion", "number", 0.0, "Bends straight lines: above 0 outwards as a wide lens (barrel), below 0 inwards (pincushion). The "
       "picture keeps filling the layer.", min=-1, max=1, unit="share"),
     P("vignette", "number", 0.0, "Darkens towards the corners; 1 takes two stops of light from them.", min=0, max=1, unit="share"),
     P("halation", "number", 0.0, "Coloured glow around very bright places, light that goes through the film and comes back from its base.",
       min=0, unit="times"),
-    P("halation_size", "number", 0.02, "How far that glow reaches, fraction of the layer height.", min=0, max=1, unit="lh"),
+    P("halation_size", "number", 0.02, "How far that glow reaches, fraction of the layer height.", min=0, unit="lh"),
     P("halation_color", "color", "#ff4a1c", "Colour of that glow."),
     P("contrast", "number", 1.0, "Steepness of the tone curve around middle grey; 1 = unchanged.", min=0.5, max=2, unit="times"),
     P("shadows", "number", 0.0, "Tone curve below middle grey, in stops: above 0 opens the shadows, below 0 deepens them.", min=-2, max=2),
@@ -29,7 +29,7 @@ register("chain", "lensFilm", [
       min=-2, max=2),
     P("grain", "number", 0.0, "Film grain, a new pattern in every frame, as a share of the light: 0.05 is fine, 0.2 coarse.", min=0, max=1,
       unit="share"),
-    P("grain_size", "number", 0.002, "Size of a grain, fraction of the layer height.", min=0, max=0.05, unit="lh"),
+    P("grain_size", "number", 0.002, "Size of a grain, fraction of the layer height.", min=0, unit="lh"),
     P("tone_mapping", "enum", "scene", "How the light is brought into the range of the screen at the end: scene = as the first 3D Scene in the "
       "layer says, none where there is no 3D Scene; or one of the 3D Scene's ways for everything in the layer.",
       options=DISPLAYS, animatable=False),
