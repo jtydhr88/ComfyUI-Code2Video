@@ -7988,11 +7988,13 @@ function declaredParams() {
   const texts2 = levels().flatMap((l) => l.graph.nodes.filter((n) => n.comfyClass === "C2V_CompositionParams").map((n) => String(widgetOf(n, "params")?.value ?? "")));
   return Object.fromEntries(texts2.flatMap((text2) => parseParams(text2).params.map((p2) => [p2.name, p2.default])).reverse());
 }
+const typeTitle = (node) => node.constructor.title ?? "";
+const givenTitle = (node) => node.title !== typeTitle(node) ? node.title : void 0;
 function nameOf$1(id) {
   const place = placeOf(id);
   if (!place) return { part: "" };
   const { node, hosts } = place;
-  return { title: node.title !== node.constructor.title ? node.title : void 0, part: hosts.map((h2) => h2.title).join("/") };
+  return { title: givenTitle(node), part: hosts.map((h2) => h2.title).join("/") };
 }
 function readers([graph, node, slot], hosts) {
   return (node.outputs[slot]?.links ?? []).flatMap((id) => {
@@ -9573,6 +9575,7 @@ function dropIdleSockets(kept2) {
     s.remove();
   }
 }
+const changesNodes = (m) => [m.rename, m.remove, m.unlink, m.set, m.title, m.links, m.blocks].some((x2) => x2.length);
 const FILM_ID = "c2v_id";
 const HOST_WIDTH = 300;
 const HOST_FOOTER = 36;
@@ -9746,6 +9749,10 @@ function change(m, ids) {
   }
   for (const id of m.remove) c.take(id);
   for (const b of m.blocks) c.add(b);
+  for (const [id, title] of m.title) {
+    const { node } = c.place(id);
+    node.title = title || typeTitle(node);
+  }
   for (const [id, input2] of m.unlink) unlink(c.place(id), input2);
   const forms2 = [...new Set(m.set.map(([id]) => id))].map((id) => c.place(id).node).filter((n) => n.comfyClass === "C2V_CompositionParams");
   const fitted = forms2.map((n) => n.computeSize()[1]);
@@ -9795,7 +9802,7 @@ async function readTab(film) {
   const at2 = new Map(levels().map((l) => [l.id, l]));
   const nodes2 = Object.keys(prompt).map((id) => ({ id, level: at2.get(scopeOf(id)), node: at2.get(scopeOf(id))?.graph.getNodeById(lastOf(id)) }));
   const ids = filmIds(nodes2.map(({ id, node }) => ({ id, known: node ? filmIdOf(node) : void 0 })));
-  for (const { id, level } of nodes2) prompt[id]._meta = { ...prompt[id]._meta, part: level?.part ?? "" };
+  for (const { id, level, node } of nodes2) prompt[id]._meta = { ...prompt[id]._meta, title: node ? givenTitle(node) : void 0, part: level?.part ?? "" };
   seen = { workflow: store().activeWorkflow, ids };
   if (mark2) {
     const named2 = /* @__PURE__ */ new Map();
@@ -9836,7 +9843,7 @@ async function applySteps(m) {
   if (!same2 || !seen) throw new Error("another workflow came to the front of the page meanwhile: call the tool again");
   const ids = { ...seen.ids };
   const t2 = tracker();
-  if ([m.rename, m.remove, m.unlink, m.set, m.links, m.blocks].some((x2) => x2.length)) {
+  if (changesNodes(m)) {
     checkState();
     const joins = round$2?.workflow === store().activeWorkflow && round$2?.after === t2?.activeState && (m.delivers || m.joins && !round$2?.delivered);
     const before = t2?.undoQueue.at(-1);

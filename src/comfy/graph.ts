@@ -56,11 +56,14 @@ export function declaredParams (): Record<string, unknown> {
   return Object.fromEntries(texts.flatMap((text) => parseParams(text).params.map((p) => [p.name, p.default])).reverse())
 }
 
+export const typeTitle = (node: ComfyNode): string => node.constructor.title ?? ''
+export const givenTitle = (node: ComfyNode): string | undefined => node.title !== typeTitle(node) ? node.title : undefined
+
 export function nameOf (id: string): { title?: string; part: string } {
   const place = placeOf(id)
   if (!place) return { part: '' }
   const { node, hosts } = place
-  return { title: node.title !== node.constructor.title ? node.title : undefined, part: hosts.map((h) => h.title).join('/') }
+  return { title: givenTitle(node), part: hosts.map((h) => h.title).join('/') }
 }
 
 type Outlet = [graph: ComfyGraph, node: ComfyNode, slot: number]
