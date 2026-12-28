@@ -7,7 +7,8 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "code2video" / "render"))
 from blender import mattes  # noqa: E402
 
-out = Path(sys.argv[-1])
+out, *names = sys.argv[sys.argv.index("--") + 1:]
+out = Path(out)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine, sc.render.film_transparent, sc.render.use_motion_blur = "CYCLES", True, True
@@ -30,15 +31,15 @@ def shares():
 
 
 mattes.turn_on(sc)
-with mattes.titled([(ball, "set/ball"), (post, "set/post")]):
+with mattes.titled([*zip((ball, post), names)]):
     planes, ids = shares()
 who, share = mattes.ranked(planes)
 alone = {}
-for ob, name, other in ((ball, "set/ball", post), (post, "set/post", ball)):
+for ob, name, other in ((ball, names[0], post), (post, names[1], ball)):
     other.hide_render = True
     alone[name] = float(shares()[0]["Combined.A"].mean())
     other.hide_render = False
 whole = (share * (who != 0)).sum(-1)
 solid = planes["Combined.A"] > 0.999
 out.write_text(json.dumps({"ids": list(ids), "least": float(whole[solid].min()), "most": float(whole.max()), "mixed": int(((share[..., 0] > 0.05) & (share[..., 0] < 0.95)).sum()),
-                           "shares": {n: float((share * (who == ids[n])).sum(-1).mean()) for n in ("set/ball", "set/post")}, "alone": alone}), encoding="utf-8")
+                           "shares": {n: float((share * (who == ids[n])).sum(-1).mean()) for n in names}, "alone": alone}), encoding="utf-8")

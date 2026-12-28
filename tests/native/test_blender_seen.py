@@ -89,10 +89,11 @@ def test_a_file_used_twice_is_told_apart_and_a_moving_scatter_moves(tiles):
     assert a["pieces"] > 200 and b["pieces"] > 100 and a["moving_px"] == a["px"] and b["moving_px"] == 0
 
 
-def test_the_object_layer_of_a_whole_render_is_a_cryptomatte(tmp_path):
-    blender("blender_mattes.py", tmp_path / "shares.json")
+@pytest.mark.parametrize("names", [("set/ball", "set/post"), ("set/ball4", "set/post254")], ids=["plain", "hashes_no_float_has"])
+def test_the_object_layer_of_a_whole_render_is_a_cryptomatte(tmp_path, names):
+    blender("blender_mattes.py", tmp_path / "shares.json", *names)
     r = json.loads((tmp_path / "shares.json").read_text(encoding="utf-8"))
-    assert set(r["ids"]) >= {"set/ball", "set/post"} and 0.999 < r["least"] <= r["most"] < 1.001 and r["mixed"] > 100
+    assert set(r["ids"]) >= {*names} and 0.999 < r["least"] <= r["most"] < 1.001 and r["mixed"] > 100
     assert {k: round(v, 3) for k, v in r["shares"].items()} == pytest.approx({k: v for k, v in r["alone"].items()}, abs=0.002)
 
 

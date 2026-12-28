@@ -37,6 +37,10 @@ def write(sc, path: Path, w: int, h: int, samples: int) -> None:
     bpy.ops.render.render(write_still=True, scene=sc.name)
 
 
+def number(code: int) -> np.float32:
+    return np.array([code ^ (code >> 23 & 255 in (0, 255)) << 23], np.uint32).view(np.float32)[0]
+
+
 def read(path: Path) -> tuple[dict[str, np.ndarray], dict[str, np.float32]]:
     f, planes, ids, i = oiio.ImageInput.open(str(path)), {}, {}, 0
     while f.seek_subimage(i, 0):
@@ -44,7 +48,7 @@ def read(path: Path) -> tuple[dict[str, np.ndarray], dict[str, np.float32]]:
         planes |= {".".join((*name.split(".")[1:-1], name[-1].upper())): pixels[..., k] for k, name in enumerate(spec.channelnames)}
         for a in spec.extra_attribs:
             if a.name.endswith("/manifest"):
-                ids |= {name: np.array([int(code, 16)], np.uint32).view(np.float32)[0] for name, code in json.loads(a.value).items()}
+                ids |= {name: number(int(code, 16)) for name, code in json.loads(a.value).items()}
         i += 1
     f.close()
     return planes, ids
