@@ -123,6 +123,12 @@ def _film_props() -> dict:
         "op": _s("list: the films here. write: a whole film. edit: change nodes. get: read it back. canvas: read the workflow in front on "
                  "the user's ComfyUI page, with the changes made there by hand, as a film. delete: take away a film made in this session, a "
                  "test or a draft, with its renders; delivered videos and workflows stay.", enum=["list", "write", "edit", "get", "canvas", "delete"]),
+        "papers": {"anyOf": [OBJECT, TEXTS], "description": (
+            "Texts kept with the film for everyone who works on it: a plan, what the parts agree on, a log, a part's report. For write and edit: "
+            "{\"<name>\": \"<text>\"}, null takes one away. An edit with part writes papers under that part, \"<part>/report\"; the others are written "
+            "without part or with part \"\". An edit of papers alone needs no rev and leaves the film's rev as it is. For get: the names of the papers "
+            "to read, [\"<name>\", ...], in full, instead of nodes (next_offset: a text goes on on the next page, at character from); [] lists them all. "
+            "Without papers, get lists them with rev and length beside the nodes.")},
         "film": _s("The film's name: letters, digits, - and _. On write it may be left out when title is given; on canvas, to take "
                    "whatever is in front."),
         "title": _s("The film's name for the user, in their language: the tab, the workflow in the list and the video files have it."),
@@ -179,7 +185,8 @@ def table() -> dict[str, dict]:
             "Write, change and read films. A film is a named API-format workflow kept on the server. write and edit answer at once with "
             "the film's rev, size, duration, sections, canvas (nodes on the outer canvas and in each part), fields (the values a person can change) and findings: wrong input names, options "
             "and links, invalid values, missing media, script errors. Fix every error with edit, then call c2v_check. A film that is open "
-            "on the user's ComfyUI page is the version there: op canvas reads it, and edit changes it in place; each edit is one undo step for the user.",
+            "on the user's ComfyUI page is the version there: op canvas reads it, and edit changes it in place; each edit is one undo step for the user. "
+            "papers keeps texts with the film, for work that several agents share or another session takes up.",
             _film_props(), ["op"], editing.run),
         "c2v_check": _spec(
             "Check a Code2Video film", "代码视频：检查", WORKS,

@@ -7,13 +7,20 @@ from ..agent.build import _close
 KINDS = {"string": str, "integer": int, "number": (int, float), "boolean": bool, "array": list, "object": dict}
 
 
+def _json(where: str, want: str, v):
+    try:
+        return json.loads(v) if isinstance(v, str) else v
+    except ValueError as e:
+        raise ValueError(f"{where} takes a JSON {want}, got text that is not JSON ({e})") from None
+
+
 def _value(where: str, spec: dict, v):
+    if "anyOf" in spec:
+        v = _json(where, " or ".join(x["type"] for x in spec["anyOf"]), v)
+        spec = next((x for x in spec["anyOf"] if isinstance(v, KINDS[x["type"]])), spec["anyOf"][0])
     want = spec.get("type")
-    if want in ("array", "object") and isinstance(v, str):
-        try:
-            v = json.loads(v)
-        except ValueError as e:
-            raise ValueError(f"{where} takes a JSON {want}, got text that is not JSON ({e})") from None
+    if want in ("array", "object"):
+        v = _json(where, want, v)
     if want == "string" and type(v) in (int, float):
         v = f"{v:g}"
     if want == "integer" and isinstance(v, float) and v == int(v):

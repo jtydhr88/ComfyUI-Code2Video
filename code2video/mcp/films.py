@@ -9,6 +9,7 @@ import shutil
 import threading
 import time
 from pathlib import Path
+from typing import Callable
 
 from ..agent.build import _close, catalogue, dumps
 from ..agent.client import _links, film_renders, film_sections, part_of, root_composition, upstream
@@ -390,10 +391,10 @@ def pick(wf: dict, nodes: list[str] | None, section: str | None, part: str | Non
     return {k: wf[k] for k in nodes} if nodes else wf
 
 
-def page(items: list[tuple[str, object]], offset: int = 0) -> tuple[list[tuple[str, object]], int | None]:
+def page(items: list[tuple[str, object]], offset: int = 0, sized: Callable[[str], int] = len) -> tuple[list[tuple[str, object]], int | None]:
     size, out = 0, []
     for k, item in items[offset:]:
-        size += len(k) + len(json.dumps(item, ensure_ascii=False)) + 6
+        size += len(k) + sized(json.dumps(item, ensure_ascii=False)) + 6
         if out and size > PAGE:
             return out, offset + len(out)
         out.append((k, item))

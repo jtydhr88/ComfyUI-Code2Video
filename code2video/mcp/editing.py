@@ -15,13 +15,14 @@ from ..preview.prompt import DescribeError
 from ..preview.engine import PreviewError
 from ..preview.fields import GIVEN, BadInput, alike
 from ..preview.routes import DESCRIBE
-from . import canvas, faults, films, jobs, kept, scope, server, telling
+from . import canvas, faults, films, jobs, kept, papers, scope, server, telling
 from .films import Film
 
 LEVELS = {"error": 0, "warning": 1, "info": 2}
 EMPTY = ("ending", "transition")
 LEVEL_NODES = 86
 WHOLE = ("title", "poster", "brief")
+TAKEN_BY = {"part": ("get", "edit"), "papers": ("write", "edit", "get")}
 GROUPS = ("C2V_Group", "C2V_Sequence", "C2V_3DGroup", "C2V_3DScene")
 
 
@@ -221,11 +222,31 @@ def listed() -> list[dict]:
     return out
 
 
+def _around(film: Film, wf: dict, part: str | None) -> dict:
+    parts = scope.names(wf) if part is None else []
+    return ({"part_revs": {path: film.rev_of(path) for path in ("", *parts)}} if parts else {})
+
+
+def _papers(film: Film, a: dict) -> dict:
+    wf, part = film.workflow(), a.get("part")
+    if both := [k for k in ("nodes", "section") if k in a]:
+        raise ValueError(f"op get gives papers or nodes, one of them: papers came with {' and '.join(both)}")
+    if not isinstance(a["papers"], list):
+        raise ValueError("papers: op get takes the names of the papers to read, [\"<name>\", ...]")
+    if part is not None:
+        scope.nodes(wf, part)
+    shown, more = papers.read(film, a["papers"], a.get("offset", 0)) if a["papers"] else (papers.listed(film), None)
+    return {**_head(film, part), **_around(film, wf, part), "papers": shown, **({"next_offset": more} if more else {})}
+
+
 def _get(film: Film, a: dict) -> dict:
+    if "papers" in a:
+        return _papers(film, a)
     wf = film.workflow()
     part = a.get("part")
     shown, more = films.page(list(films.pick(wf, a.get("nodes"), a.get("section"), part).items()), a.get("offset", 0))
-    return {**_head(film, part), "nodes": len(wf), "brief": film.brief(),
+    return {**_head(film, part), **_around(film, wf, part), **({"papers": known} if (known := papers.listed(film)) else {}),
+            "nodes": len(wf), "brief": film.brief(),
             "sections": [{"n": p["n"], "name": p["name"], "composition": p["path"]} for p in workflow.sections(wf)],
             "workflow": dict(shown), **({"next_offset": more} if more else {})}
 
@@ -238,6 +259,27 @@ def _laid(wf: dict, name: str, values: dict | None, before: dict | None = None) 
     return laid.wf, {"before_values": laid.before}
 
 
+def _only_beside(a: dict) -> bool:
+    return a["op"] == "edit" and "papers" in a and a.keys() <= {"op", "film", "part", "rev", "papers"}
+
+
+def _check_beside(film: Film, wf: dict, a: dict) -> None:
+    if "papers" in a:
+        papers.check(film, wf, a["papers"], a.get("part"))
+
+
+def _put_beside(film: Film, a: dict) -> dict:
+    return {"papers": papers.put(film, a["papers"])} if "papers" in a else {}
+
+
+def _beside(film: Film, a: dict) -> dict:
+    wf, part = film.workflow(), a.get("part")
+    if part is not None and not scope.exists(wf, part):
+        raise ValueError(scope.unknown(wf, part))
+    _check_beside(film, wf, a)
+    return {**_head(film, part), **_put_beside(film, a)}
+
+
 def _changed(film: Film, wf: dict, a: dict, rev: int | None, **meta) -> dict:
     values, part = a.get("values"), a.get("part")
     now, records, said = kept.rewritten(film.meta.get("set") or {}, wf, a.get("set") or {})
@@ -247,7 +289,9 @@ def _changed(film: Film, wf: dict, a: dict, rev: int | None, **meta) -> dict:
         scope.held(part, now, wf, {})
     records, lost = kept.laid(records, was, kept.values_of(wf), values) if values else (records, {})
     given = {k: a.get(k) for k in WHOLE}
-    return {**_state(films.save(film, wf, rev, **given, **before, **meta, set=records), part), **kept.told(said, lost)}
+    _check_beside(film, wf, a)
+    now = films.save(film, wf, rev, **given, **before, **meta, set=records)
+    return {**_state(now, part), **kept.told(said, lost), **_put_beside(now, a)}
 
 
 def _edit(now: Film, a: dict) -> dict:
@@ -272,8 +316,9 @@ def _edit(now: Film, a: dict) -> dict:
 
 def film(a: dict) -> dict:
     op, name = a["op"], a.get("film")
-    if "part" in a and op not in ("get", "edit"):
-        raise ValueError(f"op {op} takes no part: part goes with op get and op edit")
+    for k, ops in TAKEN_BY.items():
+        if k in a and op not in ops:
+            raise ValueError(f"op {op} takes no {k}: {k} goes with op {' and op '.join(ops)}")
     if op == "list":
         shown, more = films.page([(f["film"], f) for f in listed()], a.get("offset", 0))
         return {"films": [f for _, f in shown], **({"next_offset": more} if more else {})}
@@ -295,6 +340,8 @@ def film(a: dict) -> dict:
         return _get(now, a)
     if op == "canvas":
         return {**_get(now, a), **_state(now)}
+    if _only_beside(a):
+        return _beside(now, a)
     try:
         return _edit(now, a)
     except films.Moved:
@@ -332,6 +379,8 @@ async def _card(a: dict) -> tuple[dict, dict]:
 
 
 async def run(a: dict) -> dict:
+    if _only_beside(a) or a["op"] == "get" and "papers" in a:
+        return await asyncio.to_thread(film, a)
     a, page = await asyncio.to_thread(_front, a)
     a, card = await _card(a)
     ctx = contextvars.copy_context()

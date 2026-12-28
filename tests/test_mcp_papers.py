@@ -1,0 +1,117 @@
+from __future__ import annotations
+
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from code2video.catalogue import _comfy_on_path
+
+_comfy_on_path()
+from code2video.mcp import args, editing, films, papers, tools  # noqa: E402
+from tests.test_mcp_page import opened  # noqa: E402
+from tests.test_mcp_scope import edit, page, parted, text, whole  # noqa: E402, F401
+
+pytestmark = pytest.mark.neutral
+
+
+def get(name: str, **a) -> dict:
+    return editing.film({"op": "get", "film": name, **a})
+
+
+def write(name: str, part: str | None = None, **given) -> dict:
+    return editing.film({"op": "edit", "film": name, **({} if part is None else {"part": part}), **given})
+
+
+def test_papers_have_versions_of_their_own(parted):  # noqa: F811
+    assert "papers" not in get(parted)
+    out = write(parted, papers={"plan": "One\r\ntwo", "contract/One": "三个部分"})
+    assert out == {"film": "f", "title": "F", "rev": 1, "papers": {"plan": {"rev": 1, "length": 7}, "contract/One": {"rev": 1, "length": 4}}}
+    assert write(parted, "One", papers={"One/report": "done"})["part"] == {"name": "One", "rev": 1}
+    assert write(parted, "", papers={"plan": "New"})["papers"] == {"plan": {"rev": 2, "length": 3}}
+    assert get(parted)["papers"] == {"One/report": {"rev": 1, "length": 4}, "contract/One": {"rev": 1, "length": 4}, "plan": {"rev": 2, "length": 3}}
+    assert get(parted)["part_revs"] == {"": 1, "One": 1, "One/Inner": 1, "Two": 1} and "part_revs" not in get(parted, part="One")
+    read = get(parted, part="Two", papers=["plan", "One/report"])
+    assert read["papers"] == {"plan": {"rev": 2, "length": 3, "text": "New"}, "One/report": {"rev": 1, "length": 4, "text": "done"}} and "workflow" not in read
+    assert get(parted, papers=[])["papers"] == get(parted)["papers"] and films.open_film(parted).rev == 1
+    assert write(parted, papers={"plan": None})["papers"] == {"plan": None} and set(get(parted)["papers"]) == {"One/report", "contract/One"}
+    assert len(list((films.open_film(parted).folder / "papers").iterdir())) == 2
+
+
+def test_an_edit_of_nodes_carries_papers_or_neither_lands(parted):  # noqa: F811
+    out = edit(parted, "One", 1, set={"a.text": "New"}, papers={"One/report": "with it"})
+    assert out["part"]["rev"] == 2 and out["papers"] == {"One/report": {"rev": 1, "length": 7}}
+    for rev, change in ((1, {"One/report": "late"}), (2, {"plan": "not mine"})):
+        with pytest.raises(ValueError):
+            edit(parted, "One", rev, set={"a.text": "Late"}, papers=change)
+    assert get(parted, papers=["One/report"])["papers"]["One/report"]["text"] == "with it" and films.open_film(parted).rev_of("One") == 2
+    assert edit(parted, "Four", 0, add={"d": text()}, papers={"Four/report": "first"})["part"] == {"name": "Four", "rev": 1}
+    editing.film({"op": "write", "film": "new", "workflow": whole(), "papers": {"plan": "From the start"}})
+    assert get("new", papers=["plan"])["papers"]["plan"]["text"] == "From the start"
+
+
+@pytest.mark.parametrize("part, given, said", [
+    ("One", {"plan": "x"}, "paper 'plan' belongs to the whole film, outside part 'One'"), ("One", {"Two/report": "x"}, "'Two/report' belongs to part 'Two'"),
+    ("One", {"Two/report": None}, "belongs to part 'Two'"), ("One/Inner", {"One/report": "x"}, "belongs to part 'One', outside part 'One/Inner'"),
+    ("One", {"One": "x"}, "belongs to the whole film"), ("", {"One/Inner/report": "x"}, "belongs to part 'One/Inner', outside the outer canvas"),
+    ("Tow", {"Tow/report": "x"}, "no part 'Tow' .did you mean Two"), (None, {"a//b": "x"}, "a paper's name is"), (None, {"": "x"}, "a paper's name is"),
+    (None, {"plan": 3}, "a paper is a text"), (None, {"gone": None}, "no paper 'gone'"), (None, ["plan"], "to write, give")])
+def test_a_paper_of_another_is_refused_with_its_owner(parted, part, given, said):  # noqa: F811
+    with pytest.raises(ValueError, match=said):
+        write(parted, part, papers=given)
+    assert "papers" not in get(parted)
+
+
+def test_a_long_paper_is_read_in_pages(parted):  # noqa: F811
+    long = {"wide": "".join(f"第{i}行：一段话\n" for i in range(5000)), "short": "end", "plain": "".join(f"line {i}\n" for i in range(9000))}
+    write(parted, papers=long)
+    got, at, pages = dict.fromkeys(long, ""), 0, 0
+    while at is not None:
+        r = get(parted, papers=list(long), offset=at)
+        for name, p in r["papers"].items():
+            assert p.get("from", 0) == len(got[name]) and p["length"] == len(long[name])
+            got[name] += p["text"]
+        assert sum(len(p["text"].encode()) for p in r["papers"].values()) <= films.PAGE
+        at, pages = r.get("next_offset"), pages + 1
+    assert got == long and pages > 5
+
+
+def test_names_that_a_folder_cannot_tell_apart_are_papers_of_their_own(parted):  # noqa: F811
+    given = {k: k for k in ("Run", "run", "con", "a:b", "a?b", "a/b", "长" * 200, "x" * 300, "papers.json")}
+    write(parted, papers=given)
+    assert {k: p["text"] for k, p in get(parted, papers=list(given))["papers"].items()} == given
+
+
+def test_sessions_write_papers_at_the_same_moment(parted):  # noqa: F811
+    def turns(part):
+        for k in range(20):
+            write(parted, part, papers={f"{part}/report": f"{part} {k}"})
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(turns, ("One", "Two", "One/Inner")))
+    assert {k: (p["rev"], p["text"]) for k, p in get(parted, papers=["One/report", "Two/report", "One/Inner/report"])["papers"].items()} == {
+        "One/report": (20, "One 19"), "Two/report": (20, "Two 19"), "One/Inner/report": (20, "One/Inner 19")}
+
+
+def test_papers_leave_the_open_page_alone_and_go_with_the_film(page):  # noqa: F811
+    f = opened(page, films.placed(whole()))
+    page.log.clear()
+    asyncio.run(editing.run({"op": "edit", "film": "one", "part": "One", "papers": {"One/report": "x"}}))
+    asyncio.run(editing.run({"op": "get", "film": "one", "papers": ["One/report"]}))
+    assert page.log == [] and films.open_film("one").rev == f.rev
+    films.remove(f)
+    assert not f.folder.exists()
+    with pytest.raises(ValueError, match="no film 'one'"):
+        papers.put(f, {"plan": "late"})
+    assert not f.folder.exists()
+
+
+def test_the_arguments_take_both_forms():
+    schema = tools.table()["c2v_film"]["inputSchema"]
+    for given, want in (({"plan": None}, {"plan": None}), ('{"plan": "x"}', {"plan": "x"}), (["plan"], ["plan"]), ('["plan"]', ["plan"])):
+        assert args.checked(schema, {"op": "edit", "papers": given})["papers"] == want
+    for bad, said in ((3, "papers takes an object"), ("plan", "papers takes a JSON object or array"), ([1.5, {}], r"papers\[1\] takes a string")):
+        with pytest.raises(ValueError, match=said):
+            args.checked(schema, {"op": "edit", "papers": bad})
+    for op, k in (("list", "papers"), ("canvas", "papers")):
+        with pytest.raises(ValueError, match=f"op {op} takes no {k}: {k} goes with op"):
+            editing.film({"op": op, k: {}})
