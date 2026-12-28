@@ -28,6 +28,10 @@ class Version(NamedTuple):
         return {"rev": self.rev, "length": self.length}
 
 
+def _plain(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def _index(film: Film) -> dict[str, str]:
     return film.read(INDEX) or {}
 
@@ -52,6 +56,27 @@ def _write(path: Path, at: int, data: bytes) -> None:
         f.seek(at)
         f.write(data)
         f.truncate()
+
+
+def _whole(folder: Path, was: Version, text: str) -> Version:
+    data = _plain(text).encode()
+    _write(folder / f"{was.rev + 1}.md", 0, data)
+    return Version(was.rev + 1, was.rev + 1, len(data), len(_plain(text)))
+
+
+def _longer(folder: Path, was: Version, text: str) -> Version:
+    text = _plain(text)
+    text += "" if text.endswith("\n") else "\n"
+    if not was.base:
+        return _whole(folder, was, text)
+    file = folder / f"{was.base}.md"
+    if was.size:
+        with open(file, "rb") as f:
+            f.seek(was.size - 1)
+            text = text if f.read(1) == b"\n" else "\n" + text
+    data = text.encode()
+    _write(file, was.size, data)
+    return Version(was.rev + 1, was.base, was.size + len(data), was.length + len(text))
 
 
 def _parts(film: Film, wf: dict) -> set[str]:
@@ -88,7 +113,7 @@ def _held(name: str, part: str, parts: set[str]) -> None:
 
 def check(film: Film, wf: dict, given: dict, part: str | None) -> None:
     if not isinstance(given, dict):
-        raise ValueError("papers: to write, give {\"<name>\": \"<text>\"}; null takes a paper away")
+        raise ValueError("papers: to write, give {\"<name>\": \"<text>\"}, or {\"<name>\": {\"append\": \"<lines>\"}} to add lines at its end; null takes a paper away")
     known, parts = _index(film), set() if part is None else _parts(film, wf)
     for name, text in given.items():
         if not all(word and word == word.strip() for word in name.split("/")):
@@ -98,8 +123,9 @@ def check(film: Film, wf: dict, given: dict, part: str | None) -> None:
             _held(name, part, parts)
         if text is None:
             _found(film, name, known, None)
-        if text is not None and not isinstance(text, str):
-            raise ValueError(f"papers {name}: a paper is a text, got {json.dumps(text, ensure_ascii=False)[:80]}")
+        lines = text["append"] if isinstance(text, dict) and text.keys() == {"append"} else text
+        if text is not None and not isinstance(lines, str):
+            raise ValueError(f"papers {name}: a paper is a text, or {{\"append\": \"<lines>\"}}, got {json.dumps(text, ensure_ascii=False)[:80]}")
 
 
 def put(film: Film, given: dict, part: str | None) -> dict:
@@ -110,12 +136,10 @@ def put(film: Film, given: dict, part: str | None) -> dict:
         for name, text in given.items():
             folder = _folder(film, name)
             was = _version(folder) if (folder / VERSIONS).is_file() else Version(0, 0, 0, 0)
-            now = Version(was.rev + 1, 0, 0, 0)
-            if text is not None:
-                text = text.replace("\r\n", "\n").replace("\r", "\n")
-                data = text.encode()
-                now = Version(now.rev, now.rev, len(data), len(text))
-                _write(folder / f"{now.base}.md", 0, data)
+            if text is None:
+                now = Version(was.rev + 1, 0, 0, 0)
+            else:
+                now = _longer(folder, was, text["append"]) if isinstance(text, dict) else _whole(folder, was, text)
             _write(folder / VERSIONS, was.rev * ROW, f"{now.base} {now.size} {now.length}".ljust(ROW - 1).encode() + b"\n")
             out[name] = now.shown() if now.base else None
         if owners.items() - known.items():

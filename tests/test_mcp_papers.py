@@ -55,6 +55,28 @@ def test_every_version_of_a_paper_stays(parted):  # noqa: F811
     assert write(parted, papers={"bible": "Again"})["papers"] == {"bible": {"rev": 7, "length": 5}}
 
 
+def test_lines_are_added_at_the_end_of_a_paper(parted):  # noqa: F811
+    for rev, length, given in ((1, 4, "一 行"), (2, 14, "two\r\nthree\n"), (3, 15, "")):
+        assert write(parted, "One", papers={"One/run": {"append": given}})["papers"] == {"One/run": {"rev": rev, "length": length}}
+    texts = ["一 行\n", "一 行\ntwo\nthree\n", "一 行\ntwo\nthree\n\n", "Whole", "Whole\nmore\n", None, "New\n"]
+    for given in ("Whole", {"append": "more"}, None, {"append": "New"}):
+        write(parted, papers={"One/run": given})
+    for rev, text in enumerate(texts, 1):
+        if text is not None:
+            assert get(parted, papers={"One/run": {"rev": rev}})["papers"]["One/run"] == {"rev": rev, "length": len(text), "text": text}
+
+
+def test_lines_cut_off_by_a_crash_are_written_over(parted):  # noqa: F811
+    write(parted, papers={"run": {"append": "one"}})
+    folder = next((films.open_film(parted).folder / "papers").iterdir())
+    for file in ("1.md", papers.VERSIONS):
+        with open(folder / file, "ab") as f:
+            f.write(b"1 9")
+    assert get(parted, papers=["run"])["papers"]["run"] == {"rev": 1, "length": 4, "text": "one\n"}
+    write(parted, papers={"run": {"append": "two"}})
+    assert get(parted, papers=["run"])["papers"]["run"] == {"rev": 2, "length": 8, "text": "one\ntwo\n"}
+
+
 def test_an_edit_of_nodes_carries_papers_or_neither_lands(parted):  # noqa: F811
     out = edit(parted, "One", 1, set={"a.text": "New"}, papers={"One/report": "with it"})
     assert out["part"]["rev"] == 2 and out["papers"] == {"One/report": {"rev": 1, "length": 7}}
@@ -72,7 +94,9 @@ def test_an_edit_of_nodes_carries_papers_or_neither_lands(parted):  # noqa: F811
     ("One", {"Two/report": None}, "belongs to part 'Two'"), ("One/Inner", {"One/report": "x"}, "belongs to part 'One', outside part 'One/Inner'"),
     ("One", {"One": "x"}, "belongs to the whole film"), ("", {"One/Inner/report": "x"}, "belongs to part 'One/Inner', outside the outer canvas"),
     ("Tow", {"Tow/report": "x"}, "no part 'Tow' .did you mean Two"), (None, {"a//b": "x"}, "a paper's name is"), (None, {"": "x"}, "a paper's name is"),
-    (None, {"plan": 3}, "a paper is a text"), (None, {"gone": None}, "no paper 'gone'"), (None, ["plan"], "to write, give")])
+    (None, {"plan": 3}, "a paper is a text"),
+    (None, {"plan": {"append": 3}}, "a paper is a text"), (None, {"plan": {"add": "x"}}, "a paper is a text"),
+    ("One", {"Two/run": {"append": "x"}}, "'Two/run' belongs to part 'Two'"), (None, {"gone": None}, "no paper 'gone'"), (None, ["plan"], "to write, give")])
 def test_a_paper_of_another_is_refused_with_its_owner(parted, part, given, said):  # noqa: F811
     with pytest.raises(ValueError, match=said):
         write(parted, part, papers=given)
@@ -134,6 +158,20 @@ def test_sessions_write_papers_at_the_same_moment(parted):  # noqa: F811
         list(pool.map(turns, ("One", "Two", "One/Inner")))
     assert {k: (p["rev"], p["text"]) for k, p in get(parted, papers=["One/report", "Two/report", "One/Inner/report"])["papers"].items()} == {
         "One/report": (20, "One 19"), "Two/report": (20, "Two 19"), "One/Inner/report": (20, "One/Inner 19")}
+
+
+def test_sessions_add_to_their_own_and_to_one_paper_at_the_same_moment(parted):  # noqa: F811
+    def turns(part):
+        for k in range(60):
+            write(parted, part, papers={f"{part}/run": {"append": f"{part} {k}"}})
+            write(parted, papers={"run": {"append": f"{part} {k}"}})
+    parts = ("One", "Two", "One/Inner")
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(turns, parts))
+    read = {k: p["text"].splitlines() for k, p in get(parted, papers=["run", *(f"{p}/run" for p in parts)])["papers"].items()}
+    for part in parts:
+        own = [f"{part} {k}" for k in range(60)]
+        assert read[f"{part}/run"] == own and [line for line in read["run"] if line.rpartition(" ")[0] == part] == own
 
 
 def test_papers_leave_the_open_page_alone_and_go_with_the_film(page):  # noqa: F811
