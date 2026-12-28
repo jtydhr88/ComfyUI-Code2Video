@@ -234,9 +234,13 @@ def _papers(film: Film, a: dict) -> dict:
         raise ValueError(f"op get gives papers or nodes, one of them: papers came with {' and '.join(both)}")
     if not isinstance(a["papers"], list):
         raise ValueError("papers: op get takes the names of the papers to read, [\"<name>\", ...]")
-    if part is not None:
-        scope.nodes(wf, part)
-    shown, more = papers.read(film, a["papers"], a.get("offset", 0)) if a["papers"] else (papers.listed(film), None)
+    if part is not None and not papers.exists(film, wf, part):
+        raise ValueError(scope.unknown(wf, part))
+    if a["papers"]:
+        shown, more = papers.read(film, a["papers"], a.get("offset", 0))
+    else:
+        items, more = films.page(list(papers.listed(film, wf, part).items()), a.get("offset", 0))
+        shown = dict(items)
     return {**_head(film, part), **_around(film, wf, part), "papers": shown, **({"next_offset": more} if more else {})}
 
 
@@ -245,11 +249,13 @@ def _get(film: Film, a: dict) -> dict:
         return _papers(film, a)
     wf = film.workflow()
     part = a.get("part")
-    shown, more = films.page(list(films.pick(wf, a.get("nodes"), a.get("section"), part).items()), a.get("offset", 0))
-    return {**_head(film, part), **_around(film, wf, part), **({"papers": known} if (known := papers.listed(film)) else {}),
+    nodes, offset = list(films.pick(wf, a.get("nodes"), a.get("section"), part).items()), a.get("offset", 0)
+    shown, more = films.page([*nodes, *papers.listed(film, wf, part).items()], offset)
+    laid = max(len(nodes) - offset, 0)
+    return {**_head(film, part), **_around(film, wf, part), **({"papers": dict(shown[laid:])} if shown[laid:] else {}),
             "nodes": len(wf), "brief": film.brief(),
             "sections": [{"n": p["n"], "name": p["name"], "composition": p["path"]} for p in workflow.sections(wf)],
-            "workflow": dict(shown), **({"next_offset": more} if more else {})}
+            "workflow": dict(shown[:laid]), **({"next_offset": more} if more else {})}
 
 
 def _laid(wf: dict, name: str, values: dict | None, before: dict | None = None) -> tuple[dict, dict]:
@@ -276,13 +282,13 @@ def _check_beside(film: Film, wf: dict, a: dict) -> None:
 def _put_beside(film: Film, a: dict) -> dict:
     if "allowance" in a:
         allowance.put(film, a["allowance"])
-    return {**({"papers": papers.put(film, a["papers"])} if "papers" in a else {}),
+    return {**({"papers": papers.put(film, a["papers"], a.get("part"))} if "papers" in a else {}),
             **({"allowance": jobs.allowances(film.name)} if "allowance" in a else {})}
 
 
 def _beside(film: Film, a: dict) -> dict:
     wf, part = film.workflow(), a.get("part")
-    if part is not None and not scope.exists(wf, part):
+    if part is not None and not papers.exists(film, wf, part):
         raise ValueError(scope.unknown(wf, part))
     _check_beside(film, wf, a)
     return {**_head(film, part), **_put_beside(film, a)}

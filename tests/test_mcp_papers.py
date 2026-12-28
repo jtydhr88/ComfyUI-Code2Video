@@ -35,6 +35,7 @@ def test_papers_have_versions_of_their_own(parted):  # noqa: F811
     assert read["papers"] == {"plan": {"rev": 2, "length": 3, "text": "New"}, "One/report": {"rev": 1, "length": 4, "text": "done"}} and "workflow" not in read
     assert get(parted, papers=[])["papers"] == get(parted)["papers"] and films.open_film(parted).rev == 1
     assert write(parted, papers={"plan": None})["papers"] == {"plan": None} and set(get(parted)["papers"]) == {"One/report", "contract/One"}
+    assert set(get(parted, part="One")["papers"]) == {"One/report"} and set(get(parted, part="", papers=[])["papers"]) == {"contract/One"}
     assert len(list((films.open_film(parted).folder / "papers").iterdir())) == 2
 
 
@@ -60,6 +61,33 @@ def test_a_paper_of_another_is_refused_with_its_owner(parted, part, given, said)
     with pytest.raises(ValueError, match=said):
         write(parted, part, papers=given)
     assert "papers" not in get(parted)
+
+
+def test_a_part_that_has_papers_and_no_nodes_yet_writes_its_own(parted):  # noqa: F811
+    with pytest.raises(ValueError, match="no part 'S/A'"):
+        write(parted, "S/A", papers={"S/A/contract": "x"})
+    write(parted, papers={"S/A/scene": "A place", "S/B/scene": "Another", "bible": "x"})
+    for part in ("S/A", "S/B"):
+        assert write(parted, part, papers={f"{part}/contract": part})["part"] == {"name": part, "rev": 0}
+        assert set(get(parted, part=part, papers=[])["papers"]) == {f"{part}/contract", f"{part}/scene"}
+    write(parted, "S", papers={"S/A/scene": "From the sequence"})
+    for part, name, said in (("S/A", "S/B/contract", "'S/B/contract' belongs to part 'S/B', outside part 'S/A'"), ("", "S/A/scene", "belongs to part 'S/A'"),
+                             ("S/A", "bible", "belongs to the whole film"), ("S/A", "S/run", "belongs to part 'S'")):
+        with pytest.raises(ValueError, match=said):
+            write(parted, part, papers={name: "x"})
+    assert set(get(parted, part="", papers=[])["papers"]) == {"bible"}
+
+
+def test_a_long_list_of_papers_comes_in_pages(parted):  # noqa: F811
+    write(parted, papers={f"S {k:04}/report": "x" for k in range(1500)})
+    for more in ({"papers": []}, {}):
+        names, nodes, at = [], {}, 0
+        while at is not None:
+            r = get(parted, offset=at, **more)
+            names, nodes, at = names + list(r.get("papers", {})), nodes | r.get("workflow", {}), r.get("next_offset")
+        assert names == [f"S {k:04}/report" for k in range(1500)] and (more or set(nodes) == set(whole()))
+    with pytest.raises(ValueError, match="and 1470 more, listed by op get with papers"):
+        get(parted, papers=["gone"])
 
 
 def test_a_long_paper_is_read_in_pages(parted):  # noqa: F811
@@ -101,7 +129,7 @@ def test_papers_leave_the_open_page_alone_and_go_with_the_film(page):  # noqa: F
     films.remove(f)
     assert not f.folder.exists()
     with pytest.raises(ValueError, match="no film 'one'"):
-        papers.put(f, {"plan": "late"})
+        papers.put(f, {"plan": "late"}, None)
     assert not f.folder.exists()
 
 
