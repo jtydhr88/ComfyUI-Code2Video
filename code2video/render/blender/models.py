@@ -225,6 +225,12 @@ class Model:
     def shown(self) -> list:
         return [x[0] for x in self.objects] + [ob for x in self.living for ob, _ in x.shown]
 
+    def born(self) -> list:
+        return [(ob, x.titles.get(ob, x.name)) for x in self.living for ob, _ in x.shown]
+
+    def outlines(self) -> dict:
+        return {x.parts["mesh"]: x.was for x in self.living if "mesh" in x.parts}
+
     def marks(self) -> tuple:
         return self.source and self.source.now, [x.was for x in self.living]
 

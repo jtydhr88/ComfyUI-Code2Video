@@ -3,6 +3,7 @@ import copy
 import numpy as np
 import pytest
 
+from code2video.agent.seen import measure
 from code2video.catalogue import _comfy_on_path
 from code2video.media import MediaResolver
 from code2video.render import render_range
@@ -117,6 +118,15 @@ def test_a_baked_cloth_falls_where_the_scene_is_placed(files):
     for t in (0.0, 0.5):
         boxes = [content_bbox(scene(files, "cloth.blend", e, position=[0.5, -1, 0], rotation=[60, 0, 0])[0].frame(t, W, H)) for e in ENGINES]
         assert max(np.abs(np.subtract(boxes[0], x)).max() for x in boxes[1:]) <= 1
+
+
+@pytest.mark.parametrize("name, part, pieces", [("cloth.blend", "Sheet", 1), ("nodes.blend", "Row", 3), ("values.blend", "Bar", 1)])
+def test_a_shape_made_while_the_film_runs_is_seen_under_its_name(files, name, part, pieces):
+    lay, _ = scene(files, name, "blender")
+    r = measure(lay, 0.75, W, H, [0.7, 0.8])
+    by = {x["name"]: x for x in r["objects"] if x["px"]}
+    assert len(r["objects"]) == len({x["name"] for x in r["objects"]}) and sum(x["px"] for x in by.values()) + r["empty_px"] == W * H
+    assert by[part]["px"] > 100 and by[part]["pieces"] == pieces and (name == "nodes.blend" or by[part]["moving_px"] == by[part]["px"])
 
 
 @pytest.mark.parametrize("name, words", [("loose.blend", ["Sheet: its cloth is not baked"]), ("scripted.blend", ["startup.py", "written in Python"]),

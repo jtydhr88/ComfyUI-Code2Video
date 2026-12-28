@@ -88,12 +88,14 @@ def redrawn(st: dict) -> list:
 
 
 def moving(stage, state: dict, w: int, h: int, around: list) -> set:
-    places = []
+    places, shapes = [], []
     for s in (*around, state):
         stage.expose(s, w, h, None)
         places.append(stage.movers(s))
-    now, moved = places.pop(), set()
-    for then, s in zip(places, around):
+        shapes.append({ob: at for it in stage.items if "model" in it for ob, at in it["model"].outlines().items()})
+    now, outlines, moved = places.pop(), shapes.pop(), set()
+    for then, shape, s in zip(places, shapes, around):
+        moved |= {ob for ob, at in outlines.items() if not np.array_equal(shape.get(ob), at)}
         moved |= {x.id_data for k, (x, at) in now.items() if k in then and then[k][1] != at}
         moved |= {it["object"] for it, a, b in zip(stage.items, s["objects"], state["objects"]) if "object" in it and redrawn(a) != redrawn(b)}
     users, todo = bpy.data.user_map(), [*moved]
@@ -108,6 +110,8 @@ def index(stage, state: dict, w: int, h: int, around: list, places: list[str]) -
     moved = moving(stage, state, w, h, around)
     things = [(i, ob, name) for i, it in enumerate(stage.items) for ob, name in (
         it["model"].brought if "model" in it else [(it[k], None) for k in ("object", "template") if k in it])]
+    born = [(i, ob, name) for i, it in enumerate(stage.items) if "model" in it for ob, name in it["model"].born()]
+    row = {(i, name): k for k, (i, _, name) in enumerate(things, 1)}
     sc, camera = new_scene(stage.scene.cycles.device, True), stage.scene.camera
     c = sc.cycles
     sc.render.use_persistent_data = c.use_adaptive_sampling = c.use_denoising = False
@@ -116,7 +120,7 @@ def index(stage, state: dict, w: int, h: int, around: list, places: list[str]) -
     sc.collection.objects.link(camera)
     sc.camera, camera.data.dof.use_dof = camera, False
     for it in stage.items:
-        for ob in [x[0] for x in it["model"].objects] if "model" in it else [it["object"]] if "object" in it else []:
+        for ob in it["model"].shown() if "model" in it else [it["object"]] if "object" in it else []:
             ob[MOVES] = float(ob in moved)
             if not ob.is_shadow_catcher:
                 sc.collection.objects.link(ob)
@@ -125,10 +129,10 @@ def index(stage, state: dict, w: int, h: int, around: list, places: list[str]) -
                 weld(ob.data)
     marks = [mark(m.node_tree) for m in bpy.data.materials if m.use_nodes and m.node_tree]
     path = Path(bpy.app.tempdir, "objects.exr")
-    with mattes.titled([(ob, "/".join(filter(None, (places[i], name)))) for i, ob, name in things]):
+    with mattes.titled([(ob, "/".join(filter(None, (places[i], name)))) for i, ob, name in (*things, *born)]):
         mattes.write(sc, path, w, h, 1)
         planes, ids = mattes.read(path)
-        codes = np.array([0, *(ids.get(ob.name, 0) for _, ob, _ in things)], np.float32).view(np.uint32)
+        codes = np.array([0, *(ids.get(ob.name, 0) for _, ob, _ in (*things, *born))], np.float32).view(np.uint32)
     path.unlink()
     for x in marks:
         unmark(*x)
@@ -139,4 +143,5 @@ def index(stage, state: dict, w: int, h: int, around: list, places: list[str]) -
     at = order[np.searchsorted(codes, first, sorter=order).clip(max=len(codes) - 1)]
     if (codes[at] != first).any():
         raise RuntimeError("the picture has an object that no 3D object of the scene brought in")
+    at = np.array([*range(len(things) + 1), *(row[i, name] for i, _, name in born)])[at]
     return np.stack([*(planes[f"Combined.{k}"] for k in "RGB"), at], -1).astype(np.float32), [[i, name] for i, _, name in things]

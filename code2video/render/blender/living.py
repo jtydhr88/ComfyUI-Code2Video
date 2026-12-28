@@ -68,7 +68,7 @@ class Source:
         self.scene, self.start, self.rate, self.now = here.scenes[0], time["start"], time["fps"], None
         self.moving, self.alive = set(time["names"]), set(time["alive"])
         self.objects, self.mats = dict(zip(objects, here.objects)), dict(zip(mats, here.materials))
-        self.names = {m: n for n, m in self.mats.items()}
+        self.names, self.titles = ({x: n for n, x in given.items()} for given in (self.mats, self.objects))
         for m in [m for o in here.objects for m in o.modifiers]:
             m.show_viewport = m.show_render
             if m.type in ("SUBSURF", "MULTIRES"):
@@ -85,7 +85,7 @@ class Source:
 class Living:
     def __init__(self, source: Source, name: str, place: tuple, wear, link):
         self.source, self.ob, self.place, self.wear, self.link = source, source.objects[name], place, wear, link
-        self.parts: dict = {}
+        self.name, self.parts, self.titles = name, {}, {}
         self.shown: list = []
         self.was, self.flows, self.rest = None, False, None
         self.gas = gas(self.ob)
@@ -199,9 +199,11 @@ class Living:
                 if key not in made:
                     made[key] = i.object.data.copy() if i.object.type == "MESH" else \
                         bpy.data.meshes.new_from_object(i.object, preserve_all_data_layers=True, depsgraph=graph)
-                places.append((made[key], i.parent.matrix_world.inverted_safe() @ i.matrix_world))
-        for n, (data, local) in enumerate(places):
-            self.shown.append((self.body(n, data), local))
+                places.append((made[key], i.parent.matrix_world.inverted_safe() @ i.matrix_world, i.object.original))
+        for n, (data, local, whole) in enumerate(places):
+            ob = self.body(n, data)
+            self.titles[ob] = self.source.titles.get(whole, self.name)
+            self.shown.append((ob, local))
 
     def hide(self) -> None:
         for ob in self.parts.values():
