@@ -97,7 +97,7 @@ def _finish() -> list[P]:
         P("anisotropy_rotation", "number", 0.0, "Direction of the streaks, degrees from the width of the texture.", unit="deg"),
         P("displacement", "number", 0.0, "Engine blender: raises the shape by the relief of surface, by up to this height from its lowest to its "
           "highest point, scene units; needs a surface.", min=0, unit="scene"),
-        P("edge_wear", "number", 0.0, "Engine blender: edges rubbed bare and smooth, wider with more, 0-1.", min=0, max=1, unit="share"),
+        P("edge_wear", "number", 0.0, "Engine blender: edges worn bare and smooth, 0-1: single chips at 0.25, a broken ragged line at 0.6, spreading onto the faces at 1.", min=0, max=1, unit="share"),
         P("dust", "number", 0.0, "Engine blender: dust on what faces up and in the corners, 0-1.", min=0, max=1, unit="share"),
         P("marks", "number", 0.0, "Engine blender: fingerprints and fine scratches, 0-1.", min=0, max=1, unit="share"),
         P("roughness_variation", "number", 0.0, "Engine blender: uneven shine, patches duller and glossier than roughness says, 0-1.",

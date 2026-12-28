@@ -53,16 +53,17 @@ def test_brushed_highlights_turn_with_their_direction():
 
 
 @needs_blender
-def test_edges_rub_bare_and_faces_stay():
-    box = lambda **kw: o("primitive", size=[2, 2, 2], rotation=[0, 0, 0], color="#103020", roughness=0.5, **kw)  # noqa: E731
+def test_edges_chip_then_wear_in_a_broken_line_then_spread_onto_the_faces():
+    box = lambda **kw: o("primitive", size=[2, 2, 2], rotation=[0, 45, 0], color="#103020", roughness=0.5, **kw)  # noqa: E731
     view = o("camera", position=[0, 0, 6], fov=30)
-    a, b, c = (linear(drawn("blender", [box(**kw), view, ROOM], 200, 200)).mean(-1) for kw in ({}, {"edge_wear": 0.6}, {"edge_wear": 1.0}))
-    inside, rim = np.s_[60:140, 60:140], np.zeros((200, 200), bool)
-    on = drawn("blender", [box(), view, ROOM], 200, 200)[..., 3] == 255
-    ys, xs = np.nonzero(on)
-    rim[ys.min() + 1:ys.max(), xs.min() + 1:xs.min() + 4] = True
-    assert np.abs(b - a)[inside].mean() < 0.01
-    assert (c - a)[rim].mean() > 1.2 * (b - a)[rim].mean() > 0.01
+    draw = lambda **kw: linear(drawn("blender", [box(**kw), view, ROOM], 400, 400)).mean(-1)  # noqa: E731
+    plain = draw()
+    low, middle, high = (draw(edge_wear=s) - plain > 0.02 for s in (0.25, 0.6, 1.0))
+    edge, face = np.s_[100:300, 194:206], np.s_[100:300, 130:190]
+    chips, line = (m[edge].any(1) for m in (low, middle))
+    assert 0.05 < chips.mean() < 0.6 and np.count_nonzero(np.diff(chips.astype(int)) == 1) >= 4
+    assert chips.mean() + 0.2 < line.mean() < 1
+    assert low[face].mean() < 0.005 and middle[face].mean() < 0.005 and high[face].mean() > 0.03
 
 
 @needs_blender

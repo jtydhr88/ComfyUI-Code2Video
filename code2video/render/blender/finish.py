@@ -10,7 +10,8 @@ SOCKETS = {"clearcoat": "Coat Weight", "clearcoat_roughness": "Coat Roughness", 
            "subsurface_radius": "Subsurface Scale", "subsurface_color": "Subsurface Radius", "sheen": "Sheen Weight",
            "sheen_roughness": "Sheen Roughness", "sheen_color": "Sheen Tint", "anisotropy": "Anisotropic", "anisotropy_rotation": "Anisotropic Rotation"}
 WEAR = ("edge_wear", "dust", "marks", "roughness_variation")
-RUB, THIN = 0.035, 0.12
+RUB, SPREAD, THIN = 0.028, 0.1, 0.1
+PATCHES, GRAIN = (7.0, 3.0), (80.0, 2.0)
 BARE, BRIGHT, DUST = (0.52, 0.49, 0.45, 1.0), (0.95, 0.94, 0.92, 1.0), (0.4, 0.37, 0.32, 1.0)
 LINES = ((3.1, 0.0, 0.0016), (5.7, 4.3, 0.0011), (9.3, 8.9, 0.0008))
 PRINTS = ((5.6, 2.1), (6.7, 6.7))
@@ -33,7 +34,7 @@ class Finish:
         self.amount = {k: node(tree, "ShaderNodeValue").outputs[0] for k in wear}
         if not wear and not relief:
             return
-        self.near, self.reach, self.span, self.fine = (node(tree, "ShaderNodeValue").outputs[0] for _ in range(4))
+        self.near, self.reach, self.wide, self.span, self.fine = (node(tree, "ShaderNodeValue").outputs[0] for _ in range(5))
         self.at = node(tree, "ShaderNodeVectorMath", node(tree, "ShaderNodeTexCoord").outputs["Object"], operation="SCALE")
         tree.links.new(self.near, self.at.inputs["Scale"])
         self.at = self.at.outputs[0]
@@ -109,7 +110,7 @@ class Finish:
         soft, own = node(t, "ShaderNodeBevel", self.reach, samples=4).outputs[0], node(t, "ShaderNodeNewGeometry").outputs["Normal"]
         turned = m("SUBTRACT", 1.0, node(t, "ShaderNodeVectorMath", soft, own, operation="DOT_PRODUCT").outputs["Value"])
         sharp = m("MULTIPLY", m("MULTIPLY", turned, 1.7), self.step(hidden, 0.05, 0.2))
-        return m("MAXIMUM", sharp, m("MULTIPLY", hidden, self.step(turned, 0.003, 0.025)))
+        return m("MULTIPLY", m("MAXIMUM", sharp, m("MULTIPLY", hidden, self.step(turned, 0.003, 0.025))), 2.8, clamp=True)
 
     def lerp(self, a, b, share):
         return math(self.tree, "MULTIPLY_ADD", share, math(self.tree, "SUBTRACT", b, a), a)
@@ -132,11 +133,13 @@ class Finish:
             colour = self.tinted(colour, BARE, m("MULTIPLY", m("MULTIPLY", lines, 0.3), m("MULTIPLY", has["marks"], m("SUBTRACT", 1.0, metal)), clamp=True))
             self.dent(lines, m("MULTIPLY", m("DIVIDE", has["marks"], self.fine), -0.0006))
         if "edge_wear" in has:
-            edge = self.edges()
-            patchy = m("MULTIPLY_ADD", m("SUBTRACT", self.noise(9.0, 6.0, 7.0), 0.5), 1.1, edge)
-            limit = m("MULTIPLY_ADD", has["edge_wear"], -0.42, 0.55)
-            rub = m("MULTIPLY", self.step(patchy, limit, m("ADD", limit, 0.12)), m("MULTIPLY", has["edge_wear"], 4.0, clamp=True))
-            rub = m("MULTIPLY", rub, self.step(edge, 0.03, 0.15))
+            much = has["edge_wear"]
+            deep = self.closed(True, self.wide)
+            spread = m("MULTIPLY", m("MULTIPLY", deep, m("SUBTRACT", 1.0, deep)), m("MULTIPLY", m("POWER", much, 4.0), 1.6))
+            ragged = m("ADD", m("MULTIPLY_ADD", self.noise(*PATCHES, 7.0), 1.8, -0.9), m("MULTIPLY_ADD", self.noise(*GRAIN, 13.0), 1.0, -0.5))
+            limit = m("MULTIPLY_ADD", m("POWER", much, 3.0), -0.75, 1.17)
+            rub = self.step(m("ADD", m("ADD", self.edges(), spread), ragged), limit, m("ADD", limit, 0.1))
+            rub = m("MULTIPLY", rub, m("MULTIPLY", much, 20.0, clamp=True))
             colour = self.tinted(colour, BARE, m("MULTIPLY", rub, m("MULTIPLY_ADD", metal, -0.8, 0.8)))
             colour = self.tinted(colour, BRIGHT, m("MULTIPLY", rub, m("MULTIPLY", metal, 0.6)))
             rough = self.lerp(rough, m("MULTIPLY_ADD", rough, 0.45, 0.12), rub)
@@ -201,6 +204,7 @@ class Finish:
         put(self.near, 1 / whole)
         put(self.span, whole * scale)
         put(self.reach, min(RUB * whole / fine, THIN * thin) * scale)
+        put(self.wide, min(SPREAD * whole, 5 * THIN * thin) * scale)
 
     def apply(self, v: dict) -> None:
         for k, socket in self.amount.items():

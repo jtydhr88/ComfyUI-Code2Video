@@ -8609,7 +8609,7 @@
       "name": "edge_wear",
       "type": "number",
       "default": 0.0,
-      "doc": "Engine blender: edges rubbed bare and smooth, wider with more, 0-1.",
+      "doc": "Engine blender: edges worn bare and smooth, 0-1: single chips at 0.25, a broken ragged line at 0.6, spreading onto the faces at 1.",
       "animatable": true,
       "required": false,
       "min": 0,
