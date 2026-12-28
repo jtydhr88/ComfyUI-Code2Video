@@ -23,7 +23,7 @@ def change(body: dict) -> dict:
         for name, v in n["inputs"].items():
             if changes.is_link(v) and v[0] not in wanted and v[0] not in shown:
                 raise ValueError(f"node {k} input {name} links to node {v[0]}, which is not in the workflow")
-    return changes.steps(changes.diff(shown, wanted, info), shown, info, canvas.editors_on())
+    return {"prompt": wanted, "steps": changes.steps(changes.diff(shown, wanted, info), shown, info, canvas.editors_on())}
 
 
 def add_routes(routes) -> None:

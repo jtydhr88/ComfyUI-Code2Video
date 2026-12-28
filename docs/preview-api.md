@@ -263,11 +263,12 @@ shows beside the Composition Params; `c2v_deliver` lists them in the `fields` it
 `workflow` has a number as id and its part in `_meta.part`; `graph` is the same film for the canvas with a subgraph per part, whose nodes
 have the same numbers. A node keeps its number in later versions, also when it moves to another part.
 
-## An edit as steps for the canvas
+## An edit of a workflow
 
-`POST /api/code2video/edit` `{"prompt": <API-format workflow>, "edit": {...}}` turns an edit of a workflow into the steps that carry it out on the
-canvas. `edit` takes the arguments of `c2v_film` op `edit` that change nodes: `set`, `add`, `remove`, `parts`, `titles`, and `part` to hold the
-edit to one part. The workflow comes with the request and the answer is computed from it alone. The answer:
+`POST /api/code2video/edit` `{"prompt": <API-format workflow>, "edit": {...}}` makes an edit of a workflow and answers with
+`{"prompt": <the edited workflow, API format>, "steps": {...}}`: the result, and the steps that carry it out on the canvas. `edit` takes
+the arguments of `c2v_film` op `edit` that change nodes: `set`, `add`, `remove`, `parts`, `titles`, and `part` to hold the edit to one part. The
+workflow comes with the request and the answer is computed from it alone. In `prompt` every node has its part in `_meta.part`. `steps`:
 
 | key | value |
 |---|---|

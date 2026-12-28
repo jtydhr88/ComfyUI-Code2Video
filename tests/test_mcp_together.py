@@ -195,7 +195,10 @@ def test_the_edit_route_answers_with_the_change_and_keeps_nothing(two):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read())
     for path in ("/api/code2video/edit", "/code2video/edit"):
-        change = post(path, {"prompt": before["workflow"], "edit": edit})
+        answer = post(path, {"prompt": before["workflow"], "edit": edit})
+        change, after = answer["steps"], answer["prompt"]
+        assert after.keys() == before["workflow"].keys() | {"note"} and after["note"] == {**note("New"), "_meta": {"part": ONE}}
+        assert after["s1_words"]["inputs"]["text"] == "Set" and after["s1_comp"]["inputs"]["layers.layer2"] == ["note", 0]
         block, = change["blocks"]
         assert block["part"] == ONE and [n["properties"]["c2v_id"] for n in block["nodes"]] == ["note"]
         assert change["links"] == [["s1_comp", "layers.layer2", "note", 0]] and change["set"] == [["s1_words", "text", "Set"]]

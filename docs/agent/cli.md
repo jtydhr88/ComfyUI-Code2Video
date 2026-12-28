@@ -31,7 +31,7 @@ command prints `note: waiting for prompt <id> ...`: `cancel <id>` stops it.
 handler), `guide.py` the guide and the node catalogue, `films.py` the films on disk
 (`<user>/default/code2video/films/<film>/`, with the build scripts of each version in `scripts/`), `editing.py` the writing and structural findings, `looking.py` check and frames,
 `rendering.py` render, deliver and cancel, `jobs.py` the work that outlives a call, `scope.py` what belongs to a part and what a call on it reads,
-`changes.py` the difference of two versions as steps for the canvas, `edit_route.py` the same steps over HTTP. The same table is registered with
+`changes.py` the difference of two versions as steps for the canvas, `edit_route.py` an edited workflow and those steps over HTTP. The same table is registered with
 `shared_tools` for the bots of other packs. The protocol comes from comfy-agent-kit, copied into
 `code2video/vendor/agentkit/`:
 

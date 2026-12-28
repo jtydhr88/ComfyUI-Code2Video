@@ -303,9 +303,11 @@ def test_the_route_answers_with_the_change_an_edit_sends_to_the_page(page, chang
     f = opened(page, whole())
     canvas.sync(f)
     before = page.shown()["prompt"]
-    made = edit_route.change({"prompt": before, "edit": change})
+    answer = edit_route.change({"prompt": before, "edit": change})
+    made = answer["steps"]
     edit("one", change.get("part"), 1, **{k: v for k, v in change.items() if k != "part"})
     canvas.after_edit(films.open_film("one"))
+    assert set(answer) == {"prompt", "steps"} and not any(changes.diff(answer["prompt"], films.open_film("one").workflow(), INFO).values())
     plain = lambda m: json.loads(json.dumps({k: m[k] for k in made}))  # noqa: E731
     there, here = plain(page.sent), plain(made)
     for b in (*there["blocks"], *here["blocks"]):
@@ -316,7 +318,7 @@ def test_the_route_answers_with_the_change_an_edit_sends_to_the_page(page, chang
 def test_the_route_refuses_what_the_page_could_not_apply(page):
     wf = whole()
     gone = edit_route.change({"prompt": wf, "edit": {"remove": ["title"]}})
-    assert gone["remove"] == ["title"] and gone["blocks"] == []
+    assert gone["steps"]["remove"] == ["title"] and gone["steps"]["blocks"] == [] and gone["prompt"].keys() == wf.keys() - {"title"}
     for change, said in (({"set": {"comp.layers.layer1": ["gone", 0]}}, "node comp input layers.layer1 links to node gone"),
                          ({"add": {"x": {"class_type": "C2V_Nothing", "inputs": {}}}}, "node x: ComfyUI has no node C2V_Nothing"),
                          ({"part": "One", "set": {"b.text": "x"}}, "node b belongs to part 'Two'"), ({"values": {}}, "no input edit.values")):
