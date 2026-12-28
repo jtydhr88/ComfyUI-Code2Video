@@ -125,9 +125,32 @@ def test_a_check_of_a_part_goes_on_while_another_part_of_the_picture_is_changed(
         waiting = pool.submit(a.once, "check", **ask)
         time.sleep(1.5)
         b("film", op="edit", film="solo", part="Mark", rev=1, set={"mark.text": "Changed"})
-        joining = pool.submit(a.once, "check", **ask)
         assert b("check", film="solo", part="Mark", range=[0, 1])["state"] == "done"
-        assert joining.result(120)["looked_at"] == waiting.result(120)["looked_at"]
+        assert waiting.result(120)["state"] == "done"
+
+
+def test_a_section_and_its_part_are_checked_together(two):
+    a, b = two
+    tiny = {**note("Tiny"), "_meta": {"part": ""}}
+    tiny["inputs"]["size"] = 0.006
+    wf = joined(1, 20) | {"tiny": tiny, "loose": {**note("Loose"), "_meta": {"part": TWO}}}
+    wf["s2_comp"]["inputs"]["layers.layer2"] = ["tiny", 0]
+    a("film", op="write", film="pair", workflow=wf)
+    ask = {"film": "pair", "step": 0.05}
+    assert a.once("check", **ask, section=2, wait=0.5)["state"] == "running"
+    with ThreadPoolExecutor(2) as pool:
+        whole, own = [x.result(120) for x in [pool.submit(a.once, "check", **ask, section=2), pool.submit(b.once, "check", **ask, part=TWO)]]
+    assert whole["looked_at"] == own["looked_at"] and own["state"] == "done"
+    assert [any("node tiny" in f["where"] and "too small" in f["problem"] for f in r["findings"]) for r in (whole, own)] == [True, False]
+
+
+def test_a_part_is_checked_as_its_section_is_now(two):
+    a, b = two
+    a("film", op="write", film="now", workflow=joined(1, 20))
+    ask = {"film": "now", "part": TWO + "/Words", "step": 0.05}
+    assert a.once("check", **ask, wait=0.5)["state"] == "running"
+    b("film", op="edit", film="now", part=TWO, rev=1, set={"s2_comp.duration": 2})
+    assert a("check", **ask)["looked_at"][0]["duration"] == 2
 
 
 def test_a_part_is_drawn_in_its_section_and_told_its_own_findings(two):

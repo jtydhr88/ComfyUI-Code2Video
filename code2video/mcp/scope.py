@@ -79,11 +79,6 @@ def users(wf: dict, own: dict) -> set[str]:
     return out
 
 
-def read_by(wf: dict, part: str) -> dict:
-    own = nodes(wf, part)
-    return reached(wf, *own, *(v[0] for k in users(wf, own) for name, v in _links(wf[k]) if name == "params"))
-
-
 def section_of(wf: dict, part: str) -> str | None:
     top = part.split("/")[0]
     at = [str(i) for i, (render, _, _) in enumerate(film_sections(wf), 1) if top and part_of(wf[render]).split("/")[0] == top]
@@ -91,15 +86,18 @@ def section_of(wf: dict, part: str) -> str | None:
 
 
 def of_work(wf: dict, a: dict) -> tuple[str | None, dict, dict]:
-    part, section = a.get("part"), a.get("section")
+    part, section, renders = a.get("part"), a.get("section"), [render for render, _, _ in film_sections(wf)]
     if part is not None:
         if section is not None:
             raise ValueError(EITHER)
-        return part, read_by(wf, part), {**a, "section": section_of(wf, part)}
-    if section is None or not film_sections(wf):
+        nodes(wf, part)
+        at, n = part, section_of(wf, part)
+    elif section is None or not renders:
         return section, wf, a
-    render = target(wf, None, section)[2]
-    return part_of(wf[render]).split("/")[0] or render, reached(wf, render), a
+    else:
+        render = target(wf, None, section)[2]
+        at, n = part_of(wf[render]).split("/")[0] or render, str(renders.index(render) + 1)
+    return at, reached(wf, renders[int(n) - 1]) if n else wf, {**{k: v for k, v in a.items() if k != "part"}, "section": n}
 
 
 def told_on(wf: dict, part: str) -> set[str]:

@@ -99,9 +99,10 @@ async def _work(kind: str, a: dict, do: Callable, *also) -> dict:
     if not jobs.running(film.name, kind, ask):
         film, page = await canvas.current(film.name)
     wf = film.workflow()
-    of, read, asked = scope.of_work(wf, a)
-    return {**await jobs.settle(film.name, kind, films.version(read, *(x(film) for x in also)), ask, a.get("wait"),
-                                lambda job: do(film, wf, asked, job), of), **page}
+    of, read, does = scope.of_work(wf, ask)
+    out = await jobs.settle(film.name, kind, films.version(read, *(x(film) for x in also)), ask, a.get("wait"),
+                            lambda job: do(film, wf, does, job), of, does)
+    return {**looking.of_part(out, wf, a.get("part")), **page}
 
 
 async def _check(a: dict) -> dict:

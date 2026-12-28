@@ -25,6 +25,7 @@ class Job:
     kind: str
     version: str
     scope: str | None = None
+    asks: list[dict] = field(default_factory=list)
     stop: threading.Event = field(default_factory=threading.Event)
     done: Future = field(default_factory=Future)
     text: str = "starting"
@@ -74,12 +75,13 @@ def _run(job: Job, work: Callable[[Job], Any]) -> None:
 
 def running(film: str, kind: str, ask: dict) -> bool:
     with _lock:
-        return any(j.film == film and j.kind == kind and key[3] == json.dumps(ask, sort_keys=True) and not j.done.done()
-                   and not j.stop.is_set() for key, j in _jobs.items())
+        return any(j.film == film and j.kind == kind and ask in j.asks and not j.done.done()
+                   and not j.stop.is_set() for j in _jobs.values())
 
 
-def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], Any], scope: str | None = None) -> tuple[tuple, Job]:
-    key = (film, kind, version, json.dumps(ask, sort_keys=True))
+def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], Any], scope: str | None = None,
+           does: dict | None = None) -> tuple[tuple, Job]:
+    key = (film, kind, version, scope, json.dumps(does or ask, sort_keys=True))
     with _lock:
         for k, j in list(_jobs.items()):
             if j.film == film and j.kind == kind and j.scope == scope and j.version != version:
@@ -89,12 +91,13 @@ def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], 
         if job is None or job.stop.is_set():
             job = _jobs[key] = Job(film, kind, version, scope)
             threading.Thread(target=copy_context().run, args=(_run, job, work), daemon=True, name=f"c2v-{kind}-{film}").start()
+        job.asks.append(ask)
         return key, job
 
 
 async def settle(film: str, kind: str, version: str, ask: dict, wait: float | None, work: Callable[[Job], Any],
-                 scope: str | None = None) -> dict:
-    key, job = attach(film, kind, version, ask, work, scope)
+                 scope: str | None = None, does: dict | None = None) -> dict:
+    key, job = attach(film, kind, version, ask, work, scope, does)
     end = time.monotonic() + (WAIT if wait is None else wait)
     try:
         while not job.done.done() and time.monotonic() < end:

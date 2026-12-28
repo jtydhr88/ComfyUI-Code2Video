@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -12,7 +13,7 @@ from code2video.agent.client import Stopped
 from code2video.catalogue import _comfy_on_path
 
 _comfy_on_path()
-from code2video.mcp import canvas, changes, edit_route, editing, films, jobs, looking, pages, scope, server  # noqa: E402
+from code2video.mcp import canvas, changes, edit_route, editing, films, jobs, looking, pages, scope, server, tools  # noqa: E402
 from tests.test_mcp_page import INFO, Page, edited, film, opened, same  # noqa: E402
 
 pytestmark = pytest.mark.neutral
@@ -208,10 +209,54 @@ def test_work_reads_what_is_upstream_of_what_it_is_asked_for():
         at, read, asked = scope.of_work(wf, ask)
         assert at == "One" and set(read) == one and asked["section"] in ("1", "One")
     at, read, asked = scope.of_work(wf, {"part": "Two/Words"})
-    assert (at, set(read), asked["section"]) == ("Two/Words", {"b_text", "form"}, "2")
-    assert scope.of_work(wf, {"part": ""})[2]["section"] is None and scope.of_work(wf, {}) == (None, wf, {})
+    assert (at, set(read), asked) == ("Two/Words", {"mark", "form", "b_text", "b_other", "b_comp", "b_render"}, {"section": "2"})
+    assert scope.of_work(wf, {"part": ""}) == ("", wf, {"section": None}) and scope.of_work(wf, {}) == (None, wf, {})
     with pytest.raises(ValueError, match="no part 'Three'"):
         scope.of_work(wf, {"part": "Three"})
+
+
+@pytest.fixture
+def drawn(page, monkeypatch):
+    page.answers = False
+    films.save(films.Film("f"), sections() | {"loose": text("One")}, None, title="F")
+    go, made = threading.Event(), []
+
+    def draw(film, wf, a, job):
+        made.append(job)
+        while not go.wait(0.01):
+            job.beat("drawing")
+        return {"words": wf["a_other"]["inputs"]["text"]}
+    for name in ("check", "frames"):
+        monkeypatch.setattr(looking, name, draw)
+    return go, made
+
+
+@pytest.mark.parametrize("tool", ["check", "frames"])
+def test_calls_on_a_section_and_on_its_part_are_answered_from_one_job(drawn, tool):
+    go, made = drawn
+    call = tools.table()[f"c2v_{tool}"]["handler"]
+
+    async def together():
+        calls = [asyncio.ensure_future(call({"film": "f", **ask})) for ask in ({"section": "1"}, {"part": "One"}, {"section": "One"})]
+        await asyncio.sleep(0.5)
+        go.set()
+        return await asyncio.gather(*calls, return_exceptions=True)
+    assert asyncio.run(together()) == [{"film": "f", "state": "done", "words": "Hi"}] * 3 and len(made) == 1
+
+
+@pytest.mark.parametrize("tool", ["check", "frames"])
+@pytest.mark.parametrize("finished", [False, True])
+def test_a_part_is_drawn_again_after_a_change_of_its_section(drawn, tool, finished):
+    go, made = drawn
+    call = tools.table()[f"c2v_{tool}"]["handler"]
+    ask = {"film": "f", "part": "One/Words"}
+    assert asyncio.run(call({**ask, "wait": 0.1}))["state"] == "running"
+    if finished:
+        go.set()
+        made[0].done.result(5)
+    edit("f", "One/Other", 1, set={"a_other.text": "New"})
+    go.set()
+    assert asyncio.run(call(ask))["words"] == "New" and len(made) == 2
 
 
 def test_a_part_is_told_what_is_on_its_nodes_and_on_the_picture():

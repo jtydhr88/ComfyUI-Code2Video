@@ -118,7 +118,7 @@ def of_part(out: dict, wf: dict, part: str | None) -> dict:
 
 
 def checked(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
-    return of_part((ask_scene if a.get("scene") else check)(film, wf, a, job), wf, a.get("part"))
+    return (ask_scene if a.get("scene") else check)(film, wf, a, job)
 
 
 def check(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
