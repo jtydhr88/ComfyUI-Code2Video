@@ -8,7 +8,7 @@ colour of one scene after they have seen the film, and only that section renders
 Such a film is a graph of **sections**. Each section is its own `C2V_Composition` with its own
 `C2V_RenderComposition`; core `ConcatenateVideo` joins the section videos in order (stream copy: the film's frames
 are the sections' frames byte for byte) and core `SaveVideo` writes the film. On the canvas each section is a
-subgraph; in the workflow it is a part at the top, `_meta.part` on its nodes. Topic `workflow`, Films of sections, has such a film whole.
+subgraph; in the workflow it is a part, `_meta.part` on its nodes, and may lie in another (`"Act 1/Vote"`). Topic `workflow`, Films of sections, has such a film whole.
 
 - **Never from rendered videos.** The MP4 of a section or of an earlier film is a result, not a layer: put into a Video Layer of a new
   Composition it is encoded a second time, its texts and colours are gone from the film's form, and each change renders the scene and

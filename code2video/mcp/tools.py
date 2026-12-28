@@ -23,7 +23,7 @@ def _list(item: dict, text: str) -> dict:
 
 
 FILM = _s("The film's name.")
-SECTION = _s("One section of a film of sections (a top-level part with its own render), or one scene of the top-level Sequence: its number or name.")
+SECTION = _s("One section of a film of sections (a part with its own render; the part's path is its name), or one scene of the top-level Sequence: its number or name.")
 OFFSET = _s("Where the next page starts: next_offset of the previous answer.", {"type": "integer"}, minimum=0)
 WAIT = _s(f"Seconds to wait for the result, default {jobs.WAIT}. After that the answer is state running; the same call again joins "
           "the work.", N, minimum=0, maximum=jobs.WAIT)

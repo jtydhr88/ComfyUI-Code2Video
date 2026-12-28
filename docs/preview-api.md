@@ -122,8 +122,8 @@ Response (`200`):
 - `told`: the same findings for a person, in the same order, `[{level, node, title, input, text}]`: `title` is the node's title, `input` the
   input that holds the mistake, `text` a sentence with both. `node` is `null` and `title` `""` for findings about the whole film.
 - `fields`: the film's params for a form, `[{name, type, label, labels?, options?, min?, max?, step?, value, node, input, part?}]`, with the
-  value the film shows and the limits its declaration sets; `part` is the section of the form the field belongs to, the top-level part of its
-  node, given in a film of sections and when the fields lie in several parts: those of the composition and of every composition nested in it. To show a new value, send it in `values` as
+  value the film shows and the limits its declaration sets; `part` is the section of the form the field belongs to, the section of the film its
+  node is in or else its top-level part, given in a film of sections and when the fields lie in several parts: those of the composition and of every composition nested in it. To show a new value, send it in `values` as
   `"<node>.<name>"`. To keep it in the workflow, write it into the JSON text in `prompt[node].inputs[input]`: `params` of
   Composition Params and `json` of JSON to Composition (the param's `default`), or, where the default is overridden,
   `values` of the Precomp or `param_values` of Render Composition (the name's value). A nested value that is itself made

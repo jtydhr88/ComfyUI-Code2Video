@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 from ..agent.build import _close, catalogue, dumps
-from ..agent.client import _links, film_renders, film_sections, part_of, root_composition, upstream
+from ..agent.client import _links, film_renders, film_sections, part_of, root_composition, section_of, upstream
 from . import scope
 
 PAGE = 38000
@@ -399,10 +399,11 @@ def pick(wf: dict, nodes: list[str] | None, section: str | None, part: str | Non
     if section is not None:
         from ..agent.work import target
         render = target(wf, None, section)[2]
-        if not film_sections(wf):
+        renders = [r for r, _, _ in film_sections(wf)]
+        if not renders:
             raise ValueError("this film is one composition: get it without section")
-        top = part_of(wf[render]).split("/")[0]
-        return {k: n for k, n in wf.items() if part_of(n).split("/")[0] == top} if top else upstream(wf, render)
+        own = {path for path in {part_of(n) for n in wf.values()} if section_of(wf, renders, path) == render}
+        return {k: n for k, n in wf.items() if part_of(n) in own} or upstream(wf, render)
     for nid in nodes or []:
         if nid not in wf:
             raise ValueError(f"no node {nid}{_close(nid, wf)}")

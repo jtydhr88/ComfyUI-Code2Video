@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import json
 
+from ..agent import client
 from ..agent.build import _close
-from ..agent.client import _links, film_renders, film_sections, levels, part_of
+from ..agent.client import _links, film_renders, film_sections, levels, part_of, reached
 from ..agent.work import target
 
 SCENE = "C2V_3DScene"
@@ -60,16 +61,6 @@ def held(part: str, old: dict, new: dict, add: dict) -> None:
                                  "the nodes of that part and may link to any other; a change across parts is an edit without part")
 
 
-def reached(wf: dict, *roots: str) -> dict:
-    out, todo = {}, [*roots]
-    while todo:
-        k = todo.pop()
-        if k in wf and k not in out:
-            out[k] = wf[k]
-            todo += [v[0] for _, v in _links(wf[k])]
-    return out
-
-
 def users(wf: dict, own: dict) -> set[str]:
     out, todo = set(), set(own)
     while todo:
@@ -79,9 +70,9 @@ def users(wf: dict, own: dict) -> set[str]:
 
 
 def section_of(wf: dict, part: str) -> str | None:
-    top = part.split("/")[0]
-    at = [str(i) for i, (render, _, _) in enumerate(film_sections(wf), 1) if top and part_of(wf[render]).split("/")[0] == top]
-    return at[0] if len(at) == 1 else None
+    renders = [render for render, _, _ in film_sections(wf)]
+    at = client.section_of(wf, renders, part)
+    return at and str(renders.index(at) + 1)
 
 
 def of_work(wf: dict, a: dict) -> tuple[str | None, dict, dict]:
@@ -95,7 +86,7 @@ def of_work(wf: dict, a: dict) -> tuple[str | None, dict, dict]:
         return section, wf, a
     else:
         render = target(wf, None, section)[2]
-        at, n = part_of(wf[render]).split("/")[0] or render, str(renders.index(render) + 1)
+        at, n = part_of(wf[render]) or render, str(renders.index(render) + 1)
     return at, reached(wf, renders[int(n) - 1]) if n else wf, {**{k: v for k, v in a.items() if k != "part"}, "section": n}
 
 

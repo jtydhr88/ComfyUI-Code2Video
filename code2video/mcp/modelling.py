@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .. import apps3d
 from ..agent.build import _close
-from ..agent.client import Stopped, film_sections, root_composition
+from ..agent.client import Stopped, film_sections, levels, root_composition
 from ..apps3d import results
 from ..render.reuse import pack
 from . import canvas, films, jobs, models, publishing, scope, server
@@ -104,8 +104,9 @@ def _asked(m: Model, a: dict) -> dict[str, str]:
 def _facts(film: Film, part: str) -> dict:
     wf = film.workflow()
     parts, comps = scope.names(wf), [c for _, c, _ in film_sections(wf)]
-    at, top = scope.section_of(wf, part), part.split("/")[0]
-    timed = bool(at) or top != models.ASSETS and (top in parts or not comps)
+    at, near = scope.section_of(wf, part), next((path for path in reversed(levels(part)) if path in parts), None)
+    timed = bool(at) or not scope.inside(part, models.ASSETS) and (not comps or near is not None and (
+        near == part or not any(near in levels(name) for _, _, name in film_sections(wf))))
     try:
         comps = [comps[int(at) - 1]] if at else comps or [root_composition(wf)]
         made = [c["canvas"] for c in server.place(film.name).described(wf, [[c, 0] for c in comps])]

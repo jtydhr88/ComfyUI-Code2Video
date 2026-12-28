@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from ..agent.client import film_sections, part_of
+from ..agent.client import film_sections, part_of, section_of
 from ..findings import Finding
 from ..schema.validate import names_used, value_problem
 from ..schema.values import looks_like_anim, param_names_used
@@ -39,9 +39,10 @@ def path_of(field: dict) -> list[str]:
 
 
 def in_section(wf: dict, nodes: list[str]) -> Callable[[str], dict]:
-    at = {k: part_of(wf[k]).split("/")[0] for k in nodes}
-    apart = bool(film_sections(wf)) or len(set(at.values())) > 1
-    return lambda node: {"part": at[node]} if apart and at[node] else {}
+    names = {render: name for render, _, name in film_sections(wf)}
+    at = {path: names.get(section_of(wf, [*names], path)) or path.split("/")[0] for path in {part_of(wf[k]) for k in nodes}}
+    apart = bool(names) or len(set(at.values())) > 1
+    return lambda node: {"part": at[part_of(wf[node])]} if apart and at[part_of(wf[node])] else {}
 
 
 def alike(fields: list[dict]) -> list[Finding]:
