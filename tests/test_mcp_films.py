@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import runpy
 from pathlib import Path
 
 import pytest
@@ -130,7 +131,7 @@ def test_the_build_script_stays_with_the_film(home, tmp_path):
     def built(text):
         script.write_text(f"from code2video.agent.build import Workflow\nwf = Workflow(64, 36, fps=10)\n"
                           f"wf.composition([wf.TextLayer(text='{text}', size=0.2)], duration=1)\nwf.save(r'{folder / 'workflow.json'}')\n", encoding="utf-8")
-        exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), {})
+        runpy.run_path(str(script))
     built("One")
     out = editing.film({"op": "write", "film": "tea", "src": "input:code2video/tea/workflow.json"})
     first = Path(out["script"]["file"])

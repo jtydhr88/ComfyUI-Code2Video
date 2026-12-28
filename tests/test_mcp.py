@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import runpy
 import time
 import urllib.error
 import urllib.request
@@ -402,7 +403,7 @@ def test_a_script_sends_its_workflow_itself(mcp, tmp_path):
     script = tmp_path / "sent.py"
     script.write_text(f"from code2video.agent.build import Workflow\nwf = Workflow(320, 180, fps=10, url={mcp.comfy.url!r})\n"
                       "wf.composition([wf.TextLayer(text='Sent', size=0.2)], duration=1)\nwf.save('input:code2video/sent/workflow.json')\n", encoding="utf-8")
-    exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), {})
+    runpy.run_path(str(script))
     r = mcp("film", op="write", film="sent", src="input:code2video/sent/workflow.json")
     assert errors(r) == [] and r["script"]["file"].endswith("sent_rev1.py")
 
