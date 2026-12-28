@@ -163,7 +163,7 @@ def table() -> dict[str, dict]:
             "beats, words or frames, motion graphics and animated titles over existing footage, a film whose values are changed and "
             "rendered again); for a 3D shot built from models and code (a product, a mechanism, a set with several cameras), drawn in real "
             "time or path traced by Blender Cycles; or when the effect asked for is one of its own (c2v_nodes finds them). Without topic: the work loop, the list of topics with when to read each, and facts "
-            "about this server (films, files, renderers, how to send a file). With topic: that text. Call it before the first film.",
+            "about this server (films, files, renderers, side_by_side: how many agents can work here at once, how to send a file). With topic: that text. Call it before the first film.",
             {"topic": _s("A topic from the list, e.g. workflow, motion.")}, [], lambda a: guide.guide(**a)),
         "c2v_nodes": _spec(
             "Code2Video nodes", "代码视频：查节点", READS,

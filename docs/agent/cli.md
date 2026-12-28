@@ -40,8 +40,8 @@ handler), `guide.py` the guide and the node catalogue, `films.py` the films on d
 python <comfy-agent-kit>/sync.py <pack> --bot-dir code2video/vendor/agentkit --only command_relay mcp_server shared_tools
 ```
 
-Several agents can work on one film, each on its own part (`part` in `c2v_film`, `c2v_check`, `c2v_frames` and `c2v_cancel`). Two
-arguments of `c2v_film` are for such work:
+Several agents can work on one film, each on its own part (`part` in `c2v_film`, `c2v_check`, `c2v_frames` and `c2v_cancel`). `side_by_side` in the
+`server` facts of `c2v_guide` says how many of them this server takes at once. Two arguments of `c2v_film` are for such work:
 
 | argument | op | value |
 |---|---|---|

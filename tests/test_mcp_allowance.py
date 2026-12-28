@@ -9,7 +9,7 @@ import pytest
 from code2video.catalogue import _comfy_on_path
 
 _comfy_on_path()
-from code2video.mcp import allowance, editing, films, jobs  # noqa: E402
+from code2video.mcp import allowance, editing, films, guide, jobs  # noqa: E402
 from tests.test_mcp_page import opened  # noqa: E402
 from tests.test_mcp_papers import get, write  # noqa: E402
 from tests.test_mcp_scope import page, parted, whole  # noqa: E402, F401
@@ -90,3 +90,9 @@ def test_an_allowance_goes_with_op_edit():
     for op in ("write", "get"):
         with pytest.raises(ValueError, match=f"op {op} takes no allowance: allowance goes with op edit"):
             editing.film({"op": op, "allowance": {}})
+
+
+def test_the_guide_says_how_many_work_side_by_side(parted, monkeypatch):  # noqa: F811
+    import folder_paths
+    monkeypatch.setattr(folder_paths, "input_directory", str(guide.PACK))
+    assert guide.guide()["server"]["side_by_side"] == 6
