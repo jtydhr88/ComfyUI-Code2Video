@@ -68,6 +68,11 @@ def test_what_is_out_of_frame_faded_or_only_a_shadow_is_not_seen(tiles):
     assert {k: x["px"] for k, x in by.items() if k[0] == "objects[0]"} == {k: x["px"] for k, x in alone.items()}
 
 
+def test_a_scene_with_everything_hidden_shows_nothing():
+    r, by = seen(scene(o("primitive", name="crate", shape="box", visible=False)))
+    assert r["empty_px"] == W * H and by["objects[0]", "crate"]["px"] == 0
+
+
 def test_what_moves_is_told_from_what_stands(tiles):
     lay = scene(o("model", **tiles, animation="swing"), o("primitive", [anim("x", kf((0, -1, None), (1, 1, None)))], name="cart", shape="box", size=[0.5, 0.5, 0.5], position=[0, 1, 1]),
                 o("primitive", name="post", shape="cylinder", size=[0.5, 1, 0.5], position=[2, 0, 1]))

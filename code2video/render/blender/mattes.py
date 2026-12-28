@@ -48,7 +48,7 @@ def read(path: Path) -> tuple[dict[str, np.ndarray], dict[str, np.float32]]:
         planes |= {".".join((*name.split(".")[1:-1], name[-1].upper())): pixels[..., k] for k, name in enumerate(spec.channelnames)}
         for a in spec.extra_attribs:
             if a.name.endswith("/manifest"):
-                ids |= {name: number(int(code, 16)) for name, code in json.loads(a.value).items()}
+                ids |= {name: number(int(code, 16)) for name, code in json.loads("{" + a.value.removeprefix("{")).items()}
         i += 1
     f.close()
     return planes, ids
