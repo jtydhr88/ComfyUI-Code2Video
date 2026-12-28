@@ -57,7 +57,7 @@
    ],
    "size": [
     270,
-    306
+    438
    ],
    "flags": {},
    "order": 1,
@@ -164,6 +164,48 @@
       "name": "loop"
      },
      "shape": 7
+    },
+    {
+     "name": "panning",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "low_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "low_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "high_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "high_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb_size"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -190,7 +232,11 @@
     0.0,
     0.0,
     0.0,
-    false
+    false,
+    0.0,
+    0.0,
+    0.0,
+    0.5
    ],
    "title": "Voice track"
   },
@@ -1700,6 +1746,15 @@
       "name": "engine_3d"
      },
      "shape": 7
+    },
+    {
+     "name": "master",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "master"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1720,7 +1775,8 @@
     true,
     "",
     false,
-    "per_scene"
+    "per_scene",
+    "none"
    ]
   },
   {
@@ -2143,7 +2199,7 @@
     1295.0,
     904.0,
     670.0,
-    430
+    562
    ],
    "color": "#8a6d3b",
    "font_size": 24,

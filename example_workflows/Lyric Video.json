@@ -133,7 +133,7 @@
    ],
    "size": [
     270,
-    306
+    438
    ],
    "flags": {},
    "order": 4,
@@ -240,6 +240,48 @@
       "name": "loop"
      },
      "shape": 7
+    },
+    {
+     "name": "panning",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "low_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "low_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "high_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "high_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb_size"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -266,7 +308,11 @@
     0.0,
     0.0,
     1.0,
-    false
+    false,
+    0.0,
+    0.0,
+    0.0,
+    0.5
    ],
    "title": "Song track"
   },
@@ -275,7 +321,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     360.0,
-    2716.0
+    2848.0
    ],
    "size": [
     400,
@@ -406,7 +452,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     2101.0,
-    2042.0
+    2174.0
    ],
    "size": [
     400,
@@ -537,7 +583,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     2101.0,
-    2932.0
+    3064.0
    ],
    "size": [
     400,
@@ -668,7 +714,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     5772.0,
-    424.0
+    556.0
    ],
    "size": [
     400,
@@ -799,7 +845,7 @@
    "type": "LoadVideo",
    "pos": [
     130.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -843,7 +889,7 @@
    "type": "C2V_VideoLayer",
    "pos": [
     490.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -1025,7 +1071,7 @@
    "type": "C2V_Group",
    "pos": [
     850.0,
-    2042.0
+    2174.0
    ],
    "size": [
     320,
@@ -1185,7 +1231,7 @@
    "type": "C2V_Camera",
    "pos": [
     1260.0,
-    2042.0
+    2174.0
    ],
    "size": [
     301,
@@ -1390,7 +1436,7 @@
    "type": "LoadVideo",
    "pos": [
     0.0,
-    2716.0
+    2848.0
    ],
    "size": [
     270,
@@ -1434,7 +1480,7 @@
    "type": "C2V_VideoLayer",
    "pos": [
     360.0,
-    3100.0
+    3232.0
    ],
    "size": [
     270,
@@ -1616,7 +1662,7 @@
    "type": "C2V_Group",
    "pos": [
     850.0,
-    2716.0
+    2848.0
    ],
    "size": [
     320,
@@ -1776,7 +1822,7 @@
    "type": "C2V_Camera",
    "pos": [
     1260.0,
-    2716.0
+    2848.0
    ],
    "size": [
     301,
@@ -1981,7 +2027,7 @@
    "type": "LoadVideo",
    "pos": [
     1741.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -2025,7 +2071,7 @@
    "type": "C2V_VideoLayer",
    "pos": [
     2101.0,
-    2426.0
+    2558.0
    ],
    "size": [
     270,
@@ -2207,7 +2253,7 @@
    "type": "C2V_Group",
    "pos": [
     2591.0,
-    2042.0
+    2174.0
    ],
    "size": [
     320,
@@ -2367,7 +2413,7 @@
    "type": "C2V_Camera",
    "pos": [
     3001.0,
-    2042.0
+    2174.0
    ],
    "size": [
     301,
@@ -2572,7 +2618,7 @@
    "type": "LoadVideo",
    "pos": [
     1741.0,
-    2932.0
+    3064.0
    ],
    "size": [
     270,
@@ -2616,7 +2662,7 @@
    "type": "C2V_VideoLayer",
    "pos": [
     2101.0,
-    3316.0
+    3448.0
    ],
    "size": [
     270,
@@ -2798,7 +2844,7 @@
    "type": "C2V_Group",
    "pos": [
     2591.0,
-    2932.0
+    3064.0
    ],
    "size": [
     320,
@@ -2958,7 +3004,7 @@
    "type": "C2V_Camera",
    "pos": [
     3001.0,
-    2932.0
+    3064.0
    ],
    "size": [
     301,
@@ -3163,7 +3209,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     3482.0,
-    2344.0
+    2476.0
    ],
    "size": [
     400,
@@ -3294,7 +3340,7 @@
    "type": "C2V_BackgroundLayer",
    "pos": [
     3972.0,
-    2344.0
+    2476.0
    ],
    "size": [
     270,
@@ -3357,7 +3403,7 @@
    "type": "C2V_Transform",
    "pos": [
     4332.0,
-    2344.0
+    2476.0
    ],
    "size": [
     285,
@@ -3535,7 +3581,7 @@
    "type": "C2V_Enter",
    "pos": [
     4707.0,
-    2344.0
+    2476.0
    ],
    "size": [
     270,
@@ -3612,7 +3658,7 @@
    "type": "C2V_Exit",
    "pos": [
     5067.0,
-    2344.0
+    2476.0
    ],
    "size": [
     270,
@@ -3679,7 +3725,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     5517.0,
-    2042.0
+    2174.0
    ],
    "size": [
     400,
@@ -3810,7 +3856,7 @@
    "type": "C2V_BackgroundLayer",
    "pos": [
     6007.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -3873,7 +3919,7 @@
    "type": "C2V_Transform",
    "pos": [
     6367.0,
-    2042.0
+    2174.0
    ],
    "size": [
     285,
@@ -4051,7 +4097,7 @@
    "type": "C2V_Enter",
    "pos": [
     6742.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -4128,7 +4174,7 @@
    "type": "C2V_Exit",
    "pos": [
     7102.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -4195,7 +4241,7 @@
    "type": "C2V_WordTimings",
    "pos": [
     5517.0,
-    2522.0
+    2654.0
    ],
    "size": [
     400,
@@ -4326,7 +4372,7 @@
    "type": "C2V_BackgroundLayer",
    "pos": [
     6007.0,
-    2522.0
+    2654.0
    ],
    "size": [
     270,
@@ -4389,7 +4435,7 @@
    "type": "C2V_Transform",
    "pos": [
     6367.0,
-    2522.0
+    2654.0
    ],
    "size": [
     285,
@@ -4567,7 +4613,7 @@
    "type": "C2V_Enter",
    "pos": [
     6742.0,
-    2522.0
+    2654.0
    ],
    "size": [
     270,
@@ -4644,7 +4690,7 @@
    "type": "C2V_Exit",
    "pos": [
     7102.0,
-    2522.0
+    2654.0
    ],
    "size": [
     270,
@@ -4711,7 +4757,7 @@
    "type": "C2V_AdjustmentLayer",
    "pos": [
     4707.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -4764,7 +4810,7 @@
    "type": "C2V_EffectStack",
    "pos": [
     5067.0,
-    2042.0
+    2174.0
    ],
    "size": [
     270,
@@ -4841,7 +4887,7 @@
    "type": "C2V_CaptionsLayer",
    "pos": [
     5772.0,
-    808.0
+    940.0
    ],
    "size": [
     400,
@@ -5517,6 +5563,15 @@
       "name": "engine_3d"
      },
      "shape": 7
+    },
+    {
+     "name": "master",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "master"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -5537,7 +5592,8 @@
     true,
     "",
     false,
-    "per_scene"
+    "per_scene",
+    "none"
    ]
   },
   {
@@ -6342,7 +6398,7 @@
    "title": "Scene 1",
    "bounding": [
     110.0,
-    1966.0,
+    2098.0,
     1471.0,
     614
    ],
@@ -6355,7 +6411,7 @@
    "title": "Scene 2",
    "bounding": [
     -20.0,
-    2640.0,
+    2772.0,
     1601.0,
     830
    ],
@@ -6368,7 +6424,7 @@
    "title": "Scene 3",
    "bounding": [
     1721.0,
-    1966.0,
+    2098.0,
     1601.0,
     830
    ],
@@ -6381,7 +6437,7 @@
    "title": "Scene 4",
    "bounding": [
     1721.0,
-    2856.0,
+    2988.0,
     1601.0,
     830
    ],
@@ -6394,7 +6450,7 @@
    "title": "layer4: Adjustment Layer",
    "bounding": [
     4687.0,
-    1966.0,
+    2098.0,
     670.0,
     242
    ],
@@ -6407,7 +6463,7 @@
    "title": "Flash into scene 2",
    "bounding": [
     3462.0,
-    2268.0,
+    2400.0,
     1895.0,
     420
    ],
@@ -6420,7 +6476,7 @@
    "title": "Flash into scene 3",
    "bounding": [
     5497.0,
-    1966.0,
+    2098.0,
     1895.0,
     420
    ],
@@ -6433,7 +6489,7 @@
    "title": "Flash into scene 4",
    "bounding": [
     5497.0,
-    2446.0,
+    2578.0,
     1895.0,
     420
    ],

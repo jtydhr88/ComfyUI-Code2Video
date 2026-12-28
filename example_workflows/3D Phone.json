@@ -7822,6 +7822,15 @@
       "name": "engine_3d"
      },
      "shape": 7
+    },
+    {
+     "name": "master",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "master"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -7842,7 +7851,8 @@
     true,
     "",
     false,
-    "per_scene"
+    "per_scene",
+    "none"
    ]
   },
   {

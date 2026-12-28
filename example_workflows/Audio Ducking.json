@@ -101,7 +101,7 @@
    ],
    "size": [
     270,
-    306
+    438
    ],
    "flags": {},
    "order": 2,
@@ -208,6 +208,48 @@
       "name": "loop"
      },
      "shape": 7
+    },
+    {
+     "name": "panning",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "low_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "low_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "high_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "high_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb_size"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -234,7 +276,11 @@
     0.0,
     0.0,
     0.0,
-    false
+    false,
+    0.0,
+    0.0,
+    0.0,
+    0.5
    ],
    "title": "Music track"
   },
@@ -247,7 +293,7 @@
    ],
    "size": [
     270,
-    306
+    438
    ],
    "flags": {},
    "order": 3,
@@ -354,6 +400,48 @@
       "name": "loop"
      },
      "shape": 7
+    },
+    {
+     "name": "panning",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "low_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "low_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "high_cut",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "high_cut"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reverb_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reverb_size"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -381,7 +469,11 @@
     0.0,
     0.0,
     0.0,
-    false
+    false,
+    0.0,
+    0.0,
+    0.0,
+    0.5
    ],
    "title": "Voice track"
   },
@@ -1112,6 +1204,15 @@
       "name": "engine_3d"
      },
      "shape": 7
+    },
+    {
+     "name": "master",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "master"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1132,7 +1233,8 @@
     true,
     "",
     false,
-    "per_scene"
+    "per_scene",
+    "none"
    ]
   },
   {
@@ -1268,7 +1370,7 @@
     -20.0,
     900.0,
     1030.0,
-    430
+    562
    ],
    "color": "#3f789e",
    "font_size": 24,
@@ -1278,10 +1380,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 0.635,
+   "scale": 0.584,
    "offset": [
-    193.22834645669292,
-    173.22834645669292
+    208.35616438356166,
+    188.35616438356166
    ]
   }
  },

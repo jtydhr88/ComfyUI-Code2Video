@@ -1827,7 +1827,7 @@
    ],
    "size": [
     380,
-    308
+    336
    ],
    "flags": {},
    "order": 14,
@@ -1891,6 +1891,15 @@
       "name": "engine_3d"
      },
      "shape": 7
+    },
+    {
+     "name": "master",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "master"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1911,7 +1920,8 @@
     true,
     "{\"caption\": \"Mixed media, frame-accurate\"}",
     false,
-    "per_scene"
+    "per_scene",
+    "none"
    ],
    "showAdvanced": true
   },
@@ -1920,7 +1930,7 @@
    "type": "C2V_CompositionToJSON",
    "pos": [
     3935.0,
-    398.0
+    426.0
    ],
    "size": [
     183,
