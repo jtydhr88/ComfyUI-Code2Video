@@ -15,14 +15,15 @@ from ..preview.prompt import DescribeError
 from ..preview.engine import PreviewError
 from ..preview.fields import GIVEN, BadInput, alike
 from ..preview.routes import DESCRIBE
-from . import canvas, faults, films, jobs, kept, papers, scope, server, telling
+from . import allowance, canvas, faults, films, jobs, kept, papers, scope, server, telling
 from .films import Film
 
 LEVELS = {"error": 0, "warning": 1, "info": 2}
 EMPTY = ("ending", "transition")
 LEVEL_NODES = 86
 WHOLE = ("title", "poster", "brief")
-TAKEN_BY = {"part": ("get", "edit"), "papers": ("write", "edit", "get")}
+BESIDE = ("papers", "allowance")
+TAKEN_BY = {"part": ("get", "edit"), "papers": ("write", "edit", "get"), "allowance": ("edit",)}
 GROUPS = ("C2V_Group", "C2V_Sequence", "C2V_3DGroup", "C2V_3DScene")
 
 
@@ -223,8 +224,8 @@ def listed() -> list[dict]:
 
 
 def _around(film: Film, wf: dict, part: str | None) -> dict:
-    parts = scope.names(wf) if part is None else []
-    return ({"part_revs": {path: film.rev_of(path) for path in ("", *parts)}} if parts else {})
+    parts, given = scope.names(wf) if part is None else [], jobs.allowances(film.name, part)
+    return {**({"part_revs": {path: film.rev_of(path) for path in ("", *parts)}} if parts else {}), **({"allowance": given} if given else {})}
 
 
 def _papers(film: Film, a: dict) -> dict:
@@ -260,16 +261,23 @@ def _laid(wf: dict, name: str, values: dict | None, before: dict | None = None) 
 
 
 def _only_beside(a: dict) -> bool:
-    return a["op"] == "edit" and "papers" in a and a.keys() <= {"op", "film", "part", "rev", "papers"}
+    return a["op"] == "edit" and any(k in a for k in BESIDE) and a.keys() <= {"op", "film", "part", "rev", *BESIDE}
 
 
 def _check_beside(film: Film, wf: dict, a: dict) -> None:
+    if "allowance" in a:
+        if a.get("part"):
+            raise ValueError("allowance: of the whole film, send this in an edit with part \"\"")
+        allowance.check(wf, a["allowance"])
     if "papers" in a:
         papers.check(film, wf, a["papers"], a.get("part"))
 
 
 def _put_beside(film: Film, a: dict) -> dict:
-    return {"papers": papers.put(film, a["papers"])} if "papers" in a else {}
+    if "allowance" in a:
+        allowance.put(film, a["allowance"])
+    return {**({"papers": papers.put(film, a["papers"])} if "papers" in a else {}),
+            **({"allowance": jobs.allowances(film.name)} if "allowance" in a else {})}
 
 
 def _beside(film: Film, a: dict) -> dict:

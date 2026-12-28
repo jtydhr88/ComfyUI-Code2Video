@@ -129,6 +129,10 @@ def _film_props() -> dict:
             "without part or with part \"\". An edit of papers alone needs no rev and leaves the film's rev as it is. For get: the names of the papers "
             "to read, [\"<name>\", ...], in full, instead of nodes (next_offset: a text goes on on the next page, at character from); [] lists them all. "
             "Without papers, get lists them with rev and length beside the nodes.")},
+        "allowance": _s("For edit without part or with part \"\": {\"<part>\": seconds} limits the time that checks, pictures and scripts asked for with that part "
+                        "take, the parts inside it included, waiting for other work on this computer too. It counts from when it is first set; a new number "
+                        "changes the limit and keeps the count, null ends both. Answers for the part then have left, the seconds that remain; at 0 its next "
+                        "call is refused. Only when the user wants a limit.", OBJECT),
         "film": _s("The film's name: letters, digits, - and _. On write it may be left out when title is given; on canvas, to take "
                    "whatever is in front."),
         "title": _s("The film's name for the user, in their language: the tab, the workflow in the list and the video files have it."),

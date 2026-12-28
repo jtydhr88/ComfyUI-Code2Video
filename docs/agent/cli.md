@@ -31,7 +31,7 @@ command prints `note: waiting for prompt <id> ...`: `cancel <id>` stops it.
 handler), `guide.py` the guide and the node catalogue, `films.py` the films on disk
 (`<user>/default/code2video/films/<film>/`, with the build scripts of each version in `scripts/`), `editing.py` the writing and structural findings, `looking.py` check and frames,
 `rendering.py` render, deliver and cancel, `jobs.py` the work that outlives a call, `scope.py` what belongs to a part and what a call on it reads,
-`papers.py` the texts kept with a film,
+`papers.py` the texts kept with a film, `allowance.py` the seconds a part may use,
 `changes.py` the difference of two versions as steps for the canvas, `edit_route.py` an edited workflow and those steps over HTTP. The same table is registered with
 `shared_tools` for the bots of other packs. The protocol comes from comfy-agent-kit, copied into
 `code2video/vendor/agentkit/`:
@@ -40,17 +40,23 @@ handler), `guide.py` the guide and the node catalogue, `films.py` the films on d
 python <comfy-agent-kit>/sync.py <pack> --bot-dir code2video/vendor/agentkit --only command_relay mcp_server shared_tools
 ```
 
-Several agents can work on one film, each on its own part (`part` in `c2v_film`, `c2v_check`, `c2v_frames` and `c2v_cancel`). `papers` of
-`c2v_film` holds what they share:
+Several agents can work on one film, each on its own part (`part` in `c2v_film`, `c2v_check`, `c2v_frames` and `c2v_cancel`). Two
+arguments of `c2v_film` are for such work:
 
 | argument | op | value |
 |---|---|---|
 | `papers` | `write`, `edit` | `{"<name>": "<text>"}`, `null` takes a paper away. A name is one name or several joined by `/`. With `part` an edit writes the papers under `<part>/`; with `part` `""` those of the whole film; without `part` any |
 | | `get` | `["<name>", ...]`: `{"<name>": {"rev", "length", "text"}}` in place of the nodes; `[]`: every paper with `rev` and `length`. A long text goes on at `next_offset`, where `from` is its first character on that page |
+| `allowance` | `edit` without `part` or with `""` | `{"<part>": seconds}`, `null` takes the limit away |
 
-An edit with nothing but papers takes no `rev`, answers without describing the film and leaves the film, the revs of its parts and the open page as they
+An edit with nothing but papers or an allowance takes no `rev`, answers without describing the film and leaves the film, the revs of its parts and the open page as they
 are. Each paper has its own `rev`. The papers are files in `papers/` in the film's folder, with their names in `papers.json`; deleting the film deletes them.
 
-`get` without `part` answers with what a session needs to take up a film: `part_revs` (the rev of the outer canvas, `""`, and of every part) and the list of papers.
+An allowance counts the time of every job asked for with that part or a part inside it, from its start to its end, whatever the tool; the count is in `allowance.json`. The
+answers for the part have `left`, the seconds that remain. At 0 the next call that would start work is refused; a call that joins running work gets its answer.
+A part without an allowance has no limit and no `left`.
+
+`get` without `part` answers with what a session needs to take up a film: `part_revs` (the rev of the outer canvas, `""`, and of every part), the list of papers
+and `allowance` (`seconds`, `used`, `left`).
 
 The texts the agent reads are `skills/code2video/SKILL.md` and `skills/code2video/references/*.md`; a file there is a topic.

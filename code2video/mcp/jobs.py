@@ -14,6 +14,7 @@ from ..agent.client import Stopped
 from ..media import reading
 from ..render.native import thread as drawing
 from ..vendor.agentkit import shared_tools
+from . import allowance
 from .scope import inside
 
 WAIT = 110
@@ -31,6 +32,11 @@ class Job:
     text: str = "starting"
     prompt: str | None = None
     notes: list[str] = field(default_factory=list)
+    started: float = field(default_factory=time.monotonic)
+
+    @property
+    def spends(self) -> bool:
+        return self.scope is not None and any(ask.get("part") is not None for ask in self.asks)
 
     def say(self, text: str) -> None:
         self.notes.append(text.removeprefix("note: "))
@@ -65,12 +71,41 @@ def _queue_text(prompt: str) -> str | None:
 def _run(job: Job, work: Callable[[Job], Any]) -> None:
     reading.set(job.beat)
     try:
-        job.beat()
-        with nullcontext() if job.kind == "render" else drawing.urgent():
-            out = work(job)
+        try:
+            job.beat()
+            with nullcontext() if job.kind == "render" else drawing.urgent():
+                out = work(job)
+        finally:
+            if job.spends:
+                allowance.charge(job.film, job.scope, time.monotonic() - job.started)
         job.done.set_result(out)
     except BaseException as e:
         job.done.set_exception(e)
+
+
+def _allowances(film: str) -> dict[str, dict]:
+    now, live = time.monotonic(), [j for j in _jobs.values() if j.film == film and j.spends and not j.done.done()]
+    out = {}
+    for part, x in allowance.of(film).items():
+        used = x["used"] + sum(now - j.started for j in live if inside(j.scope, part))
+        out[part] = {"seconds": x["seconds"], "used": round(used, 1), "left": round(max(x["seconds"] - used, 0), 1)}
+    return out
+
+
+def allowances(film: str, part: str | None = None) -> dict[str, dict]:
+    with _lock:
+        return {path: x for path, x in _allowances(film).items() if part is None or inside(part, path)}
+
+
+def _left(film: str, ask: dict) -> dict:
+    own = allowances(film, ask["part"]) if ask.get("part") is not None else {}
+    return {"left": min(x["left"] for x in own.values())} if own else {}
+
+
+def _spent(film: str, part: str) -> None:
+    for path, x in _allowances(film).items():
+        if inside(part, path) and not x["left"]:
+            raise ValueError(f"part {path!r} of film {film} has used up its allowance of {x['seconds']:g} s: hand back what you have now")
 
 
 def running(film: str, kind: str, ask: dict) -> bool:
@@ -83,15 +118,18 @@ def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], 
            does: dict | None = None) -> tuple[tuple, Job]:
     key = (film, kind, version, scope, json.dumps(does or ask, sort_keys=True))
     with _lock:
+        job = _jobs.get(key)
+        if ask.get("part") is not None and (job is None or job.stop.is_set()):
+            _spent(film, ask["part"])
         for k, j in list(_jobs.items()):
             if j.film == film and j.kind == kind and j.scope == scope and j.version != version:
                 j.stop.set()
                 del _jobs[k]
-        job = _jobs.get(key)
         if job is None or job.stop.is_set():
-            job = _jobs[key] = Job(film, kind, version, scope)
+            job = _jobs[key] = Job(film, kind, version, scope, [ask])
             threading.Thread(target=copy_context().run, args=(_run, job, work), daemon=True, name=f"c2v-{kind}-{film}").start()
-        job.asks.append(ask)
+        else:
+            job.asks.append(ask)
         return key, job
 
 
@@ -107,14 +145,14 @@ async def settle(film: str, kind: str, version: str, ask: dict, wait: float | No
         job.stop.set()
         raise
     if not job.done.done():
-        return {"film": film, "state": "running", "doing": kind, "progress": job.text,
+        return {"film": film, "state": "running", "doing": kind, "progress": job.text, **_left(film, ask),
                 "next": f"not finished, there is no result yet. Call c2v_{kind} {json.dumps({'film': film, **ask}, ensure_ascii=False)} "
                         "now: it joins this work and answers when it is done"}
     with _lock:
         if _jobs.get(key) is job:
             del _jobs[key]
     out = job.done.result()
-    return {"film": film, "state": "done", **out, **({"notes": job.notes} if job.notes else {})}
+    return {"film": film, "state": "done", **out, **({"notes": job.notes} if job.notes else {}), **_left(film, ask)}
 
 
 def stop(film: str, part: str | None = None) -> list[Job]:
