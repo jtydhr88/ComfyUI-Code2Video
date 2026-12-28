@@ -273,7 +273,7 @@ def _check_beside(film: Film, wf: dict, a: dict) -> None:
     if "allowance" in a:
         if a.get("part"):
             raise ValueError("allowance: of the whole film, send this in an edit with part \"\"")
-        allowance.check(wf, a["allowance"])
+        allowance.check(film, wf, a["allowance"])
     if "papers" in a:
         papers.check(film, wf, a["papers"], a.get("part"))
 

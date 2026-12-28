@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from . import films, scope
+from . import films, papers, scope
 from .films import Film
 
 FILE = "allowance.json"
@@ -12,14 +12,13 @@ def of(film: str) -> dict[str, dict]:
     return Film(film).read(FILE) or {}
 
 
-def check(wf: dict, given: dict) -> None:
+def check(film: Film, wf: dict, given: dict) -> None:
     for part, seconds in given.items():
         if seconds is None:
             continue
         if type(seconds) not in (int, float) or not seconds >= 0:
             raise ValueError(f"allowance {part!r}: seconds, 0 or more, or null for no limit; got {json.dumps(seconds, ensure_ascii=False)}")
-        if not scope.exists(wf, part):
-            raise ValueError(scope.unknown(scope.names(wf), part))
+        papers.check_part(film, wf, part)
 
 
 def put(film: Film, given: dict) -> None:

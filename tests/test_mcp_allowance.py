@@ -79,6 +79,12 @@ def test_an_allowance_asked_for_wrongly_is_told(parted, part, given, said):  # n
     assert allowance.of(parted) == {}
 
 
+def test_a_part_of_papers_alone_takes_an_allowance(parted):  # noqa: F811
+    write(parted, papers={"assets/prop/lamp/scene": "A lamp"})
+    assert write(parted, "", allowance={"assets/prop/lamp": 5})["allowance"]["assets/prop/lamp"]["left"] == 5
+    assert spend(parted, "assets/prop/lamp", 0, "model")["left"] <= 5
+
+
 def test_an_allowance_leaves_the_open_page_alone(page):  # noqa: F811
     f = opened(page, films.placed(whole()))
     page.log.clear()
