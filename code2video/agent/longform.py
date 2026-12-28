@@ -15,7 +15,14 @@ HUMAN_LONG = {
     "data": {"films": "L03 L04 L11 L12 L13 L14", "n": 6, "minutes": (6.4, 24),
              "cuts_per_min": (0.0, 5.77), "change_share": (0.148, 0.807), "longest_still": 34.6,
              "still_share": (0.113, 0.806)},
+    "3d-short": {"films": "of one studio, 2006-2023", "n": 15, "minutes": (0.8, 12.3),
+                 "cuts_per_min": (0.0, 15.73), "change_share": (0.698, 0.932), "longest_still": 7.9,
+                 "still_share": (0.0, 0.166)},
 }
+
+
+def compared_from(kind: str) -> float:
+    return min(LONG_FILM, HUMAN_LONG[kind]["minutes"][0] * 60)
 
 
 def _graph(stream, chain: list[tuple[str, str]]):

@@ -43,7 +43,7 @@ mechanism on some subject; their colours, sizes and times mean nothing for yours
 | `shot-design-beta` | Any film whose shots are left to you, also in a Shader Layer or Code Layer: each one's purpose, camera place, move and cut |
 | `lighting-beta` | Any lit scene whose light is left to you, also in a Shader Layer or Code Layer: order of work, hardness, direction, contrast |
 | `sculta` | Any `C2V_3DScriptModel`, before its first script: the language of its models |
-| `human-ranges` | The request is for one of eight measured kinds: what human pieces of it do |
+| `human-ranges` | The request is for one of ten measured kinds, 3D shorts and features too |
 | `build` | A film too large to type, when you have a shell: the Python builder |
 
 ## Work loop

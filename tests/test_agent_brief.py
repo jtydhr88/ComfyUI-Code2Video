@@ -226,6 +226,11 @@ def test_the_answer_says_what_it_did_not_compare_and_why():
     long_check = compared({"category": "data"}, {**check, "duration": 305.0}, "c2v_check does not measure it")
     assert long_check["not_compared"]["cuts_per_min"] == "c2v_check does not measure it"
     assert set(long_check["human_pieces"]) == {"n", "longest_still"}
+    short = compared({"category": "3d-short"}, cutty, "untaken")
+    assert set(short["human_pieces"]) == {"n", "cuts_per_min", "change_share", "longest_still", "still_share"} and "category_for_this_length" not in short
+    assert [n["measured"].rsplit(" ", 1)[0] for n in short["outside_what_human_pieces_do"]] == [
+        "hard cuts per minute", "share of time with a visible change", "share of time in stills over 1.5 s"]
+    assert "shorter than the human 3d-short films" in compared({"category": "3d-short"}, {**cutty, "duration": 20.0}, "")["not_compared"]["cuts_per_min"]
     assert compared({"category": "title"}, check | {"longest_still": 3.0, "final_hold": 3.0}, "") == {
         "kind": "title", "human_pieces": review.human_range("title"), "outside_what_human_pieces_do": []}
     assert set(compared({"category": "title"}, None, "not checked")["not_compared"]) == set(review.MEASURES)
