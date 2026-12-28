@@ -13,7 +13,7 @@ from .looks import Look
 from .nodes import decode, node
 
 UP, DOWN = np.array(UPRIGHT), np.array(LEVEL)
-WORLD = "c2v_world"
+WORLD, TITLE = "c2v_world", "c2v_title"
 
 
 def y_up(m) -> np.ndarray:
@@ -45,6 +45,8 @@ def appended(path: str) -> tuple[dict, dict]:
     with bpy.data.libraries.load(path) as (there, here):
         objects, mats = list(there.objects), list(there.materials)
         here.objects, here.materials = there.objects, there.materials
+    for n, o in zip(objects, here.objects):
+        o[TITLE] = n
     return {o: n for n, o in zip(objects, here.objects) if WORLD in o}, dict(zip(here.materials, mats))
 
 
@@ -88,6 +90,7 @@ class Rig:
 
 class File:
     def __init__(self, o: dict):
+        before = set(bpy.data.objects)
         self.doc, chunks = gltf_file.read(o["path"])
         self.order, self.rest, self.blend = o["order"], decode(o["rest"]), bool(o.get("blend"))
         self.split, self.looks, self.keys, self.rigs = o.get("parts"), {}, [], []
@@ -108,12 +111,17 @@ class File:
         self.users = {x: ob for ob in self.names if self.own[ob] is not None for x in operands(ob)}
         self.places = {ob: self.offset(ob) for ob in self.names}
         self.objects = [(ob, *self.places[ob], self.hidden(ob)) for ob in self.names]
+        self.brought = [(ob, ob.get(TITLE) or self.title(ob.name)) for ob in bpy.data.objects if ob not in before]
         for ob in self.names:
             self.rigs += [Rig(ob, self.places[ob], self.bones[ob], self.rest, not self.blend)] if ob in self.bones else []
             still(ob)
             self.dress(ob)
             if getattr(ob.data, "shape_keys", None) and self.own[ob] is not None:
                 self.morph(ob)
+
+    def title(self, name: str) -> str | None:
+        i = numbered(name)
+        return None if i is None or i >= len(self.doc["nodes"]) else self.doc["nodes"][i].get("name")
 
     def row(self, name: str, world: np.ndarray) -> int | None:
         rows = self.rows.get(name)
@@ -182,12 +190,14 @@ class Loose:
         me.materials.append(mat)
         self.looks, self.keys, self.rigs = {mat: (Look(mat), None)}, [], []
         self.objects = [(bpy.data.objects.new("c2v", me), None, np.eye(4), False)]
+        self.brought, self.blend = [(ob, None) for ob, *_ in self.objects], False
 
 
 class Model:
     def __init__(self, o: dict, root, link):
         made = Loose(o) if "geo" in o else File(o)
         self.objects, self.rigs, self.looks, self.keys = made.objects, made.rigs, list(made.looks.values()), made.keys
+        self.brought, self.split = made.brought, [] if made.blend else [ob for ob, _ in made.brought]
         self.inner, self.prims = np.reshape(o["inner"], (4, 4)), o.get("prims") or {}
         for ob, *_ in self.objects:
             ob.parent, ob.parent_type, ob.rotation_mode = root, "OBJECT", "QUATERNION"

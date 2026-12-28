@@ -1,0 +1,91 @@
+import pytest
+
+from code2video.catalogue import _comfy_on_path
+from code2video.render.backend import blender_available
+from tests.native.test_blender_models import blender
+from tests.test_mcp import Refused, mcp  # noqa: F401
+
+_comfy_on_path()
+from code2video.mcp import regions  # noqa: E402
+
+pytestmark = pytest.mark.native_only
+needs_blender = pytest.mark.skipif(not blender_available(), reason="no Blender 4.5 or newer on this machine")
+
+
+def node(kind, part="", **inputs):
+    return {"class_type": f"C2V_{kind}", "inputs": inputs, **({"_meta": {"part": part}} if part else {})}
+
+
+def objects(*keys):
+    return {f"objects.object{i}": [k, 0] for i, k in enumerate(keys)}
+
+
+SQUARE = {
+    "tiles": node("3DModel", "Square/Paving", src="tiles.blend", animation="swing"),
+    "crate": node("3DPrimitive", "Square/Stall", shape="box", width=0.6, height=0.6, depth=0.6, color="#c08040", position_x=-2, position_y=1, position_z=1),
+    "again": node("3DModel", "Square/Stall", src="tiles.blend", scale=0.25, position_x=2.2, position_y=2, position_z=-1.2),
+    "turned": node("Transform", "Motion", target=["again", 0], rotation=0),
+    "both": node("3DGroup", **objects("crate", "turned")),
+    "cam": node("3DCamera", position_x=0.013, position_y=9, position_z=0.018, target_x=0.013, target_y=0, target_z=0.017, fov=30),
+    "scene": node("3DScene", engine="blender", samples=8, **objects("tiles", "both", "cam")),
+    "words": node("TextLayer", "Words", text="MARKET", size=0.1, color="#ffffff"),
+    "comp": node("Composition", width=960, height=540, fps=24, duration=1.5, background="#203040", **{"layers.layer0": ["scene", 0], "layers.layer1": ["words", 0]})}
+
+
+def test_an_object_is_in_the_part_of_the_node_that_brought_it():
+    at = {"layers[0].params.objects[0]": "node tiles (C2V_3DModel)", "layers[0].params.objects[1].params.objects[1]": "node turned (C2V_Transform)"}
+    owner = regions.owners(SQUARE, at.get, "0")
+    assert [owner(p) for p in ("objects[0]", "objects[1].params.objects[1]", "objects[2]")] == ["Square/Paving", "Square/Stall", ""]
+
+
+def test_a_part_has_the_numbers_of_the_parts_inside_it():
+    rows = [{"part": part, "covers": covers, "pieces": n, "moving": moving} for part, covers, n, moving in (("A", 0.1, 1, 0.0), ("A/B", 0.2, 5, 0.2), ("AB", 0.2, 7, 0.0))]
+    facts = [{"t": 1, "result": {"engine": "blender", "smallest_piece_px": 4, "empty": 0.5, "by_part": rows}}]
+    assert regions.of_part(facts, "A") == [{"t": 1, "result": {"engine": "blender", "smallest_piece_px": 4, "part": "A", "covers": 0.3, "pieces": 6, "moving": 0.2}}]
+    with pytest.raises(ValueError, match="part 'C' has no object"):
+        regions.of_part(facts, "C")
+
+
+@pytest.fixture(scope="module")
+def square(mcp):  # noqa: F811
+    blender("blender_scatter.py", mcp.comfy.base / "input" / "tiles.blend", 30, 16, 0.2)
+    mcp("film", op="write", film="square", workflow=SQUARE)
+    return mcp
+
+
+@pytest.mark.api
+@needs_blender
+def test_seen_tells_what_the_camera_sees_of_each_part(square):
+    r = square("check", film="square", scene="seen", range=[0.5])
+    (fact,) = r["facts"]
+    by = {x["part"]: x for x in fact["result"]["by_part"]}
+    paving, stall = (by.pop(f"Square/{name}") for name in ("Paving", "Stall"))
+    assert not by and "pieces" in r["means"]
+    assert paving["covers"] + stall["covers"] + fact["result"]["empty"] == pytest.approx(1, abs=5e-5)
+    assert 300 < paving["pieces"] < 485 and 400 < stall["pieces"] < 485
+    assert stall["moving"] == 0 < paving["moving"] < paving["covers"]
+    (own,) = square("check", film="square", scene="seen", range=[0.5], part="Square/Stall")["facts"]
+    assert own["result"] == {"engine": "blender", "smallest_piece_px": 4.0, **stall}
+    with pytest.raises(Refused, match="part 'Words' has no object"):
+        square("check", film="square", scene="seen", range=[0.5], part="Words")
+
+
+@pytest.mark.api
+@needs_blender
+def test_a_model_in_two_scenes_is_in_the_part_of_its_node_in_each(square):
+    far = {"yard_tiles": node("3DModel", "Yard/Floor", src="tiles.blend", position_z=1.5), "yard": node("3DScene", engine="blender", samples=8, **objects("yard_tiles", "cam"))}
+    comp = {**SQUARE["comp"]["inputs"], "layers.layer1": ["yard", 0]}
+    square("film", op="write", film="yards", workflow={**SQUARE, **far, "comp": node("Composition", **comp)})
+    first, second = square("check", film="yards", scene="seen", range=[0.5])["facts"]
+    assert [[x["part"] for x in f["result"]["by_part"]] for f in (first, second)] == [["Square/Paving", "Square/Stall"], ["Yard/Floor"]]
+    (own,) = square("check", film="yards", scene="seen", range=[0.5], part="Yard")["facts"]
+    assert own["layer"] == second["layer"] and own["result"]["pieces"] == second["result"]["by_part"][0]["pieces"] > 200
+
+
+@pytest.mark.api
+@needs_blender
+def test_seen_is_refused_where_the_render_has_another_engine(square):
+    wf = {**SQUARE, "out": node("RenderComposition", composition=["comp", 0], engine_3d="pygfx")}
+    square("film", op="write", film="square-fast", workflow=wf)
+    with pytest.raises(Refused, match=r"node scene \(C2V_3DScene\).*drawn by pygfx.*instances"):
+        square("check", film="square-fast", scene="seen", range=[0.5])
