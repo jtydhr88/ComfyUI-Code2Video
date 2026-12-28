@@ -260,7 +260,7 @@ def test_every_example_has_its_name_and_a_line_or_is_not_offered():
     assert {k: e["name"] for k, e in told.items()} == names
     assert {p.relative_to(nodes.EXAMPLES).with_suffix("").as_posix() for p in nodes.EXAMPLES.rglob("*.json")} == set(told)
     lines = [e["shows"] for e in told.values() if e["shows"]]
-    assert len(lines) == len(set(lines)) == len(nodes.examples()) == 128 and all(20 < len(x) <= 160 for x in lines)
+    assert len(lines) == len(set(lines)) == len(nodes.examples()) == 129 and all(20 < len(x) <= 160 for x in lines)
     kinds = r"\b(promo|title card|lower third|logo|headline|product|trailer|brand)\b"
     assert [x for x in lines if re.search(kinds, x, re.I)] == []
 
@@ -394,8 +394,8 @@ WORDS = {
     "SKILL": "bool changed_on_the_page checks info label next options s1_sky s1_words",
     "motion": "animate stroke_width",
     "3d": "angle check hand_r head u_duration u_fps u_frame u_resolution u_time z fragColor0 "
-          "at_white behind_the_objects blur_px casts_shadow farthest from lamps lit near_black nearest picture ratio renderers server shaded shots "
-          "surroundings t to",
+          "at_white behind_the_objects blur_px casts_shadow facts farthest from lamps lit near_black nearest picture ratio renderers server shaded shots "
+          "surface_repeat surroundings t to",
     "brief": "true",
     "build": "animate large_films_with_a_shell script url wrote_rev",
     "code-layer": "branches crypto en fetch filter getImageData ja ko measureText navigator speed structuredClone t toDataURL toLocaleDateString toLocaleString",
