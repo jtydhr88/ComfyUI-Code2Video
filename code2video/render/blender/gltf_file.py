@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import struct
 from pathlib import Path
 from urllib.parse import quote, unquote
+
+import numpy as np
 
 BARE = {"pbrMetallicRoughness": {"metallicFactor": 0.0, "roughnessFactor": 0.5}}
 
@@ -15,6 +18,21 @@ def read(path: str) -> tuple[dict, bytes | None]:
         return json.loads(raw), None
     n = struct.unpack_from("<I", raw, 12)[0]
     return json.loads(raw[20:20 + n]), raw[20 + n:]
+
+
+def data_of(chunks: bytes | None) -> bytes:
+    return chunks[8:8 + struct.unpack_from("<I", chunks)[0]] if chunks else b""
+
+
+def chunk(data: bytes) -> bytes:
+    return struct.pack("<I4s", len(data) + -len(data) % 4, b"BIN\0") + bytes(data) + b"\0" * (-len(data) % 4)
+
+
+def floats(doc: dict, data: bytes, index: int) -> np.ndarray:
+    a = doc["accessors"][index]
+    width = {"SCALAR": 1, "VEC3": 3, "VEC4": 4}[a["type"]]
+    start = doc["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
+    return np.frombuffer(data, np.float32, math.prod((a["count"], width)), start).reshape(-1, width)
 
 
 def factors(m: dict) -> dict | None:

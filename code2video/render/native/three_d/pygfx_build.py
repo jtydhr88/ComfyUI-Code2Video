@@ -7,6 +7,7 @@ from weakref import WeakValueDictionary
 
 import numpy as np
 
+from ...blender.timed_file import opened
 from .environment import load_rgba
 from .instances import layout as instance_layout
 from .pygfx_looks import WIRE
@@ -85,9 +86,30 @@ class Building:
         return {"holder": holder, "meshes": [mesh], "mats": [mat], **it}
 
     def set_geometry(self, it: dict, g: dict, cols=None) -> None:
-        m = it["meshes"][0]
+        self.set_mesh(it["meshes"][0], g, cols, max(len(it.get("order", ())), 1))
+
+    def reshape(self, it: dict, at: float) -> None:
+        if at != it["at"]:
+            it["at"], it["blank"], made = at, [], it["timed"]
+            for key, m in it["prims"].items():
+                node = int(key.split(":")[0])
+                if node not in made.nodes:
+                    continue
+                g = made.shape(node, at).get(it["prim_mats"][key])
+                if g is None:
+                    it["blank"].append(key)
+                    continue
+                own = getattr(m.geometry, "colors", None)
+                cols = None if own is None else np.ones((len(g["pos"]), own.data.shape[1]), np.float32)
+                if own is not None and "col" in g:
+                    cols[:, :3] = g["col"]
+                self.set_mesh(m, g, cols)
+        for key in it["blank"]:
+            it["prims"][key].visible = False
+
+    def set_mesh(self, m, g: dict, cols=None, count: int = 1) -> None:
         old = m.geometry
-        same = old.positions.data.shape[0] == len(g["pos"]) and old.indices.data.shape[0] == len(g["idx"])
+        same = getattr(old, "c2v_own", False) and old.positions.data.shape[0] == len(g["pos"]) and old.indices.data.shape[0] == len(g["idx"])
         if same and (cols is None) == (getattr(old, "colors", None) is None):
             for name, a in (("positions", g["pos"]), ("normals", g["nrm"]), ("texcoords", g["uv"]),
                             ("indices", g["idx"]), ("colors", cols)):
@@ -97,9 +119,10 @@ class Building:
                     buf.update_full()
         else:
             m.geometry = self.geometry(g, cols)
+            m.geometry.c2v_own = True
             for t in self.twin_of.get(id(m), ()):
                 t.geometry = m.geometry
-        self.hull({0: [m]}, max(len(it.get("order", ())), 1))
+        self.hull({0: [m]}, count)
 
     def instances(self, it: dict, inst: dict) -> None:
         key = json.dumps(inst, sort_keys=True, default=str)
@@ -138,7 +161,7 @@ class Building:
         gfx = self.G.gfx
         path, ext = o["path"], Path(o["path"]).suffix.lower()
         clips: list = []
-        nodes, prims, glass, file = {}, {}, {}, None
+        nodes, prims, prim_mats, glass, file = {}, {}, {}, {}, None
         if ext in (".glb", ".gltf"):
             from pygfx.utils.load_gltf import _GLTF
             file = model_file(path)
@@ -157,7 +180,7 @@ class Building:
                     k = len(g._gltf.model.meshes[mi].primitives) if mi is not None else 0
                     for j, m in enumerate([obj] if k == 1 else list(obj.children[:k])):
                         prims[f"{i}:{j}"] = m
-                        gm = g._gltf.model.meshes[mi].primitives[j].material
+                        gm = prim_mats[f"{i}:{j}"] = g._gltf.model.meshes[mi].primitives[j].material
                         if gm is None:
                             m.material.side = "front"
                         ext_t = (g._gltf.model.materials[gm].extensions or {}) if gm is not None else {}
@@ -250,7 +273,7 @@ class Building:
                 "duration": dur[0], "duration2": dur[1], "skinned": skinned,
                 "deforms": skinned or morphed, "clips": [a.name for a in clips], "root": root, "nodes": nodes,
                 "base": {i: np.array(obj.local.matrix) for i, obj in nodes.items()}, "prims": prims, "touched": set(), "file": file,
-                "rig": rig}
+                "rig": rig, "prim_mats": prim_mats, "timed": opened(o["time"]) if o.get("time") else None, "at": None, "blank": []}
 
     def load_trimesh(self, path: str, ext: str):
         import trimesh

@@ -18,7 +18,8 @@ LAYOUTS = ("grid", "random", "ring", "list")
 GEOMETRY = ("size", "segments", "tube", "text", "font", "weight", "text_size", "depth", "bevel", "path", "radius")
 GROUPED = ("model", "primitive", "group", "instances", "emitter")
 EMITTER_SHAPES = ("point", "box", "sphere", "disc")
-MODEL_EXT = (".glb", ".gltf", ".blend", ".fbx", ".obj", ".stl", ".ply")
+BLENDER_EXT = (".blend", ".abc", ".usd", ".usda", ".usdc", ".usdz", ".vdb")
+MODEL_EXT = (".glb", ".gltf", *BLENDER_EXT, ".fbx", ".obj", ".stl", ".ply")
 LIGHT_TYPES = ("ambient", "hemisphere", "directional", "point", "spot", "rectArea")
 
 

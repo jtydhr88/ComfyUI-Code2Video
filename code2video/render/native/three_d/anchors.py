@@ -73,7 +73,7 @@ class Anchors(Mapping):
             return idx, transform(W[idx], np.array([xyz[:3]]))
         if part:
             inf = lay.info.get(idx)
-            b = P.part_box(inf, part, lay.node_worlds(idx, self.cur)) if inf else None
+            b = P.part_box(inf, part, lay.node_worlds(idx, self.cur), lay.boxes(idx, self.cur)) if inf else None
             return (idx, transform(W[idx] @ lay.fits[idx], corners(*b, lay.lattice))) if b else (idx, None)
         return idx, self.object_points(idx)
 

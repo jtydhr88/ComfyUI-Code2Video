@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+from functools import cached_property
 from pathlib import Path
 from typing import Callable
 
@@ -11,6 +12,7 @@ import numpy as np
 from . import parts as P
 from . import scene as S
 from . import toon as TN
+from ...blender.timed_file import Timed, opened
 from ...workers import KeptWorker, watched
 from ..raycast import comfy_device
 from ..values import has_anim
@@ -118,6 +120,8 @@ class Scene3DLayer:
     def bounds(self, i: int, cur: dict, t: float):
         kind = self.objects[i].get("kind")
         if kind == "model":
+            if i in self.timed:
+                return P.box_now(self.info[i], self.node_worlds(i, cur), self.boxes(i, cur))
             return self.info[i]["bounds"] if i in self.info else None
         if kind == "emitter":
             p = cur["params"][i]
@@ -132,6 +136,29 @@ class Scene3DLayer:
             m, _, _ = instance_layout({**cur["params"][i], "t": t}, t, tm)
             return transform_many(m, corners(lo, hi, self.lattice))
         return lo, hi
+
+    def moment(self, i: int, op: dict, seconds: float) -> float:
+        return self.timed[i].at(str(op.get("animation") or "").strip(), seconds)
+
+    def boxes(self, i: int, cur: dict) -> dict | None:
+        if i not in self.timed:
+            return None
+        at = self.moment(i, cur["params"][i], cur["objs"][i]["ct"])
+        return {n: self.timed[i].box(n, at) for n in self.timed[i].nodes}
+
+    def own_time(self, i: int, op: dict, st: dict) -> None:
+        made, inf = self.timed[i], self.info[i]
+        at = st["time"] = self.moment(i, op, st["ct"])
+        given, gone = made.dials(at), {inf["order"].index(n) for n in made.gone(at)}
+        if self.exposes:
+            st["gone"] = sorted(gone)
+            return
+        mat = dict((st.get("parts") or {}).get("mat") or {})
+        for n, prims in inf["prims"].items():
+            for j, m in enumerate(prims):
+                if v := {**given.get(m, {}), **({"vis": False} if inf["order"].index(n) in gone else {}), **mat.get(f"{n}:{j}", {})}:
+                    mat[f"{n}:{j}"] = v
+        st["parts"] = {"rel": {}, **(st.get("parts") or {}), "mat": mat}
 
     def pose(self, i: int, cur: dict) -> tuple[dict, dict]:
         op, st, inf = cur["params"][i], cur["objs"][i], self.info[i]
@@ -174,6 +201,7 @@ class Scene3DLayer:
         self.dyn: dict[int, tuple] = {}
         self.info: dict[int, dict] = {}
         self.fits: dict[int, np.ndarray] = {}
+        self.timed: dict[int, Timed] = {}
         self.srcs: dict[int, str] = {}
         self.geos: dict[int, dict] = {}
         self.looks: dict[int, object] = {}
@@ -207,9 +235,14 @@ class Scene3DLayer:
                 if Path(src).suffix.lower() in (".glb", ".gltf"):
                     self.info[i] = P.info(src)
                     self.srcs[i] = src
+                    if p.get("time_file"):
+                        self.timed[i] = made = opened(p["time_file"])
+                        self.info[i] = P.with_boxes(self.info[i], {n: made.whole(n) for n, v in made.nodes.items() if v["volume"]})
+                        d["time"] = p["time_file"]
+                        files.append(d["time"])
                     self.fits[i] = P.fit_matrix(self.info[i], float(p.get("fit") or 0))
                     d["bounds"] = [b.tolist() for b in self.info[i]["bounds"]]
-                    d["parts"] = uses_parts(o)
+                    d["parts"] = uses_parts(o) or i in self.timed
                 looks = {k: lk for k, (lk, _) in self.model_looks(i, p).items() if TN.styled(lk)}
                 if looks:
                     d["looks"] = looks
@@ -296,6 +329,22 @@ class Scene3DLayer:
             self.sent = {}
         raise RuntimeError(f"{self.label}: the 3D worker lost the scene twice")
 
+    def durations(self, key: str) -> list[float]:
+        out = [0.0] * len(self.objects)
+        for i, src in self.srcs.items():
+            name, clips = self.desc["objects"][i][key], P.clips(src)
+            if name.strip():
+                at = P.clip_index(clips, name)
+                if at is None:
+                    have = ", ".join(f"{k}: {c['name']}" for k, c in enumerate(clips)) or "none"
+                    raise ValueError(f"{self.desc['objects'][i]['label']}: no animation clip {name!r}; the file has {have}")
+                out[i] = clips[at]["duration"]
+        return out
+
+    @cached_property
+    def lengths(self) -> dict:
+        return {"durations": self.durations("animation"), "durations2": self.durations("animation2")}
+
     def screens(self, t: float) -> list[tuple[Callable, int]]:
         return [(v["draw"], k) for i, v in self.video.items() if "draw" in v
                 for k in {0, S.video_index(self.objects[i]["params"], max(t, 0.0), v)}]
@@ -304,8 +353,8 @@ class Scene3DLayer:
         for draw, k in self.screens(t):
             draw(k)
         p = self.params
-        durations = (self.loaded or {}).get("durations") or [0.0] * len(self.objects)
-        durations2 = (self.loaded or {}).get("durations2") or [0.0] * len(self.objects)
+        lengths = self.loaded or self.lengths
+        durations, durations2 = lengths["durations"], lengths["durations2"]
         shadows = p.get("shadows", "off") != "off"
         objs, cams, lights, emitters = [], [], [], []
         n = len(self.objects)
@@ -349,6 +398,8 @@ class Scene3DLayer:
                     self.cur["parts"][i] = ps
                     if ps["rel"] or ps["mat"]:
                         st["parts"] = {"rel": ps["rel"], "mat": ps["mat"]}
+                    if i in self.timed:
+                        self.own_time(i, op, st)
                 if i in self.looks:
                     lv = self.model_looks(i, op)
                     st["toon"] = {k: lv[k][1] for k in self.looks[i] if k in lv}

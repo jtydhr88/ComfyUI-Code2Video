@@ -11,7 +11,8 @@ import bpy
 import mathutils
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code2video" / "render"))
-from blender.export import stack_actions, write_glb  # noqa: E402
+from blender.export import write_glb  # noqa: E402
+from blender.source import stack_actions  # noqa: E402
 
 IMPORT = {".fbx": lambda f: bpy.ops.import_scene.fbx(filepath=f), ".obj": lambda f: bpy.ops.wm.obj_import(filepath=f),
           ".stl": lambda f: bpy.ops.wm.stl_import(filepath=f), ".ply": lambda f: bpy.ops.wm.ply_import(filepath=f),

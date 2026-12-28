@@ -73,6 +73,8 @@ class FrameState:
                 self.apply_parts(it, st.get("parts") or {}, tint, st)
                 it["rig"].pose([(it["nodes"].get(int(k)), np.asarray(v, np.float64).reshape(4, 4))
                                 for k, v in ((st.get("parts") or {}).get("rel") or {}).items()])
+                if "time" in st:
+                    self.reshape(it, st["time"])
                 for m in it["mats"]:
                     a = m._c2v_alpha if m.opacity >= 1 or m._c2v_alpha == "custom" else "blend"
                     if m.alpha_mode != a and not getattr(m, "_c2v_fixed", False):

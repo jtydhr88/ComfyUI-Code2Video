@@ -39,7 +39,7 @@ def blender(script: str, *args) -> None:
 def case(tmp_path_factory):
     folder = tmp_path_factory.mktemp("case")
     blender("blender_case.py", folder / "case.blend")
-    glb, blend = converted(folder / "case.blend", folder / "made")
+    glb, blend, _ = converted(folder / "case.blend", folder / "made")
     return {"src": str(glb), "blend_file": str(blend)}
 
 

@@ -94,21 +94,21 @@ class Stage:
 
     def movers(self, state: dict) -> dict:
         seen = [it for it, st in zip(self.items, state["objects"]) if st and st["vis"]]
-        shown = [ob for it in seen for ob in ([x[0] for x in it["model"].objects] if "model" in it else [it["object"]])]
+        shown = [ob for it in seen for ob in (it["model"].shown() if "model" in it else [it["object"]])]
         lamps = self.lamps
         return apply.movers([*shown, *lamps.lamps, *lamps.beams, *lamps.shafts, self.scene.camera])
 
     def expose(self, state: dict, w: int, h: int, opened: dict | None) -> None:
         apply.still(self.keyed)
-        self.keyed = []
+        self.keyed, models = [], [it["model"] for it in self.items if "model" in it]
         if opened:
             self.apply(opened, w, h)
-            before = self.movers(opened)
+            before, marks = self.movers(opened), [m.marks() for m in models]
         self.apply(state, w, h)
         if opened:
-            self.keyed = apply.moved(before, self.movers(state))
+            self.keyed = apply.moved(before, self.movers(state)) + [k for m, was in zip(models, marks) for k in m.blurred(was)]
         for sc in filter(None, (self.scene, self.behind)):
-            sc.render.use_motion_blur = bool(self.keyed)
+            sc.render.use_motion_blur = bool(self.keyed) or bool(opened) and any(m.flows() for m in models)
 
     def frame(self, state: dict, w: int, h: int, samples: int, opened: dict | None) -> np.ndarray:
         self.expose(state, w, h, opened)

@@ -350,7 +350,7 @@ def composition_findings(comp: dict, values: dict | None, media_exists) -> tuple
     if not rep.ok:
         return of_issues(rep.issues), rep.text()
     comp, _ = resolve_composition(comp, values)
-    bad, look, native = code_findings(comp) + blender_findings(comp), look_findings(comp) + sight(comp), native_findings(comp)
+    bad, look, native = code_findings(comp) + blender_findings(comp, resolver()), look_findings(comp) + sight(comp), native_findings(comp)
     return of_issues(rep.issues) + bad + look + native, "\n".join([
         rep.text(), *look_lines(bad + look), *native_lines(native)])
 

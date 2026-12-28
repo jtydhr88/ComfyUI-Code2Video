@@ -224,9 +224,9 @@ class GltfModel:
             return int(name)
         return next((i for i, c in enumerate(self.clips) if c["name"] == name), None)
 
-    def pose(self, picks=(), rel: dict | None = None, per_prim: bool = False, last: dict | None = None) -> dict:
+    def pose(self, picks=(), rel: dict | None = None, per_prim: bool = False, last: dict | None = None, own: tuple | None = None) -> dict:
         picks = tuple((c, float(t), float(w)) for c, t, w in picks if c is not None and w > 0)
-        key = (picks, per_prim, None if not rel else tuple((k, v.tobytes()) for k, v in sorted(rel.items())))
+        key = (picks, per_prim, None if not rel else tuple((k, v.tobytes()) for k, v in sorted(rel.items())), own and own[1])
         if last is not None and last["key"] == key:
             return last
         torch, A = self.torch, self.A
@@ -237,6 +237,10 @@ class GltfModel:
         any_col = any(p["col"] is not None for p in self.prims)
         deformed, bones = False, {}
         for k, p in enumerate(self.prims):
+            if own and p["node"] in own[0].nodes:
+                p, deformed = self.reshaped(p, own[0].shape(p["node"], own[1]).get(p["material"])), True
+                if p is None:
+                    continue
             pos, nrm = p["pos"], p["nrm"]
             if p["morph"] is not None:
                 dp, dn, w0 = p["morph"]
@@ -282,9 +286,21 @@ class GltfModel:
             parts["mat"].append(torch.full((faces.shape[0],), k if per_prim else self.materials.index(p["material"]),
                                            dtype=torch.long, device=self.dev))
             off += p["n"]
-        cat = lambda k: torch.cat(parts[k]) if parts[k] else None  # noqa: E731
+        if not parts["pos"]:
+            none = torch.zeros((0, 3), device=self.dev)
+            parts = {"pos": [none], "nrm": [none], "uv": [none[:, :2]], "col": [none], "faces": [none.long()], "mat": [none[:, 0].long()]}
+        cat = lambda k: torch.cat(parts[k])  # noqa: E731
         return {"pos": cat("pos"), "nrm": cat("nrm"), "uv": cat("uv"), "col": cat("col") if any_col else None,
                 "faces": cat("faces"), "mat": cat("mat"), "deformed": deformed, "key": key}
+
+    def reshaped(self, p: dict, g: dict | None) -> dict | None:
+        if g is None:
+            return None
+        T = lambda a: self.torch.from_numpy(np.array(a)).to(self.dev)  # noqa: E731
+        n = len(g["pos"])
+        col = None if p["col"] is None else T(np.clip(g["col"], 0, 1)) if "col" in g else self.torch.ones((n, 3), device=self.dev)
+        return {**p, "n": n, "pos": T(g["pos"]), "nrm": T(g["nrm"]), "uv": T(g["uv"]), "col": col, "faces": T(g["idx"]).long(),
+                "skin": None, "morph": None}
 
     def deforms(self) -> bool:
         return any(p["skin"] is not None for p in self.prims) or any(

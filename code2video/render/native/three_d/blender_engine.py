@@ -67,27 +67,13 @@ class BlenderLayer(Scene3DLayer):
         if p.get("blend_file"):
             out["blend"] = str(self.media_path(p["blend_file"]))
             files.append(out["blend"])
+            if i in self.timed:
+                head = self.timed[i].head
+                out["time"] = {k: head[k] for k in ("scene", "start", "fps", "alive")} | {"names": [v["name"] for v in head["nodes"].values()]}
         return {**out, "order": inf["order"], "rest": _b64(np.stack([inf["world"][n] for n in inf["order"]])),
                 "prims": inf["prims"], "inner": self.fits[i].tolist()}
 
-    def durations(self, key: str) -> list[float]:
-        out = [0.0] * len(self.objects)
-        for i, src in self.srcs.items():
-            name, clips = self.desc["objects"][i][key], P.clips(src)
-            if name.strip():
-                at = P.clip_index(clips, name)
-                if at is None:
-                    have = ", ".join(f"{k}: {c['name']}" for k, c in enumerate(clips)) or "none"
-                    raise ValueError(f"{self.desc['objects'][i]['label']}: no animation clip {name!r}; the file has {have}")
-                out[i] = clips[at]["duration"]
-        return out
-
-    @cached_property
-    def lengths(self) -> dict:
-        return {"durations": self.durations("animation"), "durations2": self.durations("animation2")}
-
     def state(self, t: float, w: int, h: int, upload: bool = True) -> dict:
-        self.loaded = self.loaded or self.lengths
         st = super().state(t, w, h, upload)
         for i, inf in self.info.items():
             o = st["objects"][i]

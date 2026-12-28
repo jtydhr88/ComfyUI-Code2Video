@@ -9,6 +9,7 @@ from mathutils import Matrix
 from . import gltf_file
 from .apply import LEVEL, UPRIGHT, place
 from .build import mesh
+from .living import Follower, Living, Source
 from .looks import Look
 from .nodes import decode, node
 
@@ -98,7 +99,7 @@ class File:
         if self.blend:
             self.names, mats = appended(o["blend"])
             at = {m.get("name"): i for i, m in enumerate(self.mats)}
-            self.index = {m: at.get(n) for m, n in mats.items()}
+            self.given, self.index = mats, {m: at.get(n) for m, n in mats.items()}
         else:
             self.names, self.index = {ob: ob.name.split(".")[0] for ob in imported(o["path"], self.doc, chunks)}, {}
         self.world = {ob: y_up(np.reshape(ob[WORLD], (4, 4))) for ob in self.names}
@@ -108,11 +109,13 @@ class File:
         self.users = {x: ob for ob in self.names if self.own[ob] is not None for x in operands(ob)}
         self.places = {ob: self.offset(ob) for ob in self.names}
         self.objects = [(ob, *self.places[ob], self.hidden(ob)) for ob in self.names]
+        self.source, self.followers, self.dressed = Source(o["blend"], o["time"]) if self.blend and o.get("time") else None, [], {}
+        self.living = [(ob, n) for ob, n in self.names.items() if self.source and n in self.source.moving]
         for ob in self.names:
             self.rigs += [Rig(ob, self.places[ob], self.bones[ob], self.rest, not self.blend)] if ob in self.bones else []
             still(ob)
             self.dress(ob)
-            if getattr(ob.data, "shape_keys", None) and self.own[ob] is not None:
+            if getattr(ob.data, "shape_keys", None) and self.own[ob] is not None and (ob, self.names[ob]) not in self.living:
                 self.morph(ob)
 
     def row(self, name: str, world: np.ndarray) -> int | None:
@@ -146,16 +149,27 @@ class File:
             ob.data.materials.append(None)
         row = self.own[ob] if self.own[ob] is not None else self.carrier(ob)
         for slot in ob.material_slots:
-            mat = slot.material or bpy.data.materials.new("c2v")
-            i = self.index.get(mat) if self.blend else numbered(mat.name)
-            i = None if i is None or i >= len(self.mats) else i
-            if self.split:
-                mat = mat.copy()
-            slot.link, slot.material = "OBJECT", mat
-            if mat not in self.looks:
-                m = gltf_file.BARE if i is None else self.mats[i]
-                look = Look(mat) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"))
-                self.looks[mat] = look, (None if row is None else self.order[row], i)
+            worn = self.worn(slot.material, row)
+            slot.link, slot.material = "OBJECT", worn
+
+    def worn(self, plain, row: int | None):
+        mat = plain or bpy.data.materials.new("c2v")
+        i = self.index.get(mat) if self.blend else numbered(mat.name)
+        i = None if i is None or i >= len(self.mats) else i
+        if self.split:
+            mat = mat.copy()
+        if mat not in self.looks:
+            m = gltf_file.BARE if i is None else self.mats[i]
+            look = Look(mat) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"))
+            self.looks[mat] = look, (None if row is None else self.order[row], i)
+            if self.source and self.given.get(plain) in self.source.alive:
+                self.followers.append(Follower(look, self.source.mats[self.given[plain]]))
+        return mat
+
+    def wear(self, name: str | None, row: int | None):
+        if (name, row) not in self.dressed:
+            self.dressed[name, row] = self.worn(next((m for m, n in self.given.items() if n == name), None), row)
+        return self.dressed[name, row]
 
     def morph(self, ob) -> None:
         if ob.data.users > 1:
@@ -181,28 +195,56 @@ class Loose:
             mat.node_tree.links.new(colour, main["Base Color"])
         me.materials.append(mat)
         self.looks, self.keys, self.rigs = {mat: (Look(mat), None)}, [], []
+        self.source, self.followers, self.living = None, [], []
         self.objects = [(bpy.data.objects.new("c2v", me), None, np.eye(4), False)]
 
 
 class Model:
     def __init__(self, o: dict, root, link):
         made = Loose(o) if "geo" in o else File(o)
-        self.objects, self.rigs, self.looks, self.keys = made.objects, made.rigs, list(made.looks.values()), made.keys
+        self.rigs, self.looks, self.keys, self.source, self.followers = made.rigs, made.looks, made.keys, made.source, made.followers
+        still = {ob for ob, _ in made.living}
+        self.objects = [(ob, row, offset, hidden or ob in still) for ob, row, offset, hidden in made.objects]
         self.inner, self.prims = np.reshape(o["inner"], (4, 4)), o.get("prims") or {}
         for ob, *_ in self.objects:
             ob.parent, ob.parent_type, ob.rotation_mode = root, "OBJECT", "QUATERNION"
             link(ob)
+        self.living = [Living(self.source, n, made.places[ob], lambda name, row=made.places[ob][0]: made.wear(name, row), link)
+                       for ob, n in made.living]
+
+    def shown(self) -> list:
+        return [x[0] for x in self.objects] + [ob for x in self.living for ob, _ in x.shown]
+
+    def marks(self) -> tuple:
+        return self.source and self.source.now, [x.was for x in self.living]
+
+    def flows(self) -> bool:
+        return any(x.flows for x in self.living)
+
+    def blurred(self, marks: tuple) -> list:
+        then, was = marks
+        return [k for x, a in zip(self.living, was) for k in x.blurred(a, (self.source.now - then) / self.source.rate)]
 
     def apply(self, st: dict) -> None:
-        for ob, _, _, hidden in self.objects:
-            ob.hide_render = hidden or not st["vis"]
+        gone = st.get("gone") or ()
+        for ob, row, _, hidden in self.objects:
+            ob.hide_render = hidden or not st["vis"] or row in gone
         if not st["vis"]:
+            for x in self.living:
+                x.hide()
             return
         base = np.reshape(st["m"], (4, 4)) @ self.inner
         nodes = decode(st["nodes"]) if "nodes" in st else None
         for ob, row, offset, _ in self.objects:
             ob.visible_shadow = st["cast"]
             place(ob, base @ offset if row is None else base @ nodes[row] @ offset)
+        if self.source:
+            graph = self.source.seek(st["time"])
+            for x in self.living:
+                x.seek(st["time"])
+                x.apply(base, nodes, x.place[0] not in gone, st["cast"])
+            for f in self.followers:
+                f.apply(graph, self.source.now)
         for rig in self.rigs:
             rig.apply(nodes)
         for ob, i, names in self.keys:
@@ -212,5 +254,5 @@ class Model:
         for key, v in ((st.get("parts") or {}).get("mat") or {}).items():
             i, j = key.split(":")
             parts[int(i), self.prims[i][int(j)]] = v
-        for look, key in self.looks:
+        for look, key in self.looks.values():
             look.apply(st, parts.get(key) or {})
