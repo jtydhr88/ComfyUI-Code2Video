@@ -20,6 +20,7 @@ from ..render import render_frames, render_range, render_video, reuse
 from ..render.backend import PER_SCENE, drawn_with
 from ..render.blender.needed import blender_findings
 from ..render.chrome import find_chrome
+from ..render.master import MASTERS, files
 from ..render.renderer import frame_count
 from ..render.settle import settled
 from ..schema import ValidationError, resolve_composition, validate
@@ -121,17 +122,21 @@ class RenderComposition(io.ComfyNode):
                     io.Boolean.Input("transparent", default=False, optional=True, advanced=True,
                                      tooltip="A WebM file with a see-through background, to lay over another video; "
                                              "the background colour of the composition is left out."),
-                    _engine_input()],
+                    _engine_input(),
+                    io.Combo.Input("master", options=list(MASTERS), default="none", optional=True, advanced=True,
+                                   tooltip="A master for festivals, grading and sound work, saved beside the video under the same name. prores: "
+                                           "a ProRes 422 HQ .mov, 10 bits, with 24-bit sound; ProRes 4444 with alpha when transparent is on. "
+                                           "png: a folder of numbered 16-bit PNG pictures and a 24-bit WAV. With both, the captions as a .vtt file.")],
             outputs=[io.Video.Output("video")], is_output_node=True, hidden=ASKED)
 
     @classmethod
     def execute(cls, composition, filename_prefix="code2video/render", quality="final", determinism_check=True,
-                param_values="", transparent=False, engine_3d=PER_SCENE) -> io.NodeOutput:
+                param_values="", transparent=False, engine_3d=PER_SCENE, master="none") -> io.NodeOutput:
         with in_the_films_words(cls):
-            return cls.film(drawn_with(composition, engine_3d), filename_prefix, quality, determinism_check, param_values, transparent)
+            return cls.film(drawn_with(composition, engine_3d), filename_prefix, quality, determinism_check, param_values, transparent, master)
 
     @classmethod
-    def film(cls, composition, filename_prefix, quality, determinism_check, param_values, transparent) -> io.NodeOutput:
+    def film(cls, composition, filename_prefix, quality, determinism_check, param_values, transparent, master) -> io.NodeOutput:
         import folder_paths
         c = composition["canvas"]
         out_dir, name, counter, subfolder, _ = folder_paths.get_save_image_path(
@@ -144,16 +149,17 @@ class RenderComposition(io.ComfyNode):
             raise ValidationError(report)
         unseen = _out_of_sight(cls, composition, values)
         composition = settled(composition, values, resolver())
-        key = reuse.key(composition, media, ENCODE[quality], determinism_check, transparent)
+        key = reuse.key(composition, media, ENCODE[quality], determinism_check, transparent, master)
         done = reuse.find(key)
-        if done and done.parent == path.parent and done.name.startswith(f"{name}_"):
+        here = done and done.parent == path.parent and done.name.startswith(f"{name}_")
+        if here:
             path = done
-        elif done:
+        elif done and master == "none":
             shutil.copyfile(done, path)
         else:
             r = render_video(composition, path, resolver=media, capture=capture, crf=crf, preset=preset,
                              dither=dither, determinism=determinism_check, transparent=transparent, store=reuse.layers(),
-                             held=reuse.held(), progress=_progress(frame_count(composition)))
+                             held=reuse.held(), progress=_progress(frame_count(composition)), master=master)
             for w in r.warnings:
                 print(f"[Code2Video] {w}")
             for e in r.page_errors:
@@ -161,9 +167,11 @@ class RenderComposition(io.ComfyNode):
             if r.chrome != "native":
                 media.used.add(Path(find_chrome()))
             if not r.page_errors:
-                reuse.keep(key, path, media)
+                reuse.keep(key, path, media, files(path, master))
         shown = ui.PreviewVideo([ui.SavedResult(path.name, subfolder, io.FolderType.output)]).as_dict()
-        return io.NodeOutput(InputImpl.VideoFromFile(str(path)), ui={**shown, "reused": [bool(done)], "told": unseen})
+        made = [ui.SavedResult(p.name, subfolder, io.FolderType.output) for p in files(path, master)]
+        return io.NodeOutput(InputImpl.VideoFromFile(str(path)), ui={
+            **shown, "reused": [bool(done) and (here or master == "none")], "told": unseen, **({"master": made} if made else {})})
 
 
 def auto_times(comp: dict) -> list[float]:

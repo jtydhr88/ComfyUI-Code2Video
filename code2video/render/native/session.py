@@ -7,6 +7,7 @@ import numpy as np
 import skia
 
 from ...schema.timing import spans
+from ..encode import eight
 from ..motion_blur import offsets as blur_offsets
 from ..prepare import Prepared
 from . import compositor
@@ -57,6 +58,7 @@ class NativeSession:
         self.store, self.code = store, CodeLayers(self, store)
         self.ray_layers: list = []
         self.interrupt = None
+        self.deep = False
         self._rank: dict[int, int] = {}
         self._ranks(self.roots)
         self.solo: int | None = None
@@ -184,7 +186,7 @@ class NativeSession:
                 f = self._frame(n, max(n + o, 0.0)).astype(np.float32)
                 acc = f if acc is None else acc + f
             self.shutter = None
-            img = np.clip(np.rint(acc / len(self.blur)), 0, 255).astype(np.uint8)
+            img = acc / len(self.blur) if self.deep else eight(acc / len(self.blur))
         else:
             img = self._frame(n)
         a = self.transparent if alpha is None else alpha

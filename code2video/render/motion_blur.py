@@ -38,4 +38,4 @@ def average(images: list[np.ndarray]) -> np.ndarray:
     acc = np.zeros(images[0].shape, np.float32)
     for img in images:
         acc += img
-    return np.clip(np.rint(acc / len(images)), 0, 255).astype(np.uint8)
+    return acc / len(images)

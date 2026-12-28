@@ -3689,6 +3689,10 @@
       "engine_3d": {
         "name": "3D 引擎",
         "tooltip": "这次渲染里用什么绘制 3D 场景。per_scene：每个 3D 场景用自己设置的渲染引擎；选 pygfx（速度快）、raycast 或 blender（光线在物体之间来回反射，每帧一秒以上），影片里的所有 3D 场景都改用它。参数名：engine_3d"
+      },
+      "master": {
+        "name": "母版",
+        "tooltip": "给影展、调色和声音制作用的母版，和视频存在一起，文件名相同。prores：ProRes 422 HQ 的 .mov，10 位，声音 24 位；打开「透明背景」时是带透明通道的 ProRes 4444。png：一个文件夹，里面是编号的 16 位 PNG 图片，另有一个 24 位 WAV。两种都会把字幕存成 .vtt 文件。"
       }
     },
     "outputs": {

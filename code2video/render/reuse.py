@@ -95,14 +95,20 @@ def find(key: str) -> Path | None:
     if not f.is_file():
         return None
     e = json.loads(f.read_text(encoding="utf-8"))
-    return Path(e["video"]) if all(content(p) == h for p, h in e["files"].items()) else None
+    same = all(content(p) == h for p, h in e["files"].items()) and _stamps(e.get("made") or ()) == (e.get("stamps") or [])
+    return Path(e["video"]) if same else None
 
 
-def keep(key: str, video: str | Path, resolver) -> None:
+def _stamps(made) -> list:
+    files = [f for p in map(Path, made) for f in (sorted(p.iterdir()) if p.is_dir() else [p])]
+    return [[f.name, f.stat().st_size, f.stat().st_mtime_ns] for f in files if f.is_file()]
+
+
+def keep(key: str, video: str | Path, resolver, made=()) -> None:
     f = _entry(key)
     f.parent.mkdir(parents=True, exist_ok=True)
     read = [p for p in resolver.used if p.parent != resolver.store]
     tmp = f.with_suffix(f".{os.getpid()}")
-    tmp.write_text(json.dumps({"video": str(video), "files": {str(p): content(p) for p in (Path(video), *read)}}),
-                   encoding="utf-8")
+    tmp.write_text(json.dumps({"video": str(video), "files": {str(p): content(p) for p in (Path(video), *read)},
+                               "made": [str(p) for p in made], "stamps": _stamps(made)}), encoding="utf-8")
     os.replace(tmp, f)

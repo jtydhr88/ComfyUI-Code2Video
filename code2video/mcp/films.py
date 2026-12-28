@@ -319,8 +319,8 @@ def remove(film: Film) -> list[str]:
         if not film.meta.get("delivered"):
             for item in film.meta.get("renders") or []:
                 file = Path(folder_paths.get_directory_by_type(item["type"])) / item["subfolder"] / item["filename"]
-                if file.parent == folder and file.is_file():
-                    file.unlink()
+                if file.parent == folder and file.exists():
+                    shutil.rmtree(file) if file.is_dir() else file.unlink()
                     gone.append(file.name)
             if folder.is_dir() and not any(folder.iterdir()):
                 folder.rmdir()

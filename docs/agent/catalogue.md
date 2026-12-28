@@ -498,7 +498,7 @@ Looks a film over before the render: values that do not work, missing files, lay
 ### C2V_RenderComposition (Render Composition)
 Makes the film: renders every frame of the composition and saves it as an MP4 with its sound, or as a WebM with a see-through background, in the output folder.
 - in: `composition`: C2V_COMPOSITION; `filename_prefix`?: string ="code2video/render"; `quality`?: draft|final|high =final
-- advanced: `determinism_check`?: boolean =true; `param_values`?: string =""; `transparent`?: boolean =false; `engine_3d`?: per_scene|pygfx|raycast|blender =per_scene
+- advanced: `determinism_check`?: boolean =true; `param_values`?: string =""; `transparent`?: boolean =false; `engine_3d`?: per_scene|pygfx|raycast|blender =per_scene; `master`?: none|prores|png =none
 - out: video: VIDEO
 - `{"class_type": "C2V_RenderComposition", "inputs": {"composition": ["<C2V_COMPOSITION node>", 0]}}`
 

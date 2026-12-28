@@ -931,7 +931,8 @@
   "determinism_check",
   "param_values",
   "transparent",
-  "engine_3d"
+  "engine_3d",
+  "master"
  ],
  "C2V_RenderFrames": [
   "times",

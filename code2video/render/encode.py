@@ -17,6 +17,10 @@ def fps_fraction(fps: float) -> Fraction:
     return Fraction(str(fps)).limit_denominator(1001)
 
 
+def eight(frame: np.ndarray) -> np.ndarray:
+    return frame if frame.dtype == np.uint8 else np.clip(np.rint(frame), 0, 255).astype(np.uint8)
+
+
 class _ArraySource:
     def __init__(self, data: np.ndarray):
         self.data = np.asarray(data, np.float32)
@@ -123,6 +127,7 @@ class VideoWriter:
         self.audio_samples = 0
 
     def write(self, rgb: np.ndarray) -> None:
+        rgb = eight(rgb)
         if self.transparent:
             frame = av.VideoFrame.from_ndarray(bled(rgb, self.pool), format="rgba")
             frame = frame.reformat(format="yuva420p", dst_colorspace="ITU709", dst_color_range="MPEG")

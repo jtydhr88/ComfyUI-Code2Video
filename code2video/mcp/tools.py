@@ -5,6 +5,7 @@ from typing import Any, Callable
 
 from ..kinds.core_3d import ENGINES
 from ..render.backend import PER_SCENE
+from ..render.master import MASTERS
 from . import canvas, editing, films, guide, jobs, looking, media, nodes, rendering, telling
 from .args import checked
 
@@ -206,12 +207,16 @@ def table() -> dict[str, dict]:
                                          "final, no banding in gradients, larger file. "
                                          "Default: as the workflow sets it.", enum=["draft", "final", "high"]),
              "engine_3d": _engine("as the workflow sets it"),
+             "master": _s("When the user asks for a master for a festival, grading or sound work: also saves one beside the video, listed in "
+                          "master_files. prores: a ProRes 422 HQ .mov, 10 bits, with 24-bit sound (4444 with alpha for a transparent film). png: "
+                          "numbered 16-bit pictures and a 24-bit WAV. Both with the captions as .vtt. A film of sections has a master of each "
+                          "section. Default: as the workflow sets it.", enum=list(MASTERS)),
              "section": _s("Render only this section (number or name)."), "wait": WAIT}, ["film"], _render),
         "c2v_deliver": _spec(
             "Deliver a Code2Video film", "代码视频：交付", DELIVERS,
             "Hands the rendered film to the user under its title. An app that shows films itself puts it on its node or card. In ComfyUI it is the video as "
             "a new version, <title>_v1.mp4 (.webm for a transparent film), _v2..., and the workflow, laid out, in a tab of the open page and in the "
-            "Workflows list. Tell the user where it is as the answer says. Needs a c2v_render of the present version.",
+            "Workflows list; a master goes with it under the same name (master_files). Tell the user where it is as the answer says. Needs a c2v_render of the present version.",
             {"film": FILM,
              "accept": _s("When the render's checks found something the brief asks for (a still hold, a black opening): the brief's "
                           "words that ask for it.")}, ["film"], rendering.deliver),

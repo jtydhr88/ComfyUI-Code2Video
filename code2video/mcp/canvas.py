@@ -70,7 +70,7 @@ def _to_page(wf: dict, shown: dict, info: dict) -> dict:
     d = changes.diff(shown, wf, info)
     if not any(n["class_type"] == RENDER for n in shown.values()):
         d["add"] = {k: n for k, n in d["add"].items() if n["class_type"] != RENDER or len(d["add"]) > 1}
-    d["set"] = {k: v for k, v in d["set"].items() if v is not None or not k.endswith((".quality", ".engine_3d")) or
+    d["set"] = {k: v for k, v in d["set"].items() if v is not None or not k.endswith((".quality", ".engine_3d", ".master")) or
                 wf[changes.owner(k, wf)]["class_type"] != RENDER}
     return d
 

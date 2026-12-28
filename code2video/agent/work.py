@@ -333,6 +333,7 @@ class Rendered:
     inspected: dict
     seconds: float
     sections: list[dict] = field(default_factory=list)
+    masters: list[dict] = field(default_factory=list)
 
     @property
     def drawn(self) -> list[str]:
@@ -342,7 +343,11 @@ class Rendered:
 def video_in(outputs: dict | None) -> dict | None:
     hit = next((it for v in (outputs or {}).values() if isinstance(v, (list, tuple)) for it in v
                 if isinstance(it, dict) and str(it.get("filename", "")).endswith((".mp4", ".webm"))), None)
-    return hit and {"filename": hit["filename"], "subfolder": hit.get("subfolder", ""), "type": str(getattr(
+    return hit and _item(hit)
+
+
+def _item(hit: dict) -> dict:
+    return {"filename": hit["filename"], "subfolder": hit.get("subfolder", ""), "type": str(getattr(
         hit.get("type"), "value", hit.get("type") or "output"))}
 
 
@@ -367,11 +372,11 @@ def _look_at(item: dict, place: Place, dest: Path | None, sheet: Path | None,
 
 
 def render(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | None = None, quality: str | None = None,
-           section: str | None = None, still: float | None = None, engine_3d: str | None = None) -> Rendered:
+           section: str | None = None, still: float | None = None, engine_3d: str | None = None, master: str | None = None) -> Rendered:
     film = film_of(wf, place)
     whole = wf = film.wf
     for k in [k for k, n in wf.items() if n["class_type"] == "C2V_RenderComposition"]:
-        wf[k]["inputs"].update({name: v for name, v in (("quality", quality), ("engine_3d", engine_3d)) if v})
+        wf[k]["inputs"].update({name: v for name, v in (("quality", quality), ("engine_3d", engine_3d), ("master", master)) if v})
     parts = sections(wf)
     if section is not None:
         comp = target(wf, None, section)[0]
@@ -398,7 +403,8 @@ def render(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | No
     item, renders = _video(outputs.get(last)), [p["render"] for p in shown]
     made = compositions(whole, place, [dict(film.uses)[k] for k in renders]) if place.here else []
     expected = Expected.of(zip(made, map(film.values, renders))) if made else None
-    return Rendered(item, *_look_at(item, place, dest, sheet, still, expected), seconds, done)
+    return Rendered(item, *_look_at(item, place, dest, sheet, still, expected), seconds, done,
+                    [_item(x) for p in shown for x in (outputs.get(p["render"]) or {}).get("master") or []])
 
 
 def render_composition(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | None = None,

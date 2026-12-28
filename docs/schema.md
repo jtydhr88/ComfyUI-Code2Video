@@ -356,6 +356,24 @@ A/V sync, measured on the rendered MP4 (clicks and one-frame flashes at the same
 loops, a precomp offset, beats found by Beat Grid): every sound within one frame of its flash; the remaining offset
 is the frame grid (a sound at 2.15 s shows on frame 65 = 2.167 s).
 
+## Files of a render
+
+Render Composition writes the video, and with `master` a master beside it from the same frames and the same mix
+(`code2video/render/master.py`), `<name>` being the name of the video without its ending:
+
+| `master` | files |
+|---|---|
+| `none` | `<name>.mp4`: H.264 4:2:0, 8 bits, AAC 192 kb/s; with `transparent` `<name>.webm`: VP9 with alpha, Opus |
+| `prores` | the video and `<name>.mov`: ProRes 422 HQ, 10 bits; with `transparent` ProRes 4444 with alpha. Sound: PCM 24 bits |
+| `png` | the video, the folder `<name>` with `<name>000001.png`, `<name>000002.png`...: 16 bits a channel, RGB, or RGBA with `transparent` (straight alpha), and `<name>.wav`: PCM 24 bits |
+
+Colours are Rec. 709, tagged so in the MP4 and the MOV; the pictures hold the same display values. Sound is 48 kHz stereo; its loudness is measured
+(`checks` of `c2v_render`) and stays as the mix has it. A film with Captions Layers also gets `<name>.vtt` with a master: a cue for every caption page, with
+the words and the line breaks on the screen and the times of the film.
+
+The renderers draw 8 bits a channel. A film with `motion_blur` on its Composition averages its pictures of a frame in floats, and
+the masters take that average with its fractions. The conversion from RGB to the 10 bits of the ProRes file is made from 16-bit values.
+
 ## Audio analysis
 
 Done by the nodes in Python (`code2video/audiofeatures.py`, numpy + scipy) before anything renders; the results are

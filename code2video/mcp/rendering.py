@@ -20,6 +20,7 @@ from ..media import probe_video
 from ..nodes.render import ENCODE
 from ..preview.fields import path_of
 from ..render.backend import PER_SCENE
+from ..render.master import MASTERS
 from . import canvas, films, handed, in_app, jobs, kept, media, server
 from .editing import usable
 from .films import Film
@@ -27,7 +28,11 @@ from .looking import compared, compared_looks, jpeg
 
 NODE = re.compile(r"\bnode (\S+) (?=\(C2V_)")
 FIELDS = ("level", "t", "where", "problem", "fix")
-SETTINGS = {"quality": ("final", ENCODE), "engine_3d": (PER_SCENE, (PER_SCENE, *ENGINES))}
+SETTINGS = {"quality": ("final", ENCODE), "engine_3d": (PER_SCENE, (PER_SCENE, *ENGINES)), "master": ("none", MASTERS)}
+
+
+def _on_disk(item: dict) -> Path:
+    return server.place().resolver.roots[item["type"]] / item["subfolder"] / item["filename"]
 
 
 def _long(film: Film, video: Path) -> dict:
@@ -45,13 +50,13 @@ def render(film: Film, wf: dict, a: dict, job: jobs.Job) -> dict:
     kind = review.kind_of(film.brief())
     with tempfile.TemporaryDirectory(prefix="c2v-mcp-") as tmp:
         r = work.render(server.sent(wf), server.place(film.name, job), sheet=Path(tmp) / "sheet.jpg", quality=a.get("quality"),
-                        section=a.get("section"), still=review.longest_still(kind), engine_3d=a.get("engine_3d"))
+                        section=a.get("section"), still=review.longest_still(kind), engine_3d=a.get("engine_3d"), master=a.get("master"))
         with Image.open(r.sheet) as im:
             picture = jpeg(im)
-    films.rendered(film.name, r.item, *(s["item"] for s in r.sections if s["item"]))
+    films.rendered(film.name, r.item, *(s["item"] for s in r.sections if s["item"]), *r.masters)
     out = {"video": r.item, "seconds": round(r.seconds, 1), **{k: a.get(k) or ", ".join(_set_to(wf, k)) for k in SETTINGS},
            "sections": [{"n": s["n"], "name": s["name"], "rendered": not s["reused"]} for s in r.sections],
-           "checks": r.inspected}
+           "checks": r.inspected, **({"master_files": [str(_on_disk(x)) for x in r.masters]} if r.masters else {})}
     if a.get("section") is None:
         out |= _long(film, r.video) if kind in longform.HUMAN_LONG else compared_looks(
             film.brief(), (film.of_now("check.json") or {}).get("looked_at"), "",
@@ -111,6 +116,16 @@ def _changed(film: Film, theirs: dict, where: str = "page") -> str:
             "then deliver it")
 
 
+def _delivered_masters(made: dict, out: Path) -> list[str]:
+    done = []
+    for file in map(Path, made.get("master_files") or []):
+        name = out.stem if len(made["sections"]) == 1 else f"{out.stem} {file.stem}"
+        to = out.with_name(name + file.suffix)
+        shutil.copytree(file, to) if file.is_dir() else shutil.copyfile(file, to)
+        done.append(str(to))
+    return done
+
+
 def _deliver(film: Film, wf: dict, a: dict) -> dict:
     import folder_paths
     name = films.file_name(film.title, film.name)
@@ -131,6 +146,7 @@ def _deliver(film: Film, wf: dict, a: dict) -> dict:
     out = work.deliver(video, films.deliveries(film.name) / f"{name}{video.suffix}", workflow=wf, accept=True).video
     if film.script:
         shutil.copyfile(film.script["file"], out.with_suffix(".py"))
+    masters = _delivered_masters(made, out)
     graph = shown.graph if shown else canvas.laid_out(film, wf)
     editor, kept = _editor_file(film, name, graph)
     tab = shown.title if shown else canvas.open_tab(graph, editor.removesuffix(".json"))
@@ -142,6 +158,7 @@ def _deliver(film: Film, wf: dict, a: dict) -> dict:
                 "; a part of it opens with the Enter subgraph button at the bottom of its node (进入子图 on a Chinese page)" if any(map(part_of, wf.values())) else ""),
             "page": f"the film is on the page, in the tab {tab!r}" if tab else
             "no ComfyUI page is open: the user finds the workflow in the Workflows list",
+            **({"master_files": masters} if masters else {}),
             **({"kept": f"Code2Video/{kept} was changed in the editor and stays as the user saved it"} if kept else {}),
             **({"accepted": problems} if problems else {}), **({"sound": f"the film's sound: {low}"} if (low := made["checks"].get("sound", {}).get("quiet")) else {}), **_changed_settings(film, made)}
 
@@ -172,8 +189,7 @@ def _written(comfy: Comfy, prompt: str | None) -> dict:
     if not items:
         return {}
     item = items[-1]
-    file = server.place().resolver.roots[item["type"]] / item["subfolder"] / item["filename"]
-    return {"frames": probe_video(file)["frames"], "video": server.file_link(item)}
+    return {"frames": probe_video(_on_disk(item))["frames"], "video": server.file_link(item)}
 
 
 def _outcome(j: jobs.Job, comfy: Comfy) -> tuple[str, dict]:

@@ -47,6 +47,9 @@ code2video/
     prepare.py                   composition -> page inputs; register_preparer() for python-engine kinds
     renderer.py                  render_video / render_frames / render_range / check_determinism, Session
     audio.py                     audio mix: placement by layer clocks, automation, ducking, limiter, decoding
+    follow.py                    gain and pan that follow a layer, measured at every frame before the mix
+    room.py limiter.py           reverb, low and high cut; the peak limiter
+    master.py cues.py            ProRes and PNG masters; captions as a .vtt file
     page.py chrome.py cdp.py capture.py encode.py
   nodes/                         every module with NODES = [...] is registered (pkgutil)
     common.py                    custom io types, param_input(), media helpers

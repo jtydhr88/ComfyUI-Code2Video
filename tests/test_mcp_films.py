@@ -67,7 +67,9 @@ def test_a_session_takes_away_only_the_films_it_made(home, monkeypatch):
         folder.mkdir(parents=True)
         for file in ("mine_00001_.mp4", "by hand_00001_.mp4", "x_v1.mp4"):
             (folder / file).write_bytes(b"v")
-        films.rendered(name, {"filename": "mine_00001_.mp4", "subfolder": f"code2video/{name}", "type": "output"})
+        (folder / "mine_00001_").mkdir()
+        (folder / "mine_00001_" / "mine_00001_000001.png").write_bytes(b"p")
+        films.rendered(name, *({"filename": f, "subfolder": f"code2video/{name}", "type": "output"} for f in ("mine_00001_.mp4", "mine_00001_")))
     films.remember("given", delivered="片头 given")
     now["id"] = "two"
     editing.film({"op": "write", "film": "draft", "rev": 1, "workflow": _film("Changed")})
@@ -78,10 +80,10 @@ def test_a_session_takes_away_only_the_films_it_made(home, monkeypatch):
     assert [f["made_in_this_session"] for f in editing.listed()] == [False] * 3
     now["id"] = "one"
     assert [f["film"] for f in editing.listed() if f["made_in_this_session"]] == ["draft", "given"]
-    assert editing.film({"op": "delete", "film": "draft"})["deleted_renders"] == ["mine_00001_.mp4"]
+    assert editing.film({"op": "delete", "film": "draft"})["deleted_renders"] == ["mine_00001_.mp4", "mine_00001_"]
     assert "stays" in editing.film({"op": "delete", "film": "given"}) and films.names() == ["old"]
     assert sorted(p.name for p in films.deliveries("draft").iterdir()) == ["by hand_00001_.mp4", "x_v1.mp4"]
-    assert len(list(films.deliveries("given").iterdir())) == 3
+    assert len(list(films.deliveries("given").iterdir())) == 4
 
 
 def test_every_file_of_a_film_has_its_title(home):

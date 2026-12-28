@@ -464,6 +464,9 @@ and callouts, lie on a motion track over the shots of a smart edit.
 
 - **Smooth gradients**: Render Composition's `quality` is, from lowest to highest, `draft`, `final` or `high`. `high` dithers the colour conversion, so large gradients and
   soft glows stay smooth instead of showing bands; the files are about five times larger than `final`.
+- **Masters for festivals, grading and sound work**: set `master` on **Render Composition** to `prores` for a 10-bit ProRes 422 HQ `.mov` with 24-bit sound
+  (ProRes 4444 with alpha for a transparent film), or to `png` for numbered 16-bit pictures and a 24-bit WAV. They are saved beside the video, with the
+  captions as a `.vtt` file.
 - **Small changes render faster**: change a title and run again, and the Code Layers you left alone are taken from the
   previous render, also after a restart. Their pictures are in `ComfyUI/user/__code2video/layers/`, trimmed to 4 GB: the
   layers used longest ago go first, each with all its pictures.

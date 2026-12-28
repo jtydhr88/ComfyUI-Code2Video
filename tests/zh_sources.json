@@ -1696,6 +1696,8 @@
   "C2V_RenderComposition.inputs.transparent.tooltip": "366a3bdee9",
   "C2V_RenderComposition.inputs.engine_3d.name": "9403316d47",
   "C2V_RenderComposition.inputs.engine_3d.tooltip": "929f2b0c5b",
+  "C2V_RenderComposition.inputs.master.name": "4f26aeafdb",
+  "C2V_RenderComposition.inputs.master.tooltip": "6e5272ae9a",
   "C2V_RenderComposition.outputs.0.name": "ffbaf58f12",
   "C2V_RenderFrames.display_name": "14f6f0ad03",
   "C2V_RenderFrames.description": "0122e42d60",

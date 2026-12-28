@@ -18,8 +18,10 @@ from .audio import mix
 from .backend import choose as choose_backend
 from .backend import fall_back
 from .capture import Screenshot
-from .encode import VideoWriter
+from .cues import vtt
+from .encode import VideoWriter, eight
 from .follow import follow
+from .master import with_master
 from .motion_blur import average
 from .motion_blur import layered
 from .motion_blur import offsets as blur_offsets
@@ -134,6 +136,7 @@ class Session:
         self.frames = frame_count(self.composition)
         self.blur = blur_offsets(self.composition)
         self.loaded: dict = {}
+        self.deep = False
 
     async def __aenter__(self) -> "Session":
         await self.page.__aenter__()
@@ -160,7 +163,8 @@ class Session:
 
     async def frame(self, n: int, alpha: bool | None = None) -> np.ndarray:
         if self.blur:
-            return average([await self._frame(n, alpha, max(n + o, 0)) for o in self.blur])
+            mean = average([await self._frame(n, alpha, max(n + o, 0)) for o in self.blur])
+            return mean if self.deep else eight(mean)
         return await self._frame(n, alpha)
 
     async def _frame(self, n: int, alpha: bool | None = None, sub: float | None = None) -> np.ndarray:
@@ -195,7 +199,7 @@ class Session:
 
 
 async def _render_video(prep: Prepared, out_path, audio_data, progress, capture, determinism, crf, preset, dither,
-                        transparent):
+                        transparent, master, cues):
     c = prep.composition["canvas"]
     async with Session(prep, capture, transparent=transparent) as s:
         det = {}
@@ -203,8 +207,10 @@ async def _render_video(prep: Prepared, out_path, audio_data, progress, capture,
             det = await s.check_determinism()
             if det["mismatches"]:
                 raise DeterminismError(det)
+        s.deep = master != "none"
         writer = VideoWriter(out_path, s.width, s.height, c["fps"], audio_data=audio_data, crf=crf, preset=preset,
                              dither=dither, transparent=transparent)
+        writer = with_master(writer, master, cues, s.width, s.height, c["fps"], audio_data, transparent)
         loop = asyncio.get_running_loop()
         pool = ThreadPoolExecutor(1, thread_name_prefix="c2v-encode")
         pending = None
@@ -240,14 +246,15 @@ def render_video(composition: dict, out_path: str | Path, *, values: dict | None
                  resolver: MediaResolver | None = None, validate: bool = True, progress: Progress | None = None,
                  capture: str = "png", determinism: bool = True, crf: int = 18, preset: str = "medium",
                  dither: bool = False, backend: str = "auto", raster: str = "auto",
-                 transparent: bool = False, store: Path | None = None, held: set[str] | None = None) -> RenderResult:
+                 transparent: bool = False, store: Path | None = None, held: set[str] | None = None,
+                 master: str = "none") -> RenderResult:
     prep = prepare(composition, values=values, resolver=resolver or MediaResolver(), check=validate)
     shaders.ready(prep)
     use = choose_backend(backend, prep.composition, prep.warnings, media_of(prep))
     c = prep.composition["canvas"]
     if int(c["width"]) % 2 or int(c["height"]) % 2:
         raise ValueError(f"{'VP9' if transparent else 'H.264'} needs an even width and height, got {c['width']}x{c['height']}")
-    data = None
+    data, cues = None, vtt(prep.composition, prep.warnings) if master != "none" else ""
     if prep.audio:
         data, info = mix(follow(prep.audio, lambda: prep), frame_count(prep.composition) / c["fps"])
         if info.get("reduction_db", 0) > 0.01:
@@ -256,11 +263,11 @@ def render_video(composition: dict, out_path: str | Path, *, values: dict | None
     if use == "native":
         try:
             return thread.call(_render_video_native, prep, out_path, data, progress, determinism, crf, preset, dither,
-                               raster, transparent, store, held)
+                               raster, transparent, store, held, master, cues)
         except NotCovered as e:
             fall_back(backend, e, prep.warnings)
-    return _locked(_render_video(prep, out_path, data, progress, "png" if transparent else capture, determinism, crf,
-                                 preset, dither, transparent))
+    return _locked(_render_video(prep, out_path, data, progress, "png" if transparent or master != "none" else capture, determinism, crf,
+                                 preset, dither, transparent, master, cues))
 
 
 def contact_sheet(images: list[np.ndarray], labels: list[str] | None = None, cols: int | None = None,
@@ -381,7 +388,7 @@ def _native_frames(prep, frames, labels, transparent, raster, store, held) -> Fr
 
 
 def _render_video_native(prep: Prepared, out_path, audio_data, progress, determinism, crf, preset, dither, raster,
-                         transparent, store, held) -> RenderResult:
+                         transparent, store, held, master, cues) -> RenderResult:
     from .native import NativeSession
     from .native.code.store import Store
     c = prep.composition["canvas"]
@@ -396,8 +403,10 @@ def _render_video_native(prep: Prepared, out_path, audio_data, progress, determi
         except BaseException:
             s.close()
             raise
+    s.deep = master != "none"
     writer = VideoWriter(out_path, s.width, s.height, c["fps"], audio_data=audio_data, crf=crf, preset=preset,
                          dither=dither, transparent=transparent)
+    writer = with_master(writer, master, cues, s.width, s.height, c["fps"], audio_data, transparent)
     pool = ThreadPoolExecutor(1, thread_name_prefix="c2v-encode")
     pending = None
     try:

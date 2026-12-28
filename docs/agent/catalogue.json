@@ -13684,6 +13684,19 @@
      ],
      "advanced": true,
      "doc": "What draws the 3D scenes, for this render only. per_scene: what each 3D Scene has as its engine. pygfx (fast), raycast or blender (light bounces from thing to thing, a second or more per frame): that one for every 3D scene of the film."
+    },
+    {
+     "name": "master",
+     "type": "COMBO",
+     "required": false,
+     "default": "none",
+     "options": [
+      "none",
+      "prores",
+      "png"
+     ],
+     "advanced": true,
+     "doc": "A master for festivals, grading and sound work, saved beside the video under the same name. prores: a ProRes 422 HQ .mov, 10 bits, with 24-bit sound; ProRes 4444 with alpha when transparent is on. png: a folder of numbered 16-bit PNG pictures and a 24-bit WAV. With both, the captions as a .vtt file."
     }
    ],
    "outputs": [
@@ -19733,6 +19746,11 @@
     "pygfx",
     "raycast",
     "blender"
+   ],
+   "master": [
+    "none",
+    "prores",
+    "png"
    ]
   },
   "C2V_RenderFrames": {

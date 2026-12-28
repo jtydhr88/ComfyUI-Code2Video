@@ -45,6 +45,9 @@ write, read the findings, fix.
   `transparent` true on its Render Composition: a WebM with alpha that holds the layers and leaves the canvas clear. Give such a film no
   background layer; the Composition's `background` is then only what the checks and frames draw behind it, so set it close to the
   shot. Such a film is one composition; several scenes go into a `C2V_Sequence`.
+- **A master** for a festival, grading or sound work, when the user asks for one: `c2v_render` with `master` `prores` (a 10-bit `.mov`; with `transparent`
+  it has alpha) or `png` (numbered 16-bit pictures and a WAV). It is saved beside the video, with the captions as `.vtt`, and `c2v_deliver` hands it over
+  too. A film of sections gets a master of every section; for one file of the whole film, one composition with the scenes in a `C2V_Sequence`.
 
 Some topics show nodes as calls, which is shorter. Read `wf.TextLayer(text="Hi", size=0.1)` as a node
 `{"class_type": "C2V_TextLayer", "inputs": {"text": "Hi", "size": 0.1}}`, and `layer.Transform(y=0.4).Enter(preset="pop")` as a
