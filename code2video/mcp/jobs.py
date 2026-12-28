@@ -66,7 +66,7 @@ def _run(job: Job, work: Callable[[Job], Any]) -> None:
     reading.set(job.beat)
     try:
         job.beat()
-        with nullcontext() if job.kind == "render" else drawing.urgent():
+        with nullcontext() if job.kind in ("render", "model") else drawing.urgent():
             out = work(job)
         job.done.set_result(out)
     except BaseException as e:
@@ -77,6 +77,11 @@ def running(film: str, kind: str, ask: dict) -> bool:
     with _lock:
         return any(j.film == film and j.kind == kind and ask in j.asks and not j.done.done()
                    and not j.stop.is_set() for j in _jobs.values())
+
+
+def known(film: str, kind: str, asked: Callable[[dict], bool]) -> Job | None:
+    with _lock:
+        return next((j for j in _jobs.values() if j.film == film and j.kind == kind and not j.stop.is_set() and any(map(asked, j.asks))), None)
 
 
 def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], Any], scope: str | None = None,
@@ -96,7 +101,7 @@ def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], 
 
 
 async def settle(film: str, kind: str, version: str, ask: dict, wait: float | None, work: Callable[[Job], Any],
-                 scope: str | None = None, does: dict | None = None) -> dict:
+                 scope: str | None = None, does: dict | None = None, again: dict | None = None) -> dict:
     key, job = attach(film, kind, version, ask, work, scope, does)
     end = time.monotonic() + (WAIT if wait is None else wait)
     try:
@@ -108,7 +113,7 @@ async def settle(film: str, kind: str, version: str, ask: dict, wait: float | No
         raise
     if not job.done.done():
         return {"film": film, "state": "running", "doing": kind, "progress": job.text,
-                "next": f"not finished, there is no result yet. Call c2v_{kind} {json.dumps({'film': film, **ask}, ensure_ascii=False)} "
+                "next": f"not finished, there is no result yet. Call c2v_{kind} {json.dumps({'film': film, **(again or ask)}, ensure_ascii=False)} "
                         "now: it joins this work and answers when it is done"}
     with _lock:
         if _jobs.get(key) is job:

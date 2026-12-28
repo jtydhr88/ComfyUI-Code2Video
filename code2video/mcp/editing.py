@@ -15,7 +15,7 @@ from ..preview.prompt import DescribeError
 from ..preview.engine import PreviewError
 from ..preview.fields import GIVEN, BadInput, alike
 from ..preview.routes import DESCRIBE
-from . import canvas, faults, films, jobs, kept, scope, server, telling
+from . import canvas, faults, films, jobs, kept, models, scope, server, telling
 from .films import Film
 
 LEVELS = {"error": 0, "warning": 1, "info": 2}
@@ -134,7 +134,7 @@ def _once(findings: list[Finding]) -> list[dict]:
 
 def structure(wf: dict) -> dict:
     static = workflow.problems(wf)
-    found, bad = [f.to_json() for f in static], {m[1] for f in static if f.level == "error" and (m := faults.NAMED.match(f.where))}
+    found, bad = [f.to_json() for f in (*static, *models.loose_assets(wf))], {m[1] for f in static if f.level == "error" and (m := faults.NAMED.match(f.where))}
     if any(f.level == "error" for f in static):
         ends = [r for r, _, _ in film_sections(wf)] or film_renders(wf)
         return {"findings": found + _once([f for end in ends for f in faults.rest(server.sent(wf), end, bad)])}
@@ -207,7 +207,7 @@ def _delete(film: Film) -> dict:
     for j in jobs.stop(film.name):
         j.done.exception(60)
     return {"film": film.name, "deleted": True, "deleted_renders": films.remove(film),
-            **({"stays": "its delivered videos, and the workflow in the Workflows list"} if film.meta.get("delivered") else {})}
+            **({"stays": "its delivered videos, the models they show, and the workflow in the Workflows list"} if film.meta.get("delivered") else {})}
 
 
 def listed() -> list[dict]:

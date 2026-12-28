@@ -37,9 +37,13 @@ def object_info(*workflows: dict) -> dict:
     return {ct: _info[ct] for ct in kinds if ct in _info}
 
 
-def editors_on() -> frozenset:
+def settings() -> dict:
     file = films.user_folder() / "comfy.settings.json"
-    known = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+    return json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+
+
+def editors_on() -> frozenset:
+    known = settings()
     return frozenset(t for t in EDITORS if known.get("Code2Video.Editors." + t.split("_")[1].title()))
 
 

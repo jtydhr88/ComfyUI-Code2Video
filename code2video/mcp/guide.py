@@ -4,6 +4,7 @@ import re
 import sys
 from pathlib import Path
 
+from .. import apps3d
 from ..agent.build import _close
 from . import films, in_app, server
 
@@ -54,7 +55,8 @@ def _server() -> dict:
     base, inputs = server.public(), Path(folder_paths.get_input_directory())
     known = {"films": films.names(), "files_in_input": sum(1 for p in inputs.iterdir() if p.is_file()),
              "renderers": ([] if missing() else ["native"]) + (["chrome"] if chrome_available() else []) +
-             (["blender"] if blender else [])}
+             (["blender"] if blender else []),
+             "applications_3d": [{"name": app.name, "version": known["version"], "language": app.language} for app in apps3d.APPS if (known := app.found())]}
     if server.host():
         return known
     return {**known,
