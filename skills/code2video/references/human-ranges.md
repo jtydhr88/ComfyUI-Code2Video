@@ -60,14 +60,14 @@ Check Composition warn about any text below 0.84 %.
 
 | Kind (films) | Hard cuts / min | Time with visible change | Longest still | Time in stills over 1.5 s | English narration |
 |---|---|---|---|---|---|
-| explainer (10) | 0.05 - 10.5 | 0.10 - 0.98 | up to 25.8 s | 0.01 - 0.68 | 152 - 223 words / min (7 films) |
-| data (6) | 0 - 5.8 | 0.15 - 0.81 | up to 34.6 s | 0.11 - 0.81 | too few films |
-| 3d-short (15) | 0 - 15.7 | 0.70 - 0.93 | up to 7.9 s | 0.00 - 0.17 | - |
+| explainer (10) | 0 - 10.3 | 0.10 - 0.98 | up to 25.8 s | 0.01 - 0.68 | 152 - 223 words / min (7 films) |
+| data (6) | 0 - 6.2 | 0.15 - 0.81 | up to 34.6 s | 0.11 - 0.81 | too few films |
+| 3d-short (15) | 0 - 25.8 | 0.70 - 0.93 | up to 7.9 s | 0.00 - 0.17 | - |
 
 Cuts and shares of the running time are compared from 5 minutes on, for a 3D short from 48 s on, the longest still
 in every film longer than the figure in the table, the narration at any length.
-The cuts are those `c2v_render` counts, and it passes over many between two pictures that look alike:
-in the 15 3D shorts it counted 674 where their files have 1228.
+The cuts are the hard cuts `c2v_render` counts, the same way in the human films and in yours; a dissolve, a fade or a flash is none, a whip pan can count as one:
+in the 15 3D shorts it counted 1212 where their files have 1228.
 
 What recurs in 27 films of 6.4 to 66 minutes (explainers, data documentaries, map histories, tours of a program), counted on 48 frames of each film, so the numbers of returns
 are approximate. No tool compares these.
