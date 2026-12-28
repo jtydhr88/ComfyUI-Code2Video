@@ -4082,7 +4082,7 @@
       },
       "parts_json": {
         "name": "部件设置（JSON）",
-        "tooltip": "按名称修改模型的部件：[{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]。名称里可以用 * 代表任意字母；部件可以设置 visible、opacity、color、tint、emissive、metalness、roughness、position、rotation、scale、explode 和 pivot。部件绕自己的中心转动，写 \"pivot\": \"origin\" 则绕自己的原点；骨骼关节在动画的基础上转动。用属性动画节点驱动 params.parts.0.position 可以让部件动起来。参数名：parts_json"
+        "tooltip": "按名称修改模型的部件：[{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]。名称里可以用 * 代表任意字母；部件可以设置 visible、opacity、color、tint、emissive、metalness、roughness、position、rotation、scale、explode、pivot，也可以设置 3D 基本体上从 clearcoat 到 roughness_variation 的各项，以及 surface、surface_strength、surface_repeat。部件绕自己的中心转动，写 \"pivot\": \"origin\" 则绕自己的原点；骨骼关节在动画的基础上转动。用属性动画节点驱动 params.parts.0.position 可以让部件动起来。参数名：parts_json"
       },
       "explode": {
         "name": "爆炸图",
@@ -4155,6 +4155,18 @@
       "alpha_cutoff": {
         "name": "Alpha 阈值",
         "tooltip": "「混合模式」为 straight 或 premultiplied 时：不透明度达到这个值的部分当作实体，会挡住后面的东西。参数名：alpha_cutoff"
+      },
+      "seen_by_camera": {
+        "name": "相机可见",
+        "tooltip": "blender 引擎：关闭后相机看不到它，但它照样投下阴影、照样出现在镜面里。窗框、百叶、树叶这类只要影子的东西就这样用。参数名：seen_by_camera"
+      },
+      "cast_caustics": {
+        "name": "投射焦散",
+        "tooltip": "blender 引擎，用在玻璃上：打开了「焦散」的灯，光穿过它后在后面聚成一块亮斑。参数名：cast_caustics"
+      },
+      "receive_caustics": {
+        "name": "接收焦散",
+        "tooltip": "blender 引擎：这样的光斑会落在这个对象上。参数名：receive_caustics"
       }
     },
     "outputs": {
@@ -4473,7 +4485,7 @@
       },
       "parts_json": {
         "name": "部件设置（JSON）",
-        "tooltip": "按名称修改模型的部件：[{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]。名称里可以用 * 代表任意字母；部件可以设置 visible、opacity、color、tint、emissive、metalness、roughness、position、rotation、scale、explode 和 pivot。部件绕自己的中心转动，写 \"pivot\": \"origin\" 则绕自己的原点；骨骼关节在动画的基础上转动。用属性动画节点驱动 params.parts.0.position 可以让部件动起来。参数名：parts_json"
+        "tooltip": "按名称修改模型的部件：[{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]。名称里可以用 * 代表任意字母；部件可以设置 visible、opacity、color、tint、emissive、metalness、roughness、position、rotation、scale、explode、pivot，也可以设置 3D 基本体上从 clearcoat 到 roughness_variation 的各项，以及 surface、surface_strength、surface_repeat。部件绕自己的中心转动，写 \"pivot\": \"origin\" 则绕自己的原点；骨骼关节在动画的基础上转动。用属性动画节点驱动 params.parts.0.position 可以让部件动起来。参数名：parts_json"
       },
       "explode": {
         "name": "爆炸图",
@@ -4558,6 +4570,18 @@
       "alpha_cutoff": {
         "name": "Alpha 阈值",
         "tooltip": "「混合模式」为 straight 或 premultiplied 时：不透明度达到这个值的部分当作实体，会挡住后面的东西。参数名：alpha_cutoff"
+      },
+      "seen_by_camera": {
+        "name": "相机可见",
+        "tooltip": "blender 引擎：关闭后相机看不到它，但它照样投下阴影、照样出现在镜面里。窗框、百叶、树叶这类只要影子的东西就这样用。参数名：seen_by_camera"
+      },
+      "cast_caustics": {
+        "name": "投射焦散",
+        "tooltip": "blender 引擎，用在玻璃上：打开了「焦散」的灯，光穿过它后在后面聚成一块亮斑。参数名：cast_caustics"
+      },
+      "receive_caustics": {
+        "name": "接收焦散",
+        "tooltip": "blender 引擎：这样的光斑会落在这个对象上。参数名：receive_caustics"
       }
     },
     "outputs": {
@@ -4841,6 +4865,78 @@
       "alpha_cutoff": {
         "name": "Alpha 阈值",
         "tooltip": "「混合模式」为 straight 或 premultiplied 时：不透明度达到这个值的部分当作实体，会挡住后面的东西。参数名：alpha_cutoff"
+      },
+      "seen_by_camera": {
+        "name": "相机可见",
+        "tooltip": "blender 引擎：关闭后相机看不到它，但它照样投下阴影、照样出现在镜面里。窗框、百叶、树叶这类只要影子的东西就这样用。参数名：seen_by_camera"
+      },
+      "cast_caustics": {
+        "name": "投射焦散",
+        "tooltip": "blender 引擎，用在玻璃上：打开了「焦散」的灯，光穿过它后在后面聚成一块亮斑。参数名：cast_caustics"
+      },
+      "receive_caustics": {
+        "name": "接收焦散",
+        "tooltip": "blender 引擎：这样的光斑会落在这个对象上。参数名：receive_caustics"
+      },
+      "clearcoat": {
+        "name": "清漆",
+        "tooltip": "表面上再盖一层透明漆，有自己的高光（车漆、漆器）：0 = 没有，1 = 完整一层。参数名：clearcoat"
+      },
+      "clearcoat_roughness": {
+        "name": "清漆粗糙度",
+        "tooltip": "这层漆有多哑，0-1。参数名：clearcoat_roughness"
+      },
+      "subsurface": {
+        "name": "次表面散射",
+        "tooltip": "blender 引擎：有多少光进入表面、再从旁边透出来（皮肤、蜡、牛奶、大理石、树叶），0-1。参数名：subsurface"
+      },
+      "subsurface_radius": {
+        "name": "散射距离",
+        "tooltip": "光在里面能散多远，场景单位。参数名：subsurface_radius"
+      },
+      "subsurface_color": {
+        "name": "散射颜色",
+        "tooltip": "哪种颜色散得最远：皮肤用红色，白色表示各种颜色一样远。参数名：subsurface_color"
+      },
+      "sheen": {
+        "name": "绒面光泽",
+        "tooltip": "掠射角上的柔光，天鹅绒、毛毡、落了灰的布料都有，0-1。参数名：sheen"
+      },
+      "sheen_roughness": {
+        "name": "绒面光泽粗糙度",
+        "tooltip": "这层光从边缘往里伸多宽，0-1。参数名：sheen_roughness"
+      },
+      "sheen_color": {
+        "name": "绒面光泽颜色",
+        "tooltip": "这层光的颜色。参数名：sheen_color"
+      },
+      "anisotropy": {
+        "name": "各向异性",
+        "tooltip": "把高光拉成一道道光带，像拉丝或车削过的金属，0-1。参数名：anisotropy"
+      },
+      "anisotropy_rotation": {
+        "name": "各向异性方向（°）",
+        "tooltip": "光带的方向，从贴图的宽度方向算起，单位为度。参数名：anisotropy_rotation"
+      },
+      "displacement": {
+        "name": "置换高度",
+        "tooltip": "blender 引擎：按「表面」的起伏真正抬高形状，数值是最低点到最高点的高度，场景单位；要先选一种「表面」。参数名：displacement"
+      },
+      "edge_wear": {
+        "name": "边缘磨损",
+        "tooltip": "blender 引擎：棱边磨掉漆、磨得发亮，数值越大磨得越宽，0-1。参数名：edge_wear"
+      },
+      "dust": {
+        "name": "积尘",
+        "tooltip": "blender 引擎：朝上的面和角落里落的灰，0-1。参数名：dust"
+      },
+      "marks": {
+        "name": "指纹和划痕",
+        "tooltip": "blender 引擎：指纹和细划痕，0-1。参数名：marks"
+      },
+      "roughness_variation": {
+        "name": "粗糙度起伏",
+        "tooltip": "blender 引擎：光泽不均匀，有的地方比「粗糙度」更哑，有的更亮，0-1。参数名：roughness_variation"
       }
     },
     "outputs": {
@@ -5034,7 +5130,7 @@
       },
       "lights_json": {
         "name": "更多灯光（JSON）",
-        "tooltip": "用文本写的更多灯光：[{type, color, intensity, position, target, range, inner_cone_angle, outer_cone_angle, ground_color, width, height, cast_shadow, radius, volume}]，position 和 target 写成 {x, y, z}。参数名：lights_json"
+        "tooltip": "用文本写的更多灯光：[{type, color, intensity, position, target, range, inner_cone_angle, outer_cone_angle, ground_color, width, height, cast_shadow, radius, volume, caustics, only}]，position 和 target 写成 {x, y, z}。参数名：lights_json"
       },
       "environment": {
         "name": "环境图",
@@ -5062,7 +5158,15 @@
       },
       "env_preset": {
         "name": "内置环境",
-        "tooltip": "金属、玻璃和光亮物体反射的现成环境：studio = 带柔光箱的白色摄影棚。连接了环境图时使用环境图。参数名：env_preset"
+        "tooltip": "金属、玻璃和光亮物体反射的现成环境：studio = 带柔光箱的白色摄影棚，window = 只有一扇窗的房间，overcast = 阴天，sunny = 有云的晴天，sunset = 低低的暖色夕阳，street_night = 夜晚的街灯，indoor_lamps = 木头房间里的暖色灯。连接了环境图时使用环境图。参数名：env_preset"
+      },
+      "caustics": {
+        "name": "焦散",
+        "tooltip": "blender 引擎：这盏灯的光穿过打开了「投射焦散」的玻璃，在打开了「接收焦散」的对象上聚成亮斑。参数名：caustics"
+      },
+      "only": {
+        "name": "只照这些对象",
+        "tooltip": "blender 引擎：这盏灯只照这些名字的对象和组，例如 bottle, label*；留空 = 照所有对象。参数名：only"
       }
     },
     "outputs": {
@@ -5182,6 +5286,14 @@
       "samples": {
         "name": "采样数",
         "tooltip": "引擎选 blender 时每个像素最多用多少条光线（Cycles 采样数）：越多，玻璃、软阴影和虚化越干净，也越慢。参数名：samples"
+      },
+      "bounces": {
+        "name": "光线反弹次数",
+        "tooltip": "blender 引擎：光在表面之间、玻璃里最多接着走多少次；太少时叠在一起的玻璃会发黑。光亮和哑光表面取它的三分之一。参数名：bounces"
+      },
+      "clamp": {
+        "name": "亮度钳制",
+        "tooltip": "blender 引擎：一条反弹光最多给一个像素加多少亮度；调低能去掉零星的白点，反弹光也会变暗，0 = 不限制。参数名：clamp"
       }
     },
     "outputs": {

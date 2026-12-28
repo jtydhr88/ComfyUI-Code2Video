@@ -459,6 +459,33 @@
       "name": "alpha_cutoff"
      },
      "shape": 7
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "seen_by_camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_caustics"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -522,7 +549,10 @@
     0.0,
     "#1a1a1a",
     "auto",
-    0.5
+    0.5,
+    true,
+    false,
+    false
    ],
    "title": "Robot arm"
   },
@@ -1196,6 +1226,24 @@
       "name": "env_preset"
      },
      "shape": 7
+    },
+    {
+     "name": "caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "only",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "only"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1239,7 +1287,9 @@
     0.0,
     false,
     0.0,
-    "none"
+    "none",
+    false,
+    ""
    ],
    "title": "Lights"
   },
@@ -1519,6 +1569,24 @@
       "name": "samples"
      },
      "shape": 7
+    },
+    {
+     "name": "bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clamp",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clamp"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1561,7 +1629,9 @@
     1.0,
     0.04,
     "auto",
-    128
+    128,
+    12,
+    10.0
    ],
    "title": "3D scene"
   },

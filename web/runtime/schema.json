@@ -3430,6 +3430,25 @@
       "max": 65536
      },
      {
+      "name": "bounces",
+      "type": "int",
+      "default": 12,
+      "doc": "Engine blender: how many times light goes on from surface to surface or through glass; too few and glass behind glass turns black. Glossy and matt surfaces take a third of it.",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "max": 1024
+     },
+     {
+      "name": "clamp",
+      "type": "number",
+      "default": 10.0,
+      "doc": "Engine blender: the brightest one path of bounced light may add to a pixel; lower takes out single white dots and dims bounced light, 0 = no limit.",
+      "animatable": false,
+      "required": false,
+      "min": 0
+     },
+     {
       "name": "fog",
       "type": "color",
       "default": "",
@@ -7388,7 +7407,7 @@
       "name": "lights",
       "type": "json",
       "default": [],
-      "doc": "Lights: {type (ambient, hemisphere, directional, point, spot, rectArea), color, intensity, position, target, range, inner_cone_angle, outer_cone_angle (degrees), ground_color, width, height, cast_shadow, radius, volume}; radius (as core's lights) is the light's size for soft shadows, the sun's angular diameter in degrees for directional, the bulb's radius in scene units for point and spot (0 = hard); volume (spot lights, 0 = none) makes the cone visible in the air, a light shaft of that density; rectArea casts no shadow on the pygfx and raycast engines.",
+      "doc": "Lights: {type (ambient, hemisphere, directional, point, spot, rectArea), color, intensity, position, target, range, inner_cone_angle, outer_cone_angle (degrees), ground_color, width, height, cast_shadow, radius, volume, caustics, only}; radius (as core's lights) is the light's size for soft shadows, the sun's angular diameter in degrees for directional, the bulb's radius in scene units for point and spot (0 = hard); volume (spot lights, 0 = none) makes the cone visible in the air, a light shaft of that density; rectArea casts no shadow on the pygfx and raycast engines. Engine blender: caustics (true) gathers the lamp's light behind the glass with cast_caustics, on the objects with receive_caustics; only is a list of names of objects and groups (* for any letters), the lamp lights nothing else.",
       "animatable": true,
       "required": false
      },
@@ -7412,12 +7431,18 @@
       "name": "env_preset",
       "type": "enum",
       "default": "none",
-      "doc": "Ready-made surroundings that metal, glass and glossy things reflect: studio = a white photo studio with soft boxes. A connected environment picture takes its place.",
+      "doc": "Ready-made surroundings that metal, glass and glossy things reflect: studio = a white photo studio with soft boxes, window = a room lit by one window, overcast = grey sky, sunny = sun and clouds, sunset = low warm sun, street_night = street lamps at night, indoor_lamps = warm lamps in a wooden room. A connected environment picture takes its place.",
       "animatable": false,
       "required": false,
       "options": [
        "none",
-       "studio"
+       "studio",
+       "window",
+       "overcast",
+       "sunny",
+       "sunset",
+       "street_night",
+       "indoor_lamps"
       ]
      },
      {
@@ -7720,7 +7745,7 @@
       "name": "parts",
       "type": "json",
       "default": [],
-      "doc": "Changes to named parts of a glTF model: [{name, visible, opacity, color, tint, emissive, metalness, roughness, position, rotation, scale, explode, pivot}, ...]; name matches a node, mesh or material name (* wildcards). position moves the part in the model's own units, rotation (degrees about x, y, z) and scale turn it about its centre (pivot 'origin': its own origin; a skeleton joint always turns about its origin), on top of the clip's pose; explode multiplies the model's explode for it. The material entries also take shading, blend, alpha_cutoff and the toon params (shade_color ... outline_color; not matcap). Values animate (keyframes); shading, blend and alpha_cutoff are read at the layer start.",
+      "doc": "Changes to named parts of a glTF model: [{name, visible, opacity, color, tint, emissive, metalness, roughness, position, rotation, scale, explode, pivot, clearcoat, clearcoat_roughness, subsurface, subsurface_radius, subsurface_color, sheen, sheen_roughness, sheen_color, anisotropy, anisotropy_rotation, edge_wear, dust, marks, roughness_variation, surface, surface_strength, surface_repeat, displacement}, ...]; name matches a node, mesh or material name (* wildcards). position moves the part in the model's own units, rotation (degrees about x, y, z) and scale turn it about its centre (pivot 'origin': its own origin; a skeleton joint always turns about its origin), on top of the clip's pose; explode multiplies the model's explode for it. The material fields from clearcoat to displacement are those of a 3D Primitive; surface (brushed, scratched, concrete, noise) needs no UVs, surface_repeat is how many tiles of it go across the part. The material entries also take shading, blend, alpha_cutoff and the toon params (shade_color ... outline_color; not matcap). Values animate (keyframes); shading, blend and alpha_cutoff are read at the layer start.",
       "animatable": true,
       "required": false
      },
@@ -7884,6 +7909,30 @@
       "min": 0,
       "max": 1,
       "unit": "share"
+     },
+     {
+      "name": "seen_by_camera",
+      "type": "bool",
+      "default": true,
+      "doc": "Engine blender: off = the camera does not see the object; it still blocks light, casts its shadow and shows in mirrors and glass.",
+      "animatable": false,
+      "required": false
+     },
+     {
+      "name": "cast_caustics",
+      "type": "bool",
+      "default": false,
+      "doc": "Engine blender: light of a lamp with caustics on goes through this glass and gathers into a patch behind it.",
+      "animatable": false,
+      "required": false
+     },
+     {
+      "name": "receive_caustics",
+      "type": "bool",
+      "default": false,
+      "doc": "Engine blender: such patches of light fall on this object.",
+      "animatable": false,
+      "required": false
      }
     ]
    },
@@ -8416,6 +8465,185 @@
       "default": 0.5,
       "doc": "With blend straight or premultiplied: alpha from which a fragment is drawn in the depth-ordered pass.",
       "animatable": false,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "seen_by_camera",
+      "type": "bool",
+      "default": true,
+      "doc": "Engine blender: off = the camera does not see the object; it still blocks light, casts its shadow and shows in mirrors and glass.",
+      "animatable": false,
+      "required": false
+     },
+     {
+      "name": "cast_caustics",
+      "type": "bool",
+      "default": false,
+      "doc": "Engine blender: light of a lamp with caustics on goes through this glass and gathers into a patch behind it.",
+      "animatable": false,
+      "required": false
+     },
+     {
+      "name": "receive_caustics",
+      "type": "bool",
+      "default": false,
+      "doc": "Engine blender: such patches of light fall on this object.",
+      "animatable": false,
+      "required": false
+     },
+     {
+      "name": "clearcoat",
+      "type": "number",
+      "default": 0.0,
+      "doc": "A clear varnish over the surface, with highlights of its own (car paint, lacquer): 0 = none, 1 = whole.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "clearcoat_roughness",
+      "type": "number",
+      "default": 0.03,
+      "doc": "How dull that varnish is, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "subsurface",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Engine blender: the share of light that enters the surface and comes out beside (skin, wax, milk, marble, leaves), 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "subsurface_radius",
+      "type": "number",
+      "default": 0.05,
+      "doc": "How far that light spreads inside, scene units.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "unit": "scene"
+     },
+     {
+      "name": "subsurface_color",
+      "type": "color",
+      "default": "#ff7c59",
+      "doc": "Which colours spread farthest: red for skin, white for all alike.",
+      "animatable": true,
+      "required": false
+     },
+     {
+      "name": "sheen",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Soft light at grazing angles, as velvet, felt and dusty cloth have it, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "sheen_roughness",
+      "type": "number",
+      "default": 0.5,
+      "doc": "How wide that light reaches in from the edges, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "sheen_color",
+      "type": "color",
+      "default": "#ffffff",
+      "doc": "Its colour.",
+      "animatable": true,
+      "required": false
+     },
+     {
+      "name": "anisotropy",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Draws highlights out into streaks, as on brushed or turned metal, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "anisotropy_rotation",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Direction of the streaks, degrees from the width of the texture.",
+      "animatable": true,
+      "required": false,
+      "unit": "deg"
+     },
+     {
+      "name": "displacement",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Engine blender: raises the shape by the relief of surface, by up to this height from its lowest to its highest point, scene units; needs a surface.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "unit": "scene"
+     },
+     {
+      "name": "edge_wear",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Engine blender: edges rubbed bare and smooth, wider with more, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "dust",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Engine blender: dust on what faces up and in the corners, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "marks",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Engine blender: fingerprints and fine scratches, 0-1.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "roughness_variation",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Engine blender: uneven shine, patches duller and glossier than roughness says, 0-1.",
+      "animatable": true,
       "required": false,
       "min": 0,
       "max": 1,

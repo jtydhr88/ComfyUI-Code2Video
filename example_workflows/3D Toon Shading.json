@@ -459,6 +459,33 @@
       "name": "alpha_cutoff"
      },
      "shape": 7
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "seen_by_camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_caustics"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -522,7 +549,10 @@
     0.0,
     "#1a1a1a",
     "auto",
-    0.5
+    0.5,
+    true,
+    false,
+    false
    ],
    "title": "Toon figure"
   },
@@ -624,7 +654,7 @@
    "id": 3,
    "type": "C2V_Animate",
    "pos": [
-    1940.0,
+    2390.0,
     904.0
    ],
    "size": [
@@ -688,11 +718,11 @@
    "type": "C2V_3DModel",
    "pos": [
     1940.0,
-    1070.0
+    904.0
    ],
    "size": [
     360,
-    1414
+    1498
    ],
    "flags": {},
    "order": 3,
@@ -1138,6 +1168,33 @@
       "name": "alpha_cutoff"
      },
      "shape": 7
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "seen_by_camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_caustics"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1201,7 +1258,10 @@
     0.003,
     "{{outline}}",
     "auto",
-    0.5
+    0.5,
+    true,
+    false,
+    false
    ],
    "showAdvanced": true,
    "title": "Character with toon shading"
@@ -1215,7 +1275,7 @@
    ],
    "size": [
     360,
-    1058
+    1142
    ],
    "flags": {},
    "order": 4,
@@ -1661,6 +1721,33 @@
       "name": "alpha_cutoff"
      },
      "shape": 7
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "seen_by_camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_caustics"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1724,7 +1811,10 @@
     0.0,
     "#1a1a1a",
     "premultiplied",
-    0.5
+    0.5,
+    true,
+    false,
+    false
    ],
    "showAdvanced": true,
    "title": "Hair cards"
@@ -1738,7 +1828,7 @@
    ],
    "size": [
     400,
-    1278
+    1362
    ],
    "flags": {},
    "order": 5,
@@ -2330,6 +2420,168 @@
       "name": "alpha_cutoff"
      },
      "shape": 7
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "seen_by_camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clearcoat",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clearcoat"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clearcoat_roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clearcoat_roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "subsurface",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "subsurface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "subsurface_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "subsurface_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "subsurface_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "subsurface_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sheen",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sheen"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sheen_roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sheen_roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sheen_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "sheen_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anisotropy",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anisotropy"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anisotropy_rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anisotropy_rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "displacement",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "displacement"
+     },
+     "shape": 7
+    },
+    {
+     "name": "edge_wear",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "edge_wear"
+     },
+     "shape": 7
+    },
+    {
+     "name": "dust",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "dust"
+     },
+     "shape": 7
+    },
+    {
+     "name": "marks",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "marks"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_variation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness_variation"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2407,7 +2659,25 @@
     0.0,
     "#1a1a1a",
     "auto",
-    0.5
+    0.5,
+    true,
+    false,
+    false,
+    0.0,
+    0.03,
+    0.0,
+    0.05,
+    "#ff7c59",
+    0.0,
+    0.5,
+    "#ffffff",
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "showAdvanced": true,
    "title": "Floor"
@@ -2416,8 +2686,8 @@
    "id": 7,
    "type": "C2V_3DCamera",
    "pos": [
-    1000.0,
-    2242.0
+    550.0,
+    904.0
    ],
    "size": [
     360,
@@ -2671,11 +2941,11 @@
    "type": "C2V_3DLights",
    "pos": [
     550.0,
-    904.0
+    1274.0
    ],
    "size": [
     360,
-    600
+    664
    ],
    "flags": {},
    "order": 7,
@@ -2928,6 +3198,24 @@
       "name": "env_preset"
      },
      "shape": 7
+    },
+    {
+     "name": "caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "only",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "only"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2971,7 +3259,9 @@
     0.0,
     false,
     0.0,
-    "none"
+    "none",
+    false,
+    ""
    ],
    "showAdvanced": true,
    "title": "Lights"
@@ -2980,7 +3270,7 @@
    "id": 9,
    "type": "C2V_3DScene",
    "pos": [
-    2390.0,
+    2758.0,
     904.0
    ],
    "size": [
@@ -3270,6 +3560,24 @@
       "name": "samples"
      },
      "shape": 7
+    },
+    {
+     "name": "bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clamp",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clamp"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -3312,7 +3620,9 @@
     1.0,
     0.04,
     "auto",
-    128
+    128,
+    12,
+    10.0
    ],
    "title": "3D scene"
   },
@@ -3320,7 +3630,7 @@
    "id": 10,
    "type": "C2V_BackgroundLayer",
    "pos": [
-    1140.0,
+    1508.0,
     30.0
    ],
    "size": [
@@ -3383,7 +3693,7 @@
    "id": 20,
    "type": "C2V_Composition",
    "pos": [
-    1610.0,
+    1978.0,
     30.0
    ],
    "size": [
@@ -3511,7 +3821,7 @@
    "id": 21,
    "type": "C2V_RenderComposition",
    "pos": [
-    2340.0,
+    2708.0,
     30.0
    ],
    "size": [
@@ -3617,7 +3927,7 @@
    "id": 22,
    "type": "C2V_CompositionParams",
    "pos": [
-    1140.0,
+    1508.0,
     208.0
    ],
    "size": [
@@ -3761,8 +4071,8 @@
    "bounding": [
     -20.0,
     828.0,
-    2760.0,
-    1744
+    3128.0,
+    1606
    ],
    "color": "#3f789e",
    "font_size": 24,
@@ -3772,10 +4082,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 0.339,
+   "scale": 0.358,
    "offset": [
-    344.4837758112094,
-    324.4837758112094
+    327.2625698324022,
+    307.2625698324022
    ]
   }
  },

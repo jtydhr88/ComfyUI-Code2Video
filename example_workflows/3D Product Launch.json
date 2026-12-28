@@ -1102,6 +1102,33 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -1165,7 +1192,10 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false
       ],
       "title": "Product box"
      },
@@ -1904,7 +1934,7 @@
       ],
       "size": [
        360,
-       600
+       664
       ],
       "flags": {},
       "order": 8,
@@ -2157,6 +2187,24 @@
          "name": "env_preset"
         },
         "shape": 7
+       },
+       {
+        "name": "caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "only",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "only"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -2200,7 +2248,9 @@
        0.0,
        false,
        0.0,
-       "none"
+       "none",
+       false,
+       ""
       ],
       "showAdvanced": true,
       "title": "Lights"
@@ -2214,7 +2264,7 @@
       ],
       "size": [
        330,
-       790
+       846
       ],
       "flags": {},
       "order": 9,
@@ -2481,6 +2531,24 @@
          "name": "samples"
         },
         "shape": 7
+       },
+       {
+        "name": "bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clamp",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clamp"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -2523,7 +2591,9 @@
        1.0,
        0.04,
        "auto",
-       128
+       128,
+       12,
+       10.0
       ],
       "showAdvanced": true,
       "title": "3D scene"
@@ -4246,7 +4316,7 @@
        -20.0,
        1200.0,
        2470.0,
-       1688
+       1752
       ],
       "color": "#8a6d3b",
       "font_size": 24,
@@ -4738,7 +4808,7 @@
       ],
       "size": [
        360,
-       980
+       1044
       ],
       "flags": {},
       "order": 1,
@@ -4991,6 +5061,24 @@
          "name": "env_preset"
         },
         "shape": 7
+       },
+       {
+        "name": "caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "only",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "only"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -5035,7 +5123,9 @@
        0.0,
        false,
        0.0,
-       "none"
+       "none",
+       false,
+       ""
       ],
       "showAdvanced": true,
       "title": "Lights"
@@ -5045,7 +5135,7 @@
       "type": "C2V_Effect",
       "pos": [
        390.0,
-       1178.0
+       1210.0
       ],
       "size": [
        380,
@@ -5155,7 +5245,7 @@
       "type": "C2V_Transform",
       "pos": [
        860.0,
-       1178.0
+       1210.0
       ],
       "size": [
        285,
@@ -6157,7 +6247,7 @@
       "type": "C2V_ShapeLayer",
       "pos": [
        1325.0,
-       1178.0
+       1210.0
       ],
       "size": [
        360,
@@ -6551,7 +6641,7 @@
       "type": "C2V_Effect",
       "pos": [
        1775.0,
-       1178.0
+       1210.0
       ],
       "size": [
        380,
@@ -6661,7 +6751,7 @@
       "type": "C2V_Transform",
       "pos": [
        2245.0,
-       1178.0
+       1210.0
       ],
       "size": [
        285,
@@ -6839,7 +6929,7 @@
       "type": "C2V_Oscillator",
       "pos": [
        2245.0,
-       1520.0
+       1552.0
       ],
       "size": [
        270,
@@ -6939,7 +7029,7 @@
       "type": "C2V_Animate",
       "pos": [
        2620.0,
-       1178.0
+       1210.0
       ],
       "size": [
        278,
@@ -7002,7 +7092,7 @@
       "type": "C2V_ShapeLayer",
       "pos": [
        3078.0,
-       1178.0
+       1210.0
       ],
       "size": [
        360,
@@ -7396,7 +7486,7 @@
       "type": "C2V_Effect",
       "pos": [
        3528.0,
-       1178.0
+       1210.0
       ],
       "size": [
        380,
@@ -7506,7 +7596,7 @@
       "type": "C2V_Transform",
       "pos": [
        3998.0,
-       1178.0
+       1210.0
       ],
       "size": [
        285,
@@ -7684,7 +7774,7 @@
       "type": "C2V_Oscillator",
       "pos": [
        3998.0,
-       1520.0
+       1552.0
       ],
       "size": [
        270,
@@ -7784,7 +7874,7 @@
       "type": "C2V_Animate",
       "pos": [
        4373.0,
-       1178.0
+       1210.0
       ],
       "size": [
        278,
@@ -7886,7 +7976,7 @@
       "type": "de2274db-7538-5061-abfd-e7d7f1858b87",
       "pos": [
        0.0,
-       1178.0
+       1210.0
       ],
       "size": [
        300,
@@ -7927,7 +8017,7 @@
       "title": "layer1: Letters",
       "bounding": [
        -20.0,
-       1102.0,
+       1134.0,
        1185.0,
        444
       ],
@@ -7940,7 +8030,7 @@
       "title": "Light beam, left",
       "bounding": [
        1305.0,
-       1102.0,
+       1134.0,
        1613.0,
        910
       ],
@@ -7953,7 +8043,7 @@
       "title": "Light beam, right",
       "bounding": [
        3058.0,
-       1102.0,
+       1134.0,
        1613.0,
        910
       ],
@@ -8199,11 +8289,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        550.0,
-       1368.0
+       1676.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 0,
@@ -8795,6 +8885,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -8872,7 +9124,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 1, reflection"
@@ -8882,7 +9152,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        0.0,
-       1368.0
+       1676.0
       ],
       "size": [
        400,
@@ -8976,7 +9246,7 @@
       "type": "C2V_Animate",
       "pos": [
        1040.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -9039,7 +9309,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1040.0,
-       1534.0
+       1842.0
       ],
       "size": [
        400,
@@ -9133,7 +9403,7 @@
       "type": "C2V_Animate",
       "pos": [
        1590.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -9196,7 +9466,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1590.0,
-       1534.0
+       1842.0
       ],
       "size": [
        400,
@@ -9290,7 +9560,7 @@
       "type": "C2V_Animate",
       "pos": [
        2140.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -9353,11 +9623,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        550.0,
-       2868.0
+       3464.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 7,
@@ -9949,6 +10219,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -10026,7 +10458,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 2, reflection"
@@ -10036,7 +10486,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        0.0,
-       2868.0
+       3464.0
       ],
       "size": [
        400,
@@ -10130,7 +10580,7 @@
       "type": "C2V_Animate",
       "pos": [
        1040.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -10193,7 +10643,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1040.0,
-       3034.0
+       3630.0
       ],
       "size": [
        400,
@@ -10287,7 +10737,7 @@
       "type": "C2V_Animate",
       "pos": [
        1590.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -10350,7 +10800,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1590.0,
-       3034.0
+       3630.0
       ],
       "size": [
        400,
@@ -10444,7 +10894,7 @@
       "type": "C2V_Animate",
       "pos": [
        2140.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -10507,11 +10957,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        3148.0,
-       1368.0
+       1676.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 14,
@@ -11103,6 +11553,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -11180,7 +11792,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 3, reflection"
@@ -11190,7 +11820,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        2598.0,
-       1368.0
+       1676.0
       ],
       "size": [
        400,
@@ -11284,7 +11914,7 @@
       "type": "C2V_Animate",
       "pos": [
        3638.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -11347,7 +11977,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        3638.0,
-       1534.0
+       1842.0
       ],
       "size": [
        400,
@@ -11441,7 +12071,7 @@
       "type": "C2V_Animate",
       "pos": [
        4188.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -11504,7 +12134,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        4188.0,
-       1534.0
+       1842.0
       ],
       "size": [
        400,
@@ -11598,7 +12228,7 @@
       "type": "C2V_Animate",
       "pos": [
        4738.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -11661,11 +12291,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        3148.0,
-       2868.0
+       3464.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 21,
@@ -12257,6 +12887,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -12334,7 +13126,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 4, reflection"
@@ -12344,7 +13154,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        2598.0,
-       2868.0
+       3464.0
       ],
       "size": [
        400,
@@ -12438,7 +13248,7 @@
       "type": "C2V_Animate",
       "pos": [
        3638.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -12501,7 +13311,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        3638.0,
-       3034.0
+       3630.0
       ],
       "size": [
        400,
@@ -12595,7 +13405,7 @@
       "type": "C2V_Animate",
       "pos": [
        4188.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -12658,7 +13468,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        4188.0,
-       3034.0
+       3630.0
       ],
       "size": [
        400,
@@ -12752,7 +13562,7 @@
       "type": "C2V_Animate",
       "pos": [
        4738.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -12815,11 +13625,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        5746.0,
-       1368.0
+       1676.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 28,
@@ -13411,6 +14221,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -13488,7 +14460,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 5, reflection"
@@ -13498,7 +14488,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        5196.0,
-       1368.0
+       1676.0
       ],
       "size": [
        400,
@@ -13592,7 +14582,7 @@
       "type": "C2V_Animate",
       "pos": [
        6236.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -13655,7 +14645,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        6236.0,
-       1534.0
+       1842.0
       ],
       "size": [
        400,
@@ -13749,7 +14739,7 @@
       "type": "C2V_Animate",
       "pos": [
        6786.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -13812,7 +14802,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        6786.0,
-       1534.0
+       1842.0
       ],
       "size": [
        400,
@@ -13906,7 +14896,7 @@
       "type": "C2V_Animate",
       "pos": [
        7336.0,
-       1368.0
+       1676.0
       ],
       "size": [
        278,
@@ -13969,11 +14959,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        5746.0,
-       2868.0
+       3464.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 35,
@@ -14565,6 +15555,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -14642,7 +15794,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 6, reflection"
@@ -14652,7 +15822,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        5196.0,
-       2868.0
+       3464.0
       ],
       "size": [
        400,
@@ -14746,7 +15916,7 @@
       "type": "C2V_Animate",
       "pos": [
        6236.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -14809,7 +15979,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        6236.0,
-       3034.0
+       3630.0
       ],
       "size": [
        400,
@@ -14903,7 +16073,7 @@
       "type": "C2V_Animate",
       "pos": [
        6786.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -14966,7 +16136,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        6786.0,
-       3034.0
+       3630.0
       ],
       "size": [
        400,
@@ -15060,7 +16230,7 @@
       "type": "C2V_Animate",
       "pos": [
        7336.0,
-       2868.0
+       3464.0
       ],
       "size": [
        278,
@@ -15127,7 +16297,7 @@
       ],
       "size": [
        400,
-       1194
+       1482
       ],
       "flags": {},
       "order": 42,
@@ -15719,6 +16889,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -15796,7 +17128,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Floor"
@@ -15810,7 +17160,7 @@
       ],
       "size": [
        330,
-       966
+       1022
       ],
       "flags": {},
       "order": 43,
@@ -16113,6 +17463,24 @@
          "name": "samples"
         },
         "shape": 7
+       },
+       {
+        "name": "bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clamp",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clamp"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -16155,7 +17523,9 @@
        1.0,
        0.04,
        "auto",
-       128
+       128,
+       12,
+       10.0
       ],
       "showAdvanced": true,
       "title": "Reflection scene"
@@ -16167,9 +17537,9 @@
       "title": "Letter 1, reflection",
       "bounding": [
        -20.0,
-       1292.0,
+       1600.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#3f789e",
       "font_size": 24,
@@ -16180,9 +17550,9 @@
       "title": "Letter 2, reflection",
       "bounding": [
        -20.0,
-       2792.0,
+       3388.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#8a6d3b",
       "font_size": 24,
@@ -16193,9 +17563,9 @@
       "title": "Letter 3, reflection",
       "bounding": [
        2578.0,
-       1292.0,
+       1600.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#4b7a4b",
       "font_size": 24,
@@ -16206,9 +17576,9 @@
       "title": "Letter 4, reflection",
       "bounding": [
        2578.0,
-       2792.0,
+       3388.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#7a4b7a",
       "font_size": 24,
@@ -16219,9 +17589,9 @@
       "title": "Letter 5, reflection",
       "bounding": [
        5176.0,
-       1292.0,
+       1600.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#a1309b",
       "font_size": 24,
@@ -16232,9 +17602,9 @@
       "title": "Letter 6, reflection",
       "bounding": [
        5176.0,
-       2792.0,
+       3388.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#3b7a73",
       "font_size": 24,
@@ -16637,7 +18007,7 @@
     "outputNode": {
      "id": -20,
      "bounding": [
-      5686.0,
+      8284.0,
       76.0,
       120,
       60
@@ -16682,7 +18052,7 @@
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 0,
@@ -17274,6 +18644,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -17351,7 +18883,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 1"
@@ -17832,11 +19382,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        550.0,
-       1576.0
+       1864.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 7,
@@ -18428,6 +19978,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -18505,7 +20217,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 2"
@@ -18515,7 +20245,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        0.0,
-       1576.0
+       1864.0
       ],
       "size": [
        400,
@@ -18609,7 +20339,7 @@
       "type": "C2V_Animate",
       "pos": [
        1040.0,
-       1576.0
+       1864.0
       ],
       "size": [
        278,
@@ -18672,7 +20402,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1040.0,
-       1742.0
+       2030.0
       ],
       "size": [
        400,
@@ -18766,7 +20496,7 @@
       "type": "C2V_Animate",
       "pos": [
        1590.0,
-       1576.0
+       1864.0
       ],
       "size": [
        278,
@@ -18829,7 +20559,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1590.0,
-       1742.0
+       2030.0
       ],
       "size": [
        400,
@@ -18923,7 +20653,7 @@
       "type": "C2V_Animate",
       "pos": [
        2140.0,
-       1576.0
+       1864.0
       ],
       "size": [
        278,
@@ -18985,12 +20715,12 @@
       "id": 235,
       "type": "C2V_3DPrimitive",
       "pos": [
-       550.0,
-       3076.0
+       3148.0,
+       76.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 14,
@@ -19582,6 +21312,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -19659,7 +21551,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 3"
@@ -19668,8 +21578,8 @@
       "id": 236,
       "type": "C2V_Keyframes",
       "pos": [
-       0.0,
-       3076.0
+       2598.0,
+       76.0
       ],
       "size": [
        400,
@@ -19762,8 +21672,8 @@
       "id": 237,
       "type": "C2V_Animate",
       "pos": [
-       1040.0,
-       3076.0
+       3638.0,
+       76.0
       ],
       "size": [
        278,
@@ -19825,8 +21735,8 @@
       "id": 238,
       "type": "C2V_Keyframes",
       "pos": [
-       1040.0,
-       3242.0
+       3638.0,
+       242.0
       ],
       "size": [
        400,
@@ -19919,8 +21829,8 @@
       "id": 239,
       "type": "C2V_Animate",
       "pos": [
-       1590.0,
-       3076.0
+       4188.0,
+       76.0
       ],
       "size": [
        278,
@@ -19982,8 +21892,8 @@
       "id": 240,
       "type": "C2V_Keyframes",
       "pos": [
-       1590.0,
-       3242.0
+       4188.0,
+       242.0
       ],
       "size": [
        400,
@@ -20076,8 +21986,8 @@
       "id": 241,
       "type": "C2V_Animate",
       "pos": [
-       2140.0,
-       3076.0
+       4738.0,
+       76.0
       ],
       "size": [
        278,
@@ -20140,11 +22050,11 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        3148.0,
-       76.0
+       1864.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 21,
@@ -20736,6 +22646,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -20813,7 +22885,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 4"
@@ -20823,7 +22913,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        2598.0,
-       76.0
+       1864.0
       ],
       "size": [
        400,
@@ -20917,7 +23007,7 @@
       "type": "C2V_Animate",
       "pos": [
        3638.0,
-       76.0
+       1864.0
       ],
       "size": [
        278,
@@ -20980,7 +23070,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        3638.0,
-       242.0
+       2030.0
       ],
       "size": [
        400,
@@ -21074,7 +23164,7 @@
       "type": "C2V_Animate",
       "pos": [
        4188.0,
-       76.0
+       1864.0
       ],
       "size": [
        278,
@@ -21137,7 +23227,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        4188.0,
-       242.0
+       2030.0
       ],
       "size": [
        400,
@@ -21231,7 +23321,7 @@
       "type": "C2V_Animate",
       "pos": [
        4738.0,
-       76.0
+       1864.0
       ],
       "size": [
        278,
@@ -21293,12 +23383,12 @@
       "id": 263,
       "type": "C2V_3DPrimitive",
       "pos": [
-       3148.0,
-       1576.0
+       5746.0,
+       76.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 28,
@@ -21890,6 +23980,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -21967,7 +24219,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 5"
@@ -21976,8 +24246,8 @@
       "id": 264,
       "type": "C2V_Keyframes",
       "pos": [
-       2598.0,
-       1576.0
+       5196.0,
+       76.0
       ],
       "size": [
        400,
@@ -22070,8 +24340,8 @@
       "id": 265,
       "type": "C2V_Animate",
       "pos": [
-       3638.0,
-       1576.0
+       6236.0,
+       76.0
       ],
       "size": [
        278,
@@ -22133,8 +24403,8 @@
       "id": 266,
       "type": "C2V_Keyframes",
       "pos": [
-       3638.0,
-       1742.0
+       6236.0,
+       242.0
       ],
       "size": [
        400,
@@ -22227,8 +24497,8 @@
       "id": 267,
       "type": "C2V_Animate",
       "pos": [
-       4188.0,
-       1576.0
+       6786.0,
+       76.0
       ],
       "size": [
        278,
@@ -22290,8 +24560,8 @@
       "id": 268,
       "type": "C2V_Keyframes",
       "pos": [
-       4188.0,
-       1742.0
+       6786.0,
+       242.0
       ],
       "size": [
        400,
@@ -22384,8 +24654,8 @@
       "id": 269,
       "type": "C2V_Animate",
       "pos": [
-       4738.0,
-       1576.0
+       7336.0,
+       76.0
       ],
       "size": [
        278,
@@ -22447,12 +24717,12 @@
       "id": 277,
       "type": "C2V_3DPrimitive",
       "pos": [
-       3148.0,
-       3076.0
+       5746.0,
+       1864.0
       ],
       "size": [
        400,
-       1344
+       1632
       ],
       "flags": {},
       "order": 35,
@@ -23044,6 +25314,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -23121,7 +25553,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Letter 6"
@@ -23130,8 +25580,8 @@
       "id": 278,
       "type": "C2V_Keyframes",
       "pos": [
-       2598.0,
-       3076.0
+       5196.0,
+       1864.0
       ],
       "size": [
        400,
@@ -23224,8 +25674,8 @@
       "id": 279,
       "type": "C2V_Animate",
       "pos": [
-       3638.0,
-       3076.0
+       6236.0,
+       1864.0
       ],
       "size": [
        278,
@@ -23287,8 +25737,8 @@
       "id": 280,
       "type": "C2V_Keyframes",
       "pos": [
-       3638.0,
-       3242.0
+       6236.0,
+       2030.0
       ],
       "size": [
        400,
@@ -23381,8 +25831,8 @@
       "id": 281,
       "type": "C2V_Animate",
       "pos": [
-       4188.0,
-       3076.0
+       6786.0,
+       1864.0
       ],
       "size": [
        278,
@@ -23444,8 +25894,8 @@
       "id": 282,
       "type": "C2V_Keyframes",
       "pos": [
-       4188.0,
-       3242.0
+       6786.0,
+       2030.0
       ],
       "size": [
        400,
@@ -23538,8 +25988,8 @@
       "id": 283,
       "type": "C2V_Animate",
       "pos": [
-       4738.0,
-       3076.0
+       7336.0,
+       1864.0
       ],
       "size": [
        278,
@@ -23601,8 +26051,8 @@
       "id": 304,
       "type": "C2V_3DScene",
       "pos": [
-       5196.0,
-       1860.0
+       7794.0,
+       1398.0
       ],
       "size": [
        330,
@@ -23903,6 +26353,24 @@
          "name": "samples"
         },
         "shape": 7
+       },
+       {
+        "name": "bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clamp",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clamp"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -23945,7 +26413,9 @@
        1.0,
        0.04,
        "auto",
-       128
+       128,
+       12,
+       10.0
       ],
       "title": "Letters scene"
      }
@@ -23958,7 +26428,7 @@
        -20.0,
        0.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#3f789e",
       "font_size": 24,
@@ -23969,9 +26439,9 @@
       "title": "Letter 2",
       "bounding": [
        -20.0,
-       1500.0,
+       1788.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#8a6d3b",
       "font_size": 24,
@@ -23981,10 +26451,10 @@
       "id": 3,
       "title": "Letter 3",
       "bounding": [
-       -20.0,
-       3000.0,
+       2578.0,
+       0.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#4b7a4b",
       "font_size": 24,
@@ -23995,9 +26465,9 @@
       "title": "Letter 4",
       "bounding": [
        2578.0,
-       0.0,
+       1788.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#7a4b7a",
       "font_size": 24,
@@ -24007,10 +26477,10 @@
       "id": 5,
       "title": "Letter 5",
       "bounding": [
-       2578.0,
-       1500.0,
+       5176.0,
+       0.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#a1309b",
       "font_size": 24,
@@ -24020,10 +26490,10 @@
       "id": 6,
       "title": "Letter 6",
       "bounding": [
-       2578.0,
-       3000.0,
+       5176.0,
+       1788.0,
        2458.0,
-       1440
+       1728
       ],
       "color": "#3b7a73",
       "font_size": 24,
@@ -25038,6 +27508,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -25115,7 +27747,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Frame 1"
      },
@@ -25720,6 +28370,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -25797,7 +28609,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Photo 1 card"
      },
@@ -26402,6 +29232,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -26479,7 +29471,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Label 1 card"
      },
@@ -27084,6 +30094,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -27161,7 +30333,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Frame 2"
      },
@@ -27766,6 +30956,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -27843,7 +31195,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Photo 2 card"
      },
@@ -28448,6 +31818,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -28525,7 +32057,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Label 2 card"
      },
@@ -29130,6 +32680,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -29207,7 +32919,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Frame 3"
      },
@@ -29812,6 +33542,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -29889,7 +33781,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Photo 3 card"
      },
@@ -30494,6 +34404,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -30571,7 +34643,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "title": "Label 3 card"
      },
@@ -30839,7 +34929,7 @@
       ],
       "size": [
        360,
-       600
+       664
       ],
       "flags": {},
       "order": 16,
@@ -31092,6 +35182,24 @@
          "name": "env_preset"
         },
         "shape": 7
+       },
+       {
+        "name": "caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "only",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "only"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -31135,7 +35243,9 @@
        0.0,
        false,
        0.0,
-       "none"
+       "none",
+       false,
+       ""
       ],
       "showAdvanced": true,
       "title": "Lights"
@@ -31464,6 +35574,24 @@
          "name": "samples"
         },
         "shape": 7
+       },
+       {
+        "name": "bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clamp",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clamp"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -31506,7 +35634,9 @@
        1.0,
        0.04,
        "auto",
-       128
+       128,
+       12,
+       10.0
       ],
       "showAdvanced": true,
       "title": "3D scene"
