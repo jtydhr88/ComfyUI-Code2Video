@@ -20,7 +20,7 @@ from ..media import probe_video
 from ..nodes.render import ENCODE
 from ..preview.fields import path_of
 from ..render.backend import PER_SCENE
-from . import canvas, films, handed, in_app, jobs, kept, media, server
+from . import canvas, films, handed, in_app, jobs, kept, media, scope, server
 from .editing import usable
 from .films import Film
 from .looking import compared, compared_looks, jpeg
@@ -193,12 +193,14 @@ MEANS = {"finished": "complete before the stop reached it: nothing of it was sto
 
 
 def cancel(a: dict) -> dict:
-    film = films.open_film(a["film"])
-    comfy, mine, end = server.place(film.name).comfy(), jobs.stop(film.name), time.monotonic() + 10
+    film, part = films.open_film(a["film"]), a.get("part")
+    comfy, mine, end = server.place(film.name).comfy(), jobs.stop(film.name, part), time.monotonic() + 10
+    if part is not None and not mine:
+        scope.nodes(film.workflow(), part)
     while any(_outcome(j, comfy)[0] == "ending" for j in mine) and time.monotonic() < end:
         time.sleep(0.1)
     ended = [_outcome(j, comfy) for j in mine]
-    for prompt in work.cancel(comfy).keys() - {j.prompt for j in mine}:
+    for prompt in work.cancel(comfy).keys() - {j.prompt for j in mine} if part is None else ():
         comfy.finished(prompt)
         made = _written(comfy, prompt)
         ended.append(("finished", {"what": "render", **made}) if made else ("stopped", {"what": "render", "prompt": prompt}))

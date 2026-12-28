@@ -7,7 +7,7 @@ from aiohttp import web
 
 from ..vendor.agentkit import shared_tools
 from ..vendor.agentkit.mcp_server import McpServer
-from . import connect, films, handed, pages, server
+from . import connect, edit_route, films, handed, pages, server
 from .guide import INSTRUCTIONS, PACK
 from .tools import table
 
@@ -32,6 +32,7 @@ def register(prompt_server) -> None:
     prompt_server.routes.delete(server.ROUTE)(none)
     pages.add_routes(prompt_server.routes)
     handed.add_routes(prompt_server.routes)
+    edit_route.add_routes(prompt_server.routes)
     shared_tools.register("code2video", lambda: tools, lambda: INSTRUCTIONS)
     url = server.address() + "/api" + server.ROUTE
     print(f"[Code2Video] agent endpoint: {url}", flush=True)

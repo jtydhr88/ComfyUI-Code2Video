@@ -8,6 +8,7 @@ from ..agent.client import levels, part_of
 from ..agent.layout import chain_title, is_autogrow
 from ..agent.workflow_to_api import same
 from . import films
+from .scope import inside as _inside, owner
 
 
 def is_link(v) -> bool:
@@ -25,10 +26,14 @@ def _value(n: dict, name: str, info: dict):
     return _default(n, name, info) if v is None else v
 
 
+def _title(n: dict, info: dict) -> str:
+    title = films.title_of(n)
+    return "" if title == (info.get(n["class_type"]) or {}).get("display_name") else title
+
+
 def trimmed(n: dict, info: dict) -> dict:
-    spec = info.get(n["class_type"]) or {}
-    usual, needed = spec.get("display_name"), (spec.get("input") or {}).get("required") or {}
-    meta = {k: v for k, v in (n.get("_meta") or {}).items() if k == "part" or k == "title" and v and v != usual}
+    needed = ((info.get(n["class_type"]) or {}).get("input") or {}).get("required") or {}
+    meta = {k: v for k, v in (n.get("_meta") or {}).items() if k == "part" or k == "title" and _title(n, info)}
     return {"class_type": n["class_type"], **({"_meta": meta} if meta else {}), "inputs": {
         k: _value(n, k, info) for k, v in n["inputs"].items()
         if k not in a2w.FRONT_END_INPUTS and (is_link(v) or k in needed or not same(_value(n, k, info), _default(n, k, info)))}}
@@ -37,31 +42,27 @@ def trimmed(n: dict, info: dict) -> dict:
 def diff(old: dict, new: dict, info: dict) -> dict:
     old, new = films.packed(old), films.packed(new)
     gone = [k for k, n in old.items() if k not in new or new[k]["class_type"] != n["class_type"]]
-    out: dict = {"remove": gone, "add": {k: trimmed(n, info) for k, n in new.items() if k not in old or k in gone}, "set": {}, "parts": {}}
+    out: dict = {"remove": gone, "add": {k: trimmed(n, info) for k, n in new.items() if k not in old or k in gone}, "set": {}, "parts": {},
+                 "titles": {}}
     for k, n in new.items():
         if k in out["add"]:
             continue
         if part_of(n) != part_of(old[k]):
             out["parts"][k] = part_of(n)
+        if (title := _title(n, info)) != _title(old[k], info):
+            out["titles"][k] = title
         for name in dict.fromkeys([*n["inputs"], *old[k]["inputs"]]):
             if name not in a2w.FRONT_END_INPUTS and not same(_value(old[k], name, info), _value(n, name, info)):
                 out["set"][f"{k}.{name}"] = _value(n, name, info) if name in n["inputs"] else None
     return out
 
 
-def owner(key: str, wf: dict) -> str | None:
-    return max((k for k in wf if key.startswith(k + ".")), key=len, default=None)
-
-
 def merged(wf: dict, d: dict) -> dict:
     after = {k: n for k, n in wf.items() if k not in d["remove"]} | d["add"]
     return films.packed(films.changed(wf, [k for k in d["remove"] if k in wf], d["add"],
                                 {k: v for k, v in d["set"].items() if owner(k, after)},
-                                {k: v for k, v in d["parts"].items() if k in after}))
-
-
-def _inside(path: str, part: str) -> bool:
-    return path == part or path.startswith(part + "/")
+                                {k: v for k, v in d["parts"].items() if k in after},
+                                {k: v for k, v in d.get("titles", {}).items() if k in after}))
 
 
 def renamed(before: dict[str, str], after: dict[str, str]) -> dict[str, str]:
@@ -158,6 +159,7 @@ def steps(d: dict, shown: dict, info: dict, editors: frozenset = frozenset()) ->
     come = [k for k in target if k in d["add"] or k in moved]
     links = [(k, name, *v) for k, n in target.items() for name, v in n["inputs"].items() if is_link(v) and (k in come or v[0] in come)]
     out: dict = {"rename": list(names.items()), "remove": [k for k in d["remove"] if k in shown], "unlink": [], "set": [],
+                 "title": [[k, v] for k, v in d.get("titles", {}).items() if k in target],
                  "blocks": _blocks(come, moved, {"", *(path for part in now.values() for path in levels(part))}, shown, target, info, editors,
                                    a2w.part_heights(target, info, editors))}
     for key, v in d["set"].items():
@@ -211,9 +213,9 @@ def told(before: dict, after: dict, info: dict) -> dict:
             fields |= {k: v.get("default") for k, v in new.items() if v != old[k]}
             del d["set"][key]
     names, inside = renamed(_parts(before, d), _parts(after, d)), {}
-    for k in dict.fromkeys([*(owner(key, after) for key in d["set"]), *d["add"]]):
+    for k in dict.fromkeys([*(owner(key, after) for key in d["set"]), *d["add"], *d["titles"]]):
         if k and part_of(after[k]):
             inside.setdefault(part_of(after[k]), []).append(k)
     moved = {k: path for k, path in d["parts"].items() if not any(_inside(part_of(before[k]), old) for old in names)}
-    return {k: v for k, v in {"fields": fields, "set": d["set"], "added": list(d["add"]), "removed": d["remove"], "parts": moved,
+    return {k: v for k, v in {"fields": fields, "set": d["set"], "added": list(d["add"]), "removed": d["remove"], "parts": moved, "titles": d["titles"],
                               "renamed": names, "inside": inside}.items() if v}

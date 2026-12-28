@@ -12,6 +12,7 @@ from pathlib import Path
 
 from ..agent.build import _close, catalogue, dumps
 from ..agent.client import _links, film_renders, film_sections, part_of, root_composition, upstream
+from . import scope
 
 PAGE = 38000
 RENDER = "C2V_RenderComposition"
@@ -40,7 +41,8 @@ def _put(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.name}.{threading.get_ident()}")
     tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    with _lock:
+        os.replace(tmp, path)
 
 
 class Film:
@@ -60,6 +62,9 @@ class Film:
     def rev(self) -> int:
         return self.meta.get("rev", 0)
 
+    def rev_of(self, part: str | None) -> int:
+        return self.rev if part is None else (self.meta.get("parts") or {}).get(part, 0)
+
     @property
     def title(self) -> str:
         return self.meta.get("title") or self.name
@@ -71,7 +76,9 @@ class Film:
 
     def read(self, name: str):
         p = self.folder / name
-        return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+        with _lock:
+            text = p.read_text(encoding="utf-8") if p.is_file() else None
+        return text and json.loads(text)
 
     def put(self, name: str, data) -> None:
         _put(self.folder / name, json.dumps(data, ensure_ascii=False, indent=1))
@@ -203,20 +210,40 @@ def in_part(node: dict, path: str) -> dict:
     return {**node, "_meta": {**(node.get("_meta") or {}), "part": path}}
 
 
-def changed(wf: dict, remove: list[str], add: dict, values: dict, parts: dict | None = None) -> dict:
+def title_of(node: dict) -> str:
+    return (node.get("_meta") or {}).get("title") or ""
+
+
+def _titled(nid: str, node: dict, title: str | None) -> dict:
+    if title is not None and not isinstance(title, str):
+        raise ValueError(f"titles {nid}: a title is a text, got {json.dumps(title, ensure_ascii=False)}")
+    meta = {k: v for k, v in (node.get("_meta") or {}).items() if k != "title"}
+    return {**node, "_meta": {**meta, "title": title} if title else meta}
+
+
+def _instead(was: dict, node: dict) -> dict:
+    kept = {"title": title} if (title := title_of(was)) and was["class_type"] == node["class_type"] else {}
+    return {**node, "_meta": {"part": part_of(was), **kept, **(node.get("_meta") or {})}}
+
+
+def changed(wf: dict, remove: list[str], add: dict, values: dict, parts: dict | None = None, titles: dict | None = None) -> dict:
     wf = copy.deepcopy(wf)
     for nid in remove:
         if nid not in wf:
             raise ValueError(f"remove: no node {nid}{_close(nid, wf)}")
         del wf[nid]
     for nid, n in (parsed(add, "add") if add else {}).items():
-        wf[nid] = in_part(n, part_of(wf[nid])) if nid in wf and "part" not in (n.get("_meta") or {}) else n
+        wf[nid] = _instead(wf[nid], n) if nid in wf else n
     for nid, path in (parts or {}).items():
         if nid not in wf:
             raise ValueError(f"parts: no node {nid}{_close(nid, wf)}")
         wf[nid] = in_part(wf[nid], part_path(f"parts {nid}", path))
+    for nid, title in (titles or {}).items():
+        if nid not in wf:
+            raise ValueError(f"titles: no node {nid}{_close(nid, wf)}")
+        wf[nid] = _titled(nid, wf[nid], title)
     for key, v in values.items():
-        nid = max((k for k in wf if key.startswith(k + ".")), key=len, default=None)
+        nid = scope.owner(key, wf)
         if nid is None:
             at = key.split(".")[0]
             raise ValueError(f"set {key!r}: no node {at}{_close(at, wf)}; a key is \"<node id>.<input>\"")
@@ -226,6 +253,17 @@ def changed(wf: dict, remove: list[str], add: dict, values: dict, parts: dict | 
         else:
             wf[nid] = _node(nid, {**wf[nid], "inputs": {**wf[nid]["inputs"], name: v}})
     return wf
+
+
+def edited(wf: dict, a: dict) -> dict:
+    part, add = a.get("part"), parsed(a["add"], "add") if a.get("add") else {}
+    if part is not None:
+        part_path("part", part)
+        add = {k: n if k in wf or "part" in (n.get("_meta") or {}) else in_part(n, part) for k, n in add.items()}
+    out = changed(wf, a.get("remove") or [], add, a.get("set") or {}, a.get("parts"), a.get("titles"))
+    if part is not None:
+        scope.held(part, wf, out, add)
+    return out
 
 
 def placed(wf: dict) -> dict:
@@ -277,19 +315,25 @@ def _keep_script(film: Film, text: str) -> None:
     film.meta["script"] = {"file": name, "rev": film.rev}
 
 
+class Moved(ValueError):
+    pass
+
+
 def save(film: Film, wf: dict, rev: int | None, **meta) -> Film:
     with _lock:
         now = Film(film.name)
         if now.exists and rev != now.rev:
-            raise ValueError(f"film {film.name} ({now.title}) is at rev {now.rev}, " + (
+            raise Moved(f"film {film.name} ({now.title}) is at rev {now.rev}, " + (
                 "not " + str(rev) + ": read what changed with c2v_film op get, then send your change with "
                 if rev is not None else "give another film name for a new film, or replace this one with ") +
                 f"rev={now.rev}")
         brief, script = meta.pop("brief", None), meta.pop("script", None)
         if now.exists:
             meta.pop("made_by", None)
-        now.meta |= {k: v for k, v in meta.items() if v is not None} | {"rev": now.rev + 1, "changed": time.time()}
-        _put(now.folder / "workflow.json", dumps(placed(packed(wf))))
+        wf = placed(packed(wf))
+        now.meta |= {k: v for k, v in meta.items() if v is not None} | {"rev": now.rev + 1, "changed": time.time(), "parts": scope.counted(
+            now.meta.get("parts") or {}, now.workflow() or {}, wf)}
+        _put(now.folder / "workflow.json", dumps(wf))
         if brief is not None:
             now.put("brief.json", brief)
         if script is not None:
@@ -328,7 +372,11 @@ def remove(film: Film) -> list[str]:
     return gone
 
 
-def pick(wf: dict, nodes: list[str] | None, section: str | None) -> dict:
+def pick(wf: dict, nodes: list[str] | None, section: str | None, part: str | None = None) -> dict:
+    if part is not None:
+        if section is not None:
+            raise ValueError(scope.EITHER)
+        wf = scope.nodes(wf, part)
     if section is not None:
         from ..agent.work import target
         render = target(wf, None, section)[2]

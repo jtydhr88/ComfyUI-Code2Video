@@ -14,6 +14,7 @@ from ..agent.client import Stopped
 from ..media import reading
 from ..render.native import thread as drawing
 from ..vendor.agentkit import shared_tools
+from .scope import inside
 
 WAIT = 110
 
@@ -23,6 +24,7 @@ class Job:
     film: str
     kind: str
     version: str
+    scope: str | None = None
     stop: threading.Event = field(default_factory=threading.Event)
     done: Future = field(default_factory=Future)
     text: str = "starting"
@@ -76,22 +78,23 @@ def running(film: str, kind: str, ask: dict) -> bool:
                    and not j.stop.is_set() for key, j in _jobs.items())
 
 
-def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], Any]) -> tuple[tuple, Job]:
+def attach(film: str, kind: str, version: str, ask: dict, work: Callable[[Job], Any], scope: str | None = None) -> tuple[tuple, Job]:
     key = (film, kind, version, json.dumps(ask, sort_keys=True))
     with _lock:
         for k, j in list(_jobs.items()):
-            if j.film == film and j.kind == kind and j.version != version:
+            if j.film == film and j.kind == kind and j.scope == scope and j.version != version:
                 j.stop.set()
                 del _jobs[k]
         job = _jobs.get(key)
         if job is None or job.stop.is_set():
-            job = _jobs[key] = Job(film, kind, version)
+            job = _jobs[key] = Job(film, kind, version, scope)
             threading.Thread(target=copy_context().run, args=(_run, job, work), daemon=True, name=f"c2v-{kind}-{film}").start()
         return key, job
 
 
-async def settle(film: str, kind: str, version: str, ask: dict, wait: float | None, work: Callable[[Job], Any]) -> dict:
-    key, job = attach(film, kind, version, ask, work)
+async def settle(film: str, kind: str, version: str, ask: dict, wait: float | None, work: Callable[[Job], Any],
+                 scope: str | None = None) -> dict:
+    key, job = attach(film, kind, version, ask, work, scope)
     end = time.monotonic() + (WAIT if wait is None else wait)
     try:
         while not job.done.done() and time.monotonic() < end:
@@ -111,9 +114,10 @@ async def settle(film: str, kind: str, version: str, ask: dict, wait: float | No
     return {"film": film, "state": "done", **out, **({"notes": job.notes} if job.notes else {})}
 
 
-def stop(film: str) -> list[Job]:
+def stop(film: str, part: str | None = None) -> list[Job]:
     with _lock:
-        mine = [j for j in _jobs.values() if j.film == film and not j.done.done()]
+        mine = [j for j in _jobs.values() if j.film == film and not j.done.done() and (
+            part is None or j.scope is not None and inside(j.scope, part))]
     for j in mine:
         j.stop.set()
     return mine
