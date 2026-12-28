@@ -10,7 +10,7 @@ SOCKETS = {"clearcoat": "Coat Weight", "clearcoat_roughness": "Coat Roughness", 
            "subsurface_radius": "Subsurface Scale", "subsurface_color": "Subsurface Radius", "sheen": "Sheen Weight",
            "sheen_roughness": "Sheen Roughness", "sheen_color": "Sheen Tint", "anisotropy": "Anisotropic", "anisotropy_rotation": "Anisotropic Rotation"}
 WEAR = ("edge_wear", "dust", "marks", "roughness_variation")
-RUB, THIN = 0.025, 0.3
+RUB, THIN = 0.035, 0.12
 BARE, BRIGHT, DUST = (0.52, 0.49, 0.45, 1.0), (0.95, 0.94, 0.92, 1.0), (0.4, 0.37, 0.32, 1.0)
 LINES = ((3.1, 0.0, 0.0016), (5.7, 4.3, 0.0011), (9.3, 8.9, 0.0008))
 PRINTS = ((5.6, 2.1), (6.7, 6.7))
@@ -107,9 +107,9 @@ class Finish:
     def edges(self):
         t, m, hidden = self.tree, partial(math, self.tree), self.closed(True, self.reach)
         soft, own = node(t, "ShaderNodeBevel", self.reach, samples=4).outputs[0], node(t, "ShaderNodeNewGeometry").outputs["Normal"]
-        sharp = m("MULTIPLY", m("SUBTRACT", 1.0, node(t, "ShaderNodeVectorMath", soft, own, operation="DOT_PRODUCT").outputs["Value"]), 1.7)
-        sharp = m("MULTIPLY", sharp, self.step(hidden, 0.05, 0.2))
-        return m("MAXIMUM", sharp, m("MULTIPLY", hidden, m("SUBTRACT", 1.0, self.step(hidden, 0.55, 0.75))))
+        turned = m("SUBTRACT", 1.0, node(t, "ShaderNodeVectorMath", soft, own, operation="DOT_PRODUCT").outputs["Value"])
+        sharp = m("MULTIPLY", m("MULTIPLY", turned, 1.7), self.step(hidden, 0.05, 0.2))
+        return m("MAXIMUM", sharp, m("MULTIPLY", hidden, self.step(turned, 0.003, 0.025)))
 
     def lerp(self, a, b, share):
         return math(self.tree, "MULTIPLY_ADD", share, math(self.tree, "SUBTRACT", b, a), a)

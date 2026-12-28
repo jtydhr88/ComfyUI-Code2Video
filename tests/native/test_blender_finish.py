@@ -56,13 +56,13 @@ def test_brushed_highlights_turn_with_their_direction():
 def test_edges_rub_bare_and_faces_stay():
     box = lambda **kw: o("primitive", size=[2, 2, 2], rotation=[0, 0, 0], color="#103020", roughness=0.5, **kw)  # noqa: E731
     view = o("camera", position=[0, 0, 6], fov=30)
-    a, b, c = (linear(drawn("blender", [box(**kw), view, ROOM], 200, 200)).mean(-1) for kw in ({}, {"edge_wear": 0.4}, {"edge_wear": 1.0}))
+    a, b, c = (linear(drawn("blender", [box(**kw), view, ROOM], 200, 200)).mean(-1) for kw in ({}, {"edge_wear": 0.6}, {"edge_wear": 1.0}))
     inside, rim = np.s_[60:140, 60:140], np.zeros((200, 200), bool)
     on = drawn("blender", [box(), view, ROOM], 200, 200)[..., 3] == 255
     ys, xs = np.nonzero(on)
     rim[ys.min() + 1:ys.max(), xs.min() + 1:xs.min() + 4] = True
     assert np.abs(b - a)[inside].mean() < 0.01
-    assert (c - a)[rim].mean() > (b - a)[rim].mean() > 0.02
+    assert (c - a)[rim].mean() > 1.2 * (b - a)[rim].mean() > 0.01
 
 
 @needs_blender
