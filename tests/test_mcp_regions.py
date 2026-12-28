@@ -1,3 +1,5 @@
+import re
+
 import numpy as np
 import pytest
 
@@ -117,7 +119,7 @@ def test_a_crop_is_the_region_pixel_for_pixel(mcp):  # noqa: F811
 
 @pytest.mark.api
 @pytest.mark.parametrize("asked, why", [
-    ({"times": [1], "crop": [0, 0, 1, 1]}, "pixel for pixel: take at most 0.784"), ({"times": [1], "crop": [0.5, 0, 0.2, 1]}, "crop is"),
+    ({"times": [1], "crop": [0, 0, 1, 1]}, "pixel for pixel: take at most 0.783"), ({"times": [1], "crop": [0.5, 0, 0.2, 1]}, "crop is"),
     ({"times": [1], "crop": [0, 0, 0.5, 0.5], "each": True}, "give one of them"), ({"n": 9, "crop": [0, 0, 0.7, 0.9]}, "at most 4"),
     ({"crop": [0, 0, 0.5, 0.5]}, "at moments you name")])
 def test_a_crop_that_cannot_be_shown_is_refused(mcp, asked, why):  # noqa: F811
@@ -125,3 +127,16 @@ def test_a_crop_that_cannot_be_shown_is_refused(mcp, asked, why):  # noqa: F811
     mcp("film", op="write", film=name, workflow=piece("Wide", 2.0, (2000, 1000)))
     with pytest.raises(Refused, match=why):
         mcp("frames", film=name, **asked)
+
+
+@pytest.mark.api
+@pytest.mark.parametrize("size", [(1920, 1080), (1080, 1920), (2000, 2400)])
+def test_the_share_a_refused_crop_names_is_accepted_wherever_it_starts(mcp, size):  # noqa: F811
+    name = f"share-{size[0]}"
+    mcp("film", op="write", film=name, workflow=piece("Share", 2.0, size))
+    with pytest.raises(Refused) as told:
+        mcp("frames", film=name, times=[1], crop=[0, 0, 1, 1])
+    w, h = map(float, re.search(r"at most (\S+) of its width and (\S+) of its height", str(told.value)).groups())
+    for x, y in ((0, 0), (0.1001 * (w < 1), 0.1001 * (h < 1))):
+        r = mcp("frames", film=name, times=[1], crop=[x, y, x + w, y + h])
+        assert 1560 < max(np.subtract(r["crop_px"][2:], r["crop_px"][:2])) <= 1568

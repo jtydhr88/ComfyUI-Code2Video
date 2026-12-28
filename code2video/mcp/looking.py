@@ -62,8 +62,9 @@ def _pixels(crop: list[float], canvas: dict) -> tuple[int, int, int, int]:
 def _fit(box: tuple[int, int, int, int], canvas: dict, count: int) -> tuple[int, int]:
     w, h = box[2] - box[0], box[3] - box[1]
     if w > SIDE or h > SIDE:
+        across, down = (1 if size <= SIDE else (SIDE - 1) * 1000 // size / 1000 for size in (canvas["width"], canvas["height"]))
         raise ValueError(f"crop is {w} x {h} pixels of this film, and up to {SIDE} x {SIDE} are shown pixel for pixel: take at most "
-                         f"{min(SIDE / canvas['width'], 1):.3g} of its width and {min(SIDE / canvas['height'], 1):.3g} of its height")
+                         f"{across:g} of its width and {down:g} of its height")
     cols, rows = max((SIDE - 4) // (w + 4), 1), max((SIDE - 4) // (h + 4 + HEAD), 1)
     if cols * rows == 1 or w + 8 > SIDE or h + 8 + HEAD > SIDE:
         cols = rows = 1
