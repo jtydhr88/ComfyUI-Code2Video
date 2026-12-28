@@ -74,11 +74,23 @@ def test_a_material_with_keys_changes(files, engine):
 
 
 @pytest.mark.parametrize("params, frame", [
-    ({}, 12), ({"animation_speed": 0.5}, 6), ({"animation_offset": 0.25}, 18), ({"animation_offset": 0.75}, 6),
+    ({}, 12), ({"animation_speed": 0.5}, 6), ({"animation_offset": 0.25}, 18), ({"animation_offset": 0.75}, 5), ({"animation_offset": 0.5}, 24), ({"animation_offset": 0.5 + 0.5 / 24}, 24),
+    ({"animation_offset": 0.5 + 1 / 24}, 0), ({"animation_offset": 0.5 + 51 / 24}, 0),
     ({"animation_offset": 0.75, "animation_loop": False}, 24), ({"animation_time": 0.125}, 3), ({"animation": "MoverAction"}, 11)])
 def test_the_time_of_the_file_follows_the_animation_inputs(files, params, frame):
     lay, _ = scene(files, "values.blend", **params)
     assert lay.state(0.5, W, H)["objects"][0]["time"] == pytest.approx(frame, abs=0.01)
+
+
+@pytest.mark.parametrize("engine", ENGINES)
+def test_a_loop_shows_every_frame_of_the_file_and_the_last_before_the_first(files, engine):
+    lay, _ = scene(files, "values.blend", engine)
+    times = [lay.state(n / 24, W, H)["objects"][0]["time"] for n in range(75)]
+    assert times == [*range(25)] * 3
+    a, b, again = (tall(lay.frame(n / 24, W, H)) for n in (23, 24, 25))
+    assert b >= a and again < 0.6 * b
+    height = [lay.anchors(n / 48, W, H)["it/Mover"]["y"] for n in (0, 47, 48, 49, 50)]
+    assert height[2] == height[3] <= height[1] and height[4] == height[0]
 
 
 def test_with_no_clip_named_everything_in_the_file_plays(files):

@@ -63,6 +63,10 @@ class Timed:
     def moves(self) -> bool:
         return self.count > 1
 
+    @property
+    def length(self) -> float:
+        return self.count / self.fps
+
     def at(self, clip: str, seconds: float) -> float:
         frame = seconds * self.fps
         return round(min(max(frame if clip == CLIP else frame - self.start, 0.0), self.count - 1.0), 4)

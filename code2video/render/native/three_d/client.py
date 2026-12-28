@@ -12,7 +12,7 @@ import numpy as np
 from . import parts as P
 from . import scene as S
 from . import toon as TN
-from ...blender.timed_file import Timed, opened
+from ...blender.timed_file import CLIP, Timed, opened
 from ...workers import KeptWorker, watched
 from ..raycast import comfy_device
 from ..values import has_anim
@@ -140,6 +140,9 @@ class Scene3DLayer:
 
     def moment(self, i: int, op: dict, seconds: float) -> float:
         return self.timed[i].at(str(op.get("animation") or "").strip(), seconds)
+
+    def period(self, i: int, clip, length: float) -> float:
+        return self.timed[i].length if i in self.timed and str(clip or "").strip() == CLIP else length
 
     def boxes(self, i: int, cur: dict) -> dict | None:
         if i not in self.timed:
@@ -393,9 +396,9 @@ class Scene3DLayer:
             if kind == "model":
                 st.update(tint=S.color_lin(op["tint"]) if op.get("tint") else None,
                           metal=float(op.get("metalness", 1)), rough=float(op.get("roughness", 1)),
-                          ct=S.clip_time(op, t, durations[i]))
+                          ct=S.clip_time(op, t, self.period(i, op.get("animation"), durations[i])))
                 if op.get("animation2"):
-                    st.update(ct2=S.clip_time(op, t, durations2[i], True),
+                    st.update(ct2=S.clip_time(op, t, self.period(i, op.get("animation2"), durations2[i]), True),
                               mix=min(max(float(op.get("animation_mix") or 0), 0.0), 1.0))
                 if i in self.info:
                     ps = P.state(self.info[i], op.get("parts") or [], float(op.get("explode") or 0), self.fits[i])

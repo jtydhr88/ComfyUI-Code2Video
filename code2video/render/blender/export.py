@@ -52,21 +52,19 @@ class Clip:
                                        "output": self.add(values, kind), "interpolation": how})
         self.moves["channels"].append({"sampler": len(self.moves["samplers"]) - 1, "target": {"node": node, "path": path}})
 
-    def copy(self, other: dict, chunks: bytes | None) -> None:
+    def copy(self, other: dict, chunks: bytes | None, end: float) -> None:
         src, nodes = gltf_file.data_of(chunks), self.doc["nodes"]
         for anim in other.get("animations") or []:
             for ch in anim["channels"]:
                 s, node, path = anim["samplers"][ch["sampler"]], ch["target"]["node"], ch["target"]["path"]
                 times, values = (gltf_file.floats(other, src, s[k]) for k in ("input", "output"))
                 if path == "weights" or np.ptp(values, 0).max() > 1e-6 or not np.allclose(values[0], rest_of(nodes[node], path), atol=1e-5):
-                    self.channel(node, path, times, values, s.get("interpolation", "LINEAR"))
+                    held = np.concatenate([values, values[-(len(values) // len(times)):]])
+                    self.channel(node, path, np.append(times, end), held, s.get("interpolation", "LINEAR"))
 
-    def last(self, end: float) -> None:
-        nodes, taken = self.doc["nodes"], {(c["target"]["node"], c["target"]["path"]) for c in self.moves["channels"]}
-        for i, n in enumerate(nodes):
-            for f in FIELDS:
-                if "matrix" not in n and (i, f) not in taken:
-                    return self.channel(i, f, np.array([0.0, end]), np.stack([rest_of(n, f)] * 2))
+    def still(self, end: float) -> None:
+        i, n = next((i, n) for i, n in enumerate(self.doc["nodes"]) if "matrix" not in n)
+        self.channel(i, "scale", np.array([0.0, end]), np.stack([rest_of(n, "scale")] * 2))
 
     def close(self) -> bytes:
         self.doc.setdefault("animations", []).append(self.moves)
@@ -92,8 +90,9 @@ def write_moving(bake, glb: str, told: list[str], how: dict) -> None:
     doc, chunks = gltf_file.read(glb)
     head = moving.finish(bake, doc, told)
     clip = Clip(doc, chunks)
-    clip.copy(*gltf_file.read(whole))
-    clip.last((head["count"] - 1) / head["fps"])
+    clip.copy(*gltf_file.read(whole), head["count"] / head["fps"])
+    if not clip.moves["channels"]:
+        clip.still(head["count"] / head["fps"])
     plain(doc, head["materials"])
     gltf_file.write(doc, clip.close(), Path(glb).with_suffix(""))
 

@@ -149,8 +149,8 @@ def clip_time(p: dict, t: float, duration: float, second: bool = False) -> float
     else:
         ct = (p.get("animation_offset") or 0) + t * speed
     if duration > 0:
-        ct = ((ct % duration) + duration) % duration if p.get("animation_loop", True) else \
-            min(max(ct, 0), duration - 1e-5)
+        ct = ct % duration if p.get("animation_loop", True) else min(max(ct, 0), duration - 1e-5)
+        ct = 0.0 if duration - ct < 1e-6 else ct
     return float(ct)
 
 
