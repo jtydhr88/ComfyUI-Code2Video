@@ -50,6 +50,7 @@ export const SHOWN: Record<string, Rule[]> = {
     ['rect_width rect_height', (i) => i.is('light', 'rectArea')],
     ['ground_color', (i) => i.is('light', 'hemisphere')],
     ['cast_shadow radius', (i) => i.is('light', 'directional', 'point', 'spot')],
+    ['caustics only', (i) => i.is('light', 'directional', 'point', 'spot', 'rectArea')],
     ['environment_src', (i) => !i.linked('environment')],
     ['env_preset', (i) => !i.linked('environment') && !i.text('environment_src')],
     ['env_intensity env_rotation env_background', lit],

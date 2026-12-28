@@ -96,6 +96,7 @@ class Snapshot(Framing):
     def __init__(self, q: SceneQuery, st: dict, cur: dict, prev: "Snapshot | None"):
         self.A, self.layer, self.rc = q.A, q.layer, q.rc
         self.dev = self.A.device
+        self.unseen = [self.layer.params.get("engine") == "blender" and s is not None and not s["seen"] for s in st["objects"]]
         self.cur, self.cam, self.w, self.h = cur, st["camera"], int(cur["w"]), int(cur["h"])
         self.rc.update(st)
         live = []
@@ -169,7 +170,7 @@ class Snapshot(Framing):
         return p.get("name") or self.layer.flat[j]["path"]
 
     def kind(self, j: int) -> str:
-        return self.layer.objects[j].get("kind")
+        return "unseen" if self.unseen[j] else self.layer.objects[j].get("kind")
 
     def _root(self, j: int) -> int:
         while self.layer.parent[j] >= 0:

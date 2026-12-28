@@ -270,19 +270,20 @@ def lights(objs: list[tuple[dict, dict]], shadows: bool) -> dict:
             tgt = xf(_xyz(L.get("target"), (0, 0, 0)))
             inten = float(L["intensity"]) if L.get("intensity") is not None else 1.0
             col = L.get("color") or "#ffffff"
+            path = {"caustics": bool(L.get("caustics")), "only": L.get("only")}
             if kind == "ambient":
                 a = a + np.array(color_lin(col)) * inten
             elif kind == "hemisphere":
                 hemi(col, L.get("ground_color") or "#444444", inten, pos)
             elif kind == "rectArea":
-                rects.append({**rect(L, pos, tgt, col, inten),
+                rects.append({**rect(L, pos, tgt, col, inten), **path,
                               "cast_shadow": shadows and L.get("cast_shadow") is not False})
             elif kind in ("directional", "point", "spot"):
                 outer = min(max(float(L.get("outer_cone_angle", 45) if L.get("outer_cone_angle") is not None else 45), 1),
                             90)
                 inner = min(max(float(L.get("inner_cone_angle", 30) if L.get("inner_cone_angle") is not None else 30), 0),
                             outer)
-                out.append({"type": kind, "color": color_lin(col), "intensity": inten, "position": pos.tolist(),
+                out.append({**path, "type": kind, "color": color_lin(col), "intensity": inten, "position": pos.tolist(),
                             "target": tgt.tolist(), "range": float(L.get("range") or 0),
                             "angle": math.radians(outer), "penumbra": 1 - inner / outer,
                             "cast_shadow": shadows and L.get("cast_shadow") is not False,

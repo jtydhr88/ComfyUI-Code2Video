@@ -8,9 +8,11 @@ from typing import Callable
 
 import numpy as np
 
+from . import light_path as LP
 from . import parts as P
 from . import scene as S
 from . import toon as TN
+from ....kinds.core_3d import BLENDER_ONLY
 from ...workers import KeptWorker, watched
 from ..raycast import comfy_device
 from ..values import has_anim
@@ -237,8 +239,13 @@ class Scene3DLayer:
         self.key, self.files = h.hexdigest(), files
         self.loaded: dict | None = None
         self.sent: dict[int, str] = {}
+        self.warnings += self.beyond()
         if params.get("shadows") in ("basic", "vsm"):
             self.warnings.append(f"{label}: shadows {params['shadows']!r} are drawn as 'pcf' by the native backend")
+
+    def beyond(self) -> list[str]:
+        used = LP.used(self.flat, self.params)
+        return [f"{self.label}: {', '.join(used)}: {BLENDER_ONLY}"] if used else []
 
     def fault(self, e: Exception) -> Exception:
         return type(e)(f"{self.label}: {e}{told(self.desc) if out_of_memory(e) else ''}")
@@ -336,7 +343,8 @@ class Scene3DLayer:
                 continue
             st = {"vis": vis and a > 0, "m": m.reshape(-1).tolist(),
                   "cast": op.get("cast_shadow") is not False, "recv": op.get("receive_shadow") is not False, "op": a,
-                  "wire": bool(op.get("wireframe"))}
+                  "wire": bool(op.get("wireframe")),
+                  **LP.of(S.eval_object(self.templates[i], t, self.values)[0] if kind == "instances" else op)}
             if kind == "model":
                 st.update(tint=S.color_lin(op["tint"]) if op.get("tint") else None,
                           metal=float(op.get("metalness", 1)), rough=float(op.get("roughness", 1)),

@@ -19,7 +19,12 @@ GEOMETRY = ("size", "segments", "tube", "text", "font", "weight", "text_size", "
 GROUPED = ("model", "primitive", "group", "instances", "emitter")
 EMITTER_SHAPES = ("point", "box", "sphere", "disc")
 MODEL_EXT = (".glb", ".gltf", ".blend", ".fbx", ".obj", ".stl", ".ply")
+BLENDER_ONLY = "drawn by engine blender only"
 LIGHT_TYPES = ("ambient", "hemisphere", "directional", "point", "spot", "rectArea")
+
+
+def names(only) -> list[str]:
+    return [str(n).strip() for n in (only.split(",") if isinstance(only, str) else only or []) if str(n).strip()]
 
 
 def _placement(scale_doc: str = "Uniform scale.") -> list[P]:
@@ -72,6 +77,16 @@ def _toon() -> list[P]:
     ]
 
 
+def _light_path() -> list[P]:
+    return [
+        P("seen_by_camera", "bool", True, "Engine blender: off = the camera does not see the object; it still blocks light, casts its "
+          "shadow and shows in mirrors and glass.", animatable=False),
+        P("cast_caustics", "bool", False, "Engine blender: light of a lamp with caustics on goes through this glass and gathers into a "
+          "patch behind it.", animatable=False),
+        P("receive_caustics", "bool", False, "Engine blender: such patches of light fall on this object.", animatable=False),
+    ]
+
+
 register("layer", "scene3d", [
     P("objects", "object3d_list", [], "Models, primitives, cameras and lights (OBJECT3D).", animatable=False),
     P("width", "number", 1.0, "Width, fraction of the canvas width.", min=0, unit="w"),
@@ -100,6 +115,10 @@ register("layer", "scene3d", [
       options=ENGINES, animatable=False),
     P("samples", "int", 128, "Engine blender: Cycles samples, the most light paths drawn for a pixel; more gives cleaner "
       "glass, soft shadows and blur, and takes longer.", min=1, max=65536, animatable=False),
+    P("bounces", "int", 12, "Engine blender: how many times light goes on from surface to surface or through glass; too few and "
+      "glass behind glass turns black. Glossy and matt surfaces take a third of it.", min=0, max=1024, animatable=False),
+    P("clamp", "number", 10.0, "Engine blender: the brightest one path of bounced light may add to a pixel; lower takes out single "
+      "white dots and dims bounced light, 0 = no limit.", min=0, animatable=False),
     P("fog", "color", "", "Colour of the fog; empty = no fog. Objects fade into it between fog_near and fog_far."),
     P("fog_near", "number", 5.0, "Distance where the fog starts.", min=0, unit="scene"),
     P("fog_far", "number", 30.0, "Distance where the fog is complete.", min=0, unit="scene"),
@@ -158,6 +177,7 @@ register("object3d", "model", [
       "toon with the file's values), pbr, toon (cel shading by the lights with the toon params below) or unlit for "
       "every material; parts entries set it per material.", options=SHADINGS, animatable=False),
     *_toon(),
+    *_light_path(),
 ], "A model file.", script=SCRIPT, targets=("object3d",))
 
 _MATERIAL = [
@@ -202,6 +222,7 @@ _MATERIAL = [
       "KHR_materials_volume: above 0 what is behind is refracted (bent through the glass), 0 = thin glass, no bending.",
       min=0, unit="scene"),
     *_toon(),
+    *_light_path(),
 ]
 
 register("object3d", "primitive", [
@@ -346,10 +367,12 @@ register("object3d", "camera", [
 register("object3d", "lights", [
     P("lights", "json", [], "Lights: {type (ambient, hemisphere, directional, point, "
       "spot, rectArea), color, intensity, position, target, range, inner_cone_angle, outer_cone_angle (degrees), "
-      "ground_color, width, height, cast_shadow, radius, volume}; radius (as core's lights) is the light's size for "
+      "ground_color, width, height, cast_shadow, radius, volume, caustics, only}; radius (as core's lights) is the light's size for "
       "soft shadows, the sun's angular diameter in degrees for directional, the bulb's radius in scene units for "
       "point and spot (0 = hard); volume (spot lights, 0 = none) makes the cone visible in the air, a light shaft "
-      "of that density; rectArea casts no shadow on the pygfx and raycast engines."),
+      "of that density; rectArea casts no shadow on the pygfx and raycast engines. Engine blender: caustics (true) "
+      "gathers the lamp's light behind the glass with cast_caustics, on the objects with receive_caustics; only is a list of "
+      "names of objects and groups (* for any letters), the lamp lights nothing else."),
     P("environment", "json", None, "Sky and ground {color, ground_color, intensity}: hemisphere "
       "(ambient without ground_color) light."),
     P("env_map", "media", None, "Equirectangular image used as environment (reflections and image-based light).",
@@ -363,7 +386,8 @@ register("object3d", "lights", [
 ], "Lights and environment.", script=SCRIPT, targets=("object3d",))
 
 register_fields("lights", "lights", ("type", "color", "intensity", "position", "target", "range", "inner_cone_angle",
-                                     "outer_cone_angle", "ground_color", "width", "height", "cast_shadow", "shadow_area", "radius", "volume"))
+                                     "outer_cone_angle", "ground_color", "width", "height", "cast_shadow", "shadow_area", "radius", "volume",
+                                     "caustics", "only"))
 register_fields("lights", "environment", ("color", "ground_color", "intensity"))
 register_fields("camera", "keys", ("t", "position", "target", "up", "roll", "quaternion", "fov", "near", "far", "ortho_height", "image_circle",
                                     "easing"))

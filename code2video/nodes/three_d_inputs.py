@@ -110,6 +110,22 @@ def _toon_inputs() -> list:
             _f("alpha_cutoff", 0.5, "blend straight or premultiplied: parts at least this solid count as solid and hide what is behind them.", 0.0, 1.0, adv=True)]
 
 
+def _light_path_inputs() -> list:
+    return [io.Boolean.Input("seen_by_camera", default=True, optional=True, advanced=True,
+                             tooltip="Engine blender: off = the camera does not see it, and it still casts its shadow and shows in "
+                                     "mirrors: a window frame, blinds or leaves that only throw their pattern."),
+            io.Boolean.Input("cast_caustics", default=False, optional=True, advanced=True,
+                             tooltip="Engine blender, for glass: light of a lamp with caustics on gathers into a bright patch behind it."),
+            io.Boolean.Input("receive_caustics", default=False, optional=True, advanced=True,
+                             tooltip="Engine blender: such patches of light fall on this object.")]
+
+
+def _light_path(kw: dict) -> dict:
+    out = {"seen_by_camera": bool(kw.pop("seen_by_camera", True)), "cast_caustics": bool(kw.pop("cast_caustics", False)),
+           "receive_caustics": bool(kw.pop("receive_caustics", False))}
+    return {k: v for k, v in out.items() if v != (k == "seen_by_camera")}
+
+
 def _toon(kw: dict) -> dict:
     out = {"shade_color": str(kw.pop("shade_color", "#999999")).strip() or "#999999",
            "shade_threshold": float(kw.pop("shade_threshold", 0.0)), "shade_softness": float(kw.pop("shade_softness", 0.05)),

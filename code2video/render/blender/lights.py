@@ -85,7 +85,7 @@ class Lamps:
         self.scene.collection.objects.link(o)
         return o
 
-    def apply(self, L: dict, volumes: list) -> None:
+    def apply(self, L: dict, volumes: list, shapes: list) -> None:
         rects = L["rects"]
         kinds = [x["type"] for x in L["lights"]] + ["rectArea"] * len(rects)
         if kinds != self.kinds:
@@ -110,6 +110,21 @@ class Lamps:
             d.shape, d.size, d.size_y = "RECTANGLE", 2 * ex.length, 2 * ey.length
             d.color, d.energy, d.use_shadow = x["radiance"], m.pi * d.size * d.size_y, x["cast_shadow"]
         self.apply_shafts(L["lights"], volumes)
+        for o, x in zip(self.lamps, (*L["lights"], *rects)):
+            o.data.cycles.is_caustics_light = x["caustics"]
+            self.limit(o, x["only"], shapes)
+
+    def limit(self, lamp, only: list | None, shapes: list) -> None:
+        link = lamp.light_linking
+        old, lit = link.receiver_collection, None if only is None else [*self.shafts, *(ob for i in only for ob in shapes[i])]
+        if (old and [*old.objects]) == lit:
+            return
+        if old:
+            bpy.data.collections.remove(old)
+        if lit is not None:
+            link.receiver_collection = bpy.data.collections.new("c2v")
+            for ob in lit:
+                link.receiver_collection.objects.link(ob)
 
     def apply_shafts(self, lights: list, volumes: list) -> None:
         if len(volumes) != len(self.shafts):

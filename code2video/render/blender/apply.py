@@ -25,10 +25,16 @@ def place(ob, m: list) -> None:
     ob.matrix_parent_inverse = world @ ob.matrix_basis.inverted_safe()
 
 
+def light_path(ob, st: dict, own: tuple = (True, False, False)) -> None:
+    ob.visible_camera = own[0] and st["seen"]
+    ob.cycles.is_caustics_caster, ob.cycles.is_caustics_receiver = own[1] or st["throws"], own[2] or st["catches"]
+
+
 def apply(it: dict, st: dict) -> None:
     ob, surface = it["object"], it["surface"]
     place(ob, st["m"])
     ob.visible_shadow = st["cast"]
+    light_path(ob, st)
     surface.apply(st)
     data = (st.get("geo") or {}).get("data")
     if data:

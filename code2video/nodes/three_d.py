@@ -5,7 +5,7 @@ import math
 from comfy_api.latest import io
 
 from ..input_files import file_widget
-from ..kinds.core_3d import ENGINES, LIGHT_TYPES, SHADOWS, TONE_MAPPING
+from ..kinds.core_3d import ENGINES, LIGHT_TYPES, SHADOWS, TONE_MAPPING, names
 from ..schema.build import entry, layer
 from ..schema.constants import BLEND_MODES, EASINGS
 from .common import (CAT, Layer, Object3D, chain_in, complete, easing_widget, image_ref, layer_out, norm_src, ordered,
@@ -152,8 +152,8 @@ class Lights3D(io.ComfyNode):
                     io.String.Input("lights_json", default="", optional=True, advanced=True,
                                     tooltip="More lights as text: [{type, color, intensity, position, target, "
                                             "range, inner_cone_angle, outer_cone_angle, ground_color, width, "
-                                            "height, cast_shadow, radius, volume}], position and target as {x, y, "
-                                            "z}."),
+                                            "height, cast_shadow, radius, volume, caustics, only}], position and "
+                                            "target as {x, y, z}, only as a list of names."),
                     io.Image.Input("environment", optional=True,
                                    tooltip="A 360 degree panorama that lights the scene and is mirrored in it, in "
                                            "place of env_preset."),
@@ -165,7 +165,13 @@ class Lights3D(io.ComfyNode):
                                      tooltip="Show that panorama behind the scene."),
                     _f("radius", 0.0, "Size of the lamp: larger = softer shadows, 0 = hard ones. directional: degrees of sky it "
                                       "covers; point and spot: scene units.", 0.0),
-                    param_input("object3d", "lights", "env_preset", optional=True)],
+                    param_input("object3d", "lights", "env_preset", optional=True),
+                    io.Boolean.Input("caustics", default=False, optional=True, advanced=True,
+                                     tooltip="Engine blender: the lamp gathers a bright patch behind glass with cast_caustics on, on objects "
+                                             "with receive_caustics on."),
+                    io.String.Input("only", default="", optional=True, advanced=True,
+                                    tooltip="Engine blender: the lamp lights only the objects and groups with these names, e.g. bottle, "
+                                            "label*; empty = everything.")],
             outputs=[Object3D.Output("object3d")])
 
     @classmethod
@@ -174,7 +180,7 @@ class Lights3D(io.ComfyNode):
                 fill=0.6,
                 sky_color="#ffffff", fill_ground_color="#606060", lights_json="", environment=None,
                 environment_src="", env_intensity=1.0, env_rotation=0.0, env_background=False,
-                env_preset="none", **kw) -> io.NodeOutput:
+                env_preset="none", caustics=False, only="", **kw) -> io.NodeOutput:
         pos, tgt = _vec(kw, "position", (2, 4, 3)), _vec(kw, "target", (0, 0, 0))
         lights = []
         if light != "none":
@@ -197,6 +203,8 @@ class Lights3D(io.ComfyNode):
                 L["cast_shadow"] = False
             if light in ("directional", "point", "spot") and radius > 0:
                 L["radius"] = radius
+            if light not in ("ambient", "hemisphere"):
+                L.update({"caustics": True} if caustics else {}, **({"only": names(only)} if names(only) else {}))
             lights.append(L)
         more = parse_json(lights_json, "lights_json", [])
         lights += more if isinstance(more, list) else [more]
@@ -249,14 +257,14 @@ class Scene3D(io.ComfyNode):
                     o("fog"), o("fog_near"), o("fog_far"),
                     o("ambient_occlusion"), o("ao_radius", advanced=True),
                     o("bloom"), o("bloom_threshold"), o("bloom_radius"), o("ray_traced_shadows", advanced=True),
-                    o("samples", advanced=True)],
+                    o("samples", advanced=True), o("bounces", advanced=True), o("clamp", advanced=True)],
             outputs=[Layer.Output("layer")])
 
     @classmethod
     def execute(cls, objects, start=0.0, duration=0.0, tone_mapping="neutral", shadows="off", shadow_map_size=2048,
                 engine="pygfx", reflection=0.0, reflection_y=0.0, reflection_blur=0.004,
                 fog="", fog_near=5.0, fog_far=30.0, ambient_occlusion=0.0, ao_radius=0.25, bloom=0.0,
-                bloom_threshold=1.0, bloom_radius=0.04, samples=128, **kw) -> io.NodeOutput:
+                bloom_threshold=1.0, bloom_radius=0.04, samples=128, bounces=12, clamp=10.0, **kw) -> io.NodeOutput:
         objs = ordered(objects)
         if not objs:
             raise ValueError("3D Scene: connect at least one object")
@@ -269,7 +277,7 @@ class Scene3D(io.ComfyNode):
             p.update(bloom=bloom, bloom_threshold=bloom_threshold, bloom_radius=bloom_radius)
         for k, v, d in (("tone_mapping", tone_mapping, "neutral"), ("shadows", shadows, "off"),
                         ("shadow_map_size", shadow_map_size, 2048),
-                        ("engine", engine, "pygfx"), ("samples", samples, 128)):
+                        ("engine", engine, "pygfx"), ("samples", samples, 128), ("bounces", bounces, 12), ("clamp", clamp, 10.0)):
             if v != d:
                 p[k] = v
         if reflection <= 0:

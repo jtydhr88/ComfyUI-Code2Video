@@ -3,12 +3,13 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Callable
 
 import numpy as np
 
 from ..findings import Finding
+from ..kinds.core_3d import BLENDER_ONLY
 from ..legible import too_small
 from ..media import MediaResolver
 from ..render import shaders
@@ -293,7 +294,7 @@ def run(comp: dict, resolver: MediaResolver | None = None, step: float = 0.25,
     rep = LookReport(page_errors=errors, samples=len(frames), backend=used)
     F = rep.findings
     F += [Finding("warning", None, "renderer", w, "the frames show the renderer's fallback; fix what the warning "
-                  "names for the intended look") for w in warns]
+                  "names for the intended look") for w in warns if engine_3d != "blender" or not w.endswith(BLENDER_ONLY)]
     t_of = {f: f / fps for f in frames}
     dt = (frames[-1] - frames[0]) / fps / max(1, len(frames) - 1)
 
@@ -392,7 +393,7 @@ def run(comp: dict, resolver: MediaResolver | None = None, step: float = 0.25,
             rep.text_tracks.setdefault(b["path"], []).append((t_of[f], round(float(b["opacity"]), 3), b.get("full", b["text"]),
                                                                  round(float(b["lineH"]) / 1.2 / H, 4)))
     if used == "native" and scene.has_scene(comp_r["layers"]):
-        F += scene.check(comp_r, prep, frames, beat=beat)[0]
+        F += scene.check(comp_r, replace(prep, composition=drawn_with(comp_r, engine_3d or PER_SCENE)), frames, beat=beat)[0]
         rep.three_d, found = three_d.survey(prep, frames, engine_3d, whole, beat)
         F += found
     if whole and prep.audio:

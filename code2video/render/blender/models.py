@@ -7,7 +7,7 @@ import numpy as np
 from mathutils import Matrix
 
 from . import gltf_file
-from .apply import LEVEL, UPRIGHT, place
+from .apply import LEVEL, UPRIGHT, light_path, place
 from .build import mesh
 from .looks import Look
 from .nodes import decode, node
@@ -192,6 +192,7 @@ class Model:
         for ob, *_ in self.objects:
             ob.parent, ob.parent_type, ob.rotation_mode = root, "OBJECT", "QUATERNION"
             link(ob)
+        self.paths = {ob: (ob.visible_camera, ob.cycles.is_caustics_caster, ob.cycles.is_caustics_receiver) for ob, *_ in self.objects}
 
     def apply(self, st: dict) -> None:
         for ob, _, _, hidden in self.objects:
@@ -202,6 +203,7 @@ class Model:
         nodes = decode(st["nodes"]) if "nodes" in st else None
         for ob, row, offset, _ in self.objects:
             ob.visible_shadow = st["cast"]
+            light_path(ob, st, self.paths[ob])
             place(ob, base @ offset if row is None else base @ nodes[row] @ offset)
         for rig in self.rigs:
             rig.apply(nodes)
