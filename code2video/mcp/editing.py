@@ -232,8 +232,6 @@ def _papers(film: Film, a: dict) -> dict:
     wf, part = film.workflow(), a.get("part")
     if both := [k for k in ("nodes", "section") if k in a]:
         raise ValueError(f"op get gives papers or nodes, one of them: papers came with {' and '.join(both)}")
-    if not isinstance(a["papers"], list):
-        raise ValueError("papers: op get takes the names of the papers to read, [\"<name>\", ...]")
     if part is not None and not papers.exists(film, wf, part):
         raise ValueError(scope.unknown(wf, part))
     if a["papers"]:

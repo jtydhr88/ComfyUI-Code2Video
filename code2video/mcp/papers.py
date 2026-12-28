@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
+from typing import NamedTuple
 
 from ..agent.build import _close
 from ..agent.client import levels
@@ -11,18 +13,49 @@ from .films import Film
 INDEX = "papers.json"
 PIECE = 4000
 NAMED = 30
+VERSIONS = "versions.txt"
+ROW = 48
+ASKED = "papers: to read, give the names, [\"<name>\", ...], or {\"<name>\": {\"rev\": 3}} for a version of before, {} for the one of now"
 
 
-def _index(film: Film) -> dict[str, dict]:
+class Version(NamedTuple):
+    rev: int
+    base: int
+    size: int
+    length: int
+
+    def shown(self) -> dict:
+        return {"rev": self.rev, "length": self.length}
+
+
+def _index(film: Film) -> dict[str, str]:
     return film.read(INDEX) or {}
 
 
-def _shown(entry: dict) -> dict:
-    return {k: entry[k] for k in ("rev", "length")}
+def _folder(film: Film, name: str) -> Path:
+    return film.folder / "papers" / f"{films.file_name(name, 'paper')[:40]}-{hashlib.sha256(name.encode()).hexdigest()[:16]}"
+
+
+def _version(folder: Path, rev: int | None = None) -> Version:
+    with films._lock, open(folder / VERSIONS, "rb") as f:
+        last = f.seek(0, 2) // ROW
+        rev = rev or last
+        if rev > last:
+            raise ValueError(f"it is at rev {last}, there is no rev {rev}")
+        f.seek((rev - 1) * ROW)
+        return Version(rev, *map(int, f.read(ROW).split()))
+
+
+def _write(path: Path, at: int, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "r+b" if path.exists() else "wb") as f:
+        f.seek(at)
+        f.write(data)
+        f.truncate()
 
 
 def _parts(film: Film, wf: dict) -> set[str]:
-    return {*scope.names(wf), *(path for e in _index(film).values() for path in levels(e["part"]))}
+    return {*scope.names(wf), *(path for part in _index(film).values() for path in levels(part))}
 
 
 def _owner(name: str, parts: set[str]) -> str:
@@ -35,13 +68,13 @@ def exists(film: Film, wf: dict, part: str) -> bool:
 
 def listed(film: Film, wf: dict, part: str | None) -> dict[str, dict]:
     parts = _parts(film, wf) if part == "" else set()
-    return {name: _shown(e) for name, e in sorted(_index(film).items())
-            if (name.startswith(part + "/") if part else part is None or not _owner(name, parts))}
+    own = [name for name in sorted(_index(film)) if (name.startswith(part + "/") if part else part is None or not _owner(name, parts))]
+    return {name: v.shown() for name in own if (v := _version(_folder(film, name))).base}
 
 
-def _unknown(name: str, known: dict) -> str:
-    first = ", ".join(sorted(known)[:NAMED]) or "none"
-    return (f"no paper {name!r}{_close(name, known)}; the film's papers: {first}"
+def _unknown(film: Film, name: str) -> str:
+    known = [name for name in sorted(_index(film)) if _version(_folder(film, name)).base]
+    return (f"no paper {name!r}{_close(name, known)}; the film's papers: {', '.join(known[:NAMED]) or 'none'}"
             + (f" and {len(known) - NAMED} more, listed by op get with papers []" if len(known) > NAMED else ""))
 
 
@@ -63,43 +96,66 @@ def check(film: Film, wf: dict, given: dict, part: str | None) -> None:
                              f"got {json.dumps(name, ensure_ascii=False)}")
         if part is not None:
             _held(name, part, parts)
-        if text is None and name not in known:
-            raise ValueError(_unknown(name, known))
+        if text is None:
+            _found(film, name, known, None)
         if text is not None and not isinstance(text, str):
             raise ValueError(f"papers {name}: a paper is a text, got {json.dumps(text, ensure_ascii=False)[:80]}")
 
 
 def put(film: Film, given: dict, part: str | None) -> dict:
-    folder = film.folder / "papers"
+    out = {}
     with films._lock:
         known = _index(films.open_film(film.name))
+        owners = {name: max(known.get(name, ""), part or "", key=len) for name in given}
         for name, text in given.items():
-            if text is None:
-                if gone := known.pop(name, None):
-                    (folder / gone["file"]).unlink(missing_ok=True)
-                continue
-            text = text.replace("\r\n", "\n").replace("\r", "\n")
-            file = f"{films.file_name(name, 'paper')}-{hashlib.sha256(name.encode()).hexdigest()[:8]}.md"
-            films._put(folder / file, text)
-            was = known.get(name, {"rev": 0, "part": ""})
-            known[name] = {"file": file, "part": max(was["part"], part or "", key=len), "rev": was["rev"] + 1, "length": len(text)}
-        film.put(INDEX, known)
-    return {name: _shown(known[name]) if name in known else None for name in given}
+            folder = _folder(film, name)
+            was = _version(folder) if (folder / VERSIONS).is_file() else Version(0, 0, 0, 0)
+            now = Version(was.rev + 1, 0, 0, 0)
+            if text is not None:
+                text = text.replace("\r\n", "\n").replace("\r", "\n")
+                data = text.encode()
+                now = Version(now.rev, now.rev, len(data), len(text))
+                _write(folder / f"{now.base}.md", 0, data)
+            _write(folder / VERSIONS, was.rev * ROW, f"{now.base} {now.size} {now.length}".ljust(ROW - 1).encode() + b"\n")
+            out[name] = now.shown() if now.base else None
+        if owners.items() - known.items():
+            film.put(INDEX, known | owners)
+    return out
 
 
-def read(film: Film, names: list[str], offset: int) -> tuple[dict, int | None]:
-    with films._lock:
-        known = _index(film)
-        for name in names:
-            if name not in known:
-                raise ValueError(_unknown(name, known))
-        texts = {name: (film.folder / "papers" / known[name]["file"]).read_text(encoding="utf-8") for name in names}
-    pieces = [(name, (at, text[at:at + PIECE])) for name, text in texts.items() for at in range(0, len(text) or 1, PIECE)]
+def _asked(names) -> dict[str, dict]:
+    wanted = {name: {} for name in names} if isinstance(names, list) else names
+    for how in wanted.values():
+        if not isinstance(how, dict) or how.keys() - {"rev"} or any(type(v) is not int or v < 1 for v in how.values()):
+            raise ValueError(f"{ASKED}; got {json.dumps(how, ensure_ascii=False)[:80]}")
+    return wanted
+
+
+def _found(film: Film, name: str, known: dict, rev: int | None) -> Version:
+    if name not in known:
+        raise ValueError(_unknown(film, name))
+    try:
+        v = _version(_folder(film, name), rev)
+    except ValueError as e:
+        raise ValueError(f"paper {name!r}: {e}") from None
+    if not v.base:
+        raise ValueError(f"paper {name!r} was taken away at rev {v.rev}; the text of before is rev {v.rev - 1}")
+    return v
+
+
+def read(film: Film, names, offset: int) -> tuple[dict, int | None]:
+    wanted, known, pieces, heads = _asked(names), _index(film), [], {}
+    for name, how in wanted.items():
+        v = _found(film, name, known, how.get("rev"))
+        with films._lock, open(_folder(film, name) / f"{v.base}.md", "rb") as f:
+            text = f.read(v.size).decode()
+        heads[name] = v.shown()
+        pieces += [(name, (at, text[at:at + PIECE])) for at in range(0, len(text) or 1, PIECE)]
     shown, more = films.page(pieces, offset, lambda text: len(text.encode()))
     out: dict[str, dict] = {}
     for name, (at, text) in shown:
         if name in out:
             out[name]["text"] += text
         else:
-            out[name] = {**_shown(known[name]), **({"from": at} if at else {}), "text": text}
+            out[name] = {**heads[name], **({"from": at} if at else {}), "text": text}
     return out, more

@@ -36,7 +36,23 @@ def test_papers_have_versions_of_their_own(parted):  # noqa: F811
     assert get(parted, papers=[])["papers"] == get(parted)["papers"] and films.open_film(parted).rev == 1
     assert write(parted, papers={"plan": None})["papers"] == {"plan": None} and set(get(parted)["papers"]) == {"One/report", "contract/One"}
     assert set(get(parted, part="One")["papers"]) == {"One/report"} and set(get(parted, part="", papers=[])["papers"]) == {"contract/One"}
-    assert len(list((films.open_film(parted).folder / "papers").iterdir())) == 2
+
+
+def test_every_version_of_a_paper_stays(parted):  # noqa: F811
+    for k in range(1, 6):
+        assert write(parted, papers={"bible": f"第 {k} 版"})["papers"]["bible"]["rev"] == k
+    for k in range(1, 6):
+        assert get(parted, papers={"bible": {"rev": k}})["papers"] == {"bible": {"rev": k, "length": 5, "text": f"第 {k} 版"}}
+    assert get(parted, papers={"bible": {}})["papers"]["bible"]["rev"] == 5 and get(parted, papers=[])["papers"] == {"bible": {"rev": 5, "length": 5}}
+    write(parted, papers={"bible": None})
+    assert get(parted, papers=[])["papers"] == {} and get(parted, papers={"bible": {"rev": 5}})["papers"]["bible"]["text"] == "第 5 版"
+    for asked, said in ((["bible"], "'bible' was taken away at rev 6; the text of before is rev 5"), ({"bible": {"rev": 9}}, "'bible': it is at rev 6, there is no rev 9"),
+                        ({"bible": 3}, "to read, give the names"), ({"bible": {"rev": 0}}, "to read, give"), ({"bible": {"version": 1}}, "to read, give")):
+        with pytest.raises(ValueError, match=said):
+            get(parted, papers=asked)
+    with pytest.raises(ValueError, match="taken away at rev 6"):
+        write(parted, papers={"bible": None})
+    assert write(parted, papers={"bible": "Again"})["papers"] == {"bible": {"rev": 7, "length": 5}}
 
 
 def test_an_edit_of_nodes_carries_papers_or_neither_lands(parted):  # noqa: F811
