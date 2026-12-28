@@ -57,6 +57,25 @@ def test_gap_above_and_sunk_from_the_mesh():
     assert g["depth"] == pytest.approx(0.003, abs=1e-4) and g["side"] == "a over b"
 
 
+def test_a_file_of_nodes_without_a_mesh_is_an_object_with_nothing_to_draw(tmp_path):
+    from code2video.render.native.three_d.raycast_engine import RaycastLayer
+    from code2video.render.native.values import kind_defaults
+    g = F.Glb()
+    g.doc["nodes"].append({"name": "scatter", "translation": [1, 0, 0]})
+    g.doc["scenes"][0]["nodes"] = [0]
+    bare = obj("model", src=str(g.write(tmp_path / "bare.glb")), name="bare", fit=2.0)
+    others = [ground(), cube("box"), camera()]
+    s = snap([bare, *others])
+    assert [(x["name"], x["triangles"]) for x in s.objects()] == [("bare", 0), ("ground", 12), ("box", 12)]
+    assert s.support("box")["resting_on"] == ["ground"] and s.intersections() == [] and s.camera()["nearest"]["on"] == "ground"
+    with pytest.raises(ValueError, match="'bare' has no visible geometry"):
+        s.facts("bare")
+
+    def drawn(*objects):
+        return RaycastLayer({**kind_defaults("layer", "scene3d"), "objects": list(objects)}, "t", lambda r: r, lambda *a: None, {}, "0").frame(0, 160, 90)
+    assert (drawn(bare, *others) == drawn(*others)).all() and drawn(*others).any() and not drawn(bare, camera()).any()
+
+
 def test_overhang_and_tipping_past_an_edge():
     s = snap([ground(), cube("over", x=-1.8), cube("tips", x=-2.1, z=1.2), camera()])
     over = s.support("over")

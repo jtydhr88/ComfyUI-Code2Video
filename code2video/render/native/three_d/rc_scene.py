@@ -308,7 +308,7 @@ class RCScene:
         self.update(state)
         parts, key = [], []
         for i, (it, st) in enumerate(zip(self.items, state["objects"])):
-            if st is None or it.get("geo") is None or not st["vis"]:
+            if st is None or it.get("geo") is None or not st["vis"] or not len(it["geo"]["faces"]):
                 continue
             m = np.asarray(st["m"], np.float64).reshape(4, 4) @ it["inner"]
             parts.append((i, it, st, m))
