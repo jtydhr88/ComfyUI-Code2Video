@@ -75,8 +75,9 @@ class Look:
         self.opacity(st["op"] * part.get("op", 1.0) * part.get("vis", True))
 
     def rebase(self, socket) -> None:
-        for d in [d for dials in self.dials.values() for d in dials]:
-            if d.knob is not None and d.knob == socket:
+        given = next((own for f in self.finishes for name, own in f.held.items() if f.inputs[name] == socket), socket)
+        for d in [d for dials in (*self.dials.values(), *self.coats.values()) for d in dials]:
+            if d.knob is not None and d.knob == given:
                 d.base = np.array(socket.default_value, np.float64)[:3] if np.ndim(d.base) else float(socket.default_value)
         self.strength = [(s, s.default_value if s == socket else own) for s, own in self.strength]
 

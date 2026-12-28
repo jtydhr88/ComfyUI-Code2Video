@@ -74,6 +74,12 @@ def test_a_material_with_keys_changes(files, engine):
     assert colours == [0, 2]
 
 
+def test_a_material_with_keys_changes_under_a_finish(files):
+    view = o("camera", position=[3, 0, 5], target=[3, 0, 0], fov=14)
+    lay, _ = scene(files, "values.blend", "blender", view, parts=[{"name": "Lamp", "marks": 0.2, "clearcoat": 0.2}])
+    assert [int(np.argmax(lay.frame(t, W, H)[100, 100, :3])) for t in (0.0, 0.95)] == [0, 2]
+
+
 @pytest.mark.parametrize("params, frame", [
     ({}, 12), ({"animation_speed": 0.5}, 6), ({"animation_offset": 0.25}, 18), ({"animation_offset": 0.75}, 5), ({"animation_offset": 0.5}, 24), ({"animation_offset": 0.5 + 0.5 / 24}, 24),
     ({"animation_offset": 0.5 + 1 / 24}, 0), ({"animation_offset": 0.5 + 51 / 24}, 0),
