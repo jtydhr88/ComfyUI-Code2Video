@@ -1,12 +1,13 @@
+import numpy as np
 import pytest
 
 from code2video.catalogue import _comfy_on_path
 from code2video.render.backend import blender_available
 from tests.native.test_blender_models import blender
-from tests.test_mcp import Refused, mcp  # noqa: F401
+from tests.test_mcp import Refused, mcp, piece  # noqa: F401
 
 _comfy_on_path()
-from code2video.mcp import regions  # noqa: E402
+from code2video.mcp import looking, regions  # noqa: E402
 
 pytestmark = pytest.mark.native_only
 needs_blender = pytest.mark.skipif(not blender_available(), reason="no Blender 4.5 or newer on this machine")
@@ -44,6 +45,12 @@ def test_a_part_has_the_numbers_of_the_parts_inside_it():
     assert regions.of_part(facts, "A") == [{"t": 1, "result": {"engine": "blender", "smallest_piece_px": 4, "part": "A", "covers": 0.3, "pieces": 6, "moving": 0.2}}]
     with pytest.raises(ValueError, match="part 'C' has no object"):
         regions.of_part(facts, "C")
+
+
+@pytest.mark.parametrize("crop, box", [([0, 0, 1, 1], (0, 0, 1920, 1080)), ([0.25, 0.5, 0.5, 1], (480, 540, 960, 1080)),
+                                       ([0.1, 0.1, 0.1001, 0.1001], (192, 108, 193, 109))])
+def test_a_crop_is_whole_pixels(crop, box):
+    assert looking._pixels(crop, {"width": 1920, "height": 1080}) == box
 
 
 @pytest.fixture(scope="module")
@@ -89,3 +96,32 @@ def test_seen_is_refused_where_the_render_has_another_engine(square):
     square("film", op="write", film="square-fast", workflow=wf)
     with pytest.raises(Refused, match=r"node scene \(C2V_3DScene\).*drawn by pygfx.*instances"):
         square("check", film="square-fast", scene="seen", range=[0.5])
+
+
+def rgb(picture):
+    return np.asarray(picture.convert("RGB"), int)
+
+
+@pytest.mark.api
+def test_a_crop_is_the_region_pixel_for_pixel(mcp):  # noqa: F811
+    mcp("film", op="write", film="cropped", workflow=piece("Pixel", 2.0, (1200, 800)))
+    mcp("frames", film="cropped", times=[1], each=True)
+    whole = rgb(mcp.pictures[1])[240:560, 300:900]
+    r = mcp("frames", film="cropped", times=[1], crop=[0.25, 0.3, 0.75, 0.7])
+    (cut,) = mcp.pictures
+    assert r["crop_px"] == [300, 240, 900, 560] and cut.size == (600, 320) and np.abs(rgb(cut) - whole).mean() < 1.5
+    mcp("frames", film="cropped", times=[0.2, 1, 1.5], crop=[0.25, 0.3, 0.75, 0.7])
+    (sheet,) = mcp.pictures
+    assert sheet.size == (2 * 604 + 4, 2 * 340 + 4) and np.abs(rgb(sheet)[20:340, 608:1208] - whole).mean() < 1.5
+
+
+@pytest.mark.api
+@pytest.mark.parametrize("asked, why", [
+    ({"times": [1], "crop": [0, 0, 1, 1]}, "pixel for pixel: take at most 0.784"), ({"times": [1], "crop": [0.5, 0, 0.2, 1]}, "crop is"),
+    ({"times": [1], "crop": [0, 0, 0.5, 0.5], "each": True}, "give one of them"), ({"n": 9, "crop": [0, 0, 0.7, 0.9]}, "at most 4"),
+    ({"crop": [0, 0, 0.5, 0.5]}, "at moments you name")])
+def test_a_crop_that_cannot_be_shown_is_refused(mcp, asked, why):  # noqa: F811
+    name = f"wide-{len(why)}"
+    mcp("film", op="write", film=name, workflow=piece("Wide", 2.0, (2000, 1000)))
+    with pytest.raises(Refused, match=why):
+        mcp("frames", film=name, **asked)

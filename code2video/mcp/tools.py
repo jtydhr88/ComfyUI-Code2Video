@@ -209,6 +209,8 @@ def table() -> dict[str, dict]:
                             "last, so its whole way is seen, a camera move or a change of scene as much as a layer's."),
              "strip": _list(N, "8 frames around each of these seconds (half a second), to see one quick moment."),
              "n": _s("This many moments spread evenly.", {"type": "integer"}, minimum=1),
+             "crop": _list(N, "[x0, y0, x1, y1], fractions of the frame from its top left corner: only this region, pixel for pixel as the film has it, "
+                           "to look at detail. With times; not with each."),
              "each": _s("Also the frames at full size, for at most 3 moments.", {"type": "boolean"}),
              "engine_3d": _engine("per_scene"), "wait": WAIT}, ["film"], _frames),
         "c2v_render": _spec(
