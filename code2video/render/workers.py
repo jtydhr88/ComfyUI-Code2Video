@@ -78,9 +78,11 @@ def python_command() -> list[str]:
 
 class Worker:
     def __init__(self, handler: str, *, name: str = "c2v-worker", start_timeout: float = 20.0,
-                 call_timeout: float = 5.0, exit_timeout: float = 2.0, command: Callable[[], list[str]] = python_command):
+                 call_timeout: float = 5.0, exit_timeout: float = 2.0, command: Callable[[], list[str]] = python_command,
+                 protocol_stream: str = "stdout"):
         self.handler = handler
         self.name = name
+        self.protocol_stream = protocol_stream
         self.command = command
         self.start_timeout, self.call_timeout, self.exit_timeout = start_timeout, call_timeout, exit_timeout
         self.proc: subprocess.Popen | None = None
@@ -101,16 +103,20 @@ class Worker:
         args = [*self.command(), str(log), str(os.getpid())]
         if sys.platform == "win32":
             self._job = new_job()
-            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.DEVNULL, creationflags=CREATE_SUSPENDED | CREATE_NO_WINDOW)
+            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE,
+                                         stdout=subprocess.PIPE if self.protocol_stream == "stdout" else subprocess.DEVNULL,
+                                         stderr=subprocess.PIPE if self.protocol_stream == "stderr" else subprocess.DEVNULL,
+                                         creationflags=CREATE_SUSPENDED | CREATE_NO_WINDOW)
             try:
                 resume_in(self._job, int(self.proc._handle))
             except OSError:
                 self.proc.kill()
                 raise
         else:
-            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.DEVNULL, start_new_session=True)
+            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE,
+                                         stdout=subprocess.PIPE if self.protocol_stream == "stdout" else subprocess.DEVNULL,
+                                         stderr=subprocess.PIPE if self.protocol_stream == "stderr" else subprocess.DEVNULL,
+                                         start_new_session=True)
             self._reaper = subprocess.Popen(
                 [sys.executable, "-I", "-c", "import os, sys\nsys.stdin.buffer.read()\ntry:\n os.killpg(int(sys.argv[1]),"
                  " 9)\nexcept OSError:\n pass", str(self.proc.pid)],
@@ -125,7 +131,7 @@ class Worker:
         return self
 
     def _reader(self) -> None:
-        out = self.proc.stdout
+        out = self.proc.stderr if self.protocol_stream == "stderr" else self.proc.stdout
         try:
             while True:
                 self._replies.put(_recv(out))
@@ -240,11 +246,12 @@ class Worker:
         except subprocess.TimeoutExpired:
             self.proc.kill()
             self.proc.wait(5)
-        for f in (self.proc.stdin, self.proc.stdout):
-            try:
-                f.close()
-            except OSError:
-                pass
+        for f in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
+            if f is not None:
+                try:
+                    f.close()
+                except OSError:
+                    pass
         reaper = getattr(self, "_reaper", None)
         if reaper is not None:
             reaper.stdin.close()

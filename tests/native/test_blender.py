@@ -149,12 +149,13 @@ def test_the_kept_worker_reports_version_and_device():
 
 
 @needs_blender
-def test_stdout_of_blender_carries_only_protocol_bytes(tmp_path):
+def test_blender_protocol_uses_stderr_without_startup_noise(tmp_path):
     requests = [{"op": "hello", "handler": "blender.handler:Handler"}, {"op": "info"}, {"op": "nothing"}, {"op": "close"}]
     sent = b"".join(struct.pack("<I", len(d)) + d for d in (json.dumps(r).encode() for r in requests))
     log = tmp_path / "blender.log"
-    p = subprocess.run([*command(), str(log), str(os.getpid())], input=sent, stdout=subprocess.PIPE, timeout=120)
-    replies, rest = [], p.stdout
+    p = subprocess.run([*command(), str(log), str(os.getpid())], input=sent, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.PIPE, timeout=120)
+    replies, rest = [], p.stderr
     while rest:
         n = struct.unpack("<I", rest[:4])[0]
         replies.append(json.loads(rest[4:4 + n]))

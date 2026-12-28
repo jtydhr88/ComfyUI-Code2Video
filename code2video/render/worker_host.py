@@ -96,11 +96,11 @@ def _watch_parent(ppid: int) -> None:
             os._exit(3)
 
 
-def serve(pack: str, log_path: str, parent: int) -> None:
+def serve(pack: str, log_path: str, parent: int, protocol_fd: int = 1) -> None:
     if sys.platform != "win32":
         _posix_child_setup(parent)
     proto_in = os.fdopen(os.dup(0), "rb")
-    proto_out = os.fdopen(os.dup(1), "wb")
+    proto_out = os.fdopen(os.dup(protocol_fd), "wb")
     log = open(log_path, "a", buffering=1, encoding="utf-8")
     os.dup2(log.fileno(), 1)
     os.dup2(log.fileno(), 2)
