@@ -6,6 +6,10 @@
 采样器刚出的图和视频、TTS 节点念的旁白、模型估出来的深度图，直接连进片子，当图层、音轨和 3D 用；片子的画面、遮罩和
 3D 通道也能接着连给下一个模型。跑一次工作流，素材生成出来，标题、字幕、图表和 3D 叠上去，成片也渲染好了。
 
+https://github.com/user-attachments/assets/b4bc41dd-3e04-4686-92ee-9f22787acf88
+
+这部片子的每一帧都由节点包的节点合成，片子是 Agent 搭出来的。全片两分钟，带声音；英文版在[英文 README](README.md) 里。
+
 用 ComfyUI 节点搭动态图形和短视频。一个合成是一棵图层树（文字、形状、图片、视频、图表、字幕、粒子、3D 场景、Lottie
 动画、着色器），图层上可以加变换、关键帧、效果、遮罩和转场，合成里还能放音轨，也可以用代码图层（Code Layer）写 JavaScript 画一个图层。渲染合成（Render Composition）把它渲染成
 H.264 MP4，音轨混好一起写进去，也可以输出透明底的 WebM，叠在别的视频上；渲染单帧（Render Frames）和渲染图层（Render Layer）输出 IMAGE / MASK，接到工作流的其他节点上。
@@ -40,6 +44,152 @@ Lottie）。另一个后端是无头 Chrome：用 three.js 的代码图层由它
   VRM 的 MToon 材质和不受光的 glTF 材质按文件里的设置读取；直通或预乘透明混合让层层叠起的发片保持实心，边缘仍然柔和。
 - **音频**：音轨支持增益、淡入淡出、闪避和限幅；节拍网格（Beat Grid）、词语时间（Word Timings）和音频频段可以驱动任何能做动画的数值；
   拍点时间（Beat Time）算出第 N 拍的时间和几拍的长度，直接接到图层的开始时间和时长上，片子就能卡着拍子剪；关键帧（Keyframes）的时间也可以按音乐的拍数来写。
+
+## 用 Code2Video 做的片子
+
+下面每部片子都由一个新开的 Agent 会话做完：给它一份写好的请求，中途没有人回答问题。右边是请求里描述画面的那一段原文，左边的用时是整个会话的时间，包括渲染。
+每部片子都可以在这一页里直接播放。
+
+想用哪条提示词，就点开“完整提示词”，把全文发给连上节点包的 Agent（连接方法见[接上你自己的 Agent](#接上你自己的-agent)），再按你的片子改内容。
+
+<table>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/85004ed9-1700-45f0-9fa7-c619647d24f0
+
+<b>香水瓶的产品镜头</b><br>片长 0:08 · 一次请求 · 4 分 16 秒
+</td>
+<td valign="top">
+<p>One perfume bottle standing on a turntable: a clear glass bottle holding a coloured liquid, closed with a metal cap. The bottle turns on the turntable. During the shot the camera pushes in once, from a view of the whole bottle to a closer view. The background is soft, diffuse light. The bottle carries no real brand name or logo.</p>
+<p><a href="docs/comparison/R1.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/a90ec688-c134-4ff0-963f-c60ec9eff775
+
+<b>一镜到底的多米诺骨牌</b><br>片长 0:15 · 一次请求 · 24 分 26 秒
+</td>
+<td valign="top">
+<p>A long line of about a hundred dominoes in three colours set up on a workbench. The first domino is tipped by a small steel ball that rolls down a short ramp. The line then falls in a wave: along the front edge of the bench, in a curve around a stack of three books, up and over a low wooden ramp, through a tight spiral, and on to the last domino, which falls against a small brass desk bell and makes its striker move.</p>
+<p>The whole film must be a single continuous shot from the moment the ball starts to roll until the bell is struck: no cuts, no dissolves, no jumps in time. We want the viewer to travel with the falling wave all the way and never lose sight of where it is.</p>
+<p><a href="docs/prompts/domino-run.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/3cbf90d6-91e2-4fa3-8873-36988c35a86a
+
+<b>数据片：共享单车的一周</b><br>片长 0:45 · 一次请求 · 7 分 23 秒
+</td>
+<td valign="top">
+<p>The story of the week as the data tells it: how rides rise and fall through a day, how weekdays differ from the weekend, which hours and days stand out. The film uses at least three different kinds of chart. Every number that appears on screen agrees with the CSV file (as a value in it or a value computed from it); rounded numbers are correct roundings. On-screen text is in English.</p>
+<p><a href="docs/comparison/R3.md">完整提示词</a> · 随请求提供：<a href="docs/comparison/R3-bike-share-hourly.csv">CSV 数据文件</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/9cf0fd5a-fcff-4326-bb9c-99f7b9b8f479
+
+<b>夜晚的摩天轮</b><br>片长 0:12 · 一次请求 · 17 分 14 秒
+</td>
+<td valign="top">
+<p>A large Ferris wheel on an empty fairground after dark. The wheel has a steel A-frame support, a rim with spokes, and sixteen closed cabins in alternating colours that hang level as the wheel turns. Rows of small bulbs run along the rim and the spokes and change colour in a pattern that travels around the wheel. Below it are a ticket booth, a few closed stalls with striped awnings and a string of pennants. The fairground is empty; nobody is in the picture. The film should feel festive and a little magical.</p>
+<p><a href="docs/prompts/ferris-wheel.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/78f70c36-9c8f-4d48-951f-343f1718836e
+
+<b>风筝节的片头动画</b><br>片长 0:10 · 一次请求 · 5 分 56 秒
+</td>
+<td valign="top">
+<p>Flat two-dimensional graphics only, in five bright colours on a pale blue background, in the style of a cut-paper poster. A single diamond kite rises from the bottom of the frame on a thin string, its tail of small bows trailing behind it. More kites follow in different flat shapes (diamonds, deltas, a round one, a long streamer kite), each swaying on its own string, until the frame is full of them. A gust then pushes them all to one side, and as they swing back they settle around an open space in the middle, where the words "Kite Day" appear with the line "Harbour Field, first Sunday of May" under them. The movement should be light and bouncy.</p>
+<p><a href="docs/prompts/kite-day.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/344b983a-ade0-43a7-aaab-c8c169d1b7f7
+
+<b>蜂蜜淋吐司</b><br>片长 0:10 · 一次请求 · 6 分 51 秒
+</td>
+<td valign="top">
+<p>A spoon held above a slice of toast. Honey runs off the spoon in a stream, lands on the toast and spreads out over its surface. The shot is close, as in a food commercial.</p>
+<p><a href="docs/comparison/R6.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/f83bc73b-61d0-47c9-8eb7-2b5fdb66f062
+
+<b>带旁白的科普片：指南针为什么指北</b><br>片长 3:00 · 一次请求 · 22 分 18 秒
+</td>
+<td valign="top">
+<p>The narration is supplied and is used as it is, uncut and in order. The picture explains what the narration says, section by section, in step with the voice: the compass needle as a small magnet, the Earth as a magnet and where its field comes from, the field as a shield against particles from the Sun, why the needle's north pole points north, why the needle dips at high latitudes, the difference between magnetic north and true north (including the quotation from Shen Kuo), the drift of the magnetic north pole, and field reversals as recorded in rock. On-screen text is in Chinese. Add background music under the narration; the narration stays clearly audible throughout.</p>
+<p><a href="docs/comparison/R2.md">完整提示词</a> · 随请求提供：<a href="docs/comparison/R2-narration-script.md">旁白文稿</a>和它的录音（要用这条提示词，先把文稿录成或合成一段旁白）</p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/5773a4f8-de79-4dba-8e7f-aa45837a9682
+
+<b>八音盒</b><br>片长 0:20 · 一次请求 · 17 分 55 秒 · <a href="#用-blender-渲染-3d-场景">Blender 引擎</a>
+</td>
+<td valign="top">
+<p>The mechanism of a music box, close enough to see it work: a cylinder studded with pins turns, and the pins pluck the teeth of a metal comb. Each time a pin plucks a tooth, that tooth sounds its note. Picture and sound come from one and the same list of note events: every pluck seen is heard at that moment at that tooth's pitch, and every note heard has its visible pluck. The tune is your own choice of a short melody.</p>
+<p>No audio is supplied and no recorded samples are used: you create the sound yourself.</p>
+<p><a href="docs/comparison/R5.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/5f004bf1-58a8-4914-afad-a108a0ac54b7
+
+<b>一首短诗的动态排版</b><br>片长 0:30 · 一次请求 · 6 分 42 秒
+</td>
+<td valign="top">
+<p>The poem in Chinese and in English, side by side. The Chinese text is set vertically (characters top to bottom, lines running right to left); the English text is set horizontally. The poem appears line by line: each Chinese line arrives together with its English line, and lines already shown stay on screen, so that the whole poem in both languages is readable at the end. Title and author appear in both languages. Text is the subject of the film; any imagery stays behind it.</p>
+<p><a href="docs/comparison/R4.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/f6debee5-149e-46a3-93aa-243b781e61d8
+
+<b>不锈钢风动雕塑</b><br>片长 0:15 · 一次请求 · 8 分 27 秒
+</td>
+<td valign="top">
+<p>A sculpture about five metres tall standing on a low stone plinth in a paved courtyard, with a plain building wall and two rows of clipped hedges behind it. The sculpture is made of mirror-polished stainless steel: a slender mast carrying two sets of curved blades, twelve in each set, arranged like the ribs of a sphere. The wind turns the two sets slowly in opposite directions, so the blades pass through each other's gaps and the outline of the sphere seems to open and close. The steel reflects the sky, the paving and the building. The film should feel calm and precise.</p>
+<p><a href="docs/prompts/wind-sculpture.md">完整提示词</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/6b309860-5921-4047-94fd-41e9adf481ea
+
+<b>沙漏</b><br>片长 0:08 · 一次请求 · 31 分 30 秒 · <a href="#用-blender-渲染-3d-场景">Blender 引擎</a>
+</td>
+<td valign="top">
+<p>An hourglass standing on a wooden table: two clear glass bulbs joined by a narrow neck, held between two round brass end plates by three thin brass posts. The upper bulb is almost full of fine pale sand. The sand runs through the neck in a thin stream and builds a small cone in the lower bulb, while the surface of the sand above sinks into a dimple. The film should feel quiet and unhurried.</p>
+<p><a href="docs/prompts/hourglass.md">完整提示词</a></p>
+</td>
+</tr>
+</table>
+
+香水瓶、共享单车、蜂蜜、指南针、八音盒和短诗的请求来自[对比测试](docs/comparison.md)（英文），这里的八音盒是后来用 Blender 引擎另做的一部。其余的请求在 [docs/prompts](docs/prompts)。
 
 ## 和其他用代码做视频的项目对比
 

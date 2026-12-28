@@ -8,6 +8,11 @@ depth map a model estimated connect straight into the film as layers, audio and 
 passes connect on to the next model. One run generates the footage, sets the titles, captions, charts and 3D over
 it and renders the finished video.
 
+https://github.com/user-attachments/assets/fad36fe3-2560-4caf-95b8-64781429467e
+
+Every frame of this film was composed by the pack's nodes, and it was built by agents. Two minutes, with sound; the Chinese
+version is in the [Chinese README](README.zh-CN.md).
+
 Motion graphics and short videos built from ComfyUI nodes. A composition is a tree of layers (text, shapes, images,
 video, charts, captions, particles, 3D scenes, Lottie animations, shaders) with transforms, keyframes, effects,
 masks, transitions and audio. A Code Layer draws one layer with your own JavaScript. Render Composition turns it into an H.264 MP4 with the audio mixed in, or into a transparent WebM to lay over other video; Render Frames
@@ -57,6 +62,156 @@ ThorVG for Lottie). Headless Chrome is the second backend: it draws three.js cod
 - **Audio**: audio tracks with gain, fades, ducking and a limiter; Beat Grid, Word Timings and audio bands drive any
   animatable value; Beat Time gives the time of beat N and the length of a span of beats to a layer's start and
   duration, so a film cuts on the beat; Keyframes can count their times in beats of the track.
+
+## Made with Code2Video
+
+Each film was made by one fresh agent session from a single written request, with nobody answering questions. Beside each film is the
+part of its request that describes the picture, word for word. The time is the whole session, rendering included.
+Each film plays here in the page.
+
+To use a prompt, open **Full prompt**, give the text to an agent connected to the pack (see [Use your own agent](#use-your-own-agent)),
+and change it to suit your film.
+
+<table>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/85004ed9-1700-45f0-9fa7-c619647d24f0
+
+<b>Perfume bottle product shot</b><br>0:08 film · one request · 4 min 16 s
+</td>
+<td valign="top">
+<p>One perfume bottle standing on a turntable: a clear glass bottle holding a coloured liquid, closed with a metal cap. The bottle turns on the turntable. During the shot the camera pushes in once, from a view of the whole bottle to a closer view. The background is soft, diffuse light. The bottle carries no real brand name or logo.</p>
+<p><a href="docs/comparison/R1.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/a90ec688-c134-4ff0-963f-c60ec9eff775
+
+<b>Domino run in one take</b><br>0:15 film · one request · 24 min 26 s
+</td>
+<td valign="top">
+<p>A long line of about a hundred dominoes in three colours set up on a workbench. The first domino is tipped by a small steel ball that rolls down a short ramp. The line then falls in a wave: along the front edge of the bench, in a curve around a stack of three books, up and over a low wooden ramp, through a tight spiral, and on to the last domino, which falls against a small brass desk bell and makes its striker move.</p>
+<p>The whole film must be a single continuous shot from the moment the ball starts to roll until the bell is struck: no cuts, no dissolves, no jumps in time. We want the viewer to travel with the falling wave all the way and never lose sight of where it is.</p>
+<p><a href="docs/prompts/domino-run.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/3cbf90d6-91e2-4fa3-8873-36988c35a86a
+
+<b>Data film, one week of bike-share rides</b><br>0:45 film · one request · 7 min 23 s
+</td>
+<td valign="top">
+<p>The story of the week as the data tells it: how rides rise and fall through a day, how weekdays differ from the weekend, which hours and days stand out. The film uses at least three different kinds of chart. Every number that appears on screen agrees with the CSV file (as a value in it or a value computed from it); rounded numbers are correct roundings. On-screen text is in English.</p>
+<p><a href="docs/comparison/R3.md">Full prompt</a> · Supplied with it: <a href="docs/comparison/R3-bike-share-hourly.csv">the CSV file</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/9cf0fd5a-fcff-4326-bb9c-99f7b9b8f479
+
+<b>Ferris wheel at night</b><br>0:12 film · one request · 17 min 14 s
+</td>
+<td valign="top">
+<p>A large Ferris wheel on an empty fairground after dark. The wheel has a steel A-frame support, a rim with spokes, and sixteen closed cabins in alternating colours that hang level as the wheel turns. Rows of small bulbs run along the rim and the spokes and change colour in a pattern that travels around the wheel. Below it are a ticket booth, a few closed stalls with striped awnings and a string of pennants. The fairground is empty; nobody is in the picture. The film should feel festive and a little magical.</p>
+<p><a href="docs/prompts/ferris-wheel.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/78f70c36-9c8f-4d48-951f-343f1718836e
+
+<b>Opening animation for a kite day</b><br>0:10 film · one request · 5 min 56 s
+</td>
+<td valign="top">
+<p>Flat two-dimensional graphics only, in five bright colours on a pale blue background, in the style of a cut-paper poster. A single diamond kite rises from the bottom of the frame on a thin string, its tail of small bows trailing behind it. More kites follow in different flat shapes (diamonds, deltas, a round one, a long streamer kite), each swaying on its own string, until the frame is full of them. A gust then pushes them all to one side, and as they swing back they settle around an open space in the middle, where the words "Kite Day" appear with the line "Harbour Field, first Sunday of May" under them. The movement should be light and bouncy.</p>
+<p><a href="docs/prompts/kite-day.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/344b983a-ade0-43a7-aaab-c8c169d1b7f7
+
+<b>Honey on toast</b><br>0:10 film · one request · 6 min 51 s
+</td>
+<td valign="top">
+<p>A spoon held above a slice of toast. Honey runs off the spoon in a stream, lands on the toast and spreads out over its surface. The shot is close, as in a food commercial.</p>
+<p><a href="docs/comparison/R6.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/f83bc73b-61d0-47c9-8eb7-2b5fdb66f062
+
+<b>Narrated explainer, “Why does a compass point north?”</b><br>3:00 film · one request · 22 min 18 s
+</td>
+<td valign="top">
+<p>The narration is supplied and is used as it is, uncut and in order. The picture explains what the narration says, section by section, in step with the voice: the compass needle as a small magnet, the Earth as a magnet and where its field comes from, the field as a shield against particles from the Sun, why the needle's north pole points north, why the needle dips at high latitudes, the difference between magnetic north and true north (including the quotation from Shen Kuo), the drift of the magnetic north pole, and field reversals as recorded in rock. On-screen text is in Chinese. Add background music under the narration; the narration stays clearly audible throughout.</p>
+<p><a href="docs/comparison/R2.md">Full prompt</a> · Supplied with it: <a href="docs/comparison/R2-narration-script.md">the narration text</a> and a recording of it (record or synthesise the text to use this prompt)</p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/5773a4f8-de79-4dba-8e7f-aa45837a9682
+
+<b>Music box</b><br>0:20 film · one request · 17 min 55 s · <a href="#3d-scenes-with-blender">Blender engine</a>
+</td>
+<td valign="top">
+<p>The mechanism of a music box, close enough to see it work: a cylinder studded with pins turns, and the pins pluck the teeth of a metal comb. Each time a pin plucks a tooth, that tooth sounds its note. Picture and sound come from one and the same list of note events: every pluck seen is heard at that moment at that tooth's pitch, and every note heard has its visible pluck. The tune is your own choice of a short melody.</p>
+<p>No audio is supplied and no recorded samples are used: you create the sound yourself.</p>
+<p><a href="docs/comparison/R5.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/5f004bf1-58a8-4914-afad-a108a0ac54b7
+
+<b>Kinetic typography of a short poem</b><br>0:30 film · one request · 6 min 42 s
+</td>
+<td valign="top">
+<p>The poem in Chinese and in English, side by side. The Chinese text is set vertically (characters top to bottom, lines running right to left); the English text is set horizontally. The poem appears line by line: each Chinese line arrives together with its English line, and lines already shown stay on screen, so that the whole poem in both languages is readable at the end. Title and author appear in both languages. Text is the subject of the film; any imagery stays behind it.</p>
+<p><a href="docs/comparison/R4.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/f6debee5-149e-46a3-93aa-243b781e61d8
+
+<b>Steel wind sculpture</b><br>0:15 film · one request · 8 min 27 s
+</td>
+<td valign="top">
+<p>A sculpture about five metres tall standing on a low stone plinth in a paved courtyard, with a plain building wall and two rows of clipped hedges behind it. The sculpture is made of mirror-polished stainless steel: a slender mast carrying two sets of curved blades, twelve in each set, arranged like the ribs of a sphere. The wind turns the two sets slowly in opposite directions, so the blades pass through each other's gaps and the outline of the sphere seems to open and close. The steel reflects the sky, the paving and the building. The film should feel calm and precise.</p>
+<p><a href="docs/prompts/wind-sculpture.md">Full prompt</a></p>
+</td>
+</tr>
+<tr>
+<td width="420" valign="top">
+
+https://github.com/user-attachments/assets/6b309860-5921-4047-94fd-41e9adf481ea
+
+<b>Hourglass</b><br>0:08 film · one request · 31 min 30 s · <a href="#3d-scenes-with-blender">Blender engine</a>
+</td>
+<td valign="top">
+<p>An hourglass standing on a wooden table: two clear glass bulbs joined by a narrow neck, held between two round brass end plates by three thin brass posts. The upper bulb is almost full of fine pale sand. The sand runs through the neck in a thin stream and builds a small cone in the lower bulb, while the surface of the sand above sinks into a dimple. The film should feel quiet and unhurried.</p>
+<p><a href="docs/prompts/hourglass.md">Full prompt</a></p>
+</td>
+</tr>
+</table>
+
+The requests for the perfume bottle, the bike-share film, the honey, the compass, the music box and the poem come from the
+[comparison](docs/comparison.md); the music box shown here is a later film, made with the Blender engine. The other requests are in
+[docs/prompts](docs/prompts).
 
 ## Compared with other code-to-video projects
 
