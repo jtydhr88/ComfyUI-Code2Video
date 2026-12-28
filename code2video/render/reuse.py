@@ -17,8 +17,8 @@ SOURCES = {"film": ("code2video/*.py", "code2video/render/**/*", "code2video/kin
            "code": ("code2video/render/native/*.py", "code2video/render/native/code/**/*", "code2video/render/native/text/**/*",
                     "code2video/data/**/*", "code2video/vendor/**/*"),
            "blender": tuple(f"code2video/render/blender/{n}.py" for n in (
-               "apply", "build", "dense", "finish", "gltf_file", "handler", "instances", "lights", "living", "looks", "models", "nodes", "optics", "post",
-               "sprites", "stage")) + ("code2video/render/native/three_d/studio.py",),
+               "apply", "build", "dense", "finish", "gltf_file", "handler", "instances", "lights", "living", "looks", "models", "moving", "nodes", "optics",
+               "post", "sprites", "stage", "timed_file")) + ("code2video/render/native/three_d/studio.py",),
            "convert": tuple(f"code2video/render/blender/{n}.py" for n in ("export", "gltf_file", "moving", "source", "timed_file"))}
 LIBRARIES = ("av", "numpy", "pillow", "scipy", "torch")
 TEXT = (".py", ".js", ".json", ".glsl", ".frag", ".css", ".html", ".md", ".txt", ".svg")

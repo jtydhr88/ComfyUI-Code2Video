@@ -1,3 +1,4 @@
+import ast
 import json
 import os
 import shutil
@@ -130,3 +131,13 @@ def test_finished_frames_stay_in_the_versions_of_their_shot(inputs, tmp_path, fr
     record = json.loads((shot / "v2" / RECORD).read_text(encoding="utf-8"))
     assert list(record["frames"]) == ["0", "1", "2", "3"] and set(record["kept_in"].values()) == {"Dive/v1"} and len(record["kept_in"]) == 3
     assert render(film(), "d") == 0
+
+
+def test_the_key_of_a_frame_knows_every_file_that_draws_it():
+    folder, seen, todo = reuse.PACK / "code2video/render/blender", set(), ["stage", "handler"]
+    while todo:
+        seen.add(name := todo.pop())
+        for n in ast.walk(ast.parse((folder / f"{name}.py").read_text(encoding="utf-8"))):
+            if isinstance(n, ast.ImportFrom) and n.level == 1:
+                todo += {n.module or x.name for x in n.names} - seen - {"export", "seen"}
+    assert {f"code2video/render/blender/{n}.py" for n in seen} <= {*reuse.SOURCES["blender"]}
