@@ -162,11 +162,12 @@ def test_the_kinds_that_say_they_do_not_read_their_end_never_ask_for_it(resolver
     from tests.media_fixtures import make_image
     make_image(resolver.roots["input"] / "still.png")
     assert {k for k, v in LAYERS.items() if not v.reads_end({"params": {}})} == set(ENDLESS)
-    assert {k for k, v in CHAINS.items() if not v.ends} == {"transform", "animate", "enter", "effect"}
+    assert {k for k, v in CHAINS.items() if not v.ends} == {"transform", "animate", "enter", "effect", "lensFilm"}
     asked = []
     monkeypatch.setattr(Ctx, "duration", property(lambda self: asked.append(self.node.kind) or self.node.end - self.node.start))
     chain = [entry("transform", {"opacity": 0.9}), entry("animate", {"property": "opacity", "value": keyframes((0, 0), (1, 1))}),
-             entry("enter", {"preset": "fade", "duration": 0.5}), entry("effect", {"name": "vignette"})]
+             entry("enter", {"preset": "fade", "duration": 0.5}), entry("effect", {"name": "vignette"}),
+             entry("lensFilm", {"glare": 0.1, "softness": 0.01, "halation": 0.1, "distortion": 0.1, "grain": 0.1})]
     layers = [layer(k, p, chain=chain, **({"children": [layer("shape", {"shape": "rect"})]} if k == "group" else {})) for k, p in ENDLESS.items()]
     render_frames(composition(layers, width=W, height=H, fps=FPS, duration=2), [0, 0.5, 1.5], resolver=resolver)
     assert asked == []
