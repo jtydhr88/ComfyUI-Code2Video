@@ -42,6 +42,7 @@ code2video/render/
   backend.py          auto / chrome / native, fallback rules
   workers.py          worker processes: launch, shared-memory frames, timeouts, reaping (see below)
   worker_host.py      the side inside the worker process: protocol, serve loop (standard library and numpy only)
+  tree.py             a process that ends together with its children (workers, scripts of c2v_model)
   blender/            find.py (which Blender), pool.py (the kept Blender process); the rest runs inside Blender: worker.py
                       (start), handler.py (operations), stage.py (one scene, one frame), build.py (meshes, materials),
                       apply.py (placement, camera), lights.py, post.py (compositor), nodes.py (node helpers)

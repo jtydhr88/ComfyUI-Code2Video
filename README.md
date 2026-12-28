@@ -369,8 +369,8 @@ second or more.
 ## Use your own agent
 
 Tell an AI agent what film you want and it makes it: titles, lower thirds, charts, captions, promos, long films. The pack
-serves an MCP endpoint inside ComfyUI with nine tools: a guide to the craft and the nodes, writing and changing films, checks,
-frames to look at, rendering and delivery.
+serves an MCP endpoint inside ComfyUI with ten tools: a guide to the craft and the nodes, writing and changing films, building 3D models
+with scripts in Blender, checks, frames to look at, rendering and delivery.
 
 **Claude Code in the ComfyUI folder.** When ComfyUI starts with the pack for the first time, the pack writes a `.mcp.json` with
 its address into the ComfyUI folder. Open a new Claude Code session there, approve the server `code2video` when it asks, and
@@ -383,6 +383,8 @@ by hand.
 | Where | What |
 |---|---|
 | `input/c2v_*` | the pictures, clips, sounds and models of the examples you opened |
+| `input/code2video/<film>/models/` | the `.blend` models your agent built for a film |
+| `input/code2video/assets/` | published versions of models that several scenes or films use |
 | `output/code2video/` | rendered videos, and the delivered films with their workflows |
 | `user/default/code2video/` | the films your agent works on, and the note that `.mcp.json` was written |
 | `user/default/workflows/Code2Video/` | the workflows of delivered films |
@@ -418,6 +420,10 @@ approval_mode = "approve"
 ComfyUI has to be running, and the tools appear in the next session you open. The address is in ComfyUI's log at start
 (`[Code2Video] agent endpoint: ...`); if you start ComfyUI on another port, use that one.
 
+- **3D models**: with Blender on the same computer, the agent writes scripts that build the geometry, materials and animation of a 3D scene, and the
+  pack runs them in the background and keeps the `.blend` files and every version of the scripts with the film. A character, set or prop can be
+  published as a numbered version that other scenes, films and apps use. The switch is in ComfyUI's Settings under
+  **Code2Video > 3D applications**; it is on.
 - **Your files**: put clips, pictures and sound into ComfyUI's `input` folder and name them to the agent.
 - **The result**: the video is in ComfyUI's output folder under `code2video/<film>/` as `<title>_v1.mp4`. The workflow opens in a new
   tab of your ComfyUI page with the same title, built from named parts: each card, chart or scene is one subgraph node, and its **Enter subgraph** button shows what it is
