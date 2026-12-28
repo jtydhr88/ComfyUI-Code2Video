@@ -5,7 +5,7 @@
 
   const buildPrimitive = async (T, o, p, ctx, layerParams, label, key) => {
     let geo = mapped(await geometry(T, p, ctx, layerParams, label), p);
-    const { mat, video, glass } = await material(T, p, ctx, key);
+    const { mat, video, glass } = await material(T, p, ctx, key, [o.params, o.chain]);
     const mesh = new T.Mesh(geo, mat);
     const holder = new T.Group();
     holder.add(mesh);

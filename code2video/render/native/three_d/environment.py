@@ -4,11 +4,15 @@ import math
 
 import numpy as np
 
-from .studio import STUDIO, picture
+from . import radiance
+from .scene import linear
+from .studio import STUDIO, picture, pictured
 
 
 def load_env(src: str) -> np.ndarray:
-    return picture() if src == STUDIO else load_rgba(src)
+    if src == STUDIO:
+        return picture()
+    return pictured(radiance.load(src)) if src.lower().endswith(".hdr") else load_rgba(src)
 
 
 def load_rgba(path: str) -> np.ndarray:
@@ -48,7 +52,22 @@ def equirect_to_cube(img: np.ndarray, size: int, rotation_deg: float) -> np.ndar
     return out
 
 
+def whole_irradiance(img: np.ndarray, rotation_deg: float) -> np.ndarray:
+    h, w = img.shape[:2]
+    a, y = (np.arange(w) + 0.5) / w * 2 * math.pi - math.pi - math.radians(rotation_deg), np.sin((0.5 - (np.arange(h) + 0.5) / h) * math.pi)
+    r = np.sqrt(1 - y * y)
+    light = linear(img[..., :3] / 255) * (r * 2 * math.pi ** 2 / (w * h))[:, None, None]
+    across, up = light.sum(1), light.sum((0, 1))
+    side = np.stack([(light * (r[:, None] * np.cos(a))[..., None]).sum((0, 1)), (across * y[:, None]).sum(0),
+                     (light * (r[:, None] * np.sin(a))[..., None]).sum((0, 1))])
+    mean, slope = up / 4, side / 2
+    slope *= np.minimum(1, mean / np.maximum(np.linalg.norm(slope, axis=0), 1e-12))
+    return np.concatenate([mean[None], slope]).T
+
+
 def env_irradiance(img: np.ndarray, rotation_deg: float, n: int = 4096) -> np.ndarray:
+    if img.dtype != np.uint8:
+        return whole_irradiance(img, rotation_deg)
     i = np.arange(n) + 0.5
     phi = np.arccos(1 - 2 * i / n)
     th = math.pi * (1 + 5 ** 0.5) * i

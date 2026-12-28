@@ -49,14 +49,30 @@
 	float c2vA = clamp( 1.0 - c2vT + max( c2vSpec.r, max( c2vSpec.g, c2vSpec.b ) ), 0.0, 1.0 );
 	gl_FragColor = vec4( ( c2vRest * ( 1.0 - c2vT ) + c2vSpec ) * diffuseColor.a, c2vA * diffuseColor.a );`;
 
-  const material = async (T, p, ctx, key) => {
+  const coated = v => /clearcoat|sheen|anisotropy/.test(JSON.stringify(v || null));
+  const coat = (T, mat, v) => {
+    mat.clearcoat = v.clearcoat; mat.clearcoatRoughness = v.clearcoat_roughness;
+    mat.sheen = v.sheen; mat.sheenRoughness = v.sheen_roughness; mat.sheenColor.copy(v.sheen_color);
+    mat.anisotropy = v.anisotropy; mat.anisotropyRotation = v.anisotropy_rotation * Math.PI / 180;
+  };
+  const coatOf = (T, mat) => ({ clearcoat: mat.clearcoat, clearcoat_roughness: mat.clearcoatRoughness, sheen: mat.sheen, sheen_roughness: mat.sheenRoughness,
+    sheen_color: mat.sheen ? mat.sheenColor.clone() : new T.Color(1, 1, 1), anisotropy: mat.anisotropy, anisotropy_rotation: mat.anisotropyRotation * 180 / Math.PI });
+  const physical = (T, mat) => {
+    if (mat.isMeshPhysicalMaterial || !mat.isMeshStandardMaterial) return mat.clone();
+    const m = T.MeshStandardMaterial.prototype.copy.call(new T.MeshPhysicalMaterial(), mat);
+    m.defines = { STANDARD: '', PHYSICAL: '' };
+    return m;
+  };
+
+  const material = async (T, p, ctx, key, given) => {
     const opts = { side: p.side === 'double' ? T.DoubleSide : T.FrontSide, flatShading: !!p.flat_shading };
     let mat;
     const glass = p.material !== 'shadow' && p.material !== 'basic' && (+(p.transmission || 0) > 0 || U.hasAnim(p.transmission));
     const thick = glass && (+(p.thickness || 0) > 0 || U.hasAnim(p.thickness));
     if (p.material === 'shadow') mat = new T.ShadowMaterial({ color: 0x000000, side: opts.side });
-    else if (thick) mat = new T.MeshPhysicalMaterial(opts);
+    else if (thick || p.material !== 'basic' && coated(given)) mat = new T.MeshPhysicalMaterial(opts);
     else mat = p.material === 'basic' ? new T.MeshBasicMaterial(opts) : new T.MeshStandardMaterial(opts);
+    mat.userData.thick = thick;
     if (thick) {
       mat.onBeforeCompile = sh => {
         sh.uniforms.c2vLens = lensU(T).c2vLens;
@@ -97,13 +113,14 @@
       mat.emissive.copy(color(T, p.emissive, '#000000')); mat.emissiveIntensity = p.emissive_intensity;
       if (mat.normalMap) mat.normalScale.set(p.normal_scale ?? 1, p.normal_scale ?? 1);
     }
-    if (mat.isMeshPhysicalMaterial) { mat.transmission = +(p.transmission || 0); mat.ior = p.ior ?? 1.5; mat.thickness = +(p.thickness || 0); }
+    if (mat.isMeshPhysicalMaterial) coat(T, mat, { ...p, sheen_color: color(T, p.sheen_color) });
+    if (mat.userData.thick) { mat.transmission = +(p.transmission || 0); mat.ior = p.ior ?? 1.5; mat.thickness = +(p.thickness || 0); }
     else if (glass) mat.userData.glass.value = +(p.transmission || 0);
     mat.opacity = op;
-    const transparent = (glass && !mat.isMeshPhysicalMaterial) || op < 1 || !!mat.map || alwaysBlend;
+    const transparent = (glass && !mat.userData.thick) || op < 1 || !!mat.map || alwaysBlend;
     if (mat.transparent !== transparent && !mat.userData.c2vFixed) { mat.transparent = transparent; mat.needsUpdate = true; }
     mat.wireframe = !!p.wireframe;
   };
 
-  Object.assign(c2v.scene3d, { material, setMaterial });
+  Object.assign(c2v.scene3d, { material, setMaterial, coated, coat, coatOf, physical });
 })();

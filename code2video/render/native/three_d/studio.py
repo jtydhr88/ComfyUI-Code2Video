@@ -56,8 +56,11 @@ def light() -> np.ndarray:
     return radiance(np.stack([r * np.cos(a), y, r * np.sin(a)], -1).reshape(-1, 3)).reshape(h, w)
 
 
+def pictured(lin: np.ndarray) -> np.ndarray:
+    rgb = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.maximum(lin, 0.0031308) ** (1 / 2.4) - 0.055) * 255
+    return np.dstack([rgb, np.full(rgb.shape[:2], 255)]).astype(np.float32)
+
+
 @lru_cache(maxsize=1)
 def picture() -> np.ndarray:
-    lin = light()
-    grey = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.maximum(lin, 0.0031308) ** (1 / 2.4) - 0.055) * 255
-    return np.dstack([grey, grey, grey, np.full_like(grey, 255)]).astype(np.float32)
+    return pictured(np.repeat(light()[..., None], 3, 2))

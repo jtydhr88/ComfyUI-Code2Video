@@ -16,6 +16,7 @@ from ...blender.pool import BLENDER
 from ...workers import KeptWorker, watched
 from ..code.store import Store
 from . import lens
+from . import light_path as LP
 from . import parts as P
 from .client import PASS_NAMES, Scene3DLayer, _b64
 from .emitter import discs
@@ -50,6 +51,9 @@ class BlenderLayer(Scene3DLayer):
     @property
     def pool(self) -> KeptWorker:
         return BLENDER
+
+    def beyond(self) -> list[str]:
+        return []
 
     def primitive_desc(self, p: dict, ol: str, files: list, i: int, anim: bool) -> dict:
         return {**super().primitive_desc(p, ol, files, i, anim), "open": p.get("shape") == "plane"}
@@ -86,7 +90,9 @@ class BlenderLayer(Scene3DLayer):
         for i, o in enumerate(st["objects"]):
             if o and "inst" in o:
                 o["inst"] = self.copies(i, o["inst"])
-        return st
+        for x in (*st["lights"]["lights"], *st["lights"]["rects"]):
+            x["only"] = LP.chosen(self.flat, x["only"])
+        return {**st, "paths": LP.limits(self.params)}
 
     def copies(self, i: int, inst: dict) -> dict:
         key = json.dumps(inst, sort_keys=True)
@@ -196,9 +202,18 @@ class BlenderLayer(Scene3DLayer):
 
     def passes(self, t: float, w: int, h: int, names=PASS_NAMES, normal_space: str = "world") -> dict:
         if self.raster is None:
-            self.raster = Scene3DLayer(*self.made)
+            self.raster = Seen(*self.made)
         self.raster.params, self.raster.interrupt = self.params, self.interrupt
         return self.raster.passes(t, w, h, names, normal_space)
+
+
+class Seen(Scene3DLayer):
+    def state(self, t: float, w: int, h: int, upload: bool = True) -> dict:
+        st = super().state(t, w, h, upload)
+        for o in st["objects"]:
+            if o and not o["seen"]:
+                o["vis"] = False
+        return st
 
 
 def finished(img: np.ndarray, behind: np.ndarray | None, st: dict, form: str) -> np.ndarray:

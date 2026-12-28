@@ -14,7 +14,8 @@ DIRS /= np.linalg.norm(DIRS, axis=1, keepdims=True)
 GRID = 64
 SAMPLES = 2048
 ARC = math.radians(1)
-UNCHECKED = ("instances",)
+UNSEEN = ("unseen",)
+UNCHECKED = ("instances", *UNSEEN)
 
 
 def _r(v, n=4):
@@ -109,9 +110,9 @@ class Framing:
         q = self._screen(pts.cpu().double().numpy())
         frame = torch.tensor(self._pictured(q), device=self.dev)
         if own is None:
-            return (self.cast(o, d, self.pieces())[0] >= reach) & frame, torch.ones_like(frame)
+            return (self.cast(o, d, self.pieces(skip=UNSEEN))[0] >= reach) & frame, torch.ones_like(frame)
         mine = self.cast(o, d, self.pieces(own, keep=True))[0] >= reach
-        return mine & (self.cast(o, d, self.pieces(own))[0] >= reach) & frame, mine
+        return mine & (self.cast(o, d, self.pieces(own, skip=UNSEEN))[0] >= reach) & frame, mine
 
     def _facing(self, p: torch.Tensor, n: torch.Tensor) -> torch.Tensor:
         _, eye, f, _, _ = self.basis()

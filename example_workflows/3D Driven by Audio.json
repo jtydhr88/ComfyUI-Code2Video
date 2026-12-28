@@ -8,7 +8,7 @@
    "id": 1,
    "type": "LoadAudio",
    "pos": [
-    4103.0,
+    4463.0,
     30.0
    ],
    "size": [
@@ -52,7 +52,7 @@
    "id": 2,
    "type": "C2V_AudioTrack",
    "pos": [
-    4463.0,
+    4823.0,
     30.0
    ],
    "size": [
@@ -247,7 +247,7 @@
    "id": 3,
    "type": "C2V_AudioFeature",
    "pos": [
-    0.0,
+    490.0,
     1024.0
    ],
    "size": [
@@ -401,7 +401,7 @@
    "id": 4,
    "type": "C2V_BeatGrid",
    "pos": [
-    4823.0,
+    5183.0,
     30.0
    ],
    "size": [
@@ -516,7 +516,7 @@
    "id": 5,
    "type": "C2V_AudioBands",
    "pos": [
-    2738.0,
+    3098.0,
     1546.0
    ],
    "size": [
@@ -653,7 +653,7 @@
    "id": 6,
    "type": "LoadAudio",
    "pos": [
-    6023.0,
+    6383.0,
     2048.0
    ],
    "size": [
@@ -697,7 +697,7 @@
    "id": 7,
    "type": "C2V_AudioTrack",
    "pos": [
-    6383.0,
+    6743.0,
     2048.0
    ],
    "size": [
@@ -889,7 +889,7 @@
    "id": 8,
    "type": "C2V_WordTimings",
    "pos": [
-    5388.0,
+    5748.0,
     1024.0
    ],
    "size": [
@@ -1021,11 +1021,11 @@
    "type": "C2V_3DPrimitive",
    "pos": [
     0.0,
-    1366.0
+    1024.0
    ],
    "size": [
     400,
-    998
+    1002
    ],
    "flags": {},
    "order": 11,
@@ -1617,6 +1617,168 @@
       "name": "alpha_cutoff"
      },
      "shape": 7
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "seen_by_camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clearcoat",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clearcoat"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clearcoat_roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clearcoat_roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "subsurface",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "subsurface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "subsurface_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "subsurface_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "subsurface_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "subsurface_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sheen",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sheen"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sheen_roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sheen_roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sheen_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "sheen_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anisotropy",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anisotropy"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anisotropy_rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anisotropy_rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "displacement",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "displacement"
+     },
+     "shape": 7
+    },
+    {
+     "name": "edge_wear",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "edge_wear"
+     },
+     "shape": 7
+    },
+    {
+     "name": "dust",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "dust"
+     },
+     "shape": 7
+    },
+    {
+     "name": "marks",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "marks"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_variation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness_variation"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1694,7 +1856,25 @@
     0.0,
     "#1a1a1a",
     "auto",
-    0.5
+    0.5,
+    true,
+    false,
+    false,
+    0.0,
+    0.03,
+    0.0,
+    0.05,
+    "#ff7c59",
+    0.0,
+    0.5,
+    "#ffffff",
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ],
    "showAdvanced": true,
    "title": "Ring"
@@ -1703,7 +1883,7 @@
    "id": 11,
    "type": "C2V_Animate",
    "pos": [
-    490.0,
+    850.0,
     1024.0
    ],
    "size": [
@@ -1766,7 +1946,7 @@
    "id": 12,
    "type": "C2V_Transform3D",
    "pos": [
-    858.0,
+    1218.0,
     1024.0
    ],
    "size": [
@@ -1854,7 +2034,7 @@
    "id": 13,
    "type": "C2V_3DCamera",
    "pos": [
-    858.0,
+    1218.0,
     1258.0
    ],
    "size": [
@@ -2108,7 +2288,7 @@
    "id": 14,
    "type": "C2V_3DScene",
    "pos": [
-    1308.0,
+    1668.0,
     1024.0
    ],
    "size": [
@@ -2374,6 +2554,24 @@
       "name": "samples"
      },
      "shape": 7
+    },
+    {
+     "name": "bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clamp",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clamp"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2416,7 +2614,9 @@
     1.0,
     0.04,
     "auto",
-    128
+    128,
+    12,
+    10.0
    ],
    "title": "3D scene"
   },
@@ -2424,7 +2624,7 @@
    "id": 15,
    "type": "C2V_Effect",
    "pos": [
-    1728.0,
+    2088.0,
     1024.0
    ],
    "size": [
@@ -2534,7 +2734,7 @@
    "id": 16,
    "type": "C2V_Mask",
    "pos": [
-    2198.0,
+    2558.0,
     1024.0
    ],
    "size": [
@@ -2725,8 +2925,8 @@
    "id": 20,
    "type": "C2V_ShapeLayer",
    "pos": [
-    1280.0,
-    2724.0
+    1640.0,
+    2690.0
    ],
    "size": [
     360,
@@ -3118,8 +3318,8 @@
    "id": 21,
    "type": "C2V_Transform",
    "pos": [
-    1730.0,
-    2724.0
+    2090.0,
+    2690.0
    ],
    "size": [
     285,
@@ -3296,8 +3496,8 @@
    "id": 22,
    "type": "C2V_Keyframes",
    "pos": [
-    1730.0,
-    3066.0
+    2090.0,
+    3032.0
    ],
    "size": [
     400,
@@ -3391,8 +3591,8 @@
    "id": 23,
    "type": "C2V_Animate",
    "pos": [
-    2280.0,
-    2724.0
+    2640.0,
+    2690.0
    ],
    "size": [
     278,
@@ -3454,7 +3654,7 @@
    "id": 24,
    "type": "C2V_ShapeLayer",
    "pos": [
-    3118.0,
+    3478.0,
     1024.0
    ],
    "size": [
@@ -3847,7 +4047,7 @@
    "id": 25,
    "type": "C2V_Transform",
    "pos": [
-    3568.0,
+    3928.0,
     1024.0
    ],
    "size": [
@@ -4025,7 +4225,7 @@
    "id": 26,
    "type": "C2V_Stagger",
    "pos": [
-    3943.0,
+    4303.0,
     1024.0
    ],
    "size": [
@@ -4165,7 +4365,7 @@
    "id": 30,
    "type": "C2V_SpectrumLayer",
    "pos": [
-    3098.0,
+    3458.0,
     1546.0
    ],
    "size": [
@@ -4429,7 +4629,7 @@
    "id": 31,
    "type": "C2V_Transform",
    "pos": [
-    3548.0,
+    3908.0,
     1546.0
    ],
    "size": [
@@ -4607,7 +4807,7 @@
    "id": 32,
    "type": "C2V_Effect",
    "pos": [
-    3923.0,
+    4283.0,
     1546.0
    ],
    "size": [
@@ -4717,7 +4917,7 @@
    "id": 40,
    "type": "C2V_ChartLayer",
    "pos": [
-    5878.0,
+    6238.0,
     1024.0
    ],
    "size": [
@@ -5256,7 +5456,7 @@
    "id": 41,
    "type": "C2V_Transform",
    "pos": [
-    6368.0,
+    6728.0,
     1024.0
    ],
    "size": [
@@ -5434,7 +5634,7 @@
    "id": 50,
    "type": "C2V_BackgroundLayer",
    "pos": [
-    5183.0,
+    5543.0,
     30.0
    ],
    "size": [
@@ -5497,7 +5697,7 @@
    "id": 60,
    "type": "C2V_Composition",
    "pos": [
-    5543.0,
+    5903.0,
     30.0
    ],
    "size": [
@@ -5663,7 +5863,7 @@
    "id": 61,
    "type": "C2V_CheckComposition",
    "pos": [
-    6273.0,
+    6633.0,
     30.0
    ],
    "size": [
@@ -5715,7 +5915,7 @@
    "id": 62,
    "type": "C2V_RenderComposition",
    "pos": [
-    6273.0,
+    6633.0,
     234.0
    ],
    "size": [
@@ -5821,7 +6021,7 @@
    "id": 63,
    "type": "C2V_RenderFrames",
    "pos": [
-    6273.0,
+    6633.0,
     416.0
    ],
    "size": [
@@ -5899,7 +6099,7 @@
    "id": 64,
    "type": "C2V_CompositionParams",
    "pos": [
-    4483.0,
+    4843.0,
     1024.0
    ],
    "size": [
@@ -5944,7 +6144,7 @@
    "id": 65,
    "type": "C2V_FormValue",
    "pos": [
-    5388.0,
+    5748.0,
     1408.0
    ],
    "size": [
@@ -6004,7 +6204,7 @@
    "id": 66,
    "type": "C2V_FormValue",
    "pos": [
-    4953.0,
+    5313.0,
     1024.0
    ],
    "size": [
@@ -6064,7 +6264,7 @@
    "id": 67,
    "type": "C2V_FormValue",
    "pos": [
-    4953.0,
+    5313.0,
     1186.0
    ],
    "size": [
@@ -6466,8 +6666,8 @@
    "bounding": [
     -20.0,
     948.0,
-    2598.0,
-    1640
+    2958.0,
+    1606
    ],
    "color": "#3f789e",
    "font_size": 24,
@@ -6477,8 +6677,8 @@
    "id": 2,
    "title": "White square",
    "bounding": [
-    1260.0,
-    2648.0,
+    1620.0,
+    2614.0,
     1318.0,
     950
    ],
@@ -6490,7 +6690,7 @@
    "id": 3,
    "title": "layer3: Stagger",
    "bounding": [
-    3098.0,
+    3458.0,
     948.0,
     1225.0,
     462
@@ -6503,7 +6703,7 @@
    "id": 4,
    "title": "Sound bars",
    "bounding": [
-    2718.0,
+    3078.0,
     1470.0,
     1605.0,
     462
@@ -6516,7 +6716,7 @@
    "id": 5,
    "title": "Chart",
    "bounding": [
-    4463.0,
+    4823.0,
     948.0,
     2210.0,
     964
@@ -6529,7 +6729,7 @@
    "id": 6,
    "title": "Voice track",
    "bounding": [
-    6003.0,
+    6363.0,
     1972.0,
     670.0,
     562
@@ -6542,10 +6742,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 0.229,
+   "scale": 0.217,
    "offset": [
-    500.3493449781659,
-    480.3493449781659
+    526.9124423963134,
+    506.9124423963134
    ]
   }
  },

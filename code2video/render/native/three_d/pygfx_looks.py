@@ -11,7 +11,7 @@ PREMUL = {"method": "blended", "color_op": "add", "alpha_op": "add", "color_cons
           "alpha_dst": "one-minus-src-alpha"}
 REPLACE = dict(PREMUL, color_dst="zero", alpha_dst="zero")
 STRAIGHT = dict(PREMUL, color_src="src-alpha")
-TWIN_MAPS = ("map", "normal_map", "roughness_map", "metalness_map", "emissive_map", "ao_map", "light_map", "env_map")
+TWIN_MAPS = ("map", "normal_map", "roughness_map", "metalness_map", "emissive_map", "ao_map", "light_map", "env_map", "anisotropy_map")
 WIRE = 1.5
 
 
@@ -31,8 +31,9 @@ class Looks:
     def twin_mat(self, src, kind: str):
         key = (id(src), kind)
         if key not in self.twin_mats:
-            m = self.G.HemiStandardMaterial(side=src.side, flat_shading=src.flat_shading, wireframe_thickness=WIRE,
-                                            color_mode=src.color_mode)
+            m = type(src)(side=src.side, flat_shading=src.flat_shading, wireframe_thickness=WIRE, color_mode=src.color_mode)
+            if isinstance(m, self.G.HemiPhysicalMaterial):
+                m.c2v_coats = src.c2v_coats
             for k in TWIN_MAPS:
                 if getattr(src, k, None) is not None:
                     setattr(m, k, getattr(src, k))

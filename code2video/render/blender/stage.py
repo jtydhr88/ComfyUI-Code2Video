@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from math import ceil
 from pathlib import Path
 
 import bpy
@@ -37,6 +38,16 @@ def render(sc, w: int, h: int, samples: int) -> np.ndarray:
     bpy.data.images.remove(img)
     path.unlink()
     return out.reshape(h, w, 4)[::-1]
+
+
+def limit(c, bounces: int, clamp: float) -> None:
+    c.max_bounces = c.transmission_bounces = bounces
+    c.diffuse_bounces = c.glossy_bounces = ceil(bounces / 3)
+    c.transparent_max_bounces, c.sample_clamp_indirect = max(8, ceil(2 * bounces / 3)), clamp
+
+
+def shapes(it: dict) -> list:
+    return it["model"].shown() if "model" in it else [it[k] for k in ("object", "template") if k in it]
 
 
 class Stage:
@@ -86,7 +97,8 @@ class Stage:
                     shadow = max(shadow, st["op"])
         air, lights = state.get("air") or {}, state["lights"]
         self.sky.apply(lights)
-        self.lamps.apply(lights, air.get("volumes") or [])
+        self.lamps.apply(lights, air.get("volumes") or [], [shapes(it) for it in self.items])
+        limit(self.scene.cycles, **state["paths"])
         self.post.apply(air.get("fog"), state["bloom"], shadow or 1.0)
         if self.sprites:
             self.sprites.apply(state["particles"], state["camera"])

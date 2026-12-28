@@ -8,7 +8,7 @@
    "id": 150,
    "type": "C2V_3DCamera",
    "pos": [
-    360.0,
+    1050.0,
     2152.0
    ],
    "size": [
@@ -263,8 +263,8 @@
    "id": 151,
    "type": "C2V_Keyframes",
    "pos": [
-    360.0,
-    2784.0
+    500.0,
+    2152.0
    ],
    "size": [
     400,
@@ -357,7 +357,7 @@
    "id": 152,
    "type": "C2V_Animate",
    "pos": [
-    910.0,
+    1958.0,
     2152.0
    ],
    "size": [
@@ -420,12 +420,12 @@
    "id": 153,
    "type": "C2V_3DLights",
    "pos": [
-    910.0,
+    1958.0,
     2318.0
    ],
    "size": [
     360,
-    600
+    664
    ],
    "flags": {},
    "order": 3,
@@ -678,6 +678,24 @@
       "name": "env_preset"
      },
      "shape": 7
+    },
+    {
+     "name": "caustics",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "caustics"
+     },
+     "shape": 7
+    },
+    {
+     "name": "only",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "only"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -721,7 +739,9 @@
     0.0,
     false,
     0.0,
-    "none"
+    "none",
+    false,
+    ""
    ],
    "showAdvanced": true,
    "title": "Lights"
@@ -730,12 +750,12 @@
    "id": 154,
    "type": "C2V_3DScene",
    "pos": [
-    1368.0,
+    2408.0,
     2152.0
    ],
    "size": [
     330,
-    890
+    946
    ],
    "flags": {},
    "order": 8,
@@ -1032,6 +1052,24 @@
       "name": "samples"
      },
      "shape": 7
+    },
+    {
+     "name": "bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "clamp",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "clamp"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1074,7 +1112,9 @@
     1.0,
     0.04,
     "auto",
-    128
+    128,
+    12,
+    10.0
    ],
    "showAdvanced": true,
    "title": "3D scene"
@@ -1083,7 +1123,7 @@
    "id": 155,
    "type": "C2V_BackgroundLayer",
    "pos": [
-    5804.0,
+    3926.0,
     30.0
    ],
    "size": [
@@ -1146,7 +1186,7 @@
    "id": 156,
    "type": "C2V_ParticlesLayer",
    "pos": [
-    868.0,
+    1908.0,
     984.0
    ],
    "size": [
@@ -1717,7 +1757,7 @@
    "id": 157,
    "type": "C2V_Effect",
    "pos": [
-    1318.0,
+    2358.0,
     984.0
    ],
    "size": [
@@ -1827,8 +1867,8 @@
    "id": 158,
    "type": "C2V_ShapeLayer",
    "pos": [
-    1878.0,
-    984.0
+    0.0,
+    3254.0
    ],
    "size": [
     360,
@@ -2221,8 +2261,8 @@
    "id": 159,
    "type": "C2V_TextLayer",
    "pos": [
-    2028.0,
-    1954.0
+    2918.0,
+    984.0
    ],
    "size": [
     400,
@@ -2583,8 +2623,8 @@
    "id": 160,
    "type": "C2V_Transform",
    "pos": [
-    2518.0,
-    1954.0
+    3408.0,
+    984.0
    ],
    "size": [
     285,
@@ -2761,8 +2801,8 @@
    "id": 161,
    "type": "C2V_Keyframes",
    "pos": [
-    2518.0,
-    2296.0
+    3408.0,
+    1326.0
    ],
    "size": [
     400,
@@ -2855,8 +2895,8 @@
    "id": 162,
    "type": "C2V_Animate",
    "pos": [
-    3068.0,
-    1954.0
+    3958.0,
+    984.0
    ],
    "size": [
     278,
@@ -2918,8 +2958,8 @@
    "id": 163,
    "type": "C2V_Keyframes",
    "pos": [
-    3068.0,
-    2120.0
+    3958.0,
+    1150.0
    ],
    "size": [
     400,
@@ -3012,8 +3052,8 @@
    "id": 164,
    "type": "C2V_Animate",
    "pos": [
-    3618.0,
-    1954.0
+    4508.0,
+    984.0
    ],
    "size": [
     278,
@@ -3075,8 +3115,8 @@
    "id": 165,
    "type": "C2V_Enter",
    "pos": [
-    3986.0,
-    1954.0
+    4876.0,
+    984.0
    ],
    "size": [
     270,
@@ -3152,8 +3192,8 @@
    "id": 166,
    "type": "C2V_Exit",
    "pos": [
-    4346.0,
-    1954.0
+    5236.0,
+    984.0
    ],
    "size": [
     270,
@@ -3219,8 +3259,8 @@
    "id": 167,
    "type": "C2V_TextLayer",
    "pos": [
-    4796.0,
-    984.0
+    2918.0,
+    2348.0
    ],
    "size": [
     400,
@@ -3581,8 +3621,8 @@
    "id": 168,
    "type": "C2V_Transform",
    "pos": [
-    5286.0,
-    984.0
+    3408.0,
+    2348.0
    ],
    "size": [
     285,
@@ -3759,8 +3799,8 @@
    "id": 169,
    "type": "C2V_Keyframes",
    "pos": [
-    5286.0,
-    1326.0
+    3408.0,
+    2690.0
    ],
    "size": [
     400,
@@ -3853,8 +3893,8 @@
    "id": 170,
    "type": "C2V_Animate",
    "pos": [
-    5836.0,
-    984.0
+    3958.0,
+    2348.0
    ],
    "size": [
     278,
@@ -3916,8 +3956,8 @@
    "id": 171,
    "type": "C2V_Keyframes",
    "pos": [
-    5836.0,
-    1150.0
+    3958.0,
+    2514.0
    ],
    "size": [
     400,
@@ -4010,8 +4050,8 @@
    "id": 172,
    "type": "C2V_Animate",
    "pos": [
-    6386.0,
-    984.0
+    4508.0,
+    2348.0
    ],
    "size": [
     278,
@@ -4073,8 +4113,8 @@
    "id": 173,
    "type": "C2V_Enter",
    "pos": [
-    6754.0,
-    984.0
+    4876.0,
+    2348.0
    ],
    "size": [
     270,
@@ -4150,8 +4190,8 @@
    "id": 174,
    "type": "C2V_Exit",
    "pos": [
-    7114.0,
-    984.0
+    5236.0,
+    2348.0
    ],
    "size": [
     270,
@@ -4217,8 +4257,8 @@
    "id": 175,
    "type": "C2V_Group",
    "pos": [
-    2328.0,
-    984.0
+    450.0,
+    3254.0
    ],
    "size": [
     320,
@@ -4377,8 +4417,8 @@
    "id": 176,
    "type": "C2V_Keyframes",
    "pos": [
-    2328.0,
-    1206.0
+    450.0,
+    3476.0
    ],
    "size": [
     400,
@@ -4471,8 +4511,8 @@
    "id": 177,
    "type": "C2V_Animate",
    "pos": [
-    2878.0,
-    984.0
+    1000.0,
+    3254.0
    ],
    "size": [
     278,
@@ -4534,8 +4574,8 @@
    "id": 178,
    "type": "C2V_Keyframes",
    "pos": [
-    2878.0,
-    1150.0
+    1000.0,
+    3420.0
    ],
    "size": [
     400,
@@ -4628,8 +4668,8 @@
    "id": 179,
    "type": "C2V_Animate",
    "pos": [
-    3428.0,
-    984.0
+    1550.0,
+    3254.0
    ],
    "size": [
     278,
@@ -4691,8 +4731,8 @@
    "id": 180,
    "type": "C2V_Keyframes",
    "pos": [
-    3428.0,
-    1150.0
+    1550.0,
+    3420.0
    ],
    "size": [
     400,
@@ -4785,8 +4825,8 @@
    "id": 181,
    "type": "C2V_Animate",
    "pos": [
-    3978.0,
-    984.0
+    2100.0,
+    3254.0
    ],
    "size": [
     278,
@@ -4848,8 +4888,8 @@
    "id": 182,
    "type": "C2V_Enter",
    "pos": [
-    4346.0,
-    984.0
+    2468.0,
+    3254.0
    ],
    "size": [
     270,
@@ -4925,7 +4965,7 @@
    "id": 183,
    "type": "C2V_Composition",
    "pos": [
-    6274.0,
+    4396.0,
     30.0
    ],
    "size": [
@@ -5078,7 +5118,7 @@
    "id": 184,
    "type": "C2V_CheckComposition",
    "pos": [
-    7004.0,
+    5126.0,
     30.0
    ],
    "size": [
@@ -5130,7 +5170,7 @@
    "id": 185,
    "type": "C2V_RenderComposition",
    "pos": [
-    7004.0,
+    5126.0,
     234.0
    ],
    "size": [
@@ -5236,7 +5276,7 @@
    "id": 186,
    "type": "C2V_CompositionParams",
    "pos": [
-    5804.0,
+    3926.0,
     208.0
    ],
    "size": [
@@ -5278,8 +5318,8 @@
    "id": 187,
    "type": "LoadImage",
    "pos": [
-    0.0,
-    2152.0
+    500.0,
+    2602.0
    ],
    "size": [
     270,
@@ -5330,8 +5370,8 @@
    "id": 188,
    "type": "LoadImage",
    "pos": [
-    0.0,
-    2534.0
+    140.0,
+    2152.0
    ],
    "size": [
     270,
@@ -5382,8 +5422,8 @@
    "id": 189,
    "type": "8fe60edb-c2e1-59f0-ac7d-5828545e1abf",
    "pos": [
-    910.0,
-    2978.0
+    1500.0,
+    2152.0
    ],
    "size": [
     368,
@@ -5437,8 +5477,8 @@
    "id": 190,
    "type": "b392eceb-ce64-5211-b572-4b3c40dd655a",
    "pos": [
-    910.0,
-    3140.0
+    1500.0,
+    2314.0
    ],
    "size": [
     358,
@@ -5864,7 +5904,7 @@
    "id": 1,
    "title": "Dust",
    "bounding": [
-    848.0,
+    1888.0,
     908.0,
     870.0,
     1108
@@ -5877,10 +5917,10 @@
    "id": 2,
    "title": "3D scene",
    "bounding": [
-    -20.0,
+    120.0,
     2076.0,
-    1738.0,
-    1186
+    2638.0,
+    1042
    ],
    "color": "#8a6d3b",
    "font_size": 24,
@@ -5890,8 +5930,8 @@
    "id": 3,
    "title": "Focus frame, on screen",
    "bounding": [
-    1858.0,
-    908.0,
+    -20.0,
+    3178.0,
     2778.0,
     910
    ],
@@ -5903,8 +5943,8 @@
    "id": 4,
    "title": "Distance 1",
    "bounding": [
-    2008.0,
-    1878.0,
+    2898.0,
+    908.0,
     2628.0,
     1304
    ],
@@ -5916,8 +5956,8 @@
    "id": 5,
    "title": "Distance 2",
    "bounding": [
-    4776.0,
-    908.0,
+    2898.0,
+    2272.0,
     2628.0,
     1304
    ],
@@ -5929,10 +5969,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 0.207,
+   "scale": 0.216,
    "offset": [
-    551.400966183575,
-    531.400966183575
+    529.2592592592592,
+    509.25925925925924
    ]
   }
  },
@@ -6026,7 +6066,7 @@
       ],
       "size": [
        400,
-       1202
+       1510
       ],
       "flags": {},
       "order": 0,
@@ -6618,6 +6658,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -6695,7 +6897,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Near butterfly, left wing"
@@ -6705,7 +6925,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        550.0,
-       1292.0
+       1600.0
       ],
       "size": [
        400,
@@ -7337,7 +7557,7 @@
       ],
       "size": [
        400,
-       1202
+       1510
       ],
       "flags": {},
       "order": 9,
@@ -7929,6 +8149,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -8006,7 +8388,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Near butterfly, right wing"
@@ -8016,7 +8416,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        0.0,
-       1292.0
+       1600.0
       ],
       "size": [
        400,
@@ -8648,7 +9048,7 @@
       ],
       "size": [
        400,
-       1202
+       1510
       ],
       "flags": {},
       "order": 18,
@@ -9240,6 +9640,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -9317,7 +9879,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Near butterfly, body"
@@ -9327,7 +9907,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1100.0,
-       1292.0
+       1600.0
       ],
       "size": [
        400,
@@ -10118,7 +10698,7 @@
       ],
       "size": [
        400,
-       1202
+       1510
       ],
       "flags": {},
       "order": 0,
@@ -10710,6 +11290,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -10787,7 +11529,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Far butterfly, left wing"
@@ -10797,7 +11557,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        550.0,
-       1292.0
+       1600.0
       ],
       "size": [
        400,
@@ -11429,7 +12189,7 @@
       ],
       "size": [
        400,
-       1202
+       1510
       ],
       "flags": {},
       "order": 9,
@@ -12021,6 +12781,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -12098,7 +13020,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Far butterfly, right wing"
@@ -12108,7 +13048,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        0.0,
-       1292.0
+       1600.0
       ],
       "size": [
        400,
@@ -12740,7 +13680,7 @@
       ],
       "size": [
        400,
-       1202
+       1510
       ],
       "flags": {},
       "order": 18,
@@ -13332,6 +14272,168 @@
          "name": "alpha_cutoff"
         },
         "shape": 7
+       },
+       {
+        "name": "seen_by_camera",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "seen_by_camera"
+        },
+        "shape": 7
+       },
+       {
+        "name": "cast_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "cast_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "receive_caustics",
+        "type": "BOOLEAN",
+        "link": null,
+        "widget": {
+         "name": "receive_caustics"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat"
+        },
+        "shape": 7
+       },
+       {
+        "name": "clearcoat_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "clearcoat_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_radius",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "subsurface_radius"
+        },
+        "shape": 7
+       },
+       {
+        "name": "subsurface_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "subsurface_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_roughness",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "sheen_roughness"
+        },
+        "shape": 7
+       },
+       {
+        "name": "sheen_color",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "sheen_color"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy"
+        },
+        "shape": 7
+       },
+       {
+        "name": "anisotropy_rotation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "anisotropy_rotation"
+        },
+        "shape": 7
+       },
+       {
+        "name": "displacement",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "displacement"
+        },
+        "shape": 7
+       },
+       {
+        "name": "edge_wear",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "edge_wear"
+        },
+        "shape": 7
+       },
+       {
+        "name": "dust",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "dust"
+        },
+        "shape": 7
+       },
+       {
+        "name": "marks",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "marks"
+        },
+        "shape": 7
+       },
+       {
+        "name": "roughness_variation",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "roughness_variation"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -13409,7 +14511,25 @@
        0.0,
        "#1a1a1a",
        "auto",
-       0.5
+       0.5,
+       true,
+       false,
+       false,
+       0.0,
+       0.03,
+       0.0,
+       0.05,
+       "#ff7c59",
+       0.0,
+       0.5,
+       "#ffffff",
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
       ],
       "showAdvanced": true,
       "title": "Far butterfly, body"
@@ -13419,7 +14539,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        1100.0,
-       1292.0
+       1600.0
       ],
       "size": [
        400,

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .finish import SOCKETS, Finish, frame, turns
 from .nodes import math, node, put
 
 DIALS = ("Base Color", "Metallic", "Roughness", "Emission Color")
@@ -27,7 +28,7 @@ class Dial:
 
 
 class Look:
-    def __init__(self, mat, factors: dict | None = None, single: bool = False):
+    def __init__(self, mat, factors: dict | None = None, single: bool = False, plan: dict | None = None, uv: bool = False):
         if not mat.use_nodes:
             mat.use_nodes = True
             main = mat.node_tree.nodes["Principled BSDF"].inputs
@@ -37,6 +38,14 @@ class Look:
         self.tree, self.fade = mat.node_tree, None
         self.tree.animation_data_clear()
         main = [n.inputs for n in self.tree.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled"]
+        self.finishes = [Finish(self.tree, s, plan["wear"], plan["relief"], plan["raised"]) for s in main] if plan else []
+        for s in main if plan and "anisotropy" in plan["coat"] else ():
+            if not s["Tangent"].is_linked:
+                self.tree.links.new(frame(self.tree, uv), s["Tangent"])
+        if plan and plan["raised"]:
+            mat.displacement_method = "BOTH"
+        main = self.finishes or main
+        self.coats = {k: [Dial(self.tree, s[n]) for s in main] for k, n in SOCKETS.items()} if plan else {}
         self.dials = {k: [Dial(self.tree, s[k], (factors or {}).get(k)) for s in main] for k in DIALS}
         self.strength = [(s["Emission Strength"], s["Emission Strength"].default_value) for s in main]
         if single:
@@ -56,6 +65,11 @@ class Look:
             d.set(part.get("roughness", min(d.base * st["rough"], 1.0)))
         for d in self.dials["Emission Color"]:
             d.set(np.array(part.get("emissive", d.base)))
+        for k, dials in self.coats.items():
+            for d in dials:
+                d.set(turns(k, part[k]) if k in part else d.base)
+        for f in self.finishes:
+            f.apply(part)
         for socket, own in self.strength:
             put(socket, own or 1.0 if "emissive" in part else own)
         self.opacity(st["op"] * part.get("op", 1.0) * part.get("vis", True))

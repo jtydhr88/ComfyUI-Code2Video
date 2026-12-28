@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from ..schema.registry import REGISTRY
-from .core_3d import BLENDER_EXT
+from .core_3d import BLENDER_EXT, ENV_FOLDER
 from .core_3d_checks import walk_objects
 
 
@@ -48,17 +48,27 @@ def _prepare_scene(layer: dict, ctx) -> None:
     from .. import typeface
     from .. import surface3d
     from ..render.blender import convert, timed_file
+    from ..render.native.three_d import finish
     p = layer.setdefault("params", {})
     fonts: dict[tuple[str, int], str] = {}
     for o, where in walk_objects(p.get("objects") or []):
         op = o.get("params") or {}
         if o.get("kind") == "primitive" and op.get("surface", "none") != "none":
             made = surface3d.ensure(op["surface"], float(op.get("surface_strength", 1.0)), ctx.resolver.cache / "surface")
+            lifted = p.get("engine") == "blender" and finish.plan(o)["raised"]
+            made.pop("normal_map" if lifted else "height_map")
             for key, f in made.items():
                 if not op.get(key):
-                    ref = ctx.resolver.store_file(f)
-                    op[key] = ref
+                    op[key] = ctx.resolver.store_file(f)
+                    ctx.url_for(op[key])
             o["params"] = op
+        if o.get("kind") == "model" and p.get("engine") == "blender":
+            for e in finish.part_entries(o):
+                if e.get("surface", "none") != "none":
+                    made = surface3d.ensure(e["surface"], float(e.get("surface_strength", 1.0)), ctx.resolver.cache / "surface")
+                    e["surface_maps"] = {k: ctx.resolver.store_file(made[k]) for k in ("roughness_map", "height_map")}
+                    for ref in e["surface_maps"].values():
+                        ctx.url_for(ref)
         if o.get("kind") == "model" and ctx.resolver.resolve(op["src"]).suffix.lower() in BLENDER_EXT:
             src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.cache / "blend"
             glb, blend, time = convert.converted(src, folder)
@@ -77,6 +87,9 @@ def _prepare_scene(layer: dict, ctx) -> None:
             made = surface3d.model(ctx.resolver.resolve(op["src"]), op["surface"], float(op.get("surface_strength", 1.0)),
                                    ctx.resolver.cache / "surface")
             op["src"] = ctx.resolver.store_file(made)
+            o["params"] = op
+        if o.get("kind") == "lights" and not op.get("env_map") and op.get("env_preset", "none") not in ("none", "studio"):
+            op["env_map"] = ctx.resolver.store_file(ENV_FOLDER / f"{op['env_preset']}.hdr")
             o["params"] = op
         kind = REGISTRY.get("object3d", o.get("kind"))
         for prm in kind.params if kind else ():

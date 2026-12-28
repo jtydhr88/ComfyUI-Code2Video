@@ -26,9 +26,10 @@
     if (env) holder.add(env);
     let envTex = null, envMap = null;
     if (p.env_map) {
-      envTex = await new T.TextureLoader().loadAsync(ctx.media(p.env_map));
+      const hdr = /\.hdr$/i.test(p.env_map);
+      envTex = await (hdr ? new (await addon('hdr')).HDRLoader() : new T.TextureLoader()).loadAsync(ctx.media(p.env_map));
       envTex.mapping = T.EquirectangularReflectionMapping;
-      envTex.colorSpace = T.SRGBColorSpace;
+      if (!hdr) envTex.colorSpace = T.SRGBColorSpace;
     }
     const studio = !p.env_map && p.env_preset === 'studio' ? new (await addon('room')).RoomEnvironment() : null;
     return {

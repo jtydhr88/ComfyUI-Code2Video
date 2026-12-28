@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from .render.blender.dense import split
 from .render.native.raycast import api
 
 SIZE = 512
@@ -114,29 +115,6 @@ def stone_colour(kind: str, q: np.ndarray, strength: float) -> np.ndarray:
     return np.clip(rgb, 0, 1).astype(np.float32)
 
 
-def split(att: dict[str, np.ndarray], idx: np.ndarray, longest: float) -> tuple[dict[str, np.ndarray], np.ndarray]:
-    while True:
-        p = att["POSITION"]
-        cut = np.linalg.norm(p[idx] - p[np.roll(idx, -1, 1)], axis=-1) > longest
-        if not cut.any():
-            return att, idx
-        n = len(p)
-        edge = np.sort(np.stack([idx, np.roll(idx, -1, 1)], -1), -1)[cut]
-        edge, at = np.unique(edge[:, 0] * n + edge[:, 1], return_inverse=True)
-        mid = np.full(idx.shape, -1, np.int64)
-        mid[cut] = n + at.reshape(-1)
-        att = {k: np.concatenate([a, (a[edge // n] + a[edge % n]) / 2]) for k, a in att.items()}
-        count = cut.sum(1)
-        turn = np.where(count == 1, cut.argmax(1), np.where(count == 2, (cut.argmin(1) + 1) % 3, 0))
-        order = (np.arange(3) + turn[:, None]) % 3
-        (a, b, c), (ab, bc, ca) = np.take_along_axis(idx, order, 1).T, np.take_along_axis(mid, order, 1).T
-        parts = [idx[count == 0]]
-        for k, tris in ((1, ((a, ab, c), (ab, b, c))), (2, ((ab, b, bc), (a, ab, bc), (a, bc, c))),
-                        (3, ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)))):
-            parts += [np.stack(t, 1)[count == k] for t in tris]
-        idx = np.concatenate(parts)
-
-
 def model(src: Path, kind: str, strength: float, folder: Path) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     tag = hashlib.sha1(f"{src.resolve()}|{src.stat().st_mtime_ns}".encode()).hexdigest()[:12]
@@ -230,9 +208,10 @@ def model(src: Path, kind: str, strength: float, folder: Path) -> Path:
 def ensure(kind: str, strength: float, folder: Path) -> dict[str, Path]:
     folder.mkdir(parents=True, exist_ok=True)
     stem = f"c2v-surface-{kind}-{round(strength, 3)}-v{VERSION}"
-    out = {"roughness_map": folder / f"{stem}-rough.png", "normal_map": folder / f"{stem}-normal.png"}
+    out = {"roughness_map": folder / f"{stem}-rough.png", "normal_map": folder / f"{stem}-normal.png",
+           "height_map": folder / f"{stem}-height.png"}
     if not all(p.is_file() for p in out.values()):
-        rough, normal = maps(kind, strength)
-        Image.fromarray(rough).save(out["roughness_map"])
-        Image.fromarray(normal).save(out["normal_map"])
+        relief = np.clip(heights(kind)[0] * 65535 + 0.5, 0, 65535).astype(np.uint16)
+        for path, made in zip(out.values(), (*maps(kind, strength), relief)):
+            Image.fromarray(made).save(path)
     return out

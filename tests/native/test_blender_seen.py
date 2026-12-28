@@ -20,7 +20,7 @@ ABOVE = o("camera", position=[0.013, 9, 0.018], target=[0.013, 0, 0.017], fov=30
 def tiles(tmp_path_factory):
     folder = tmp_path_factory.mktemp("tiles")
     blender("blender_scatter.py", folder / "tiles.blend", 30, 16, 0.2)
-    glb, blend = converted(folder / "tiles.blend", folder / "made")
+    glb, blend, _ = converted(folder / "tiles.blend", folder / "made")
     return {"src": str(glb), "blend_file": str(blend)}
 
 
@@ -82,7 +82,7 @@ def test_what_moves_is_told_from_what_stands(tiles):
 
 def test_what_bends_with_a_rig_or_a_shape_key_moves(tmp_path):
     blender("blender_case.py", tmp_path / "case.blend")
-    glb, blend = converted(tmp_path / "case.blend", tmp_path / "made")
+    glb, blend, _ = converted(tmp_path / "case.blend", tmp_path / "made")
     moves = {clip: {name for (_, name), x in seen(scene(o("model", src=str(glb), blend_file=str(blend), animation=clip)))[1].items() if x["moving_px"]}
              for clip in ("bend", "grow")}
     assert {"post", "flag"} <= moves["bend"] and not {"case", "drop"} & moves["bend"] and moves["grow"] == {"drop"}
@@ -104,9 +104,9 @@ def test_the_object_layer_of_a_whole_render_is_a_cryptomatte(tmp_path, names):
 
 def test_the_picture_after_a_count_is_the_picture_before(tiles):
     lay = scene(o("model", **tiles, animation="swing"), o("primitive", shape="box", position=[-2, 0.5, 1], material="basic", opacity=0.6))
-    before = lay.render(0.5, W, H, None).astype(int)
+    before = lay.frame(0.5, W, H).astype(int)
     seen(lay)
-    assert before.any() and np.abs(lay.render(0.5, W, H, None) - before).mean() < 0.02
+    assert before.any() and np.abs(lay.frame(0.5, W, H) - before).mean() < 0.02
 
 
 @pytest.mark.parametrize("engine", ["pygfx", "raycast"])

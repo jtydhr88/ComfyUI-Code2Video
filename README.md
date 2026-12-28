@@ -41,7 +41,8 @@ With Blender on the same computer, 3D scenes can be path traced by Cycles.
   adjustment layers, masks and track mattes, motion blur per layer or for the whole frame, 26 blend modes, 70 GL transitions between sequence scenes.
 - **3D**: glTF / GLB (with animation clips, skinning and morph targets), OBJ, STL, PLY, primitives, extruded text and
   SVG, lights with shadows (soft contact shadows from a light's size), ambient occlusion in creases and contacts,
-  a built-in studio environment for metal and glass to reflect, or your own environment maps, a fisheye lens with a field
+  built-in surroundings for metal and glass to reflect (a photo studio, a room with a window, overcast, sunny and sunset skies, a street at
+  night, a room with lamps) or your own environment maps, a fisheye lens with a field
   of view up to 360 degrees, depth of field, bloom (emissive materials and particles glow), tone mapping; the 3D Passes node
   gives depth, normals, object ids, ambient occlusion and shadow passes for generative models. With Blender installed,
   Cycles can path trace the same scene: objects mirrored in each other, bounced light, glass and liquids that refract, soft
@@ -60,7 +61,7 @@ With Blender on the same computer, 3D scenes can be path traced by Cycles.
   booleans, bevel, threads, gears) with the Sculta engine that comes with the pack; its named parts, groups, pivots
   and materials work with parts_json, explode and Anchor like any glTF. Language: `skills/code2video/references/sculta.md`.
 - **3D materials**: roughness, metalness and normal maps with tiling, generated brushed / scratched metal and concrete
-  surfaces, glass, rounded screens and device bodies (Device Mockup's 3D output), a shadow catcher floor over a 2D
+  surfaces, clearcoat, cloth sheen and brushed highlights, glass, rounded screens and device bodies (Device Mockup's 3D output), a shadow catcher floor over a 2D
   background, distance fog and visible light shafts from spot lights. Toon shading for anime-style characters: a
   light / shade step lit by the scene's lights, shadows tinted to the shade colour, rim light, matcap and outlines,
   set per material; VRM MToon and unlit glTF materials are read from the file; straight or premultiplied blending
@@ -368,6 +369,10 @@ second or more.
 - **Quick changes afterwards**: finished 3D frames are kept as light, so a new title, sound or 2D layer, another tone mapping or another setting of Lens and Film renders
   in the time of a 2D film. The frames of finished films that Blender drew are in `ComfyUI/output/code2video/<film>/shots/`, a folder for every shot and a version
   for every change of its picture; they stay until you delete them.
+- **Light and glass**: a lamp can gather a bright patch behind glass (`caustics`), light only the objects you name (`only`), and a window frame or blinds can throw their
+  shadow without being in the picture (`seen_by_camera`). `bounces` keeps stacked glass clear, `clamp` takes out stray white dots.
+- **Surfaces for close-ups**: light that glows through skin or wax (`subsurface`), real relief (`displacement`), and signs of use on any object: worn edges, dust, fingerprints and
+  scratches, uneven gloss.
 - **Your `.blend` files**: 3D Model takes them like GLB files, with named parts and baked animation. With Blender as the engine they keep their own materials and modifiers; camera and
   lights come from the 3D Scene.
 - **What moves inside a file**: baked cloth, soft bodies, liquids, smoke, rigid bodies and simulation nodes, geometry nodes that follow the scene time, and keyframes on modifiers

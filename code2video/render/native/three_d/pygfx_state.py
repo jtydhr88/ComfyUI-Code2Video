@@ -89,6 +89,8 @@ class FrameState:
                     m.metalness, m.roughness = st["metal"], st["rough"]
                     m.emissive = gfx.Color.from_physical(*st["emissive"])
                     m.emissive_intensity = st["ei"]
+                    if isinstance(m, self.G.HemiPhysicalMaterial):
+                        self.G.coat(m, st["finish"])
                     if m.normal_map is not None:
                         m.normal_scale = (st["ns"], -st["ns"])
                     if m.c2v_mode in (2, 3):
@@ -139,6 +141,8 @@ class FrameState:
                 m.visible = False
                 continue
             mat = m.material
+            if isinstance(mat, self.G.HemiPhysicalMaterial):
+                self.G.coat(mat, {**mat._c2v_coat, **v})
             col, metal, rough, base_op, ca = mat._c2v_base
             c = np.asarray(v["color"]) if "color" in v else col
             if "tint" in v:

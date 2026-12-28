@@ -7,14 +7,15 @@ import numpy as np
 from mathutils import Matrix
 
 from . import gltf_file
-from .apply import LEVEL, UPRIGHT, place
-from .build import mesh
+from .apply import LEVEL, UPRIGHT, extent, light_path, place
+from .build import FINE, mesh
 from .living import Follower, Living, Source
 from .looks import Look
 from .nodes import decode, node
 
 UP, DOWN = np.array(UPRIGHT), np.array(LEVEL)
 WORLD, TITLE = "c2v_world", "c2v_title"
+MOST = 4e6
 
 
 def y_up(m) -> np.ndarray:
@@ -66,6 +67,22 @@ def operands(ob) -> list:
     return [x for v in found for x in (v.all_objects if isinstance(v, bpy.types.Collection) else [v]) if isinstance(x, bpy.types.Object)]
 
 
+def raise_up(ob, weld: bool) -> None:
+    ends = np.empty(2 * len(ob.data.edges), np.int32)
+    ob.data.edges.foreach_get("vertices", ends)
+    at = np.empty(3 * len(ob.data.vertices), np.float32)
+    ob.data.vertices.foreach_get("co", at)
+    size = float(np.linalg.norm(np.ptp(at.reshape(-1, 3), 0))) if len(at) else 0.0
+    more = ob.modifiers.get("c2v_fine")
+    if weld and not more:
+        ob.modifiers.new("c2v_weld", "WELD").merge_threshold = 1e-6 * size
+    a, b = at.reshape(-1, 3)[ends.reshape(-1, 2)].swapaxes(0, 1)
+    longest = np.linalg.norm(a - b, axis=1).max(initial=0.0)
+    times = min(np.log2(max(longest * FINE / max(size, 1e-9), 1)), np.log2(MOST / max(len(ob.data.loops), 1)) / 2)
+    more = more or ob.modifiers.new("c2v_fine", "SUBSURF")
+    more.subdivision_type, more.levels, more.render_levels = "SIMPLE", 0, max(int(np.ceil(times)), 0)
+
+
 class Rig:
     def __init__(self, ob, place, rows: dict, rest: np.ndarray, posed: bool):
         self.ob, self.place, self.bones = ob, place, []
@@ -95,6 +112,8 @@ class File:
         self.doc, chunks = gltf_file.read(o["path"])
         self.order, self.rest, self.blend = o["order"], decode(o["rest"]), bool(o.get("blend"))
         self.split, self.looks, self.keys, self.rigs = o.get("parts"), {}, [], []
+        prims = o.get("prims") or {}
+        self.plans = {(int(i), prims[i][int(j)]): v for (i, j), v in ((k.split(":"), v) for k, v in (o.get("finish") or {}).items())}
         self.mats = self.doc.get("materials") or []
         self.rows: dict[str, list[int]] = {}
         for k, i in enumerate(self.order):
@@ -157,10 +176,16 @@ class File:
             ob.data.materials.append(None)
         row = self.own[ob] if self.own[ob] is not None else self.carrier(ob)
         for slot in ob.material_slots:
-            worn = self.worn(slot.material, row)
+            worn = self.worn(slot.material, row, ob)
             slot.link, slot.material = "OBJECT", worn
+            if self.raised(worn):
+                raise_up(ob, not self.blend)
 
-    def worn(self, plain, row: int | None):
+    def raised(self, mat) -> bool:
+        plan = self.plans.get(self.looks[mat][1])
+        return bool(plan and plan["raised"])
+
+    def worn(self, plain, row: int | None, ob, box: np.ndarray | None = None):
         mat = plain or bpy.data.materials.new("c2v")
         i = self.index.get(mat) if self.blend else numbered(mat.name)
         i = None if i is None or i >= len(self.mats) else i
@@ -168,15 +193,20 @@ class File:
             mat = mat.copy()
         if mat not in self.looks:
             m = gltf_file.BARE if i is None else self.mats[i]
-            look = Look(mat) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"))
-            self.looks[mat] = look, (None if row is None else self.order[row], i)
+            key = None if row is None else self.order[row], i
+            plan, uv = self.plans.get(key), bool(getattr(ob.data, "uv_layers", None))
+            look = Look(mat, plan=plan, uv=uv) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"), plan, uv)
+            look.ob, look.box = ob, box
+            self.looks[mat] = look, key
             if self.source and self.given.get(plain) in self.source.alive:
                 self.followers.append(Follower(look, self.source.mats[self.given[plain]]))
         return mat
 
-    def wear(self, name: str | None, row: int | None):
+    def wear(self, name: str | None, row: int | None, ob, box: np.ndarray):
         if (name, row) not in self.dressed:
-            self.dressed[name, row] = self.worn(next((m for m, n in self.given.items() if n == name), None), row)
+            self.dressed[name, row] = self.worn(next((m for m, n in self.given.items() if n == name), None), row, ob, box)
+        if ob.type == "MESH" and self.raised(self.dressed[name, row]):
+            raise_up(ob, False)
         return self.dressed[name, row]
 
     def morph(self, ob) -> None:
@@ -219,7 +249,8 @@ class Model:
         for ob, *_ in self.objects:
             ob.parent, ob.parent_type, ob.rotation_mode = root, "OBJECT", "QUATERNION"
             link(ob)
-        self.living = [Living(self.source, n, made.places[ob], lambda name, row=made.places[ob][0]: made.wear(name, row), link)
+        self.paths = {ob: (ob.visible_camera, ob.cycles.is_caustics_caster, ob.cycles.is_caustics_receiver) for ob, *_ in self.objects}
+        self.living = [Living(self.source, n, made.places[ob], lambda name, *on, row=made.places[ob][0]: made.wear(name, row, *on), link)
                        for ob, n in made.living]
 
     def shown(self) -> list:
@@ -253,12 +284,13 @@ class Model:
         nodes = decode(st["nodes"]) if "nodes" in st else None
         for ob, row, offset, _ in self.objects:
             ob.visible_shadow = st["cast"]
+            light_path(ob, st, self.paths[ob])
             place(ob, base @ offset if row is None else base @ nodes[row] @ offset)
         if self.source:
             graph = self.source.seek(st["time"])
             for x in self.living:
                 x.seek(st["time"])
-                x.apply(base, nodes, x.place[0] not in gone, st["cast"])
+                x.apply(base, nodes, x.place[0] not in gone, st)
             for f in self.followers:
                 f.apply(graph, self.source.now)
         for rig in self.rigs:
@@ -272,3 +304,5 @@ class Model:
             parts[int(i), self.prims[i][int(j)]] = v
         for look, key in self.looks.values():
             look.apply(st, parts.get(key) or {})
+            for f in look.finishes:
+                f.sized(extent(look.ob) if look.box is None else look.box, float(np.cbrt(abs(np.linalg.det(np.array(look.ob.matrix_basis)[:3, :3])))))

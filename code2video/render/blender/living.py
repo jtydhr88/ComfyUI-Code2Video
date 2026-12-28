@@ -6,7 +6,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-from .apply import LEVEL, UPRIGHT, matrix
+from .apply import LEVEL, UPRIGHT, light_path, matrix
 from .moving import curves, domain, gas, sequences
 
 SEEN_BY = ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "is_holdout",
@@ -108,10 +108,14 @@ class Living:
                 getattr(bpy.data, {"VOLUME": "volumes", "CURVES": "hair_curves", "POINTCLOUD": "pointclouds"}.get(ob.type, "meshes")).remove(old)
         for i, m in enumerate(data.materials):
             if m is None or m.original in self.source.names:
-                data.materials[i] = self.wear(m and self.source.names[m.original])
+                data.materials[i] = self.wear(m and self.source.names[m.original], ob, self.box(data))
         if not len(data.materials):
-            data.materials.append(self.wear(None))
+            data.materials.append(self.wear(None, ob, self.box(data)))
         return ob
+
+    def box(self, data) -> np.ndarray:
+        at = self.rest if self.rest is not None and len(self.rest) else spots(data) if isinstance(data, bpy.types.Mesh) else ()
+        return np.ptp(np.reshape(at, (-1, 3)), 0) if len(at) else np.ones(3)
 
     def dress(self, ob) -> None:
         for k in SEEN_BY:
@@ -209,12 +213,13 @@ class Living:
         for ob in self.parts.values():
             ob.hide_render = True
 
-    def apply(self, base: np.ndarray, nodes: np.ndarray, visible: bool, cast: bool) -> None:
+    def apply(self, base: np.ndarray, nodes: np.ndarray, visible: bool, st: dict) -> None:
         row, offset = self.place
         world = UPRIGHT @ matrix(base @ (offset if row is None else nodes[row] @ offset)) @ LEVEL
         self.hide()
         for ob, local in self.shown if visible else ():
-            ob.hide_render, ob.visible_shadow = False, cast
+            ob.hide_render, ob.visible_shadow = False, st["cast"]
+            light_path(ob, st, (self.ob.visible_camera, self.ob.cycles.is_caustics_caster, self.ob.cycles.is_caustics_receiver))
             ob.matrix_basis = world @ local
 
     def drift(self, me, seconds: float) -> None:

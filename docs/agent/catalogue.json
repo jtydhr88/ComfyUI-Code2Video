@@ -1386,7 +1386,7 @@
      "required": false,
      "default": "",
      "advanced": true,
-     "doc": "More lights as text: [{type, color, intensity, position, target, range, inner_cone_angle, outer_cone_angle, ground_color, width, height, cast_shadow, radius, volume}], position and target as {x, y, z}."
+     "doc": "More lights as text: [{type, color, intensity, position, target, range, inner_cone_angle, outer_cone_angle, ground_color, width, height, cast_shadow, radius, volume, caustics, only}], position and target as {x, y, z}, only as a list of names."
     },
     {
      "name": "environment",
@@ -1445,9 +1445,31 @@
      "default": "none",
      "options": [
       "none",
-      "studio"
+      "studio",
+      "window",
+      "overcast",
+      "sunny",
+      "sunset",
+      "street_night",
+      "indoor_lamps"
      ],
-     "doc": "Ready-made surroundings that metal, glass and glossy things reflect: studio = a white photo studio with soft boxes. A connected environment picture takes its place."
+     "doc": "Ready-made surroundings that metal, glass and glossy things reflect: studio = a white photo studio with soft boxes, window = a room lit by one window, overcast = grey sky, sunny = sun and clouds, sunset = low warm sun, street_night = street lamps at night, indoor_lamps = warm lamps in a wooden room. A connected environment picture takes its place."
+    },
+    {
+     "name": "caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender: the lamp gathers a bright patch behind glass with cast_caustics on, on objects with receive_caustics on."
+    },
+    {
+     "name": "only",
+     "type": "STRING",
+     "required": false,
+     "default": "",
+     "advanced": true,
+     "doc": "Engine blender: the lamp lights only the objects and groups with these names, e.g. bottle, label*; empty = everything."
     }
    ],
    "outputs": [
@@ -1744,7 +1766,7 @@
      "type": "STRING",
      "required": false,
      "default": "",
-     "doc": "Changes to parts of the model by name: [{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]. A name may hold * for any letters; a part takes visible, opacity, color, tint, emissive, metalness, roughness, position, rotation, scale, explode and pivot. Parts turn about their middle, with \"pivot\": \"origin\" about their own origin; joints of a skeleton turn on top of the animation. Animate one with Animate on params.parts.0.position."
+     "doc": "Changes to parts of the model by name: [{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]. A name may hold * for any letters; a part takes visible, opacity, color, tint, emissive, metalness, roughness, position, rotation, scale, explode and pivot, and the 3D Primitive's inputs from clearcoat to roughness_variation, with surface, surface_strength and surface_repeat. Parts turn about their middle, with \"pivot\": \"origin\" about their own origin; joints of a skeleton turn on top of the animation. Animate one with Animate on params.parts.0.position."
     },
     {
      "name": "explode",
@@ -1950,6 +1972,30 @@
      "max": 1.0,
      "advanced": true,
      "doc": "blend straight or premultiplied: parts at least this solid count as solid and hide what is behind them."
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": true,
+     "advanced": true,
+     "doc": "Engine blender: off = the camera does not see it, and it still casts its shadow and shows in mirrors: a window frame, blinds or leaves that only throw their pattern."
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender, for glass: light of a lamp with caustics on gathers into a bright patch behind it."
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender: such patches of light fall on this object."
     }
    ],
    "outputs": [
@@ -2778,6 +2824,176 @@
      "max": 1.0,
      "advanced": true,
      "doc": "blend straight or premultiplied: parts at least this solid count as solid and hide what is behind them."
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": true,
+     "advanced": true,
+     "doc": "Engine blender: off = the camera does not see it, and it still casts its shadow and shows in mirrors: a window frame, blinds or leaves that only throw their pattern."
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender, for glass: light of a lamp with caustics on gathers into a bright patch behind it."
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender: such patches of light fall on this object."
+    },
+    {
+     "name": "clearcoat",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "A clear varnish over the surface, with highlights of its own (car paint, lacquer): 0 = none, 1 = whole."
+    },
+    {
+     "name": "clearcoat_roughness",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.03,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "How dull that varnish is, 0-1."
+    },
+    {
+     "name": "subsurface",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Engine blender: the share of light that enters the surface and comes out beside (skin, wax, milk, marble, leaves), 0-1."
+    },
+    {
+     "name": "subsurface_radius",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.05,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "advanced": true,
+     "doc": "How far that light spreads inside, scene units."
+    },
+    {
+     "name": "subsurface_color",
+     "type": "STRING",
+     "required": false,
+     "default": "#ff7c59",
+     "advanced": true,
+     "doc": "Which colours spread farthest: red for skin, white for all alike."
+    },
+    {
+     "name": "sheen",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Soft light at grazing angles, as velvet, felt and dusty cloth have it, 0-1."
+    },
+    {
+     "name": "sheen_roughness",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.5,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "How wide that light reaches in from the edges, 0-1."
+    },
+    {
+     "name": "sheen_color",
+     "type": "STRING",
+     "required": false,
+     "default": "#ffffff",
+     "advanced": true,
+     "doc": "Its colour."
+    },
+    {
+     "name": "anisotropy",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Draws highlights out into streaks, as on brushed or turned metal, 0-1."
+    },
+    {
+     "name": "anisotropy_rotation",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": -1000000000000000.0,
+     "max": 1000000000000000.0,
+     "advanced": true,
+     "doc": "Direction of the streaks, degrees from the width of the texture."
+    },
+    {
+     "name": "displacement",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "advanced": true,
+     "doc": "Engine blender: raises the shape by the relief of surface, by up to this height from its lowest to its highest point, scene units; needs a surface."
+    },
+    {
+     "name": "edge_wear",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Engine blender: edges worn bare and smooth, 0-1: single chips at 0.25, a broken ragged line at 0.6, spreading onto the faces at 1."
+    },
+    {
+     "name": "dust",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Engine blender: dust on what faces up and in the corners, 0-1."
+    },
+    {
+     "name": "marks",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Engine blender: fingerprints and fine scratches, 0-1."
+    },
+    {
+     "name": "roughness_variation",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Engine blender: uneven shine, patches duller and glossier than roughness says, 0-1."
     }
    ],
    "outputs": [
@@ -2835,7 +3051,22 @@
     "params.rim_alpha",
     "params.matcap_strength",
     "params.outline_width",
-    "params.outline_color"
+    "params.outline_color",
+    "params.clearcoat",
+    "params.clearcoat_roughness",
+    "params.subsurface",
+    "params.subsurface_radius",
+    "params.subsurface_color",
+    "params.sheen",
+    "params.sheen_roughness",
+    "params.sheen_color",
+    "params.anisotropy",
+    "params.anisotropy_rotation",
+    "params.displacement",
+    "params.edge_wear",
+    "params.dust",
+    "params.marks",
+    "params.roughness_variation"
    ]
   },
   {
@@ -3108,6 +3339,26 @@
      "max": 65536,
      "advanced": true,
      "doc": "Engine blender: Cycles samples, the most light paths drawn for a pixel; more gives cleaner glass, soft shadows and blur, and takes longer."
+    },
+    {
+     "name": "bounces",
+     "type": "INT",
+     "required": false,
+     "default": 12,
+     "min": 0,
+     "max": 1024,
+     "advanced": true,
+     "doc": "Engine blender: how many times light goes on from surface to surface or through glass; too few and glass behind glass turns black. Glossy and matt surfaces take a third of it."
+    },
+    {
+     "name": "clamp",
+     "type": "FLOAT",
+     "required": false,
+     "default": 10.0,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "advanced": true,
+     "doc": "Engine blender: the brightest one path of bounced light may add to a pixel; lower takes out single white dots and dims bounced light, 0 = no limit."
     }
    ],
    "outputs": [
@@ -3332,7 +3583,7 @@
      "type": "STRING",
      "required": false,
      "default": "",
-     "doc": "Changes to parts of the model by name: [{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]. A name may hold * for any letters; a part takes visible, opacity, color, tint, emissive, metalness, roughness, position, rotation, scale, explode and pivot. Parts turn about their middle, with \"pivot\": \"origin\" about their own origin; joints of a skeleton turn on top of the animation. Animate one with Animate on params.parts.0.position."
+     "doc": "Changes to parts of the model by name: [{\"name\": \"Lid\", \"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]. A name may hold * for any letters; a part takes visible, opacity, color, tint, emissive, metalness, roughness, position, rotation, scale, explode and pivot, and the 3D Primitive's inputs from clearcoat to roughness_variation, with surface, surface_strength and surface_repeat. Parts turn about their middle, with \"pivot\": \"origin\" about their own origin; joints of a skeleton turn on top of the animation. Animate one with Animate on params.parts.0.position."
     },
     {
      "name": "explode",
@@ -3510,6 +3761,30 @@
      "max": 1.0,
      "advanced": true,
      "doc": "blend straight or premultiplied: parts at least this solid count as solid and hide what is behind them."
+    },
+    {
+     "name": "seen_by_camera",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": true,
+     "advanced": true,
+     "doc": "Engine blender: off = the camera does not see it, and it still casts its shadow and shows in mirrors: a window frame, blinds or leaves that only throw their pattern."
+    },
+    {
+     "name": "cast_caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender, for glass: light of a lamp with caustics on gathers into a bright patch behind it."
+    },
+    {
+     "name": "receive_caustics",
+     "type": "BOOLEAN",
+     "required": false,
+     "default": false,
+     "advanced": true,
+     "doc": "Engine blender: such patches of light fall on this object."
     }
    ],
    "outputs": [
@@ -18386,7 +18661,13 @@
    ],
    "env_preset": [
     "none",
-    "studio"
+    "studio",
+    "window",
+    "overcast",
+    "sunny",
+    "sunset",
+    "street_night",
+    "indoor_lamps"
    ]
   },
   "C2V_3DModel": {

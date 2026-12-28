@@ -11,7 +11,8 @@ from ..input_files import file_widget
 from ..kinds.core_3d import GROUPED, LAYOUTS, MATERIALS, MODEL_SURFACES, SHADINGS, SHAPES_3D, SURFACES
 from ..schema import registry
 from .common import NothingYet, Object3D, image_ref, norm_src, ordered, param_input, parse_json, resolver, seed_input, src_mtime, video_ref
-from .three_d_inputs import CAT3, _f, _name_input, _nums, _obj, _placement, _placement_inputs, _toon, _toon_inputs, _xyz
+from .three_d_inputs import (CAT3, _f, _finish, _finish_inputs, _light_path, _light_path_inputs, _name_input, _nums, _obj, _placement, _placement_inputs, _toon,
+                             _toon_inputs, _xyz)
 from .kindparams import FontNode
 
 FILE_TYPES = [io.File3DAny, io.File3DGLB, io.File3DGLTF, io.File3DFBX, io.File3DOBJ, io.File3DSTL, io.File3DPLY]
@@ -74,7 +75,9 @@ class Model3D(io.ComfyNode):
                                     tooltip="Changes to parts of the model by name: [{\"name\": \"Lid\", "
                                             "\"position\": [0, 0.3, 0], \"color\": \"#ff5500\"}]. A name may hold * "
                                             "for any letters; a part takes visible, opacity, color, tint, emissive, "
-                                            "metalness, roughness, position, rotation, scale, explode and pivot. "
+                                            "metalness, roughness, position, rotation, scale, explode and pivot, "
+                                            "and the 3D Primitive's inputs from clearcoat to roughness_variation, with "
+                                            "surface, surface_strength and surface_repeat. "
                                             "Parts turn about their middle, with \"pivot\": \"origin\" about their "
                                             "own origin; joints of a skeleton turn on top of the animation. Animate "
                                             "one with Animate on params.parts.0.position."),
@@ -96,7 +99,7 @@ class Model3D(io.ComfyNode):
                     io.Combo.Input("shading", options=list(SHADINGS), default="file", optional=True,
                                    tooltip="How the surfaces are shaded: file = as saved in the model, pbr = "
                                            "realistic, toon = like a cartoon, unlit = flat colours."),
-                    *_toon_inputs()],
+                    *_toon_inputs(), *_light_path_inputs()],
             outputs=[Object3D.Output("object3d")])
 
     @classmethod
@@ -112,7 +115,7 @@ class Model3D(io.ComfyNode):
             resolver().resolve(ref)
         else:
             raise NothingYet("connect a model to model_3d, or choose a file in src")
-        params = {"src": ref, **_placement(kw), **_toon(kw)}
+        params = {"src": ref, **_placement(kw), **_toon(kw), **_light_path(kw)}
         if shading != "file":
             params["shading"] = shading
         if model_info:
@@ -241,7 +244,7 @@ class Primitive3D(FontNode):
                     _f("ior", 1.5, "Index of refraction of the glass (1.5 glass, 1.33 water).", 1.0, 2.333, adv=True),
                     _f("thickness", 0.0, "Glass thickness, scene units: above 0 what is behind is refracted (e.g. the "
                                          "lens's depth); 0 = thin glass, no bending.", 0.0),
-                    *_toon_inputs()],
+                    *_toon_inputs(), *_light_path_inputs(), *_finish_inputs()],
             outputs=[Object3D.Output("object3d")])
 
     @classmethod
@@ -316,6 +319,8 @@ class Primitive3D(FontNode):
                 p["texture_offset"] = t[2:]
         p.update(_placement(kw))
         p.update(_toon(kw))
+        p.update(_light_path(kw))
+        p.update(_finish(kw))
         return io.NodeOutput(_obj("primitive", p))
 
     @classmethod

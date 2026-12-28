@@ -25,17 +25,33 @@ def place(ob, m: list) -> None:
     ob.matrix_parent_inverse = world @ ob.matrix_basis.inverted_safe()
 
 
+def extent(ob) -> np.ndarray:
+    box = np.array(ob.bound_box)
+    return np.ptp(box, 0)
+
+
+def measure(ob, m: list) -> tuple[np.ndarray, float]:
+    return extent(ob), float(np.cbrt(abs(np.linalg.det(np.reshape(m, (4, 4))[:3, :3]))))
+
+
+def light_path(ob, st: dict, own: tuple = (True, False, False)) -> None:
+    ob.visible_camera = own[0] and st["seen"]
+    ob.cycles.is_caustics_caster, ob.cycles.is_caustics_receiver = own[1] or st["throws"], own[2] or st["catches"]
+
+
 def apply(it: dict, st: dict) -> None:
     ob, surface = it["object"], it["surface"]
     place(ob, st["m"])
     ob.visible_shadow = st["cast"]
+    light_path(ob, st)
     surface.apply(st)
     data = (st.get("geo") or {}).get("data")
     if data:
         old = ob.data
-        ob.data = mesh({k: decode(v) for k, v in data.items()}, it["flat"])
+        ob.data = mesh({k: decode(v) for k, v in data.items()}, it["flat"], it["raised"])
         ob.data.materials.append(surface.mat)
         bpy.data.meshes.remove(old)
+    surface.finish.sized(*measure(ob, st["m"]))
     if it["video"] and st["vf"] != it["frame"]:
         surface.show(it["video"]["path"].format(i=st["vf"]))
         it["frame"] = st["vf"]

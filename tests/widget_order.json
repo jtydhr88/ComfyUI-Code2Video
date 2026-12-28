@@ -141,7 +141,9 @@
   "env_rotation",
   "env_background",
   "radius",
-  "env_preset"
+  "env_preset",
+  "caustics",
+  "only"
  ],
  "C2V_3DModel": [
   "src",
@@ -190,7 +192,10 @@
   "outline_width",
   "outline_color",
   "blend",
-  "alpha_cutoff"
+  "alpha_cutoff",
+  "seen_by_camera",
+  "cast_caustics",
+  "receive_caustics"
  ],
  "C2V_3DPasses": [
   "times",
@@ -265,7 +270,25 @@
   "outline_width",
   "outline_color",
   "blend",
-  "alpha_cutoff"
+  "alpha_cutoff",
+  "seen_by_camera",
+  "cast_caustics",
+  "receive_caustics",
+  "clearcoat",
+  "clearcoat_roughness",
+  "subsurface",
+  "subsurface_radius",
+  "subsurface_color",
+  "sheen",
+  "sheen_roughness",
+  "sheen_color",
+  "anisotropy",
+  "anisotropy_rotation",
+  "displacement",
+  "edge_wear",
+  "dust",
+  "marks",
+  "roughness_variation"
  ],
  "C2V_3DScene": [
   "start",
@@ -293,7 +316,9 @@
   "bloom_threshold",
   "bloom_radius",
   "ray_traced_shadows",
-  "samples"
+  "samples",
+  "bounces",
+  "clamp"
  ],
  "C2V_3DScriptModel": [
   "script",
@@ -333,7 +358,10 @@
   "outline_width",
   "outline_color",
   "blend",
-  "alpha_cutoff"
+  "alpha_cutoff",
+  "seen_by_camera",
+  "cast_caustics",
+  "receive_caustics"
  ],
  "C2V_AdjustmentLayer": [
   "start",

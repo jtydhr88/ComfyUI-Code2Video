@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 from ..fonts import known_font
@@ -9,7 +10,7 @@ from ..schema.registry import REGISTRY
 from ..schema.report import _suggest
 from ..schema.validate import fields_of, register_check
 from ..schema.values import is_param_ref, looks_like_anim
-from .core_3d import GROUPED, LIGHT_TYPES, MODEL_EXT
+from .core_3d import GROUPED, LIGHT_TYPES, MODEL_EXT, SURFACES, names
 
 TRANSFORM_3D = ("x", "y", "z", "rotation", "rotation_x", "rotation_y", "scale", "opacity")
 IGNORED_ON_3D = ("anchor", "perspective", "depth", "blend", "motion_blur")
@@ -123,6 +124,33 @@ def _items(value, path):
             yield from _items(x, f"{path}[{i}]")
 
 
+def _check_lamps(v, objs: list, path: str) -> None:
+    made = [(o, where, o.get("params") or {}) for o, where in walk_objects(objs)]
+    have = [p["name"] for _, _, p in made if isinstance(p.get("name"), str) and p["name"]]
+    own = any(o.get("kind") == "model" and plain_ref(str(p.get("src") or "")).lower().endswith(".blend") for o, _, p in made)
+    for o, where, p in made:
+        for lamp, at in _items(p.get("lights"), f"{path}.{where}.params.lights") if o.get("kind") == "lights" else ():
+            far = [k for k in ("caustics", "only") if lamp.get(k)] if lamp.get("type") in ("ambient", "hemisphere") else []
+            for k in far:
+                v.warn(f"{at}.{k}", f"{k} has no effect on {lamp['type']} light: it comes from everywhere.", "use a lamp with a place or a direction")
+            for n in names(lamp.get("only")):
+                if not any(fnmatchcase(x, n) for x in have):
+                    v.warn(f"{at}.only", f"no 3D object is named {n!r}; the scene has {', '.join(have) or 'no named objects'}.",
+                           "give the object a name, or correct it in only")
+            missing = [k for k in ("cast_caustics", "receive_caustics") if not any(x.get(k) for _, _, x in made)]
+            if lamp.get("caustics") and not far and missing and not own:
+                v.warn(f"{at}.caustics", f"the lamp has caustics on and no object has {' or '.join(missing)}: no patch of light is gathered.",
+                       "cast_caustics on the glass and receive_caustics on what the light falls on")
+
+
+def _bodies(o: dict, path: str):
+    p = o.get("params") or {}
+    if o.get("kind") == "primitive":
+        yield p, path
+    elif o.get("kind") == "model":
+        yield from _items(p.get("parts"), f"{path}.parts")
+
+
 def _check_scene(v, obj, path, _layer):
     params = obj.get("params") or {}
     path = f"{path}.params"
@@ -133,6 +161,7 @@ def _check_scene(v, obj, path, _layer):
     cam = params.get("camera", 0)
     if isinstance(cam, int) and cams and cam >= len(cams):
         v.warn(f"{path}.camera", f"camera {cam} but the scene has {len(cams)} camera(s); the last one is used.")
+    _check_lamps(v, objs, path)
     for o, where in walk_objects(objs):
         p = o.get("params") or {}
         op = f"{path}.{where}.params"
@@ -140,6 +169,11 @@ def _check_scene(v, obj, path, _layer):
             for item, at in _items(p.get(name), f"{op}.{name}"):
                 for x, xp in [(m, f"{at}.{n}") for n, m in item.items() if isinstance(m, dict)] if name == "markers" else [(item, at)]:
                     v.fields(x, o["kind"], name, xp)
+        for x, xp in _bodies(o, op):
+            if x.get("surface") not in (None, *SURFACES):
+                v.err(f"{xp}.surface", f"surface must be one of {', '.join(SURFACES)}, got {x['surface']!r}.")
+            if x.get("displacement") and x.get("surface", "none") == "none":
+                v.warn(f"{xp}.displacement", "displacement raises the relief of a surface, and surface is none.", f"set surface to one of {', '.join(SURFACES[1:])}")
         if o.get("kind") == "primitive":
             if p.get("shape") == "text" and not known_font(p.get("font", "Inter"), v.media_exists):
                 v.err(f"{op}.font", f"{p['font']!r} is not a bundled font, a font installed on this machine or a font file in the input folder.")
