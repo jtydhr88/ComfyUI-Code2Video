@@ -20,6 +20,7 @@ and Render Layer give IMAGE / MASK outputs for the rest of your workflow.
 
 Rendering runs in Python by default (the native renderer: Skia, HarfBuzz, ANGLE for the GLSL effects, pygfx for 3D,
 ThorVG for Lottie). Headless Chrome is the second backend: it draws three.js code layers and serves as a reference.
+With Blender on the same computer, 3D scenes can be path traced by Cycles.
 
 ## What you can build
 
@@ -42,7 +43,9 @@ ThorVG for Lottie). Headless Chrome is the second backend: it draws three.js cod
   SVG, lights with shadows (soft contact shadows from a light's size), ambient occlusion in creases and contacts,
   a built-in studio environment for metal and glass to reflect, or your own environment maps, a fisheye lens with a field
   of view up to 360 degrees, depth of field, bloom (emissive materials and particles glow), tone mapping; the 3D Passes node
-  gives depth, normals, object ids, ambient occlusion and shadow passes for generative models.
+  gives depth, normals, object ids, ambient occlusion and shadow passes for generative models. With Blender installed,
+  Cycles can path trace the same scene: objects mirrored in each other, bounced light, glass and liquids that refract, soft
+  shadows of area lights; `.blend` models keep their shader nodes and modifiers.
 - **3D particles**: 3D Particle Emitter fills a scene with sparks, embers, fireflies or dust: each particle is born in a
   volume, rises or falls, swirls in turbulence, changes size and colour and fades over its life, flickers, and is
   hidden behind the scene's objects; any frame renders on its own.
@@ -434,6 +437,7 @@ In your own agent, ComfyTV, ComfyArt and ComfyReel, the agent makes the film wit
 
 - It says "code", "Code2Video" or "c2v", in any language: "make a 10 second opener with code".
 - It needs what a video generation model cannot give: exact words, numbers and layout, charts from your data, motion on the beat of a track or on spoken words, motion graphics and animated titles over your own footage, or a film whose texts, colours and numbers you change later and render again.
+- It is a 3D shot built from models and code (a product, a mechanism, a set with several cameras), drawn in real time or path traced by Blender Cycles.
 - It asks for an effect that comes with Code2Video, such as type that animates letter by letter or shapes that melt into one another.
 
 Other requests, such as "a video of a cat on the beach", may go to a video generation model. Add "with Code2Video" to choose it yourself.

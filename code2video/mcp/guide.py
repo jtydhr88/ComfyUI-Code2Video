@@ -10,7 +10,7 @@ from . import films, in_app, server
 PACK = Path(__file__).resolve().parents[2]
 SKILL = PACK / "skills" / "code2video"
 
-INSTRUCTIONS = """Code2Video makes code-generated video as ComfyUI workflows: layers, keyframes, effects, masks, scenes, sound and 3D, with the c2v_ tools. Call c2v_guide first: the work loop and the topics to read.
+INSTRUCTIONS = """Code2Video makes code-generated video as ComfyUI workflows: layers, keyframes, effects, masks, scenes, sound, and 3D scenes drawn in real time or path traced by Blender Cycles from glTF, script-built and `.blend` models, with the c2v_ tools. Call c2v_guide first: the work loop and the topics to read.
 
 Loop: c2v_guide -> c2v_nodes for the nodes you plan to use -> c2v_film (op write) -> c2v_check until no error or warning is left -> c2v_frames (moves) to look -> c2v_render -> c2v_deliver, then tell the user what its answer says.
 

@@ -1,6 +1,6 @@
 ---
 name: code2video
-description: "Make video from code with the ComfyUI-Code2Video node pack and its c2v_ tools: layers, keyframes, text, shapes, masks, effects, scenes, sound and 3D as an API-format ComfyUI workflow; check it, look at frames, render an MP4 and deliver it with a workflow the user can edit. Use for any request to create or change a code-generated video with Code2Video."
+description: "Make video from code with ComfyUI-Code2Video and its c2v_ tools: layers, keyframes, text, shapes, masks, effects, scenes, sound, and 3D scenes drawn in real time or path traced by Blender Cycles from glTF, script-built and `.blend` models; check it, look at frames, render an MP4 and deliver it with its editable ComfyUI workflow. Use for any request to make or change a video with Code2Video."
 ---
 
 # Code2Video
@@ -16,7 +16,7 @@ pure function of time. Positions and sizes are fractions of the canvas (`x`, `y`
 share of the height); times are seconds, relative to the parent (composition, group, precomp, sequence scene).
 
 It is a general instrument, as After Effects is: the topics say what each part does and how to look at a result. What the film shows, how it
-looks and moves is decided by the request, and where the request leaves it open, by you for this film. The examples in the topics show a
+looks and moves is decided by the request, and what it leaves open, by you. The examples in the topics show a
 mechanism on some subject; their colours, sizes and times mean nothing for yours.
 
 ## Topics
@@ -40,8 +40,8 @@ mechanism on some subject; their colours, sizes and times mean nothing for yours
 | `speech-audio` | Words and their times, captions, text over footage, music, voice, sound and beats that move the picture |
 | `media` | Supplied pictures and video, alpha, frames round a layer, pointers, maps, particles, layers to and from other nodes |
 | `3d` | 3D scenes: shots and cuts between cameras, focus, light, engines, models, particles, placement, Blender, shaders |
-| `shot-design-beta` | Beta. A 3D film whose shots are left to you: each one's purpose, camera place, move and cut |
-| `lighting-beta` | Beta. A 3D scene whose light is left to you: order of work, hardness, direction, contrast |
+| `shot-design-beta` | A 3D film whose shots are left to you: each one's purpose, camera place, move and cut |
+| `lighting-beta` | A 3D scene whose light is left to you: order of work, hardness, direction, contrast |
 | `sculta` | Any `C2V_3DScriptModel`, before its first script: the language of its models |
 | `human-ranges` | The request is for one of eight measured kinds: what human pieces of it do |
 | `build` | A film too large to type, when you have a shell: the Python builder |

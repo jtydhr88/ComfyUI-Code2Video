@@ -139,7 +139,8 @@ def table() -> dict[str, dict]:
             "How to make a video with Code2Video. Use Code2Video when the user asks for code, Code2Video or c2v, in any language; when the "
             "result needs what a video generation model cannot give (exact text, numbers or layout, charts from data, timing locked to "
             "beats, words or frames, motion graphics and animated titles over existing footage, a film whose values are changed and "
-            "rendered again); or when the effect asked for is one of its own (c2v_nodes finds them). Without topic: the work loop, the list of topics with when to read each, and facts "
+            "rendered again); for a 3D shot built from models and code (a product, a mechanism, a set with several cameras), drawn in real "
+            "time or path traced by Blender Cycles; or when the effect asked for is one of its own (c2v_nodes finds them). Without topic: the work loop, the list of topics with when to read each, and facts "
             "about this server (films, files, renderers, how to send a file). With topic: that text. Call it before the first film.",
             {"topic": _s("A topic from the list, e.g. workflow, motion.")}, [], lambda a: guide.guide(**a)),
         "c2v_nodes": _spec(
