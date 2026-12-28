@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import contextvars
 import time
+from itertools import chain
 
 from .. import example_media
 from ..agent import work, workflow
@@ -224,8 +225,8 @@ def listed() -> list[dict]:
 
 
 def _around(film: Film, wf: dict, part: str | None) -> dict:
-    parts, given = scope.names(wf) if part is None else [], jobs.allowances(film.name, part)
-    return {**({"part_revs": {path: film.rev_of(path) for path in ("", *parts)}} if parts else {}), **({"allowance": given} if given else {})}
+    parts, given = [path for path in scope.names(wf) if path.rpartition("/")[0] == (part or "")], jobs.allowances(film.name, part)
+    return {**({"part_revs": {path: film.rev_of(path) for path in (*([""] if part is None else []), *parts)}} if parts else {}), **({"allowance": given} if given else {})}
 
 
 def _papers(film: Film, a: dict) -> dict:
@@ -237,7 +238,7 @@ def _papers(film: Film, a: dict) -> dict:
     if a["papers"]:
         shown, more = papers.read(film, a["papers"], a.get("offset", 0))
     else:
-        items, more = films.page(list(papers.listed(film, wf, part).items()), a.get("offset", 0))
+        items, more = films.page(papers.listed(film, wf, part), a.get("offset", 0))
         shown = dict(items)
     return {**_head(film, part), **_around(film, wf, part), "papers": shown, **({"next_offset": more} if more else {})}
 
@@ -248,7 +249,7 @@ def _get(film: Film, a: dict) -> dict:
     wf = film.workflow()
     part = a.get("part")
     nodes, offset = list(films.pick(wf, a.get("nodes"), a.get("section"), part).items()), a.get("offset", 0)
-    shown, more = films.page([*nodes, *papers.listed(film, wf, part).items()], offset)
+    shown, more = films.page(chain(nodes, papers.listed(film, wf, part)), offset)
     laid = max(len(nodes) - offset, 0)
     return {**_head(film, part), **_around(film, wf, part), **({"papers": dict(shown[laid:])} if shown[laid:] else {}),
             "nodes": len(wf), "brief": film.brief(),

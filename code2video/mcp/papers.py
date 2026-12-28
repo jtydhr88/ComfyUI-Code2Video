@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import NamedTuple
+from typing import Iterator, NamedTuple
 
 from ..agent.build import _close
 from ..agent.client import levels
@@ -15,7 +15,9 @@ PIECE = 4000
 NAMED = 30
 VERSIONS = "versions.txt"
 ROW = 48
-ASKED = "papers: to read, give the names, [\"<name>\", ...], or {\"<name>\": {\"rev\": 3}} for a version of before, {} for the one of now"
+TAIL = 1 << 16
+ASKED = ("papers: to read, give the names, [\"<name>\", ...], or {\"<name>\": {\"rev\": 3}} for a version of before, "
+         "{\"<name>\": {\"last\": 40}} for its last 40 lines, {\"<name>\": {}} for the whole text of now")
 
 
 class Version(NamedTuple):
@@ -91,10 +93,12 @@ def exists(film: Film, wf: dict, part: str) -> bool:
     return scope.exists(wf, part) or any(name.startswith(part + "/") for name in _index(film))
 
 
-def listed(film: Film, wf: dict, part: str | None) -> dict[str, dict]:
+def listed(film: Film, wf: dict, part: str | None) -> Iterator[tuple[str, dict]]:
     parts = _parts(film, wf) if part == "" else set()
-    own = [name for name in sorted(_index(film)) if (name.startswith(part + "/") if part else part is None or not _owner(name, parts))]
-    return {name: v.shown() for name in own if (v := _version(_folder(film, name))).base}
+    for name in sorted(_index(film)):
+        if name.startswith(part + "/") if part else part is None or not _owner(name, parts):
+            if (v := _version(_folder(film, name))).base:
+                yield name, v.shown()
 
 
 def _unknown(film: Film, name: str) -> str:
@@ -150,7 +154,7 @@ def put(film: Film, given: dict, part: str | None) -> dict:
 def _asked(names) -> dict[str, dict]:
     wanted = {name: {} for name in names} if isinstance(names, list) else names
     for how in wanted.values():
-        if not isinstance(how, dict) or how.keys() - {"rev"} or any(type(v) is not int or v < 1 for v in how.values()):
+        if not isinstance(how, dict) or how.keys() - {"rev", "last"} or any(type(v) is not int or v < 1 for v in how.values()):
             raise ValueError(f"{ASKED}; got {json.dumps(how, ensure_ascii=False)[:80]}")
     return wanted
 
@@ -167,14 +171,26 @@ def _found(film: Film, name: str, known: dict, rev: int | None) -> Version:
     return v
 
 
+def _text(file: Path, size: int, last: int | None) -> str:
+    with films._lock, open(file, "rb") as f:
+        if last is None:
+            return f.read(size).decode()
+        back, data = TAIL, b""
+        while len(data) < size and data[:-1].count(b"\n") < last:
+            f.seek(max(size - back, 0))
+            data = f.read(min(back, size))
+            back *= 2
+    return b"".join(data.splitlines(True)[-last:]).decode()
+
+
 def read(film: Film, names, offset: int) -> tuple[dict, int | None]:
     wanted, known, pieces, heads = _asked(names), _index(film), [], {}
     for name, how in wanted.items():
         v = _found(film, name, known, how.get("rev"))
-        with films._lock, open(_folder(film, name) / f"{v.base}.md", "rb") as f:
-            text = f.read(v.size).decode()
+        text = _text(_folder(film, name) / f"{v.base}.md", v.size, how.get("last"))
+        start = v.length - len(text)
         heads[name] = v.shown()
-        pieces += [(name, (at, text[at:at + PIECE])) for at in range(0, len(text) or 1, PIECE)]
+        pieces += [(name, (start + at, text[at:at + PIECE])) for at in range(0, len(text) or 1, PIECE)]
     shown, more = films.page(pieces, offset, lambda text: len(text.encode()))
     out: dict[str, dict] = {}
     for name, (at, text) in shown:

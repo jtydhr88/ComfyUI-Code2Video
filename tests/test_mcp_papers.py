@@ -30,7 +30,8 @@ def test_papers_have_versions_of_their_own(parted):  # noqa: F811
     assert write(parted, "One", papers={"One/report": "done"})["part"] == {"name": "One", "rev": 1}
     assert write(parted, "", papers={"plan": "New"})["papers"] == {"plan": {"rev": 2, "length": 3}}
     assert get(parted)["papers"] == {"One/report": {"rev": 1, "length": 4}, "contract/One": {"rev": 1, "length": 4}, "plan": {"rev": 2, "length": 3}}
-    assert get(parted)["part_revs"] == {"": 1, "One": 1, "One/Inner": 1, "Two": 1} and "part_revs" not in get(parted, part="One")
+    assert get(parted)["part_revs"] == {"": 1, "One": 1, "Two": 1} and get(parted, part="One")["part_revs"] == {"One/Inner": 1}
+    assert "part_revs" not in get(parted, part="Two", papers=[])
     read = get(parted, part="Two", papers=["plan", "One/report"])
     assert read["papers"] == {"plan": {"rev": 2, "length": 3, "text": "New"}, "One/report": {"rev": 1, "length": 4, "text": "done"}} and "workflow" not in read
     assert get(parted, papers=[])["papers"] == get(parted)["papers"] and films.open_film(parted).rev == 1
@@ -47,7 +48,7 @@ def test_every_version_of_a_paper_stays(parted):  # noqa: F811
     write(parted, papers={"bible": None})
     assert get(parted, papers=[])["papers"] == {} and get(parted, papers={"bible": {"rev": 5}})["papers"]["bible"]["text"] == "第 5 版"
     for asked, said in ((["bible"], "'bible' was taken away at rev 6; the text of before is rev 5"), ({"bible": {"rev": 9}}, "'bible': it is at rev 6, there is no rev 9"),
-                        ({"bible": 3}, "to read, give the names"), ({"bible": {"rev": 0}}, "to read, give"), ({"bible": {"version": 1}}, "to read, give")):
+                        ({"bible": 3}, "to read, give the names"), ({"bible": {"rev": 0}}, "to read, give"), ({"bible": {"version": 1}}, "to read, give"), ({"bible": {"last": 0}}, "to read, give")):
         with pytest.raises(ValueError, match=said):
             get(parted, papers=asked)
     with pytest.raises(ValueError, match="taken away at rev 6"):
@@ -61,9 +62,27 @@ def test_lines_are_added_at_the_end_of_a_paper(parted):  # noqa: F811
     texts = ["一 行\n", "一 行\ntwo\nthree\n", "一 行\ntwo\nthree\n\n", "Whole", "Whole\nmore\n", None, "New\n"]
     for given in ("Whole", {"append": "more"}, None, {"append": "New"}):
         write(parted, papers={"One/run": given})
-    for rev, text in enumerate(texts, 1):
-        if text is not None:
-            assert get(parted, papers={"One/run": {"rev": rev}})["papers"]["One/run"] == {"rev": rev, "length": len(text), "text": text}
+    for rev, want in enumerate(texts, 1):
+        if want is not None:
+            assert get(parted, papers={"One/run": {"rev": rev}})["papers"]["One/run"] == {"rev": rev, "length": len(want), "text": want}
+
+
+def test_the_end_of_a_long_journal_is_read_in_one_call(parted):  # noqa: F811
+    lines = [f"{k} 任务：区域 {k % 14}" for k in range(20000)]
+    write(parted, papers={"run": {"append": "\n".join(lines)}, "short": "a\nb"})
+    write(parted, papers={"run": {"append": "after"}})
+    whole_text = "\n".join([*lines, "after"]) + "\n"
+    r = get(parted, papers={"run": {"last": 40}, "short": {"last": 9}})
+    assert r["papers"]["run"] == {"rev": 2, "length": len(whole_text), "from": len(whole_text) - len(r["papers"]["run"]["text"]),
+                                  "text": "\n".join([*lines[-39:], "after"]) + "\n"}
+    assert "next_offset" not in r and r["papers"]["short"] == {"rev": 1, "length": 3, "text": "a\nb"}
+    assert get(parted, papers={"run": {"rev": 1, "last": 1}})["papers"]["run"]["text"] == lines[-1] + "\n"
+    got, at = "", 0
+    while at is not None:
+        r = get(parted, papers={"run": {"rev": 2, "last": 9000}}, offset=at)
+        assert r["papers"]["run"]["from"] == whole_text.index(lines[-8999] + "\n") + len(got)
+        got, at = got + r["papers"]["run"]["text"], r.get("next_offset")
+    assert got.splitlines() == [*lines[-8999:], "after"]
 
 
 def test_lines_cut_off_by_a_crash_are_written_over(parted):  # noqa: F811
