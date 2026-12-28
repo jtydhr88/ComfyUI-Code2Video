@@ -15,12 +15,13 @@ from ..preview.prompt import DescribeError
 from ..preview.engine import PreviewError
 from ..preview.fields import GIVEN, BadInput, alike
 from ..preview.routes import DESCRIBE
-from . import canvas, faults, films, jobs, kept, server, telling
+from . import canvas, faults, films, jobs, kept, scope, server, telling
 from .films import Film
 
 LEVELS = {"error": 0, "warning": 1, "info": 2}
 EMPTY = ("ending", "transition")
 LEVEL_NODES = 86
+WHOLE = ("title", "poster", "brief")
 GROUPS = ("C2V_Group", "C2V_Sequence", "C2V_3DGroup", "C2V_3DScene")
 
 
@@ -183,14 +184,15 @@ def structure(wf: dict) -> dict:
             "fields": list(fields.values()), "findings": ordered(found, wf)}
 
 
-def _head(film: Film) -> dict:
-    return {"film": film.name, "title": film.title, "rev": film.rev, **({"script": film.script} if film.script else {}),
+def _head(film: Film, part: str | None) -> dict:
+    return {"film": film.name, "title": film.title, "rev": film.rev,
+            **({} if part is None else {"part": {"name": part, "rev": film.rev_of(part)}}), **({"script": film.script} if film.script else {}),
             **({"set_by_the_user": mine} if (mine := kept.by_user(film)) else {})}
 
 
-def _state(film: Film) -> dict:
+def _state(film: Film, part: str | None = None) -> dict:
     wf = film.workflow()
-    return {**_head(film), "nodes": len(wf),
+    return {**_head(film, part), "nodes": len(wf),
             "canvas": {"outer": (at := on_canvas(wf)).pop(""), "parts": at}, **structure(wf)}
 
 
@@ -221,8 +223,9 @@ def listed() -> list[dict]:
 
 def _get(film: Film, a: dict) -> dict:
     wf = film.workflow()
-    shown, more = films.page(list(films.pick(wf, a.get("nodes"), a.get("section")).items()), a.get("offset", 0))
-    return {**_head(film), "nodes": len(wf), "brief": film.brief(),
+    part = a.get("part")
+    shown, more = films.page(list(films.pick(wf, a.get("nodes"), a.get("section"), part).items()), a.get("offset", 0))
+    return {**_head(film, part), "nodes": len(wf), "brief": film.brief(),
             "sections": [{"n": p["n"], "name": p["name"], "composition": p["path"]} for p in workflow.sections(wf)],
             "workflow": dict(shown), **({"next_offset": more} if more else {})}
 
@@ -235,18 +238,42 @@ def _laid(wf: dict, name: str, values: dict | None, before: dict | None = None) 
     return laid.wf, {"before_values": laid.before}
 
 
-def _changed(film: Film, name: str, wf: dict, a: dict, **meta) -> dict:
-    values = a.get("values")
-    wf, records, said = kept.rewritten(film.meta.get("set") or {}, wf, a.get("set") or {})
-    was = kept.values_of(wf) if values else {}
-    wf, before = _laid(wf, name, values, film.meta.get("before_values") if a["op"] == "edit" else None)
+def _changed(film: Film, wf: dict, a: dict, rev: int | None, **meta) -> dict:
+    values, part = a.get("values"), a.get("part")
+    now, records, said = kept.rewritten(film.meta.get("set") or {}, wf, a.get("set") or {})
+    was = kept.values_of(now) if values else {}
+    wf, before = _laid(now, film.name, values, film.meta.get("before_values") if a["op"] == "edit" else None)
+    if part is not None:
+        scope.held(part, now, wf, {})
     records, lost = kept.laid(records, was, kept.values_of(wf), values) if values else (records, {})
-    given = {k: a.get(k) for k in ("title", "poster", "brief")}
-    return {**_state(films.save(film, wf, a.get("rev"), **given, **before, **meta, set=records)), **kept.told(said, lost)}
+    given = {k: a.get(k) for k in WHOLE}
+    return {**_state(films.save(film, wf, rev, **given, **before, **meta, set=records), part), **kept.told(said, lost)}
+
+
+def _edit(now: Film, a: dict) -> dict:
+    name, part = now.name, a.get("part")
+    rev, whose = now.rev_of(part), f"film {name}" if part is None else f"part {part!r} of film {name}"
+    if "rev" not in a:
+        raise ValueError(f"op edit needs the rev your change was made against; {whose} is at rev {rev}")
+    if part is not None:
+        if given := [k for k in WHOLE if k in a]:
+            raise ValueError(f"{', '.join(given)}: of the whole film, send this in an edit without part")
+        if a["rev"] != rev:
+            if not scope.exists(wf := now.workflow(), part):
+                raise ValueError(f"{scope.unknown(wf, part)}. An edit with rev={rev} makes a new part of that name")
+            raise ValueError(f"{whose} is at rev {rev}, not {a['rev']}: read what changed with c2v_film op get and this part, then send "
+                             f"your change with rev={rev}")
+    wf = films.with_render(films.parsed(films.edited(now.workflow(), a), "workflow"), name)
+    named = films.named(wf, name, a.get("title") or now.title, now)
+    if part is None:
+        return _changed(now, named, a, a["rev"])
+    return _changed(now, {k: named[k] if scope.inside(part_of(n), part) else n for k, n in wf.items()}, a, now.rev)
 
 
 def film(a: dict) -> dict:
     op, name = a["op"], a.get("film")
+    if "part" in a and op not in ("get", "edit"):
+        raise ValueError(f"op {op} takes no part: part goes with op get and op edit")
     if op == "list":
         shown, more = films.page([(f["film"], f) for f in listed()], a.get("offset", 0))
         return {"films": [f for _, f in shown], **({"next_offset": more} if more else {})}
@@ -258,7 +285,7 @@ def film(a: dict) -> dict:
         name = Film(name or films.slug(a["title"])).name
         wf = films.parsed(a["workflow"], "workflow") if "workflow" in a else films.from_input(a["src"])
         wf = films.named(films.with_render(wf, name), name, a.get("title") or Film(name).title)
-        return _changed(Film(name), name, wf, a, made_by=server.session(), script=films.build_script(a["src"]) if "src" in a else None)
+        return _changed(Film(name), wf, a, a.get("rev"), made_by=server.session(), script=films.build_script(a["src"]) if "src" in a else None)
     if not name:
         raise ValueError(f"op {op} needs film; films: {', '.join(films.names()) or 'none'}")
     now = films.open_film(name)
@@ -268,11 +295,12 @@ def film(a: dict) -> dict:
         return _get(now, a)
     if op == "canvas":
         return {**_get(now, a), **_state(now)}
-    if "rev" not in a:
-        raise ValueError(f"op edit needs the rev your change was made against; film {name} is at rev {now.rev}")
-    wf = films.changed(now.workflow(), a.get("remove") or [], a.get("add") or {}, a.get("set") or {}, a.get("parts"))
-    wf = films.named(films.with_render(films.parsed(wf, "workflow"), name), name, a.get("title") or now.title, now)
-    return _changed(now, name, wf, a)
+    try:
+        return _edit(now, a)
+    except films.Moved:
+        if "part" not in a:
+            raise
+        return film(a)
 
 
 def _front(a: dict) -> tuple[dict, dict]:
@@ -282,9 +310,12 @@ def _front(a: dict) -> tuple[dict, dict]:
     if a["op"] in ("get", "edit") and a.get("film"):
         before = films.open_film(a["film"])
         now, page = canvas.sync(before)
-        if "changed_on_the_page" in page and a["op"] == "edit" and a.get("rev") == before.rev:
-            raise ValueError(f"the user changed film {now.name} on the page: {canvas.as_text(page['changed_on_the_page'])}. It is now "
-                             f"at rev {now.rev}; send your change again with rev={now.rev}, keeping what the user changed")
+        part = a.get("part")
+        rev = now.rev_of(part)
+        if a["op"] == "edit" and a.get("rev") == before.rev_of(part) != rev:
+            raise ValueError(f"the user changed film {now.name} on the page: {canvas.as_text(page['changed_on_the_page'])}. "
+                             f"{'It' if part is None else f'Part {part!r}'} is now at rev {rev}; send your change again with rev={rev}, "
+                             "keeping what the user changed")
         return a, page
     return a, {}
 
@@ -296,7 +327,8 @@ async def _card(a: dict) -> tuple[dict, dict]:
         return a, others
     before = Film(name)
     now, card = await kept.sync(before)
-    return ({**a, "rev": now.rev} if a.get("rev") == before.rev else a), {**card, **others}
+    part = a.get("part")
+    return ({**a, "rev": now.rev_of(part)} if a.get("rev") == before.rev_of(part) else a), {**card, **others}
 
 
 async def run(a: dict) -> dict:

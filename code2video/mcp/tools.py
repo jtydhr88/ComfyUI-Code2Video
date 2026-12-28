@@ -6,7 +6,7 @@ from typing import Any, Callable
 from ..kinds.core_3d import ENGINES
 from ..render.backend import PER_SCENE
 from ..render.master import MASTERS
-from . import canvas, editing, films, guide, jobs, looking, media, nodes, rendering, telling
+from . import canvas, editing, films, guide, jobs, looking, media, nodes, rendering, scope, telling
 from .args import checked
 
 S: dict[str, Any] = {"type": "string"}
@@ -29,6 +29,21 @@ WAIT = _s(f"Seconds to wait for the result, default {jobs.WAIT}. After that the 
           "the work.", N, minimum=0, maximum=jobs.WAIT)
 TEXTS = {"type": "array", "items": S}
 YES = {"type": "boolean"}
+PART = _s("One part of the film (_meta.part of its nodes, the parts inside it included), \"\" for the outer canvas. The section the part is in is "
+          "drawn and times count from the start of that section; a part outside the sections is seen in the whole film. Give part or section.")
+EDITS = {
+    "part": _s("For get and edit: one part of the film with the parts inside it, or \"\" for the outer canvas. get answers with its nodes and "
+               "part.rev, the version of this part. edit then takes that number as rev, whatever changed in other parts: it changes the nodes of this part, "
+               "puts new nodes there, and may link to any node of the film."),
+    "set": _s("For edit: {\"<id>.<input>\": value}, e.g. {\"title.text\": \"Hello\", \"comp.layers.layer2\": [\"glow\", 0]}; null "
+              "takes the input away.", OBJECT),
+    "add": _s("For edit: new or replaced nodes {\"<id>\": node}.", OBJECT),
+    "remove": _list(S, "For edit: node ids."),
+    "parts": _s("For edit: {\"<id>\": \"<part>\"} puts nodes into another part of the film, a subgraph on the canvas; a new name "
+                "makes the part, \"Section 2/Chart\" is a part inside a part, \"\" the outer canvas. A node written with "
+                "_meta.part is in that part; one without goes where the nodes that use it are.", OBJECT),
+    "titles": _s("For edit: {\"<id>\": \"<name>\"} names nodes, the title on the canvas and the name of a layer; \"\" gives back the name of the "
+                 "node type.", OBJECT)}
 
 
 def _engine(default: str) -> dict:
@@ -85,12 +100,14 @@ async def _work(kind: str, a: dict, do: Callable, *also) -> dict:
     if not jobs.running(film.name, kind, ask):
         film, page = await canvas.current(film.name)
     wf = film.workflow()
-    return {**await jobs.settle(film.name, kind, films.version(wf, *(x(film) for x in also)), ask, a.get("wait"),
-                                lambda job: do(film, wf, a, job)), **page}
+    of, read, does = scope.of_work(wf, ask)
+    out = await jobs.settle(film.name, kind, films.version(read, *(x(film) for x in also)), ask, a.get("wait"),
+                            lambda job: do(film, wf, does, job), of, does)
+    return {**looking.of_part(out, wf, a.get("part")), **page}
 
 
 async def _check(a: dict) -> dict:
-    return telling.tell(a["film"], await _work("check", a, looking.ask_scene if a.get("scene") else looking.check, films.Film.brief))
+    return telling.tell(a["film"], await _work("check", a, looking.checked, films.Film.brief))
 
 
 async def _frames(a: dict) -> dict:
@@ -115,14 +132,8 @@ def _film_props() -> dict:
                        "(fill, data, params) may be given as an object.", OBJECT),
         "src": _s("For write, instead of workflow: input:<path> of a workflow JSON file in ComfyUI's input folder. The script beside it "
                   "(<file>.py, written by the builder) is kept with the film."),
-        "rev": _s("The rev your change was made against. Required by edit, and by write when the film exists.", {"type": "integer"}),
-        "set": _s("For edit: {\"<id>.<input>\": value}, e.g. {\"title.text\": \"Hello\", \"comp.layers.layer2\": [\"glow\", 0]}; null "
-                  "takes the input away.", OBJECT),
-        "add": _s("For edit: new or replaced nodes {\"<id>\": node}.", OBJECT),
-        "remove": _list(S, "For edit: node ids."),
-        "parts": _s("For edit: {\"<id>\": \"<part>\"} puts nodes into another part of the film, a subgraph on the canvas; a new name "
-                    "makes the part, \"Section 2/Chart\" is a part inside a part, \"\" the outer canvas. A node written with "
-                    "_meta.part is in that part; one without goes where the nodes that use it are.", OBJECT),
+        "rev": _s("The rev your change was made against. Required by edit (with part: part.rev), and by write when the film exists.", {"type": "integer"}),
+        **EDITS,
         "brief": BRIEF,
         "values": _s("Values of the film's fields (Composition Params) {name: value}, written where each one lives; <node>.<name> "
                      "picks one of several with the same name. null takes back what values set since the last delivery, {\"offer\": null}: the "
@@ -178,6 +189,8 @@ def table() -> dict[str, dict]:
             "Each finding has level, time, place, problem and fix; alike ones on many layers are one, with the others under also. A finding you were given before and that still holds is named "
             "under still_there. Takes seconds to minutes. The answer is for you: a note about it to the user, also a short one before the next call, is in the user's language.",
             {"film": FILM, "section": SECTION,
+             "part": {**PART, "description": PART["description"] + " Told are the findings on the nodes of the part, on the 3D scenes it stands in and "
+                      "on the picture as a whole."},
              "range": _list(N, "[start, end]: only these seconds (of the section when section names one of a film)."),
              "step": _s("Seconds between the frames looked at, default 0.25.", N, minimum=0.02),
              "scene": _s("Ask about the 3D scene instead: check, objects, facts NAME, support NAME, gap A B, inside A B, intersections, "
@@ -188,7 +201,7 @@ def table() -> dict[str, dict]:
             "Look at a Code2Video film", "代码视频：看画面", WORKS,
             "Pictures of chosen moments and movements, without a render: a contact sheet with the time on every frame, and page errors. "
             "Without times, moves, strip or n it picks the moments itself.",
-            {"film": FILM, "section": SECTION,
+            {"film": FILM, "section": SECTION, "part": PART,
              "times": _list(N, "Seconds of the film; of the section when section names one of a film."),
              "moves": _list({"type": "array", "items": N}, "[first second, last second] of each movement: 8 frames from its first to its "
                             "last, so its whole way is seen, a camera move or a change of scene as much as a layer's."),
@@ -225,4 +238,5 @@ def table() -> dict[str, dict]:
             "Stops the check, frames or render that is running or waiting for this film. stopped: what ended early, and where it was. "
             "finished: what was complete before the stop reached it, a render with its video: tell the user it finished, not that it was "
             "stopped. When the user asks to stop, call this before anything else.",
-            {"film": FILM}, ["film"], rendering.cancel)}
+            {"film": FILM, "part": _s("Stop only the work asked for this part, or for the section it is, and for the parts inside it. Without part: all work of the film.")},
+            ["film"], rendering.cancel)}

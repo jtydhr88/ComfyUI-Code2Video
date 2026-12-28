@@ -263,6 +263,24 @@ shows beside the Composition Params; `c2v_deliver` lists them in the `fields` it
 `workflow` has a number as id and its part in `_meta.part`; `graph` is the same film for the canvas with a subgraph per part, whose nodes
 have the same numbers. A node keeps its number in later versions, also when it moves to another part.
 
+## An edit of a workflow
+
+`POST /api/code2video/edit` `{"prompt": <API-format workflow>, "edit": {...}}` makes an edit of a workflow and answers with
+`{"prompt": <the edited workflow, API format>, "steps": {...}}`: the result, and the steps that carry it out on the canvas. `edit` takes
+the arguments of `c2v_film` op `edit` that change nodes: `set`, `add`, `remove`, `parts`, `titles`, and `part` to hold the edit to one part. The
+workflow comes with the request and the answer is computed from it alone. In `prompt` every node has its part in `_meta.part`. `steps`:
+
+| key | value |
+|---|---|
+| `rename` | `[part, new name]` of parts that changed their name only |
+| `title` | `[node, title]`, `""` for the name of the node type |
+| `remove` | ids of nodes to take away |
+| `blocks` | new and moved nodes, laid out, per part: `part`, `title`, `near`, `nodes`, `moved`, `parts`, `groups` |
+| `unlink`, `set`, `links` | `[node, input]`, `[node, input, value]`, `[node, input, from node, output]` |
+| `open` | `[node, shown, height]` of nodes whose advanced inputs open or close |
+
+An edit that names a node or a node type that is not there answers 400 with `{"error": ...}`.
+
 ## Limits
 
 | limit | value |

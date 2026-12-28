@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import io
+import re
 import shlex
 import tempfile
 from pathlib import Path
@@ -22,12 +23,13 @@ from ..preview.fields import alike
 from ..preview.prompt import DescribeError
 from ..render.audio import resampled
 from ..render.backend import PER_SCENE, drawn_with
-from . import films, jobs, server
+from . import films, jobs, scope, server
 from .editing import broken, of_section, ordered, structure, told, usable
 
 SIDE = 1568
 PER_SHEET = 24
 IMAGES = 4
+NODES = re.compile(r"\bnodes? ((?:[^\s,]+, )*[^\s,]+)")
 
 
 def jpeg(img: Image.Image) -> dict:
@@ -106,6 +108,19 @@ def _joined_sound(wf: dict, place) -> dict | None:
     return {"film": measured(resampled(signal, rate))}
 
 
+def of_part(out: dict, wf: dict, part: str | None) -> dict:
+    if part is None or "findings" not in out:
+        return out
+    mine = scope.told_on(wf, part)
+    found = [f for f in out["findings"] if f["level"] == "error" or not (
+        on := wf.keys() & {k for m in NODES.finditer(f["where"]) for k in m[1].split(", ")}) or on & mine]
+    return {**out, "clean": not any(f["level"] in ("error", "warning") for f in found), "findings": found}
+
+
+def checked(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
+    return (ask_scene if a.get("scene") else check)(film, wf, a, job)
+
+
 def check(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
     try:
         return _check(film, wf, a, job)
@@ -152,7 +167,7 @@ def _check(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
     out = {"clean": not any(f["level"] in ("error", "warning") for f in found), "findings": found, "looked_at": seen, **({"sound": joined} if joined else {})}
     out |= compared_looks(brief, seen if whole else None, "c2v_check does not measure it, c2v_render does",
                           "the film has errors and was not drawn" if whole else
-                          "only a part of the film was looked at, call c2v_check without section and range")
+                          "only a part of the film was looked at, call c2v_check without part, section and range")
     if whole:
         film.put("check.json", {"version": films.version(wf), **out})
     return out

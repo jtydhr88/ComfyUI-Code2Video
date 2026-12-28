@@ -199,29 +199,37 @@ Op `edit` takes the `rev` of the answer you last got, and any of:
 - `remove`: ids. Point the links at something else in the same edit.
 - `parts`: `{"d1_name": "Drum 1 Snare/Name"}` moves nodes to another part, `""` to the outer canvas. A new name makes the part; to rename a
   part, give all its nodes the new name.
+- `titles`: `{"d1_skin": "Snare head"}` gives nodes their own names (`_meta.title`), `""` the name of the node type again.
 - `values`, `title`, `brief`, `poster`.
 
 To put a node between two others, `add` it linked to the first and `set` the second's link to it. When the answer says the film
-is at another `rev`, somebody changed it: `get` it, then send your change again.
+is at another `rev`, somebody changed it: `get` it, then send your change again. A node that `add` replaces keeps its part and its name
+when the new one says nothing of them.
 
 Numbered slots close up: take `layers.layer1` away and `layers.layer2` becomes `layers.layer1`.
 
-`get` returns the film, one `section` or the `nodes` you name; a long answer comes in pages (`next_offset`).
+`get` returns the film, one `section`, one `part` or the `nodes` you name; a long answer comes in pages (`next_offset`).
+
+**One part.** Every part has a version of its own, which a change of its nodes, or of the parts inside it, moves. `get` with `part` (`"2 Vote"`,
+`"2 Vote/Hands"`, `""` for the outer canvas) answers with the nodes of the part and `part.rev`; `edit` with the same `part` takes that number as
+`rev` and lands whatever was changed in other parts since. Such an edit changes the nodes of its part, and may link them to any node of the film; new
+nodes go into the part. A change of a node elsewhere, or a new node with an id that is taken elsewhere, is refused with the part that holds
+the node. `rev` 0 makes a new part. `title`, `brief`, `poster` and moves between parts go in an `edit` without `part`.
 
 ## The film on the user's page
 
 `c2v_deliver` opens the film in a tab of the ComfyUI page, laid out, its parts as subgraphs (the user opens one with the Enter subgraph button on its node). From then on the tab is the current version:
 
 - op `canvas` with `film` reads it and answers like `get` plus the findings. `changed_on_the_page` lists what the user changed
-  (`fields` of the form, `set`, `added`, `removed`, `parts` for nodes that are in another part now, `renamed` for a part with a new name, `inside`:
-  the part each changed or added node is in), and the film takes it over as a new `rev`. Your node ids stay, also when the user unpacks a
+  (`fields` of the form, `set`, `added`, `removed`, `parts` for nodes that are in another part now, `titles` for nodes with a new name, `renamed` for a
+  part with a new name, `inside`: the part each changed or added node is in), and the film takes it over as a new `rev`. Your node ids stay, also when the user unpacks a
   part or makes one from nodes; a node the user added has the number it has on the page. A muted or bypassed node is left out of the film.
 - op `canvas` without `film` takes the workflow in front, whatever it is: a film, a template, the user's own Code2Video workflow, or one
   that makes pictures and has no Composition yet. It becomes a film with a name of its own, and your edits then go to that tab. When it has
   no Composition, the answer says so: add one with `edit`, linked to the nodes that are there, in the same tab, instead of writing another film.
 - op `edit` changes the tab in place: fields in the nodes, new nodes beside the ones they belong to, parts made, moved into and renamed, as one undo step for the user, who stays in the part they are looking at. Send what belongs together in one `edit`; a change of the Render Composition alone and the delivery join the step before them. `page` in
-  the answer says so. When the user changed the film since your `rev`, `edit` names the changes and asks you to send yours again
-  with the new `rev`.
+  the answer says so. When the user changed the film, or with `part` that part, since your `rev`, `edit` names the changes and asks you to
+  send yours again with the new `rev`.
 - `c2v_check`, `c2v_frames`, `c2v_render` and `c2v_deliver` also work on what is on the page.
 - In an app that shows the film itself (`c2v_deliver` answers with the app's own words), the film is the current version and every op works on
   it alone, `canvas` with `film` too.

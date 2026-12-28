@@ -3,7 +3,7 @@ import type { ExportedSubgraph, INodeInputSlot, INodeOutputSlot, ISerialisedNode
 import { canvasId, type Ids } from '../core/filmIds'
 import { around, drawnSize, homeOf, NODE_TITLE, PAD, placeBlock, type Rect, TITLE } from '../core/placeBlock'
 import { app, type ComfyGraph, type ComfyNode, type Subgraph, type Widget } from './app'
-import { type Level, levels, type Place, placeOf, rootGraph, setWidgetValue, subgraphOf, writableWidget } from './graph'
+import { type Level, levels, type Place, placeOf, rootGraph, setWidgetValue, subgraphOf, typeTitle, writableWidget } from './graph'
 import { dropIdleSockets, idleSockets, link, unlink } from './links'
 
 type Box = { pos: [number, number]; size: [number, number] }
@@ -24,10 +24,13 @@ export interface Change {
   remove: string[]
   unlink: [string, string][]
   set: [string, string, unknown][]
+  title: [string, string][]
   links: [string, string, string, number][]
   open: [string, boolean, number][]
   blocks: Block[]
 }
+
+export const changesNodes = (m: Change): boolean => [m.rename, m.remove, m.unlink, m.set, m.title, m.links, m.blocks].some((x) => x.length)
 
 const FILM_ID = 'c2v_id'
 const HOST_WIDTH = 300
@@ -202,6 +205,10 @@ export function change (m: Change, ids: Ids): void {
   }
   for (const id of m.remove) c.take(id)
   for (const b of m.blocks) c.add(b)
+  for (const [id, title] of m.title) {
+    const { node } = c.place(id)
+    node.title = title || typeTitle(node)
+  }
   for (const [id, input] of m.unlink) unlink(c.place(id), input)
   const forms = [...new Set(m.set.map(([id]) => id))].map((id) => c.place(id).node).filter((n) => n.comfyClass === 'C2V_CompositionParams')
   const fitted = forms.map((n) => n.computeSize()[1])

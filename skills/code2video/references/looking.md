@@ -15,6 +15,11 @@ check finds faults that can be measured; whether the film says what it should, y
 
 Write down what is wrong as time, place, problem, change. Then change it, and look at the same moments again.
 
+**One part**: `c2v_check` and `c2v_frames` with `part` draw the section the part is in, on that section's clock, or the whole film when the part is
+outside the sections. The check then tells the findings on the nodes of the part, on the 3D scenes it stands in and on the picture as a whole, and
+every `error`. A look at one `part` or `section` goes on while others are changed and looked at, and `c2v_cancel` with `part` stops the work
+on that part alone.
+
 ## Findings of `c2v_check`
 
 `error`: the film cannot be drawn, or its size or length is not the one asked for. `warning`: a fault a viewer sees. `info`: a fact. A warning about something the request asks for stays; tell the user which

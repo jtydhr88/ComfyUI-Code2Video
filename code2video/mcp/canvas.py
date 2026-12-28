@@ -110,7 +110,7 @@ def push(film: Film, s: Shown, delivered: dict | None = None) -> Shown:
     known = _known(film, s.mark)
     if not delivered and not any(d.values()) and known is not None and not any(changes.diff(known, s.prompt, info).values()):
         return s
-    joins = not (d["remove"] or d["add"] or d["parts"]) and all(film.workflow()[changes.owner(k, film.workflow())]["class_type"] == RENDER for k in d["set"])
+    joins = not (d["remove"] or d["add"] or d["parts"] or d["titles"]) and all(film.workflow()[changes.owner(k, film.workflow())]["class_type"] == RENDER for k in d["set"])
     return _apply(film, s, d, info, delivered is not None, joins)
 
 

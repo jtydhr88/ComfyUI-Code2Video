@@ -1,8 +1,8 @@
 import { filmIds, type Ids, lastOf, renamed, scopeOf } from '../core/filmIds'
 import type { ApiPrompt } from '../core/types'
 import { app, checkState, type ComfyNode, type GraphJson, type OpenWorkflow, tracker } from './app'
-import { type Change, change, filmIdOf, setFilmId } from './filmSteps'
-import { levels, rootGraph } from './graph'
+import { type Change, change, changesNodes, filmIdOf, setFilmId } from './filmSteps'
+import { givenTitle, levels, rootGraph } from './graph'
 
 interface Mark { film: string; copy: string; step: number }
 
@@ -46,7 +46,7 @@ export async function readTab (film?: string): Promise<Tab> {
   const at = new Map(levels().map((l) => [l.id, l]))
   const nodes = Object.keys(prompt).map((id) => ({ id, level: at.get(scopeOf(id)), node: at.get(scopeOf(id))?.graph.getNodeById(lastOf(id) as ComfyNode['id']) }))
   const ids = filmIds(nodes.map(({ id, node }) => ({ id, known: node ? filmIdOf(node) : undefined })))
-  for (const { id, level } of nodes) prompt[id]._meta = { ...prompt[id]._meta, part: level?.part ?? '' }
+  for (const { id, level, node } of nodes) prompt[id]._meta = { ...prompt[id]._meta, title: node ? givenTitle(node) : undefined, part: level?.part ?? '' }
   seen = { workflow: store().activeWorkflow, ids }
   if (mark) {
     const named = new Map<ComfyNode, string>()
@@ -91,7 +91,7 @@ export async function applySteps (m: Steps): Promise<Tab> {
   if (!same || !seen) throw new Error('another workflow came to the front of the page meanwhile: call the tool again')
   const ids = { ...seen.ids }
   const t = tracker()
-  if ([m.rename, m.remove, m.unlink, m.set, m.links, m.blocks].some((x) => x.length)) {
+  if (changesNodes(m)) {
     checkState()
     const joins = round?.workflow === store().activeWorkflow && round?.after === t?.activeState && (m.delivers || (m.joins && !round?.delivered))
     const before = t?.undoQueue.at(-1)

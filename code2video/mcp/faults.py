@@ -9,6 +9,7 @@ from ..preview.engine import PreviewError
 from ..preview.evaluate import NotRun
 from ..preview.prompt import DescribeError
 from .films import packed
+from .scope import reached
 
 NAMED = re.compile(r"node (\S+) \(")
 
@@ -34,16 +35,6 @@ def without(prompt: dict, gone: str, touched: set[str]) -> dict:
     return out
 
 
-def _reached(prompt: dict, root: str) -> dict:
-    out, todo = {}, [root]
-    while todo:
-        k = todo.pop()
-        if k in prompt and k not in out:
-            out[k] = prompt[k]
-            todo += [v[0] for _, v in _links(prompt[k])]
-    return out
-
-
 def _ends(prompt: dict) -> list[str]:
     used = {v[0] for n in prompt.values() for _, v in _links(n)}
     return [k for k in prompt if k not in used]
@@ -52,7 +43,7 @@ def _ends(prompt: dict) -> list[str]:
 def rest(prompt: dict, root: str, gone: set[str]) -> list[Finding]:
     found: list[Finding] = []
     touched: set[str] = set()
-    sub, todo = _reached(prompt, root), [*gone, *(k for n in prompt.values() for _, (k, _) in _links(n) if k not in prompt)]
+    sub, todo = reached(prompt, root), [*gone, *(k for n in prompt.values() for _, (k, _) in _links(n) if k not in prompt)]
     while True:
         while todo:
             sub = packed(without(sub, todo.pop(), touched))
