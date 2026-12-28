@@ -9,7 +9,7 @@ from code2video.media import MediaResolver
 from code2video.render import render_frames, render_video
 from code2video.render.native.lens_film import developed
 from code2video.render.native.values import kind_defaults
-from tests.native.scenes import comp, text, tr
+from tests.native.scenes import comp, kf, text, tr
 from tests.native.scenes_3d import o, s3d
 from tests.native.test_blender_reuse import frames  # noqa: F401
 from tests.native.test_blender_scene import close_workers, needs_blender  # noqa: F401
@@ -49,10 +49,37 @@ def light(**p):
 @pytest.mark.parametrize("tone", ["agx", "neutral"])
 def test_nothing_set_leaves_the_picture_and_glare_sees_the_light_above_white(engine, tone):
     plain, same, glow = (drawn(scene(engine, x, tone_mapping=tone)) for x in ((), (film(),), (film(glare=0.3),)))
-    assert np.abs(plain - same)[:20].max() <= 1 and np.abs(plain - same)[40:50, 76:84].max() <= 3
+    assert np.abs(plain - same).max() <= (2 if engine == "blender" else 0)
     dim = drawn(scene(engine, (film(glare=0.3),), objects=[o("primitive", **{**LAMP["params"], "emissive_intensity": 1.0})], tone_mapping=tone))
     beside = np.s_[45, 94]
     assert glow[beside].sum() > plain[beside].sum() + 40 and glow[beside].sum() > dim[beside].sum() + 40
+
+
+def between(img) -> int:
+    return int(((img[..., 1] > 60) & (img[..., 1] < 235)).sum())
+
+
+@pytest.mark.parametrize("engine", ["pygfx", "raycast", pytest.param("blender", marks=needs_blender)])
+def test_the_edge_of_a_lamp_stays_smooth_through_the_lens(engine):
+    plain = drawn(scene(engine, tone_mapping="none"))
+    faint = drawn(scene(engine, (film(glare=1e-5),), tone_mapping="none"))
+    assert between(plain) > 20 and np.abs(plain - faint).max() <= 3
+    for p in ({"exposure": 1.5}, {"exposure": -3.0}, {"contrast": 1.5}, {"vignette": 1.0}, {"distortion": 0.5}, {"softness": 0.004}, {"softness": 0.01},
+              {"halation": 0.2, "halation_color": "#ff0000"}):
+        assert between(drawn(scene(engine, (film(**p),), tone_mapping="none"))) >= 0.7 * between(plain), p
+
+
+def test_the_glow_reaches_the_edge_of_the_lamp_without_a_dark_ring():
+    row = drawn(scene("pygfx", (film(glare=0.1, softness=0.008, chromatic_aberration=0.004),), tone_mapping="agx"))[45, 80:].sum(1)
+    assert (np.diff(row) <= 6).all()
+
+
+def test_text_over_a_lamp_and_blurred_layers_come_back_as_they_were():
+    big = scene("pygfx", objects=[o("primitive", **{**LAMP["params"], "size": [2.6, 2.6, 2.6]})], tone_mapping="agx")
+    kids = [big, text("Dusk", [tr(y=0.5, x=kf((0, 0.45, "linear"), (1, 0.7, "linear")), motion_blur=True)], size=0.3, color="#203040")]
+    for canvas in ({}, {"motion_blur": {"samples": 8, "shutter": 180.0, "phase": -90.0}}):
+        plain, same, faint = (drawn(group(kids, *x), t=0.5, **canvas) for x in ((), (film(),), (film(vignette=1e-5),)))
+        assert np.array_equal(plain, same) and np.abs(plain - faint).max() <= 3
 
 
 def test_other_layers_are_light_too_and_come_back_as_they_were():
@@ -70,7 +97,7 @@ def test_each_value_does_what_it_says():
     lined[:, 130:132, :3] = 1
 
     def made(img=grey, frame=0, **p):
-        return developed(img, light(**p), H, frame, "none").astype(float)
+        return developed(img, img, light(**p), H, frame, "none", "none").astype(float)
     corner, middle = made(vignette=1.0)[0, 0, 0], made(vignette=1.0)[45, 80, 0]
     assert middle == pytest.approx(0.46, abs=0.01) and ((corner + 0.055) / 1.055) ** 2.4 == pytest.approx(0.18 / 4, abs=0.01)
     assert made(contrast=1.5)[45, 80, 0] == pytest.approx(0.46, abs=0.01)

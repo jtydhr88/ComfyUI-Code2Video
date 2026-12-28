@@ -163,9 +163,10 @@ pygfx, raycast and Blender alike; everything else is decoded from its display va
 | `grain`, `grain_size` | noise in stops, a quarter of it per colour; the frame number is its seed |
 | `tone_mapping` | `scene`: as the first 3D Scene in the layer says, `none` where there is no 3D Scene; or one way for all |
 
-Then the sRGB curve. With nothing set the picture is the one without the node, except at the edges of things far brighter than white, which are smoothed after the tone mapping.
-Colours of 2D layers in the same Group go through the tone mapping with the scene; a title that has to keep its exact colour goes above the node. Effects before it in the chain work
-on the light, effects after it on the finished picture. One node after the Group or Sequence that holds all scenes is one description for the film. It needs the native renderer.
+Then the sRGB curve. With nothing set the picture is the one without the node. A layer with 3D Scenes in it is drawn twice, as the finished picture and as light: the settings are worked
+out on the light, and the change they make is put on the finished picture. Where the two differ, at the antialiased edge of a lamp far brighter than white, the change is worked out for
+the light on either side of the edge and mixed by the share each side has in the finished picture, so the edge stays as smooth as without the node. A title that has to keep its exact colour goes above the node. Effects before it in the chain work
+on both, effects after it on the result. One node after the Group or Sequence that holds all scenes is one description for the film. It needs the native renderer.
 
 ## Motion blur
 

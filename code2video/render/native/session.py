@@ -89,9 +89,9 @@ class NativeSession:
 
     @contextmanager
     def light(self, on: bool):
-        was, self.open = self.open, self.open or on
+        was, self.open = self.open, on
         try:
-            with self.raster.floats(on):
+            with self.raster.floats(True):
                 yield
         finally:
             self.open = was

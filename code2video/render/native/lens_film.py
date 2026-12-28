@@ -14,6 +14,14 @@ SPREAD = ((0.125, 0.4), (0.25, 0.3), (0.5, 0.2), (1.0, 0.1))
 BARREL = 0.35
 FULL, KNEE = 0.5, 3.0
 OWN_COLOUR = 0.25
+CRISP, WIDE = 0.5, 1.5
+UNLIKE, REACH, AT_ONCE = 0.02, 5, 1 << 17
+AT_REST = {"exposure": 0, "glare": 0, "softness": 0, "chromatic_aberration": 0, "distortion": 0, "vignette": 0, "halation": 0, "contrast": 1,
+           "shadows": 0, "highlights": 0, "grain": 0, "tone_mapping": "scene"}
+
+
+def rests(p: dict) -> bool:
+    return all(p[k] == v for k, v in AT_REST.items())
 
 
 def decode(c):
@@ -79,29 +87,85 @@ def reach(p: dict) -> float:
     return max(p["glare_size"] if p["glare"] > 0 else 0, 1.5 * p["halation_size"] if p["halation"] > 0 else 0, 3 * p["softness"])
 
 
-def developed(img: np.ndarray, p: dict, height: float, frame: int, display: str, pad: int = 0, dev="cpu") -> np.ndarray:
-    whole = torch.from_numpy(np.ascontiguousarray(img, np.float32)).to(dev)
-    a = whole[..., 3:].clamp(0, 1)
-    light = torch.cat([decode(whole[..., :3] / a.clamp_min(1e-6)) * a, a], -1).permute(2, 0, 1)[None]
-    if p["distortion"] or p["chromatic_aberration"]:
-        light = through_lens(light, p["distortion"], p["chromatic_aberration"], pad)
-    light = blurred(light, p["softness"] * height)
-    if p["glare"] > 0:
-        light = light * (1 - p["glare"]) + scattered(light, p["glare_size"] * height) * p["glare"]
-    c, a = light[:, :3], light[:, 3:].clamp(0, 1)
-    c = c * 2 ** p["exposure"]
-    if p["vignette"] > 0:
-        c = c / (1 + p["vignette"] * places(*c.shape[-2:], pad, dev)[2]) ** 2
+def tensor(img: np.ndarray, dev):
+    return torch.from_numpy(np.ascontiguousarray(img)).to(dev).float().permute(2, 0, 1)[None]
+
+
+def to_light(img):
+    a = img[:, 3:].clamp(0, 1)
+    return torch.cat([decode(img[:, :3] / a.clamp_min(1e-6)) * a, a], 1)
+
+
+def to_screen(light, how: str):
+    a = light[:, 3:].clamp(0, 1)
+    c = encode(tone((light[:, :3] / a.clamp_min(1e-6)).movedim(1, -1), how, 1.0)).movedim(-1, 1)
+    return torch.cat([torch.where(a > 0, c * a, 0), a], 1)
+
+
+def rough(shown, light, scene: str):
+    off = ((shown - to_screen(light, scene)).abs().amax(1, keepdim=True) > UNLIKE).to(shown.dtype)
+    return F.max_pool2d(off, 2 * REACH + 1, 1, REACH)
+
+
+def filmed(light, owns: list, p: dict, height: float, frame: int, pad: int) -> list:
+    h, w = light.shape[-2:]
+    haze = scattered(light, p["glare_size"] * height) * p["glare"] if p["glare"] > 0 else 0
+    gain = 2 ** p["exposure"] / (1 + p["vignette"] * places(h, w, pad, light.device)[2]) ** 2
+    glow = 0
     if p["halation"] > 0:
-        lum = c.mean(1, keepdim=True)
-        glow = scattered(lum * lum / (1 + lum), p["halation_size"] * height)
-        c = c + glow * p["halation"] * torch.tensor(color_lin(p["halation_color"]), device=dev, dtype=c.dtype)[None, :, None, None]
-    a = torch.maximum(a, c.amax(1, keepdim=True).clamp(max=1)) if p["glare"] > 0 or p["halation"] > 0 else a
-    c = c / a.clamp_min(1e-6)
-    if (p["contrast"], p["shadows"], p["highlights"]) != (1, 0, 0):
-        c = curve(c, p["contrast"], p["shadows"], p["highlights"])
-    if p["grain"] > 0:
-        c = c * 2 ** (p["grain"] * grains(*c.shape[-2:], p["grain_size"] * height, frame, dev))
-    c = encode(tone(c[0].permute(1, 2, 0), display, 1.0))
-    a = a[0].permute(1, 2, 0)
-    return torch.cat([torch.where(a > 0, c * a, 0), a], -1).half().cpu().numpy()
+        lum = ((light * (1 - p["glare"]) + haze)[:, :3] * gain).mean(1, keepdim=True)
+        tint = torch.tensor(color_lin(p["halation_color"]), device=light.device, dtype=light.dtype)[None, :, None, None]
+        glow = scattered(lum * lum / (1 + lum), p["halation_size"] * height) * p["halation"] * tint
+    noise = 2 ** (p["grain"] * grains(h, w, p["grain_size"] * height, frame, light.device)) if p["grain"] > 0 else 1
+    out = []
+    for own in owns:
+        own = own * (1 - p["glare"]) + haze
+        c, a = own[:, :3] * gain + glow, own[:, 3:].clamp(0, 1)
+        a = torch.maximum(a, c.amax(1, keepdim=True).clamp(max=1)) if p["glare"] > 0 or p["halation"] > 0 else a
+        c = c / a.clamp_min(1e-6)
+        if (p["contrast"], p["shadows"], p["highlights"]) != (1, 0, 0):
+            c = curve(c, p["contrast"], p["shadows"], p["highlights"])
+        out.append(torch.cat([c * noise * a, a], 1))
+    return out
+
+
+def sides(shown, light, scene: str):
+    screen = to_screen(light, scene)
+    alike = ((shown - screen).abs() <= UNLIKE).all(1)[0]
+    level = shown[0].sum(0)
+    lights, covered = [light.clone(), light.clone()], torch.ones_like(light)
+    h, w = light.shape[-2:]
+    step = torch.arange(-REACH, REACH + 1, device=light.device)
+    dy, dx = (d.reshape(-1) for d in torch.meshgrid(step, step, indexing="ij"))
+    near = torch.argsort(dy * dy + dx * dx, stable=True)
+    for part in torch.nonzero(~alike).split(AT_ONCE):
+        y, x = part.unbind(1)
+        ys, xs = (y[:, None] + dy[near]).clamp(0, h - 1), (x[:, None] + dx[near]).clamp(0, w - 1)
+        here, sure, higher = shown[0][:, y, x], alike[ys, xs], level[ys, xs] > level[y, x][:, None] + UNLIKE
+        ends = []
+        for into, fits in zip(lights, (sure & higher, sure & ~higher)):
+            k, found = fits.int().argmax(1, keepdim=True), fits.any(1)
+            at = ys.gather(1, k)[:, 0], xs.gather(1, k)[:, 0]
+            into[0][:, y, x] = torch.where(found, light[0][:, at[0], at[1]], light[0][:, y, x])
+            ends.append(torch.where(found, shown[0][:, at[0], at[1]], screen[0][:, y, x]))
+        apart = ends[0] - ends[1]
+        covered[0][:, y, x] = ((here - ends[1]) * apart / (apart * apart).clamp_min(1e-6)).clamp(0, 1)
+    return lights, covered
+
+
+def developed(shown: np.ndarray, light: np.ndarray, p: dict, height: float, frame: int, scene: str, display: str, pad: int = 0, dev="cpu") -> np.ndarray:
+    shown, light = tensor(shown, dev), to_light(tensor(light, dev))
+    edges, radius = rough(shown, light, scene), p["softness"] * height
+    if p["distortion"] or p["chromatic_aberration"]:
+        light, shown, edges = (through_lens(x, p["distortion"], p["chromatic_aberration"], pad) for x in (light, shown, edges.expand(-1, 4, -1, -1)))
+        edges = edges.amax(1, keepdim=True).clamp(max=1)
+        shown = torch.lerp(to_screen(light, scene), shown, edges)
+    if radius > 0:
+        light = blurred(light, radius)
+        near = to_screen(blurred(to_light(shown), radius), "none")
+        shown = torch.lerp(to_screen(light, scene), near, edges * min(max((WIDE - radius) / (WIDE - CRISP), 0), 1))
+    owns, covered = sides(shown, light, scene)
+    changes = [to_screen(after, display) - to_screen(own, scene) for own, after in zip(owns, filmed(light, owns, p, height, frame, pad))]
+    out = shown + torch.lerp(changes[1], changes[0], covered)
+    a = out[:, 3:].clamp(0, 1)
+    return torch.cat([torch.minimum(out[:, :3].clamp_min(0), a), a], 1)[0].permute(1, 2, 0).half().cpu().numpy()

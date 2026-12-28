@@ -37,7 +37,8 @@ class Effect(ChainKind):
 @native_chain("lensFilm", ends=False)
 class LensFilm(ChainKind):
     def apply(self, st, p, ctx, r):
-        st.effects.append({"_film": p})
+        if not lens_film.rests(p):
+            st.effects.append({"_film": p})
 
 
 def custom_def(p: dict) -> dict:
@@ -218,11 +219,22 @@ def film_pad(item, p: dict) -> float:
     return 0 if st.w >= scope.W and st.h >= scope.H else lens_film.reach(p) * st.h
 
 
-def run_film(arr, p: dict, item, session, pad: int):
+def run_film(shown, light, p: dict, item, pad: int):
     from ..raycast import api
-    scene = next(_scenes(item), None)
-    display = p["tone_mapping"] if p["tone_mapping"] != "scene" else scene.st.params["tone_mapping"] if scene else "none"
-    return lens_film.developed(arr, p, item.st.h, round(item.st.own), display, pad, api().device)
+    scene = next((s.st.params["tone_mapping"] for s in _scenes(item)), "none")
+    display = scene if p["tone_mapping"] == "scene" else p["tone_mapping"]
+    return lens_film.developed(shown, light, p, item.st.h, round(item.st.own), scene, display, pad, api().device)
+
+
+def shown_and_light(item, session, pad: int, pre: list) -> list[np.ndarray]:
+    blurred, out = session.blurred, []
+    for on in (False, True) if any(_scenes(item)) else (False,):
+        session.blurred = dict(blurred)
+        with session.light(on):
+            img = compositor.content_image(item, session, pad, pre)
+            session.raster.flush()
+        out.append(to_array(img))
+    return out
 
 
 def run_gl(item, session, entries: list, pre: list) -> tuple[skia.Image, int]:
@@ -230,18 +242,21 @@ def run_gl(item, session, entries: list, pre: list) -> tuple[skia.Image, int]:
     probe = [build_step(e, item, session, 0, 0) for e in entries if "_step" not in e and "_film" not in e]
     pad = 0 if item.node.kind == "adjustment" else math.ceil(sum([s["pad"] for s in probe] + [film_pad(item, p) for p in films])) + \
         math.ceil(_pre_pad(item))
-    with session.light(bool(films)):
+    if films:
+        arrs = shown_and_light(item, session, pad, pre)
+    else:
         img = compositor.content_image(item, session, pad, pre)
         session.raster.flush()
-    arr = to_array(img)
-    h, w = arr.shape[:2]
+        arrs = [to_array(img)]
+    h, w = arrs[0].shape[:2]
     it, steps = iter(probe), []
     for e in entries:
         if "_film" in e:
-            arr, steps = run_film(_run(arr, steps, item), e["_film"], item, session, pad), []
+            arrs = [_run(a, steps, item) for a in arrs]
+            arrs, steps = [run_film(arrs[0], arrs[-1], e["_film"], item, pad)], []
         else:
             steps.append(build_step(e, item, session, w, h) if "_step" in e else next(it))
-    return image_from_array(_run(arr, steps, item)), pad
+    return image_from_array(_run(arrs[0], steps, item)), pad
 
 
 compositor.HOOKS["effects"] = plan
