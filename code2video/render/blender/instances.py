@@ -4,7 +4,7 @@ import bpy
 import numpy as np
 
 from . import build
-from .apply import LEVEL, UPRIGHT, light_path, place
+from .apply import LEVEL, UPRIGHT, light_path, measure, place
 from .nodes import decode, node
 
 MATRIX = "c2v_matrix"
@@ -52,6 +52,7 @@ def apply(it: dict, st: dict) -> None:
     for x in (ob, it["template"]):
         light_path(x, st)
     it["surface"].apply(st)
+    it["surface"].finish.sized(*measure(it["template"], st["m"]))
     if st["inst"]["key"] != it["key"]:
         old, ob.data, it["key"] = ob.data, points(st["inst"]), st["inst"]["key"]
         bpy.data.meshes.remove(old)

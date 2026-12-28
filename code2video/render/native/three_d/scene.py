@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+from ....kinds.core_3d import FINISH
 from ..values import easing_fn, has_anim, is_none, kind_defaults, lerp, parse_color, resolve, resolve_params, set_path
 from .studio import STUDIO
 
@@ -68,6 +69,11 @@ def linear(c: np.ndarray) -> np.ndarray:
 def color_lin(css, fallback: str = "#ffffff") -> list[float]:
     c = parse_color(fallback if is_none(css) else css or fallback) or parse_color(fallback) or (255, 255, 255, 1)
     return [srgb_lin(c[i] / 255) for i in range(3)]
+
+
+def finish(p: dict, whole: bool = True) -> dict:
+    given = {k: p.get(k) if p.get(k) is not None else v for k, v in FINISH.items() if whole or p.get(k) is not None}
+    return {k: color_lin(v, FINISH[k]) if isinstance(FINISH[k], str) else float(v) for k, v in given.items()}
 
 
 def q_euler(x: float, y: float, z: float) -> np.ndarray:

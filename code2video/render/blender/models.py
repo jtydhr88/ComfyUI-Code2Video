@@ -7,13 +7,14 @@ import numpy as np
 from mathutils import Matrix
 
 from . import gltf_file
-from .apply import LEVEL, UPRIGHT, light_path, place
-from .build import mesh
+from .apply import LEVEL, UPRIGHT, extent, light_path, place
+from .build import FINE, mesh
 from .looks import Look
 from .nodes import decode, node
 
 UP, DOWN = np.array(UPRIGHT), np.array(LEVEL)
 WORLD = "c2v_world"
+MOST = 4e6
 
 
 def y_up(m) -> np.ndarray:
@@ -63,6 +64,23 @@ def operands(ob) -> list:
     return [x for v in found for x in (v.all_objects if isinstance(v, bpy.types.Collection) else [v]) if isinstance(x, bpy.types.Object)]
 
 
+def raise_up(ob, weld: bool) -> None:
+    if any(m.name == "c2v_fine" for m in ob.modifiers):
+        return
+    size = float(np.linalg.norm(extent(ob)))
+    if weld:
+        ob.modifiers.new("c2v_weld", "WELD").merge_threshold = 1e-6 * size
+    ends = np.empty(2 * len(ob.data.edges), np.int32)
+    ob.data.edges.foreach_get("vertices", ends)
+    at = np.empty(3 * len(ob.data.vertices), np.float32)
+    ob.data.vertices.foreach_get("co", at)
+    a, b = at.reshape(-1, 3)[ends.reshape(-1, 2)].swapaxes(0, 1)
+    longest = np.linalg.norm(a - b, axis=1).max(initial=0.0)
+    times = min(np.log2(max(longest * FINE / max(size, 1e-9), 1)), np.log2(MOST / max(len(ob.data.loops), 1)) / 2)
+    more = ob.modifiers.new("c2v_fine", "SUBSURF")
+    more.subdivision_type, more.levels, more.render_levels = "SIMPLE", 0, max(int(np.ceil(times)), 0)
+
+
 class Rig:
     def __init__(self, ob, place, rows: dict, rest: np.ndarray, posed: bool):
         self.ob, self.place, self.bones = ob, place, []
@@ -91,6 +109,8 @@ class File:
         self.doc, chunks = gltf_file.read(o["path"])
         self.order, self.rest, self.blend = o["order"], decode(o["rest"]), bool(o.get("blend"))
         self.split, self.looks, self.keys, self.rigs = o.get("parts"), {}, [], []
+        prims = o.get("prims") or {}
+        self.plans = {(int(i), prims[i][int(j)]): v for (i, j), v in ((k.split(":"), v) for k, v in (o.get("finish") or {}).items())}
         self.mats = self.doc.get("materials") or []
         self.rows: dict[str, list[int]] = {}
         for k, i in enumerate(self.order):
@@ -154,8 +174,13 @@ class File:
             slot.link, slot.material = "OBJECT", mat
             if mat not in self.looks:
                 m = gltf_file.BARE if i is None else self.mats[i]
-                look = Look(mat) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"))
-                self.looks[mat] = look, (None if row is None else self.order[row], i)
+                key = None if row is None else self.order[row], i
+                plan, uv = self.plans.get(key), bool(getattr(ob.data, "uv_layers", None))
+                look = Look(mat, plan=plan, uv=uv) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"), plan, uv)
+                look.ob = ob
+                self.looks[mat] = look, key
+                if plan and plan["raised"]:
+                    raise_up(ob, not self.blend)
 
     def morph(self, ob) -> None:
         if ob.data.users > 1:
@@ -216,3 +241,5 @@ class Model:
             parts[int(i), self.prims[i][int(j)]] = v
         for look, key in self.looks:
             look.apply(st, parts.get(key) or {})
+            for f in look.finishes:
+                f.sized(extent(look.ob), float(np.cbrt(abs(np.linalg.det(np.array(look.ob.matrix_basis)[:3, :3])))))

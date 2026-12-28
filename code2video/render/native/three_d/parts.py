@@ -11,7 +11,7 @@ import numpy as np
 
 from ..raycast import gltf_read as R
 from ..raycast.gltf_pose import sample_channel
-from .scene import color_lin, q_euler, q_mat, q_slerp
+from .scene import color_lin, finish, q_euler, q_mat, q_slerp
 
 
 def _doc(path: str) -> dict:
@@ -209,6 +209,10 @@ def state(inf: dict, parts: list, explode: float, fit: np.ndarray) -> dict:
             if e.get(k):
                 v[k] = color_lin(e[k])
         for k in ("metalness", "roughness"):
+            if e.get(k) is not None:
+                v[k] = float(e[k])
+        v.update(finish(e, False))
+        for k in ("surface_strength", "surface_repeat"):
             if e.get(k) is not None:
                 v[k] = float(e[k])
         if v:

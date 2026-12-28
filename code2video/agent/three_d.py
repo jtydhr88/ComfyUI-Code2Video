@@ -13,7 +13,6 @@ from ..findings import Finding
 from ..render.motion_blur import DEFAULTS, switched
 from ..render.native.three_d import scene as S
 from ..render.native.three_d.focus import blur_radius
-from ..render.native.three_d.studio import STUDIO
 from ..schema.timing import spans
 from .scene import mirrorless
 
@@ -123,8 +122,8 @@ def _fill(x: Sample) -> float:
 
 
 def _surroundings(x: Sample) -> dict | None:
-    p = next((p for p in x.lights if p.get("env_map") or p.get("env_preset") == STUDIO), None)
-    return p and {"env": "panorama" if p.get("env_map") else STUDIO, "env_intensity": p.get("env_intensity", 1.0)}
+    p = next((p for p in x.lights if p.get("env_map") or p.get("env_preset", "none") != "none"), None)
+    return p and {"env": "panorama" if p.get("env_preset", "none") == "none" else p["env_preset"], "env_intensity": p.get("env_intensity", 1.0)}
 
 
 def _motion_blur(comp: dict, node) -> dict | None:

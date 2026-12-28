@@ -8,6 +8,7 @@ from typing import Callable
 
 import numpy as np
 
+from . import finish as FN
 from . import light_path as LP
 from . import parts as P
 from . import scene as S
@@ -89,7 +90,7 @@ def material_desc(p: dict, media_path, files: list) -> dict:
          "refract": float(p.get("thickness") or 0) > 0 or has_anim(p.get("thickness")),
          "wrap": "repeat" if list(p.get("texture_repeat") or [1, 1]) != [1, 1] or
                  list(p.get("texture_offset") or [0, 0]) != [0, 0] else "clamp"}
-    for k in ("texture", "roughness_map", "metalness_map", "normal_map", "matcap"):
+    for k in ("texture", "roughness_map", "metalness_map", "normal_map", "height_map", "matcap"):
         if p.get(k) and not (k == "texture" and p.get("video")):
             d[k] = str(media_path(p[k]))
             files.append(d[k])
@@ -99,6 +100,7 @@ def material_desc(p: dict, media_path, files: list) -> dict:
 class Scene3DLayer:
     interrupt = None
     exposes = False
+    undrawn = ()
     sprites = staticmethod(sprites)
 
     def primitive_desc(self, p: dict, ol: str, files: list, i: int, anim: bool) -> dict:
@@ -189,7 +191,7 @@ class Scene3DLayer:
             self.outlined[i] = "outline_width" in _animated_keys(o if kind != "instances" else f["template"])
             if kind in ("primitive", "instances"):
                 tp = p if kind == "primitive" else S.eval_object(f["template"], 0, values)[0]
-                d.update(self.primitive_desc(tp, ol, files, i, self.outlined[i]))
+                d.update(self.primitive_desc(tp, ol, files, i, self.outlined[i]), **FN.plan(f["template"] if kind == "instances" else o))
                 if kind == "primitive" and p.get("video"):
                     vf = video_frames(f"{node_path}#{f['path']}", p["video"])
                     self.video[i] = vf
@@ -212,6 +214,7 @@ class Scene3DLayer:
                     self.fits[i] = P.fit_matrix(self.info[i], float(p.get("fit") or 0))
                     d["bounds"] = [b.tolist() for b in self.info[i]["bounds"]]
                     d["parts"] = uses_parts(o)
+                    d["finish"] = FN.part_plans(self.info[i], o, media_path, files)
                 looks = {k: lk for k, (lk, _) in self.model_looks(i, p).items() if TN.styled(lk)}
                 if looks:
                     d["looks"] = looks
@@ -244,8 +247,9 @@ class Scene3DLayer:
             self.warnings.append(f"{label}: shadows {params['shadows']!r} are drawn as 'pcf' by the native backend")
 
     def beyond(self) -> list[str]:
-        used = LP.used(self.flat, self.params)
-        return [f"{self.label}: {', '.join(used)}: {BLENDER_ONLY}"] if used else []
+        used, coats = LP.used(self.flat, self.params) + FN.used(self.flat, FN.BEYOND), FN.used(self.flat, self.undrawn)
+        return ([f"{self.label}: {', '.join(used)}: {BLENDER_ONLY}"] if used else []) + \
+            ([f"{self.label}: {', '.join(coats)}: drawn by the pygfx and blender engines, not by raycast"] if coats else [])
 
     def fault(self, e: Exception) -> Exception:
         return type(e)(f"{self.label}: {e}{told(self.desc) if out_of_memory(e) else ''}")
@@ -366,7 +370,7 @@ class Scene3DLayer:
                           rough=float(mp.get("roughness", 0.5)), emissive=S.color_lin(mp.get("emissive"), "#000000"),
                           ei=float(mp.get("emissive_intensity", 1)), ns=float(mp.get("normal_scale", 1)),
                           trans=float(mp.get("transmission") or 0), ior=float(mp.get("ior", 1.5)),
-                          thick=float(mp.get("thickness") or 0))
+                          thick=float(mp.get("thickness") or 0), finish=S.finish(mp))
                 if i in self.looks:
                     st["toon"] = TN.primitive(mp, self.outlined[i])[1]
                 if i in self.video:

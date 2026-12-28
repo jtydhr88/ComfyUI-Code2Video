@@ -16,13 +16,14 @@ def pygfx_ns() -> SimpleNamespace:
     import pylinalg as la
     import wgpu
     from .pygfx_engine import SharedGLTF, ThreeCamera, extend_engine
-    from .pygfx_materials import HemiPhongMaterial, HemiStandardMaterial, to_hemi
+    from .pygfx_materials import HemiPhongMaterial, HemiPhysicalMaterial, HemiStandardMaterial, coat, coated, neutral, to_hemi
     from .pygfx_textures import SentOnce, file_texture
     from .pygfx_passes import (AirPass, AoPass, BloomPass, BokehPass, DepthCopy, LensMask, LensResample, ParticlePass,
                                PostPass, TonePass)
     extend_engine()
     _G = SimpleNamespace(gfx=gfx, SharedGLTF=SharedGLTF, SentOnce=SentOnce, file_texture=file_texture, la=la, wgpu=wgpu, HemiStandardMaterial=HemiStandardMaterial,
-                         HemiPhongMaterial=HemiPhongMaterial, to_hemi=to_hemi,
+                         HemiPhongMaterial=HemiPhongMaterial, HemiPhysicalMaterial=HemiPhysicalMaterial, coat=coat, coated=coated,
+                         neutral=neutral, to_hemi=to_hemi,
                          ThreeCamera=ThreeCamera, PostPass=PostPass, AirPass=AirPass, TonePass=TonePass, BokehPass=BokehPass, DepthCopy=DepthCopy,
                          LensMask=LensMask, LensResample=LensResample, AoPass=AoPass, ParticlePass=ParticlePass, BloomPass=BloomPass)
     return _G

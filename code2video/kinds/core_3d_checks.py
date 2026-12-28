@@ -10,7 +10,7 @@ from ..schema.registry import REGISTRY
 from ..schema.report import _suggest
 from ..schema.validate import fields_of, register_check
 from ..schema.values import is_param_ref, looks_like_anim
-from .core_3d import GROUPED, LIGHT_TYPES, MODEL_EXT, names
+from .core_3d import GROUPED, LIGHT_TYPES, MODEL_EXT, SURFACES, names
 
 TRANSFORM_3D = ("x", "y", "z", "rotation", "rotation_x", "rotation_y", "scale", "opacity")
 IGNORED_ON_3D = ("anchor", "perspective", "depth", "blend", "motion_blur")
@@ -143,6 +143,14 @@ def _check_lamps(v, objs: list, path: str) -> None:
                        "cast_caustics on the glass and receive_caustics on what the light falls on")
 
 
+def _bodies(o: dict, path: str):
+    p = o.get("params") or {}
+    if o.get("kind") == "primitive":
+        yield p, path
+    elif o.get("kind") == "model":
+        yield from _items(p.get("parts"), f"{path}.parts")
+
+
 def _check_scene(v, obj, path, _layer):
     params = obj.get("params") or {}
     path = f"{path}.params"
@@ -161,6 +169,11 @@ def _check_scene(v, obj, path, _layer):
             for item, at in _items(p.get(name), f"{op}.{name}"):
                 for x, xp in [(m, f"{at}.{n}") for n, m in item.items() if isinstance(m, dict)] if name == "markers" else [(item, at)]:
                     v.fields(x, o["kind"], name, xp)
+        for x, xp in _bodies(o, op):
+            if x.get("surface") not in (None, *SURFACES):
+                v.err(f"{xp}.surface", f"surface must be one of {', '.join(SURFACES)}, got {x['surface']!r}.")
+            if x.get("displacement") and x.get("surface", "none") == "none":
+                v.warn(f"{xp}.displacement", "displacement raises the relief of a surface, and surface is none.", f"set surface to one of {', '.join(SURFACES[1:])}")
         if o.get("kind") == "primitive":
             if p.get("shape") == "text" and not known_font(p.get("font", "Inter"), v.media_exists):
                 v.err(f"{op}.font", f"{p['font']!r} is not a bundled font, a font installed on this machine or a font file in the input folder.")

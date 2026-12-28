@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from ..raycast import api, kitchen_warning
-from . import lens
+from . import finish, lens
 from .client import PASS_NAMES, Scene3DLayer, out_of_memory
 from .rc_env import EnvMap
 from .rc_post import blur_ao, bokeh, encode, tone
@@ -22,6 +22,8 @@ SHADOW_RAYS = 16
 
 
 class RaycastLayer(Scene3DLayer):
+    undrawn = finish.COAT
+
     def __init__(self, params: dict, label: str, media_path, video_frames, values: dict, node_path: str):
         super().__init__(params, label, media_path, video_frames, values, node_path)
         self.warnings = [w for w in self.warnings if "drawn as 'pcf'" not in w]

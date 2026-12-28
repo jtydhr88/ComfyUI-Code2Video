@@ -3,14 +3,32 @@ from __future__ import annotations
 import bpy
 import numpy as np
 
+from . import dense
+from .finish import SOCKETS, Finish, frame, turns
 from .nodes import decode, math, node, picture, put
 
+FINE = 300
 COLOUR, CORNER, SPAN = "c2v_colour", "c2v_corner", "c2v_span"
 
 
-def mesh(g: dict, flat: bool):
+def fine(g: dict) -> dict:
+    longest = float(np.linalg.norm(np.ptp(g["pos"], 0))) / FINE
+    att, idx = dense.split({"POSITION": g["pos"], "nrm": g["nrm"], "uv": g["uv"]}, g["idx"].astype(np.int64), longest)
+    return {"pos": att["POSITION"], "nrm": att["nrm"], "uv": att["uv"], "idx": idx}
+
+
+def welded(g: dict):
+    _, first, to = np.unique(np.round(g["pos"] / max(float(np.ptp(g["pos"], 0).max()), 1e-9) * 1e6), axis=0, return_index=True, return_inverse=True)
+    idx = to.reshape(-1)[g["idx"]]
+    keep = (idx != np.roll(idx, 1, 1)).all(1)
+    return g["pos"][first], idx[keep].astype(np.int32), g["idx"][keep]
+
+
+def mesh(g: dict, flat: bool, raised: bool = False):
     me = bpy.data.meshes.new("c2v")
-    pos, idx = g["pos"][:, [0, 2, 1]] * [1, -1, 1], g["idx"]
+    g = fine(g) if raised and len(g["idx"]) else g
+    pos, idx, corners = welded(g) if raised and len(g["idx"]) else (g["pos"], g["idx"], g["idx"])
+    pos = pos[:, [0, 2, 1]] * [1, -1, 1]
     if not len(idx):
         return me
     me.vertices.add(len(pos))
@@ -19,13 +37,13 @@ def mesh(g: dict, flat: bool):
     me.loops.foreach_set("vertex_index", idx.ravel())
     me.polygons.add(len(idx))
     me.polygons.foreach_set("loop_start", np.arange(0, idx.size, 3, dtype=np.int32))
-    uv = g["uv"][idx.ravel()] * [1, -1] + [0, 1]
+    uv = g["uv"][corners.ravel()] * [1, -1] + [0, 1]
     me.uv_layers.new(name="UVMap").uv.foreach_set("vector", uv.astype(np.float32).ravel())
     me.update(calc_edges=True)
     if flat:
         me.shade_flat()
     else:
-        me.normals_split_custom_set_from_vertices(g["nrm"][:, [0, 2, 1]] * [1, -1, 1])
+        me.normals_split_custom_set((g["nrm"][:, [0, 2, 1]] * [1, -1, 1])[corners.ravel()].tolist())
     return me
 
 
@@ -44,7 +62,9 @@ class Surface:
         if d.get("instances"):
             corner, span = (self.own(name).outputs["Vector"] for name in (CORNER, SPAN))
             self.uv = node(t, "ShaderNodeVectorMath", node(t, "ShaderNodeUVMap").outputs[0], span, corner, operation="MULTIPLY_ADD").outputs[0]
-        colour = main.inputs[0]
+        lit = main.bl_idname == "ShaderNodeBsdfPrincipled"
+        self.finish = Finish(t, main.inputs, d["wear"] if lit else [])
+        colour = self.finish["Base Color"] if lit else main.inputs[0]
         clear = None
         if kind != "shadow":
             if video or d.get("texture"):
@@ -64,9 +84,10 @@ class Surface:
             back = math(t, "MULTIPLY", node(t, "ShaderNodeNewGeometry").outputs["Backfacing"],
                         node(t, "ShaderNodeLightPath").outputs["Is Camera Ray"])
             alpha = math(t, "MULTIPLY", alpha, math(t, "SUBTRACT", 1.0, back))
-        if main.bl_idname == "ShaderNodeBsdfPrincipled":
+        self.lit = lit
+        if lit:
             t.links.new(alpha, main.inputs["Alpha"])
-            self.standard(main.inputs, d)
+            self.standard(self.finish, d)
             if pane:
                 self.pane(main, alpha, end)
         elif kind == "shadow":
@@ -92,6 +113,11 @@ class Surface:
                 t.links.new(scaled.outputs[0], inputs[name])
                 socket = scaled.inputs[1]
             self.sockets.append((key, socket))
+        if "anisotropy" in d["coat"]:
+            t.links.new(frame(t, True), inputs["Tangent"])
+        if d["raised"] and d.get("height_map"):
+            self.mat.displacement_method = "BOTH"
+            self.finish.raised(self.map(d["height_map"]).outputs["Color"])
         if d.get("normal_map"):
             bump = node(t, "ShaderNodeNormalMap", None, self.map(d["normal_map"]).outputs["Color"])
             t.links.new(bump.outputs[0], inputs["Normal"])
@@ -109,7 +135,15 @@ class Surface:
         mix = node(t, "ShaderNodeMixShader", 1.0, main.outputs[0], glass.outputs[0])
         faded = node(t, "ShaderNodeMixShader", alpha, node(t, "ShaderNodeBsdfTransparent").outputs[0], mix.outputs[0])
         t.links.new(faded.outputs[0], end)
-        self.sockets += [("trans", mix.inputs[0]), ("ior", ior.inputs[0]), ("rough", shine.inputs["Roughness"])]
+        share, wear = node(t, "ShaderNodeMath", 1.0, 1.0, operation="MULTIPLY"), self.finish
+        t.links.new(share.outputs[0], mix.inputs[0])
+        if wear.dusty:
+            t.links.new(math(t, "SUBTRACT", 1.0, wear.dusty), share.inputs[1])
+        self.sockets += [("trans", share.inputs[0]), ("ior", ior.inputs[0])]
+        if wear.shine:
+            t.links.new(wear.shine, shine.inputs["Roughness"])
+        else:
+            self.sockets.append(("rough", shine.inputs["Roughness"]))
         if self.film:
             t.links.new(self.film.outputs["Color"], clear.inputs[0])
         elif self.each:
@@ -120,6 +154,10 @@ class Surface:
     def apply(self, st: dict) -> None:
         for key, socket in self.sockets:
             put(socket, st[key])
+        if self.lit:
+            for key, name in SOCKETS.items():
+                put(self.finish[name], turns(key, st["finish"][key]))
+            self.finish.apply(st["finish"])
 
     def show(self, path: str) -> None:
         old = self.film.image
@@ -129,9 +167,9 @@ class Surface:
 
 def primitive(o: dict, root) -> dict:
     surface = Surface(o)
-    me = mesh({k: decode(v) for k, v in o["geo"].items()}, o["flat"])
+    me = mesh({k: decode(v) for k, v in o["geo"].items()}, o["flat"], o["raised"])
     me.materials.append(surface.mat)
     ob = bpy.data.objects.new("c2v", me)
     ob.parent, ob.rotation_mode = root, "QUATERNION"
     ob.is_shadow_catcher = o["material"] == "shadow"
-    return {"object": ob, "surface": surface, "flat": o["flat"], "video": o.get("video"), "frame": 0}
+    return {"object": ob, "surface": surface, "flat": o["flat"], "raised": o["raised"], "video": o.get("video"), "frame": 0}

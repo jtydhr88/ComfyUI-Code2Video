@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { addon, animatedKeys, M4, gltfInfo, fitMatrix, partState, styledLook, modelLooks, matcapTexture, styleMesh,
-    outlineHull, toonFrame, color, place, shadows } = c2v.scene3d;
+    outlineHull, toonFrame, color, place, shadows, coated, coat, coatOf, physical } = c2v.scene3d;
 
   const MODEL_LOADERS = { glb: 'gltf', gltf: 'gltf', fbx: 'fbx', obj: 'obj', stl: 'stl', ply: 'ply' };
   const loadModel = async (T, ref, url, label) => {
@@ -44,11 +44,11 @@
       inner.scale.setScalar(s);
       inner.position.copy(sphere.center).multiplyScalar(-s);
     }
-    const mats = [];
+    const mats = [], coats = coated([(o.params || {}).parts, o.chain]);
     root.traverse(m => {
       if (!m.isMesh) return;
       if (m.isSkinnedMesh) m.frustumCulled = false;
-      const clone = mm => { const c = mm.clone(); c.userData.base = { color: c.color ? c.color.clone() : null, metalness: c.metalness, roughness: c.roughness, opacity: c.opacity, transparent: c.transparent }; mats.push(c); return c; };
+      const clone = mm => { const c = coats ? physical(T, mm) : mm.clone(); c.userData.base = { coat: coats && c.isMeshPhysicalMaterial ? coatOf(T, c) : null, color: c.color ? c.color.clone() : null, metalness: c.metalness, roughness: c.roughness, opacity: c.opacity, transparent: c.transparent }; mats.push(c); return c; };
       m.material = Array.isArray(m.material) ? m.material.map(clone) : clone(m.material);
     });
     const outlined = animatedKeys(o).has('outline_width'), styled = new Map(), meshes = [];
@@ -130,6 +130,7 @@
               if (v.tint) m.color.multiply(v.tint); else if (tint && v.color) m.color.multiply(tint);
             }
             if (v.op != null) { m.opacity = b.opacity * op * v.op; const tr2 = b.transparent || m.opacity < 1; if (m.transparent !== tr2 && !m.userData.c2vFixed) { m.transparent = tr2; m.needsUpdate = true; } }
+            if (b.coat) coat(T, m, { ...b.coat, ...v });
             if (v.emissive && m.emissive) m.emissive.copy(v.emissive);
             if (b.metalness != null && v.metalness != null) m.metalness = v.metalness;
             if (b.roughness != null && v.roughness != null) m.roughness = v.roughness;

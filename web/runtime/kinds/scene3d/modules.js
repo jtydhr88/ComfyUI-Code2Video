@@ -5,7 +5,7 @@
   const RUNTIME = new URL('../..', document.currentScript.src).href;
   const ADDONS = {
     gltf: 'loaders/GLTFLoader.js', fbx: 'loaders/FBXLoader.js', obj: 'loaders/OBJLoader.js', stl: 'loaders/STLLoader.js',
-    ply: 'loaders/PLYLoader.js', font: 'loaders/FontLoader.js', text: 'geometries/TextGeometry.js', svg: 'loaders/SVGLoader.js',
+    ply: 'loaders/PLYLoader.js', font: 'loaders/FontLoader.js', text: 'geometries/TextGeometry.js', svg: 'loaders/SVGLoader.js', hdr: 'loaders/HDRLoader.js',
     composer: 'postprocessing/EffectComposer.js', renderPass: 'postprocessing/RenderPass.js', bokeh: 'postprocessing/BokehPass.js',
     output: 'postprocessing/OutputPass.js', rect: 'lights/RectAreaLightUniformsLib.js', room: 'environments/RoomEnvironment.js', pass: 'postprocessing/Pass.js',
   };

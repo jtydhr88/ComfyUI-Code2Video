@@ -93,6 +93,8 @@
       if (e.visible === false) v.vis = false;
       if (e.opacity != null) v.op = +e.opacity;
       for (const k of ['color', 'tint', 'emissive']) if (e[k]) v[k] = color(T, e[k]);
+      if (e.sheen_color) v.sheen_color = color(T, e.sheen_color);
+      for (const k of ['clearcoat', 'clearcoat_roughness', 'sheen', 'sheen_roughness', 'anisotropy', 'anisotropy_rotation']) if (e[k] != null) v[k] = +e[k];
       for (const k of ['metalness', 'roughness']) if (e[k] != null) v[k] = +e[k];
       if (Object.keys(v).length) out.mat.set(key, v);
     }

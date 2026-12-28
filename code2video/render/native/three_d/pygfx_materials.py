@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import math
+
+import numpy as np
 import pygfx as gfx
 from pygfx.renderers.wgpu import Binding, GfxSampler, GfxTextureView, load_wgsl, register_wgpu_render_function
-from pygfx.renderers.wgpu.shaders.meshshader import MeshPhongShader, MeshStandardShader
+from pygfx.renderers.wgpu.shaders.meshshader import MeshPhongShader, MeshPhysicalShader, MeshStandardShader
 from pygfx.utils import array_from_shadertype
 
 from . import lens as LN
@@ -138,6 +141,38 @@ class HemiStandardShader(RaysShader, MeshStandardShader):
         return patch(super().get_code(), True)
 
 
+class HemiPhysicalMaterial(HemiStandardMaterial, gfx.MeshPhysicalMaterial):
+    uniform_type = dict(gfx.MeshPhysicalMaterial.uniform_type, **HemiStandardMaterial.uniform_type)
+    c2v_coats = ()
+
+
+@register_wgpu_render_function(gfx.Mesh, HemiPhysicalMaterial)
+class HemiPhysicalShader(HemiStandardShader, MeshPhysicalShader):
+    def get_bindings(self, wobject, shared, scene):
+        out = super().get_bindings(wobject, shared, scene)
+        for k, name in (("clearcoat", "USE_CLEARCOAT"), ("sheen", "USE_SHEEN"), ("anisotropy", "USE_ANISOTROPY")):
+            if k in wobject.material.c2v_coats:
+                self[name] = True
+        return out
+
+
+def neutral() -> gfx.TextureMap:
+    return gfx.TextureMap(gfx.Texture(np.array([[[255, 128, 255, 255]]], np.uint8), dim=2, colorspace="physical"))
+
+
+def coat(mat, v: dict) -> None:
+    for k in ("clearcoat", "clearcoat_roughness", "sheen", "sheen_roughness", "anisotropy"):
+        if getattr(mat, k) != v[k]:
+            setattr(mat, k, v[k])
+    mat.sheen_color = gfx.Color.from_physical(*v["sheen_color"])
+    mat.anisotropy_rotation = math.radians(v["anisotropy_rotation"])
+
+
+def coated(mat) -> dict:
+    return {**{k: getattr(mat, k) for k in ("clearcoat", "clearcoat_roughness", "sheen", "sheen_roughness", "anisotropy")},
+            "sheen_color": list(mat.sheen_color.to_physical()), "anisotropy_rotation": math.degrees(mat.anisotropy_rotation)}
+
+
 class HemiPhongMaterial(Rays, gfx.MeshPhongMaterial):
     uniform_type = dict(gfx.MeshPhongMaterial.uniform_type, **hemi_uniforms)
 
@@ -148,16 +183,25 @@ class HemiPhongShader(RaysShader, MeshPhongShader):
         return patch(super().get_code(), False)
 
 
-def to_hemi(mat, glass=False):
-    cls = {gfx.MeshStandardMaterial: HemiStandardMaterial, gfx.MeshPhongMaterial: HemiPhongMaterial}.get(type(mat))
+def to_hemi(mat, glass=False, coats=False):
+    cls = {gfx.MeshStandardMaterial: HemiStandardMaterial, gfx.MeshPhongMaterial: HemiPhongMaterial,
+           gfx.MeshPhysicalMaterial: HemiPhysicalMaterial}.get(type(mat))
     if cls is None and glass and isinstance(mat, gfx.MeshStandardMaterial):
         cls = HemiStandardMaterial
     if cls is None:
         return mat
+    fresh = None
+    if coats and cls is HemiStandardMaterial:
+        cls, fresh = HemiPhysicalMaterial, HemiPhysicalMaterial(sheen_color="#fff")
+        for own, new in ((mat._store, fresh._store), (vars(mat), vars(fresh))):
+            for k, v in dict.items(new):
+                own.setdefault(k, v)
     data = mat.uniform_buffer.data
     mat.__class__ = cls
     mat._store.uniform_buffer = gfx.Buffer(array_from_shadertype(cls.uniform_type), force_contiguous=True)
     new = mat.uniform_buffer.data
+    if fresh is not None:
+        new[...] = fresh.uniform_buffer.data
     for k in data.dtype.names:
         if k in new.dtype.names and new[k].shape == data[k].shape:
             new[k] = data[k]

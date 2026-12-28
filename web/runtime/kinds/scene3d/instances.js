@@ -124,7 +124,7 @@
   const buildInstances = async (T, f, p, ctx, layerParams, label, scope) => {
     const tp = evalObject(f.template, 0, scope).params;
     const base = mapped(await geometry(T, tp, ctx, layerParams, label), tp);
-    const { mat, video, glass } = await material(T, tp, ctx, `${ctx.node.path}#${f.path}.params.template[0]`);
+    const { mat, video, glass } = await material(T, tp, ctx, `${ctx.node.path}#${f.path}.params.template[0]`, [f.template.params, f.template.chain]);
     mat.vertexColors = true;
     const mesh = new T.Mesh(new T.BufferGeometry(), mat);
     const holder = new T.Group();

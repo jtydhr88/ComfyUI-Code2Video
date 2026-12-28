@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from ..schema.registry import Param as P, register
 from ..schema.validate import register_fields
 
@@ -19,6 +21,8 @@ GEOMETRY = ("size", "segments", "tube", "text", "font", "weight", "text_size", "
 GROUPED = ("model", "primitive", "group", "instances", "emitter")
 EMITTER_SHAPES = ("point", "box", "sphere", "disc")
 MODEL_EXT = (".glb", ".gltf", ".blend", ".fbx", ".obj", ".stl", ".ply")
+ENV_FOLDER = Path(__file__).resolve().parents[1] / "data" / "env"
+ENV_PRESETS = ("none", "studio", "window", "overcast", "sunny", "sunset", "street_night", "indoor_lamps")
 BLENDER_ONLY = "drawn by engine blender only"
 LIGHT_TYPES = ("ambient", "hemisphere", "directional", "point", "spot", "rectArea")
 
@@ -75,6 +79,33 @@ def _toon() -> list[P]:
         P("alpha_cutoff", "number", 0.5, "With blend straight or premultiplied: alpha from which a fragment is drawn in "
           "the depth-ordered pass.", min=0, max=1, animatable=False, unit="share"),
     ]
+
+
+def _finish() -> list[P]:
+    return [
+        P("clearcoat", "number", 0.0, "A clear varnish over the surface, with highlights of its own (car paint, lacquer): 0 = none, 1 = whole.",
+          min=0, max=1, unit="share"),
+        P("clearcoat_roughness", "number", 0.03, "How dull that varnish is, 0-1.", min=0, max=1, unit="share"),
+        P("subsurface", "number", 0.0, "Engine blender: the share of light that enters the surface and comes out beside (skin, wax, milk, "
+          "marble, leaves), 0-1.", min=0, max=1, unit="share"),
+        P("subsurface_radius", "number", 0.05, "How far that light spreads inside, scene units.", min=0, unit="scene"),
+        P("subsurface_color", "color", "#ff7c59", "Which colours spread farthest: red for skin, white for all alike."),
+        P("sheen", "number", 0.0, "Soft light at grazing angles, as velvet, felt and dusty cloth have it, 0-1.", min=0, max=1, unit="share"),
+        P("sheen_roughness", "number", 0.5, "How wide that light reaches in from the edges, 0-1.", min=0, max=1, unit="share"),
+        P("sheen_color", "color", "#ffffff", "Its colour."),
+        P("anisotropy", "number", 0.0, "Draws highlights out into streaks, as on brushed or turned metal, 0-1.", min=0, max=1, unit="share"),
+        P("anisotropy_rotation", "number", 0.0, "Direction of the streaks, degrees from the width of the texture.", unit="deg"),
+        P("displacement", "number", 0.0, "Engine blender: raises the shape by the relief of surface, by up to this height from its lowest to its "
+          "highest point, scene units; needs a surface.", min=0, unit="scene"),
+        P("edge_wear", "number", 0.0, "Engine blender: edges rubbed bare and smooth, wider with more, 0-1.", min=0, max=1, unit="share"),
+        P("dust", "number", 0.0, "Engine blender: dust on what faces up and in the corners, 0-1.", min=0, max=1, unit="share"),
+        P("marks", "number", 0.0, "Engine blender: fingerprints and fine scratches, 0-1.", min=0, max=1, unit="share"),
+        P("roughness_variation", "number", 0.0, "Engine blender: uneven shine, patches duller and glossier than roughness says, 0-1.",
+          min=0, max=1, unit="share"),
+    ]
+
+
+FINISH = {q.name: q.default for q in _finish()}
 
 
 def _light_path() -> list[P]:
@@ -162,10 +193,13 @@ register("object3d", "model", [
     P("surface_strength", "number", 1.0, "Vein contrast and roughness variation of the surface.", min=0,
       animatable=False, unit="times"),
     P("parts", "json", [], "Changes to named parts of a glTF model: [{name, visible, opacity, color, tint, emissive, "
-      "metalness, roughness, position, rotation, scale, explode, pivot}, ...]; name matches a node, mesh or material "
+      "metalness, roughness, position, rotation, scale, explode, pivot, clearcoat, clearcoat_roughness, subsurface, subsurface_radius, "
+      "subsurface_color, sheen, sheen_roughness, sheen_color, anisotropy, anisotropy_rotation, edge_wear, dust, marks, roughness_variation, "
+      "surface, surface_strength, surface_repeat, displacement}, ...]; name matches a node, mesh or material "
       "name (* wildcards). position moves the part in the model's own units, rotation (degrees about x, y, z) and "
       "scale turn it about its centre (pivot 'origin': its own origin; a skeleton joint always turns about its "
-      "origin), on top of the clip's pose; explode multiplies the model's explode for it. The material entries also take "
+      "origin), on top of the clip's pose; explode multiplies the model's explode for it. The material fields from clearcoat to displacement are those of a "
+      "3D Primitive; surface (brushed, scratched, concrete, noise) needs no UVs, surface_repeat is how many tiles of it go across the part. The material entries also take "
       "shading, blend, alpha_cutoff and the toon params (shade_color ... outline_color; not matcap). Values animate "
       "(keyframes); shading, blend and alpha_cutoff are read at the layer start."),
     P("explode", "number", 0.0, "Exploded view: every part moves away from the model's centre by this multiple of its "
@@ -223,6 +257,7 @@ _MATERIAL = [
       min=0, unit="scene"),
     *_toon(),
     *_light_path(),
+    *_finish(),
 ]
 
 register("object3d", "primitive", [
@@ -378,8 +413,10 @@ register("object3d", "lights", [
     P("env_map", "media", None, "Equirectangular image used as environment (reflections and image-based light).",
       animatable=False),
     P("env_preset", "enum", "none", "Ready-made surroundings that metal, glass and glossy things reflect: studio = "
-      "a white photo studio with soft boxes. A connected environment picture takes its place.",
-      options=("none", "studio"), animatable=False),
+      "a white photo studio with soft boxes, window = a room lit by one window, overcast = grey sky, sunny = sun and "
+      "clouds, sunset = low warm sun, street_night = street lamps at night, indoor_lamps = warm lamps in a wooden room. "
+      "A connected environment picture takes its place.",
+      options=ENV_PRESETS, animatable=False),
     P("env_intensity", "number", 1.0, "Environment map strength.", min=0, unit="times"),
     P("env_rotation", "number", 0.0, "Environment map turn about Y, degrees.", unit="deg"),
     P("env_background", "bool", False, "Show the environment map behind the scene.", animatable=False),
@@ -392,6 +429,6 @@ register_fields("lights", "environment", ("color", "ground_color", "intensity"))
 register_fields("camera", "keys", ("t", "position", "target", "up", "roll", "quaternion", "fov", "near", "far", "ortho_height", "image_circle",
                                     "easing"))
 register_fields("model", "parts", ("name", "visible", "opacity", "color", "tint", "emissive", "metalness", "roughness", "position",
-                                   "rotation", "scale", "explode", "pivot", "shading", *(q.name for q in _toon() if q.name != "matcap")))
+                                   "rotation", "scale", "explode", "pivot", "surface", "surface_strength", "surface_repeat", *FINISH, "shading", *(q.name for q in _toon() if q.name != "matcap")))
 register_fields("model", "markers", ("point", "facing", "up", "size", "part"))
 register_fields("instances", "list", ("position", "rotation", "scale", "color", "region"))

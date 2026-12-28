@@ -50,7 +50,10 @@ class Building:
         if mode == "basic" and not look:
             mat = gfx.MeshBasicMaterial(**kw)
         else:
-            mat = G.HemiStandardMaterial(**kw)
+            mat = (G.HemiPhysicalMaterial if o["coat"] else G.HemiStandardMaterial)(**kw)
+            mat.c2v_coats = tuple(o["coat"])
+            if "anisotropy" in o["coat"]:
+                mat.anisotropy_map = G.neutral()
             if mode == "basic":
                 mat.c2v_mode = 6
             if mode == "shadow":
@@ -183,6 +186,7 @@ class Building:
         holder.add(inner)
         meshes, mats, seen = [], [], set()
         looks = o.get("looks") or {}
+        coats_of = {id(prims[k].material): v["coat"] for k, v in (o.get("finish") or {}).items() if v["coat"] and k in prims}
         styled = {id(m.material) for m in root.iter() if isinstance(m, gfx.Mesh)} if "*" in looks else \
             {id(prims[k].material) for k in looks if k in prims}
         for m in root.iter():
@@ -198,7 +202,13 @@ class Building:
                                          "the textures")
                 if id(m.material) not in seen:
                     seen.add(id(m.material))
-                    mat = self.G.to_hemi(m.material, id(m.material) in glass or id(m.material) in styled)
+                    coats = coats_of.get(id(m.material), ())
+                    mat = self.G.to_hemi(m.material, id(m.material) in glass or id(m.material) in styled, bool(coats))
+                    if isinstance(mat, self.G.HemiPhysicalMaterial):
+                        mat.c2v_coats = tuple(coats)
+                        if "anisotropy" in coats:
+                            self.combed(m, mat)
+                        mat._c2v_coat = self.G.coated(mat)
                     m.material = mat
                     for k in ("specular_map", "roughness_map"):
                         held = getattr(mat, k, None)
@@ -251,6 +261,12 @@ class Building:
                 "deforms": skinned or morphed, "clips": [a.name for a in clips], "root": root, "nodes": nodes,
                 "base": {i: np.array(obj.local.matrix) for i, obj in nodes.items()}, "prims": prims, "touched": set(), "file": file,
                 "rig": rig}
+
+    def combed(self, m, mat) -> None:
+        mat.anisotropy_map = mat.anisotropy_map or self.G.neutral()
+        if getattr(m.geometry, "texcoords", None) is None:
+            x, y, z = m.geometry.positions.data[:, :3].T
+            m.geometry.texcoords = self.G.gfx.Buffer(np.stack([np.arctan2(-z, x) / (2 * np.pi), -y], -1).astype(np.float32))
 
     def load_trimesh(self, path: str, ext: str):
         import trimesh

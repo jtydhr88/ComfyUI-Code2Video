@@ -286,3 +286,16 @@ def test_stone_surface_has_veins_on_flat_faces(resolver, surface, engine):
     grey = face[..., 1]
     assert (grey - ndimage.uniform_filter(grey, 15))[8:-8, 8:-8].std() > 6, "veins, not a gradient between the corners"
     assert (face[..., 0] - face[..., 1]).max() < 20, "no cracks between the pieces"
+
+
+def test_coats_and_presets_light_a_ball(resolver, tmp_path):
+    F3.product_glb(tmp_path / "input" / "p.glb")
+    ball = lambda **kw: obj("primitive", shape="sphere", size=[2.6, 2.6, 2.6], color="#3a2018", roughness=0.7, **kw)  # noqa: E731
+    model = lambda **kw: obj("model", src="input:p.glb", fit=3.0, parts=[{"name": "*", "roughness": 0.7, **kw}])  # noqa: E731
+    room = obj("lights", lights=[{"type": "directional", "intensity": 2.5, "position": {"x": 1, "y": 5, "z": 4}}], env_preset="window")
+    draw = lambda thing: frames(scene(thing, room, cam()), [0], resolver=resolver)[0].astype(int)[..., :3]  # noqa: E731
+    for make in (ball, model):
+        plain = draw(make())
+        assert plain[H // 2, W // 2].max() > 20
+        for kw in ({"clearcoat": 1.0}, {"sheen": 1.0, "sheen_color": "#80a0ff"}, {"anisotropy": 1.0, "metalness": 1.0}):
+            assert np.abs(draw(make(**kw)) - plain).mean() > 0.4, kw
