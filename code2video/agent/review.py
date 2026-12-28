@@ -6,7 +6,7 @@ import shlex
 import subprocess
 from pathlib import Path
 
-from .longform import HUMAN_LONG, LONG_FILM, OVER_TIME, notes
+from .longform import HUMAN_LONG, OVER_TIME, compared_from, notes
 from .video import contact_sheet, decode, strip_times
 
 SHEET_SPAN = 60.0
@@ -56,7 +56,7 @@ def lengths(kind: str) -> str:
 
 def uncompared(m: dict | None, kind: str, untaken: str) -> dict[str, str]:
     human, seen = HUMAN_LONG.get(kind) or HUMAN[kind], m or {}
-    short = kind in HUMAN_LONG and m is not None and m["duration"] < LONG_FILM
+    short = kind in HUMAN_LONG and m is not None and m["duration"] < compared_from(kind)
     out = {}
     for name in LONG_MEASURES if kind in HUMAN_LONG else MEASURES:
         if name not in human:
@@ -76,7 +76,7 @@ def human_range(kind: str, without: dict | tuple = ()) -> dict:
 
 
 def right_kind(m: dict | None, kind: str) -> str | None:
-    if kind not in HUMAN_LONG or m is None or m["duration"] >= LONG_FILM:
+    if kind not in HUMAN_LONG or m is None or m["duration"] >= compared_from(kind):
         return None
     t = m["duration"]
     fit = [f"{k} ({lengths(k)})" for k, h in HUMAN.items() if h["length"][0] <= t <= h["length"][1]]
