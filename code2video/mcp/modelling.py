@@ -164,7 +164,7 @@ def _make(film: Film, m: Model, app: apps3d.App, texts: dict, shared: Path, job:
                    **({"still_there": f"{before['src']} of run {before['run']}"} if before else {}), **({"notes": other} if other else {})}
             return out
         job.beat("the script is done, reading what it made")
-        told = results.told(results.read(made.file, job), results.space(film, m.part), facts["fps"])
+        told = results.told(results.read(made.file, job), results.space(models.contracts(film, m.part), m.part), facts["fps"])
         _settle(made.file, m.made / f"{m.name}{made.file.suffix}", job)
         out = {"ok": True, **head, "format": made.file.suffix, "src": m.src(made.file.suffix), **told, "printed": made.log[-2000:],
                "seconds": round(time.monotonic() - begun, 1), **({"notes": [*told.get("notes", []), *other]} if other else {})}

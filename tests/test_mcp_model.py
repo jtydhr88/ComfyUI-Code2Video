@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import time
 
@@ -255,9 +256,13 @@ def test_a_render_is_old_when_a_model_was_built_again(paper):
 
 def test_the_contract_of_the_film_is_held_against_the_model(paper):
     film = films.Film("stall")
-    films._put(film.folder / "papers" / "c.md", 'Words.\n```json\n{"Market/Stall": {"box": [[0, 0, -3], [1, 2, 0]], "prefix": "stall_", "note": "x"}}\n```\n')
+    text = 'Words.\n```json\n{"Market/Stall": {"box": [[0, 0, -3], [1, 2, 0]], "prefix": "stall_", "note": "x"}}\n```\n'
+    folder = film.folder / "papers" / f"contract-{hashlib.sha256(b'Market/contract').hexdigest()[:16]}"
+    films._put(folder / "1.md", "old")
+    (folder / "2.md").write_bytes((text + "not yet told").encode())
+    (folder / "versions.txt").write_bytes(b"".join(f"{n} {size} {size}".ljust(47).encode() + b"\n" for n, size in ((1, 3), (2, len(text)))))
     assert "contract" not in call(name="stand", script="legs")
-    film.put("papers.json", {"Market/contract": {"file": "c.md"}, "Port/contract": {"file": "none.md"}})
+    film.put("papers.json", {"Market/contract": "", "Port/contract": ""})
     r = call(name="stand")["contract"]
     assert r["outside_the_box"] == r["without_the_prefix"] == ["stand_leg"] and r["paper"] == "Market/contract"
 

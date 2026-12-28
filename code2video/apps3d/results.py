@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from typing import Iterable
 
 from . import blender
 
@@ -32,12 +33,11 @@ def _spaces(text: str):
             yield found.get("regions") if isinstance(found.get("regions"), dict) else found
 
 
-def space(film, part: str) -> dict:
-    for name, paper in sorted((film.read("papers.json") or {}).items()):
-        if name.split("/")[0] == "contract" or name.endswith("/contract") and part.startswith(name.removesuffix("contract")):
-            for spaces in _spaces((film.folder / "papers" / paper["file"]).read_text(encoding="utf-8")):
-                if isinstance(spaces.get(part), dict):
-                    return {k: v for k, v in spaces[part].items() if k in ("box", "prefix")} | {"paper": name}
+def space(papers: Iterable[tuple[str, str]], part: str) -> dict:
+    for name, text in papers:
+        for spaces in _spaces(text):
+            if isinstance(spaces.get(part), dict):
+                return {k: v for k, v in spaces[part].items() if k in ("box", "prefix")} | {"paper": name}
     return {}
 
 

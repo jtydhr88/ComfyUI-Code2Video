@@ -4,6 +4,7 @@ import hashlib
 import re
 import shutil
 from pathlib import Path
+from typing import Iterator
 
 from ..findings import Finding
 from . import films, jobs, scope
@@ -117,6 +118,17 @@ class Model:
 def of_film(film: Film, part: str = "") -> list[Model]:
     found = [(film.read(p.relative_to(film.folder).as_posix())["part"], p.parent.name) for p in sorted((film.folder / "models").rglob(RUNS))]
     return [Model(film, at, name) for at, name in found if not part or scope.inside(at, part)]
+
+
+def contracts(film: Film, part: str) -> Iterator[tuple[str, str]]:
+    for name in sorted(film.read("papers.json") or {}):
+        if name.split("/")[0] != "contract" and not (name.endswith("/contract") and part.startswith(name.removesuffix("contract"))):
+            continue
+        for folder in (film.folder / "papers").glob(f"*-{hashlib.sha256(name.encode()).hexdigest()[:16]}"):
+            with films._lock:
+                base, size = map(int, (folder / "versions.txt").read_text(encoding="utf-8").splitlines()[-1].split()[:2])
+                text = (folder / f"{base}.md").read_bytes()[:size].decode() if base else ""
+            yield name, text
 
 
 def loose_assets(wf: dict) -> list[Finding]:
