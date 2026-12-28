@@ -238,8 +238,10 @@ def table() -> dict[str, dict]:
              "range": _list(N, "[start, end]: only these seconds (of the section when section names one of a film)."),
              "step": _s("Seconds between the frames looked at, default 0.25.", N, minimum=0.02),
              "scene": _s("Ask about the 3D scene instead: check, objects, facts NAME, support NAME, gap A B, inside A B, intersections, "
-                         "camera, view NAME@face, light or light NAME (topic 3d). light: the share of pixels at white and near black, and how bright each "
-                         "object's lit and shaded sides are, every second or every step. range [t] asks about one moment."),
+                         "camera, view NAME@face, light or light NAME, seen (topic 3d). light: the share of pixels at white and near black, and how bright each "
+                         "object's lit and shaded sides are. seen: what the camera sees of each part of the film, counted in Blender's picture with every "
+                         "instance: the share of the picture it covers, how many of its pieces show, the share that moves, and the share where nothing "
+                         "is; with part, the numbers of that part. Both every second or every step. range [t] asks about one moment."),
              "wait": WAIT}, ["film"], _check),
         "c2v_frames": _spec(
             "Look at a Code2Video film", "代码视频：看画面", WORKS,
@@ -251,6 +253,8 @@ def table() -> dict[str, dict]:
                             "last, so its whole way is seen, a camera move or a change of scene as much as a layer's."),
              "strip": _list(N, "8 frames around each of these seconds (half a second), to see one quick moment."),
              "n": _s("This many moments spread evenly.", {"type": "integer"}, minimum=1),
+             "crop": _list(N, "[x0, y0, x1, y1], fractions of the frame from its top left corner: only this region, pixel for pixel as the film has it, "
+                           "to look at detail. With times; not with each."),
              "each": _s("Also the frames at full size, for at most 3 moments.", {"type": "boolean"}),
              "engine_3d": _engine("per_scene"), "wait": WAIT}, ["film"], _frames),
         "c2v_render": _spec(

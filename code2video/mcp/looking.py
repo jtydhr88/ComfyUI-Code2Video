@@ -23,20 +23,21 @@ from ..preview.fields import alike
 from ..preview.prompt import DescribeError
 from ..render.audio import resampled
 from ..render.backend import PER_SCENE, drawn_with
-from . import films, jobs, scope, server
+from . import films, jobs, regions, scope, server
 from .editing import broken, of_section, ordered, structure, told, usable
 
 SIDE = 1568
 PER_SHEET = 24
 IMAGES = 4
+HEAD = 16
 NODES = re.compile(r"\bnodes? ((?:[^\s,]+, )*[^\s,]+)")
 
 
-def jpeg(img: Image.Image) -> dict:
+def jpeg(img: Image.Image, **how) -> dict:
     img = img.convert("RGB")
     img.thumbnail((SIDE, SIDE), Image.LANCZOS)
     out = io.BytesIO()
-    img.save(out, "JPEG", quality=88)
+    img.save(out, "JPEG", **{"quality": 88, **how})
     return {"data": base64.b64encode(out.getvalue()).decode(), "mime": "image/jpeg"}
 
 
@@ -48,6 +49,35 @@ def sheet(frames: list[tuple[float, np.ndarray]]) -> dict:
         return min((SIDE - 4) / cols - 4, ((SIDE - 4) / rows - 4) * w / h)
     cols = max(range(1, len(frames) + 1), key=width)
     return jpeg(video.sheet(frames, cols=cols, thumb=max(16, int(width(cols)))))
+
+
+def _pixels(crop: list[float], canvas: dict) -> tuple[int, int, int, int]:
+    if len(crop) != 4 or not (0 <= crop[0] < crop[2] <= 1 and 0 <= crop[1] < crop[3] <= 1):
+        raise ValueError(f"crop is [x0, y0, x1, y1], fractions of the frame from its top left corner with x0 < x1 and y0 < y1, got {crop}")
+    x, y = ([min(int(a * size + 1e-6), size - 1), max(int(np.ceil(b * size - 1e-6)), int(a * size + 1e-6) + 1)]
+            for a, b, size in ((crop[0], crop[2], canvas["width"]), (crop[1], crop[3], canvas["height"])))
+    return x[0], y[0], x[1], y[1]
+
+
+def _fit(box: tuple[int, int, int, int], canvas: dict, count: int) -> tuple[int, int]:
+    w, h = box[2] - box[0], box[3] - box[1]
+    if w > SIDE or h > SIDE:
+        across, down = (1 if size <= SIDE else (SIDE - 1) * 1000 // size / 1000 for size in (canvas["width"], canvas["height"]))
+        raise ValueError(f"crop is {w} x {h} pixels of this film, and up to {SIDE} x {SIDE} are shown pixel for pixel: take at most "
+                         f"{across:g} of its width and {down:g} of its height")
+    cols, rows = max((SIDE - 4) // (w + 4), 1), max((SIDE - 4) // (h + 4 + HEAD), 1)
+    if cols * rows == 1 or w + 8 > SIDE or h + 8 + HEAD > SIDE:
+        cols = rows = 1
+    if count > cols * rows * IMAGES:
+        raise ValueError(f"{count} moments asked: at most {cols * rows * IMAGES} of a crop of {w} x {h} pixels in one call")
+    return cols, rows
+
+
+def _cut(frames: list[tuple[float, np.ndarray]], cols: int, rows: int) -> list[dict]:
+    each = cols * rows
+    groups = [frames[i:i + each] for i in range(0, len(frames), each)]
+    return [jpeg(Image.fromarray(g[0][1]) if len(g) == 1 else video.sheet(g, cols=min(cols, len(g)), thumb=g[0][1].shape[1], head=HEAD),
+                 quality=95, subsampling=0) for g in groups]
 
 
 def _span(a: dict) -> tuple[float, float] | None:
@@ -109,6 +139,8 @@ def _joined_sound(wf: dict, place) -> dict | None:
 
 
 def of_part(out: dict, wf: dict, part: str | None) -> dict:
+    if part is not None and any("by_part" in f["result"] for f in out.get("facts") or []):
+        return {**out, "facts": regions.of_part(out["facts"], part)}
     if part is None or "findings" not in out:
         return out
     mine = scope.told_on(wf, part)
@@ -183,7 +215,7 @@ def ask_scene(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
     if film_sections(wf) and section is not None:
         at = nodes.index(work.target(wf, None, section)[0])
         comps, nodes, section = [(comps[at][0], 0.0, comps[at][2])], [nodes[at]], None
-    if what == "light":
+    if what in ("light", "seen"):
         comps = [(drawn_with(c, render_engine(wf, node) or PER_SCENE), *rest) for (c, *rest), node in zip(comps, nodes)]
     moment = [span[0]] if span and span[0] == span[1] else None
     out = []
@@ -191,9 +223,13 @@ def ask_scene(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
         with place.naming_nodes(wf, node):
             made = scene.query([comp], what, names, resolver=place.resolver, at=moment, span=None if moment else span,
                                section=section, step=a.get("step"), beat=job.beat)
+            if what == "seen":
+                at = place.node_at(wf, node)
+                made = [{**r, "result": regions.by_part(r["result"], regions.owners(wf, at, r["layer"]))} for r in made]
         out += [{**r, "findings": place.on_nodes(wf, node, r["findings"])} if "findings" in r else r for r in made]
     if what != "check":
-        return {"facts": out, **({"means": MEANS} if what == "light" else {})}
+        means = {"light": MEANS, "seen": regions.MEANS}.get(what)
+        return {"facts": out, **({"means": means} if means else {})}
     return {"clean": not any(r["findings"] for r in out),
             "findings": [{**f.to_json(), **({"section": r["section"]} if r["section"] else {})} for r in out for f in r["findings"]],
             "looked_at": [r["stats"] for r in out]}
@@ -229,8 +265,10 @@ def _asked(wf: dict, place, a: dict) -> list[tuple[dict | None, list[float]]]:
     return [(p, at) for p in parts if (at := [t for t in times if p["start"] <= t < p["end"] or p is last and t >= p["end"]])]
 
 
-def _open(path: Path, full: bool) -> np.ndarray:
+def _open(path: Path, full: bool, crop: tuple | None = None) -> np.ndarray:
     with Image.open(path) as im:
+        if crop:
+            return np.asarray(im.crop(crop).convert("RGB"))
         im = im.convert("RGB")
         if not full:
             im.thumbnail((SIDE // 2, SIDE // 2), Image.LANCZOS)
@@ -246,6 +284,16 @@ def frames(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
         raise ValueError(f"each returns full frames of at most {IMAGES - 1} moments, {count} asked: name them in times")
     if count > PER_SHEET * IMAGES:
         raise ValueError(f"{count} moments asked: at most {PER_SHEET * IMAGES} in one call")
+    crop = a.get("crop")
+    if crop is not None:
+        if a.get("each"):
+            raise ValueError("each returns whole frames and crop a region of them pixel for pixel: give one of them")
+        if not count:
+            raise ValueError("crop shows a region at moments you name: give times, moves, strip or n with it")
+        path = next((p["path"] for p, _ in asked if p), None) or work.target(wf, None, a.get("section"))[0]
+        canvas = work.compositions(wf, place, [path])[0]["canvas"]
+        crop = _pixels(crop, canvas)
+        fit = _fit(crop, canvas, count)
     drawn, errors, warnings = [], [], []
     with tempfile.TemporaryDirectory(prefix="c2v-mcp-") as tmp:
         for part, times in asked:
@@ -253,9 +301,11 @@ def frames(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
             job.beat(f"drawing {len(times)} frames" if times else "drawing frames")
             r = work.frames(wf, place, folder / "sheet.png", section=str(part["n"]) if part else None,
                             times=[round(t - start, 6) for t in times], each=folder, engine_3d=a.get("engine_3d"))
-            drawn += [(round(start + t, 3), _open(p, bool(a.get("each")))) for t, p in zip(r.times, r.frames)]
+            drawn += [(round(start + t, 3), _open(p, bool(a.get("each")), crop)) for t, p in zip(r.times, r.frames)]
             errors += r.page_errors or []
             warnings += r.warnings or []
+    if crop:
+        return {"times": [t for t, _ in drawn], "crop_px": list(crop), "page_errors": errors, "warnings": warnings, "_images": _cut(drawn, *fit)}
     pictures = [jpeg(Image.fromarray(f)) for _, f in drawn] if a.get("each") else []
     sheets = [sheet(drawn[i:i + PER_SHEET]) for i in range(0, len(drawn), PER_SHEET)]
     return {"times": [t for t, _ in drawn], "page_errors": errors, "warnings": warnings, "_images": sheets + pictures}

@@ -100,18 +100,18 @@ def decode(path: str | Path, times: list[float] | None = None, step: float | Non
     return out, it.info
 
 
-def sheet(frames: list[tuple[float, np.ndarray]], cols: int = 4, thumb: int = 480) -> Image.Image:
+def sheet(frames: list[tuple[float, np.ndarray]], cols: int = 4, thumb: int = 480, head: int = 0) -> Image.Image:
     if not frames:
         return Image.new("RGB", (thumb, 40), (24, 24, 24))
     h, w = frames[0][1].shape[:2]
     th = round(thumb * h / w)
     rows = (len(frames) + cols - 1) // cols
     pad = 4
-    im = Image.new("RGB", (cols * (thumb + pad) + pad, rows * (th + pad) + pad), (24, 24, 24))
+    im = Image.new("RGB", (cols * (thumb + pad) + pad, rows * (th + head + pad) + pad), (24, 24, 24))
     d = ImageDraw.Draw(im)
     for i, (t, f) in enumerate(frames):
-        x, y = pad + (i % cols) * (thumb + pad), pad + (i // cols) * (th + pad)
-        im.paste(Image.fromarray(f[..., :3]).resize((thumb, th), Image.BILINEAR), (x, y))
+        x, y = pad + (i % cols) * (thumb + pad), pad + (i // cols) * (th + head + pad)
+        im.paste(Image.fromarray(f[..., :3]).resize((thumb, th), Image.BILINEAR), (x, y + head))
         lab = f"{t:.2f}s"
         d.rectangle((x, y, x + 7 * len(lab) + 6, y + 14), fill=(0, 0, 0))
         d.text((x + 3, y + 1), lab, fill=(255, 255, 255))

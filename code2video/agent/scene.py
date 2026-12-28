@@ -12,10 +12,11 @@ from ..render.native.three_d.passes import mirrored
 from ..schema.values import resolve_composition
 from .client import film_sections, root_composition
 from .lit import measure
+from .seen import measure as counted
 from .work import Place, compositions, film_of
 
-QUERIES = ("objects", "facts", "support", "gap", "inside", "intersections", "camera", "view", "light", "check")
-SAMPLED = ("camera", "view", "light", "check")
+QUERIES = ("objects", "facts", "support", "gap", "inside", "intersections", "camera", "view", "light", "seen", "check")
+SAMPLED = ("camera", "view", "light", "seen", "check")
 PAIRS = ("gap", "inside")
 
 
@@ -299,7 +300,7 @@ def query(comps: list[tuple[dict, float, str]], what: str, names: list[str] = ()
     if what in ("facts", "support", "view") and not names:
         raise ValueError(f"{what} takes one or more names (name, name/part, name@marker or name@x,y,z)")
     out: list[dict] = []
-    step = step or (1.0 if what == "light" else None)
+    step = step or (1.0 if what in ("light", "seen") else None)
     for comp, off, title in comps:
         frames = frames_of(comp, off, at, span, section, step)
         if not frames:
@@ -310,7 +311,7 @@ def query(comps: list[tuple[dict, float, str]], what: str, names: list[str] = ()
             out.append({"section": title, "stats": stats, "findings": found})
             continue
         fps = float(comp["canvas"]["fps"])
-        every = what in SAMPLED or at or step
+        every, count = what in SAMPLED or at or step, round(float(comp["canvas"]["duration"]) * fps)
 
         def head(node, f: int, ct: float) -> dict:
             return {"t": round(off + f / fps, 3), **({"section": title} if title else {}), "layer": node.path, "layer_time": round(ct, 3)}
@@ -325,6 +326,12 @@ def query(comps: list[tuple[dict, float, str]], what: str, names: list[str] = ()
                     if what == "light":
                         out.extend({**head(it.node, f, it.st.ct), "result": measure(it.node.cache["scene3d"], names, max(it.st.ct, 0.0),
                                                                                     int(it.st.w), int(it.st.h))} for it in mirrorless(s, f, layer))
+                        continue
+                    if what == "seen":
+                        near = [{it.node.path: it.st.ct for it in live(s, x, layer)} for x in (f - 1, f + 1) if 0 <= x < count]
+                        out.extend({**head(it.node, f, it.st.ct), "result": counted(
+                            it.node.cache["scene3d"], max(it.st.ct, 0.0), int(it.st.w), int(it.st.h),
+                            [at[it.node.path] for at in near if it.node.path in at])} for it in mirrorless(s, f, layer))
                         continue
                     for node, ct, snap in sc.at(f):
                         if not every and last.get(node.path) == snap.key:
@@ -350,13 +357,13 @@ def film_compositions(wf: dict, place: Place, node: str | None = None) -> list[t
 
 def add_arguments(p) -> None:
     p.add_argument("query", choices=QUERIES, help="objects | facts NAME.. | support NAME.. | gap A B | inside A B | "
-                                                  "intersections | camera | view REF.. | light [NAME..] | check")
+                                                  "intersections | camera | view REF.. | light [NAME..] | seen | check")
     p.add_argument("names", nargs="*", help="object names; name/part for a glTF part, name@marker or name@x,y,z "
                                             "for a point (view)")
     p.add_argument("--at", help="composition (film) seconds, separated by commas")
     p.add_argument("--range", help="START-END seconds")
     p.add_argument("--section", help="scenes of the top-level Sequence (as check)")
-    p.add_argument("--step", type=float, help="seconds between samples (default 2 frames; light 1 s)")
+    p.add_argument("--step", type=float, help="seconds between samples (default 2 frames; light and seen 1 s)")
     p.add_argument("--layer", help="only this 3D Scene layer: its id, name or path")
     p.add_argument("--tolerance", type=float, help="contact / intersection tolerance in scene units (default 1 %% of "
                                                    "the object's size)")

@@ -187,6 +187,14 @@ class BlenderLayer(Scene3DLayer):
         seen = (st["lights"]["env_map"] or {}).get("background")
         return finished(img, st, self.drawn("surroundings", t, w, h, opened)[0] if seen else None)
 
+    def seen(self, t: float, w: int, h: int, around: list[float]) -> tuple[np.ndarray, list]:
+        def build():
+            near = [self.state(max(x, 0.0), w, h, False) for x in around]
+            return {"state": self.state(max(t, 0.0), w, h), "around": near, "places": [f["path"] for f in self.flat],
+                    "w": w, "h": h}
+        res, buf = self._call("index", build, (h, w * 4))
+        return buf.reshape(-1).view(np.float32).reshape(h, w, 4).copy(), res["objects"]
+
     def passes(self, t: float, w: int, h: int, names=PASS_NAMES, normal_space: str = "world") -> dict:
         if self.raster is None:
             self.raster = Scene3DLayer(*self.made)

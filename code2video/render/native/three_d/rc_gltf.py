@@ -233,7 +233,8 @@ class GltfModel:
         trs = P.blend(self.clips, self.gltf.get("nodes", []), picks)
         weights = {n: np.asarray(v.pop("weights"), np.float64).reshape(-1) for n, v in trs.items() if "weights" in v}
         worlds = P.worlds(self.info, trs, rel) if self.gltf.get("nodes") else {}
-        parts, off = {"pos": [], "nrm": [], "uv": [], "col": [], "faces": [], "mat": []}, 0
+        none, whole = torch.zeros((0, 3), device=self.dev), torch.zeros((0, 3), dtype=torch.long, device=self.dev)
+        parts, off = {"pos": [none], "nrm": [none], "uv": [none[:, :2]], "col": [none], "faces": [whole], "mat": [whole[:, 0]]}, 0
         any_col = any(p["col"] is not None for p in self.prims)
         deformed, bones = False, {}
         for k, p in enumerate(self.prims):
@@ -282,9 +283,8 @@ class GltfModel:
             parts["mat"].append(torch.full((faces.shape[0],), k if per_prim else self.materials.index(p["material"]),
                                            dtype=torch.long, device=self.dev))
             off += p["n"]
-        cat = lambda k: torch.cat(parts[k]) if parts[k] else None  # noqa: E731
-        return {"pos": cat("pos"), "nrm": cat("nrm"), "uv": cat("uv"), "col": cat("col") if any_col else None,
-                "faces": cat("faces"), "mat": cat("mat"), "deformed": deformed, "key": key}
+        geo = {k: torch.cat(v) for k, v in parts.items()}
+        return {**geo, "col": geo["col"] if any_col else None, "deformed": deformed, "key": key}
 
     def deforms(self) -> bool:
         return any(p["skin"] is not None for p in self.prims) or any(

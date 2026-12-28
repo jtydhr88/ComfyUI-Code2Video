@@ -6,7 +6,7 @@ from collections import OrderedDict
 import bpy
 import numpy as np
 
-from . import export
+from . import export, seen
 from .stage import Stage
 
 STAGES_KEPT = 4
@@ -44,14 +44,17 @@ class Handler:
             while len(self.stages) > STAGES_KEPT:
                 self.stages.popitem(last=False)[1].close()
             return {}
-        if op in ("frame", "surroundings"):
+        if op in ("frame", "surroundings", "index"):
             stage = self.stages.get(args["key"])
             if stage is None:
                 return {"missing": True}
             self.stages.move_to_end(args["key"])
-            img = getattr(stage, op)(args["state"], args["w"], args["h"], args["samples"], args.get("opened"))
+            if op == "index":
+                img, objects = seen.index(stage, args["state"], args["w"], args["h"], args["around"], args["places"])
+            else:
+                img, objects = getattr(stage, op)(args["state"], args["w"], args["h"], args["samples"], args.get("opened")), None
             ctx.frame().reshape(-1).view(np.float32)[:] = img.ravel()
-            return {}
+            return {"objects": objects}
         if op == "convert":
             self.stages.clear()
             try:
