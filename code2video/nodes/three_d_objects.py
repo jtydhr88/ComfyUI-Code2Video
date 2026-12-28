@@ -37,8 +37,8 @@ class Model3D(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="C2V_3DModel", display_name="3D Model", category=CAT3,
-            description="A model file (GLB, GLTF, BLEND, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, "
-                        "with the animation it brings.",
+            description="A model file (GLB, GLTF, BLEND, ABC, USD, VDB, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, "
+                        "with the animation it brings and, from Blender, Alembic, USD and OpenVDB files, the shapes that change over time.",
             inputs=[io.MultiType.Input(io.File3DAny.Input("model_3d", optional=True, tooltip="The model, from Load "
                                                                                              "3D or a node that "
                                                                                              "makes one."), types=FILE_TYPES),
@@ -55,7 +55,8 @@ class Model3D(io.ComfyNode):
                     _f("fit", 0.0, "Brings the model to this size, centred, in scene units, whatever size it was made in; "
                                    "0 = its own size.", 0.0),
                     io.String.Input("animation", default="", optional=True,
-                                    tooltip="Animation clip name or index (\"0\"); empty = none."),
+                                    tooltip="Animation clip name or index (\"0\"). Empty = none; a Blender, Alembic, USD or OpenVDB file that changes "
+                                            "over time then plays as a whole."),
                     _f("animation_speed", 1.0, "How fast the animation plays: 2 = twice as fast."),
                     _f("animation_offset", 0.0, "The second of the animation the layer starts with."),
                     io.Boolean.Input("animation_loop", default=True, optional=True,
