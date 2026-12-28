@@ -394,7 +394,11 @@
   "pan",
   "fade_in",
   "fade_out",
-  "loop"
+  "loop",
+  "low_cut",
+  "high_cut",
+  "reverb",
+  "reverb_size"
  ],
  "C2V_BackgroundLayer": [
   "fill",

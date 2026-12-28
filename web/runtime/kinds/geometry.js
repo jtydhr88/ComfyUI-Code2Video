@@ -279,7 +279,7 @@
 
   c2v.paths = { parse, toD, mapPts, length, subLen, trim, intervals, at, morph, ellipseD, rectD, polyD, cut };
 
-  const MEASURES = { left: 'x', right: 'x', centerX: 'x', x: 'x', width: 'x', top: 'y', bottom: 'y', centerY: 'y', y: 'y', height: 'y', point: 'xy', visible: 'v' };
+  const MEASURES = { left: 'x', right: 'x', centerX: 'x', x: 'x', width: 'x', top: 'y', bottom: 'y', centerY: 'y', y: 'y', height: 'y', point: 'xy', visible: 'v', distance: 'd' };
   const boxPts = r => [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]];
   const LAYERED = e => e && (e.id === 'stage' || (e.classList && (e.classList.contains('c2v-layer') || e.classList.contains('c2v-precomp'))));
   const pointsOf = (node, anchor) => {
@@ -338,6 +338,11 @@
     return { left, right: left + w, centerX: left + w / 2, x: left + w / 2, width: w, top, bottom: top + h, centerY: top + h / 2, y: top + h / 2, height: h,
       point: [left + w / 2, top + h / 2] };
   };
+  const distance = (node, anchor) => {
+    if (node.layer.kind !== 'group') return node.impl.distance ? node.impl.distance(node.content || node.el, anchor) : null;
+    for (const c of [...node.children].reverse()) { const far = c.finalEpoch === U.epoch ? distance(c, anchor) : null; if (far != null) return far; }
+    return null;
+  };
   c2v.registerAnim('ref', {
     sample(params, t, scope) {
       const p = Object.assign(U.kindDefaults('anim', 'ref'), params);
@@ -345,6 +350,7 @@
       const pt = p.measure === 'point', dflt = pt ? [p.default, p.default] : p.default;
       if (!node || node.finalEpoch !== U.epoch) return dflt;
       if (p.measure === 'visible') { const pts = p.anchor ? pointsOf(node, p.anchor) : [[0, 0]]; return (pts ? pts.visible ?? 1 : 0) * p.scale + p.offset; }
+      if (p.measure === 'distance') { const far = distance(node, p.anchor); return far == null ? dflt : far * p.scale + p.offset; }
       const m = measure(node, p.anchor, scope, U.current);
       if (!m || !(p.measure in MEASURES)) return dflt;
       return pt ? m.point.map(v => v * p.scale + p.offset) : m[p.measure] * p.scale + p.offset;

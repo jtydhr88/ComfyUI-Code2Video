@@ -303,7 +303,8 @@ shaders over both children (`glsl` and `params` in the entry, 70 of them, listed
 
 ```json
 {"v": 1, "kind": "track", "params": {"src": "input:music.mp3", "start": 0, "trim_start": 0, "trim_end": 0,
- "duration": 0, "volume": 1, "gain": 0, "pan": 0, "fade_in": 0, "fade_out": 0, "loop": false, "duck": null}}
+ "duration": 0, "volume": 1, "gain": 0, "pan": 0, "fade_in": 0, "fade_out": 0, "loop": false, "duck": null,
+ "low_cut": 0, "high_cut": 0, "reverb": 0, "reverb_size": 0.5}}
 ```
 
 | param | meaning |
@@ -315,6 +316,20 @@ shaders over both children (`glsl` and `params` in the entry, 70 of them, listed
 | `pan` | balance -1 to 1 (the other channel is lowered; 0 leaves both as they are); may be animated |
 | `fade_in`, `fade_out` | linear fades from the track start and before the track stops sounding |
 | `duck` | `[{track, depth, threshold, attack, release, lookahead}]`: this track goes down by `depth` dB while `track` (a full track entry) is above `threshold` dBFS (RMS over 10 ms); `attack` / `release` are time constants in seconds, `lookahead` starts the dip early. The driving track is only analysed; connect it to the Composition to hear it |
+| `low_cut`, `high_cut` | Hz; what lies below / above is taken away at 12 dB per octave (second-order Butterworth); 0 = nothing |
+| `reverb`, `reverb_size` | share of the room in the sound, 0 to 1, and its size: 0 rings for about 0.3 s, 0.5 for 1 s, 1 for 3.5 s |
+
+**A sound that follows the picture.** `gain` and `pan` take a `ref` value (Anchor node, `docs/shapes-text.md`): the Audio Track's `gain` and
+`panning` inputs. `measure` `x` with `scale` 2 and `offset` -1 turns the place on the screen, 0 to 1, into the balance, -1 to 1;
+`measure` `distance` with a negative `scale` makes a 3D object quieter the farther it is from the camera (`scale` -2: 2 dB for every
+unit of the scene; `offset` puts 0 dB at the distance of your choice). The layer is measured at every frame of the film before the mix
+(`code2video/render/follow.py`) and the values between frames are interpolated. The track is in the audio list of the Composition the
+layer is in.
+
+**The room** (`code2video/render/room.py`): four allpass filters spread the sound, eight delay lines of 10 to 104 ms feed each other through a
+lossless mixing matrix, each with a gain that sets the decay and a lowpass that lets the highs die first. The left and right sides feed
+different lines and come out of all of them, so the echo is wide. It works on the track as it plays (trimmed, panned, faded, ducked, its
+lows and highs cut) and rings on to the end of the Composition the track is in.
 
 The mix (`code2video/render/audio.py`) is done in Python before the frames are rendered and handed to the encoder as
 an array (AAC 192 kb/s, 48 kHz stereo):
@@ -330,7 +345,7 @@ an array (AAC 192 kb/s, 48 kHz stereo):
 - A lookahead peak limiter keeps every sample of the sum at or below -1 dBFS: the gain ramps down over 5 ms before a
   peak, holds 60 ms, ramps back over 5 ms. A mix without overs passes unchanged (bit for bit); the render report warns
   how many dB were taken off.
-- The same inputs give the same bytes (numpy only, fixed order; tested). Two renders of the same composition decode
+- The same inputs give the same bytes (numpy and scipy, fixed order; tested). Two renders of the same composition decode
   to identical audio.
 - Memory: the mix buffer (0.37 MB per second of composition), each source file's used range decoded once (0.37 MB per
   second of the range; a file is decoded from its start and only the needed part is kept, in one preallocated

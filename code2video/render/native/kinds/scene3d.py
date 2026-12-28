@@ -56,6 +56,9 @@ class Scene3D(LayerKind):
     def anchor_visible(self, st, name):
         return st.anchors.visible(name)
 
+    def anchor_distance(self, st, name):
+        return st.anchors.distance(name)
+
     def draw(self, canvas, node, st, ctx):
         lay = scene_layer(node, ctx)
         lay.params = st.params

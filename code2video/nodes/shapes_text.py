@@ -82,8 +82,8 @@ class Anchor(io.ComfyNode):
         return io.Schema(
             node_id="C2V_Anchor", display_name="Anchor", category=f"{CAT}/Animation",
             description="A value read from another layer while the film plays: its left or right edge, middle or width, or a "
-                        "point of it (the end of a line being drawn, the last letter, a point of a chart). Connect it to "
-                        "Animate, so a label follows that layer.",
+                        "point of it (the end of a line being drawn, the last letter, a point of a chart, an object in a 3D Scene). Connect it to "
+                        "Animate, so a label follows that layer, or to panning and gain of an Audio Track, so its sound does.",
             inputs=[Layer.Input("layer", optional=True,
                                 tooltip="The layer to measure (it needs an id: Layer ID). The same layer must be in "
                                         "the composition."),

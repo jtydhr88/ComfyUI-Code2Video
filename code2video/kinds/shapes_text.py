@@ -15,7 +15,7 @@ from ..schema.registry import REGISTRY, Param as P, register
 from ..schema.validate import register_check
 from ..schema.values import looks_like_anim
 
-MEASURES = ("left", "right", "top", "bottom", "centerX", "centerY", "width", "height", "x", "y", "point", "visible")
+MEASURES = ("left", "right", "top", "bottom", "centerX", "centerY", "width", "height", "x", "y", "point", "visible", "distance")
 ECHO_BLENDS = ("normal", "screen", "linear-dodge", "lighten", "multiply", "difference")
 
 register("chain", "repeater", [
@@ -60,7 +60,8 @@ register("anim", "ref", [
       animatable=False),
     P("measure", "enum", "x", "What to read from the layer: an edge (left, right, top, bottom), its middle (x, y), "
       "its width or height, all as fractions of the canvas; point = x and y together, for a Callout target or a "
-      "Cursor waypoint; visible = 1 while the point can be seen, else 0.", options=MEASURES, animatable=False),
+      "Cursor waypoint; visible = 1 while the point can be seen, else 0; distance = from the camera of a 3D Scene to "
+      "the object named in anchor, in the units of the scene.", options=MEASURES, animatable=False),
     P("anchor", "string", "", "A point of the layer instead of its box: head or tail (ends of a drawn line), char3, "
       "line0 or last (text), bar0_2, point0_2 or tip0_2 (item 2 of series 0 of a chart), the name of an object in a "
       "3D Scene; empty = the box.", animatable=False),
@@ -269,6 +270,10 @@ def _check_refs(v, comp, path, _):
             ids.setdefault(lyr["id"], []).append(k)
     refs = [_ref_ids([lyr.get("params"), [e.get("params") for e in lyr.get("chain") or [] if isinstance(e, dict)]],
                      set()) for _, lyr, _ in nodes]
+    for i, track in enumerate(comp.get("audio") or []):
+        for lid in sorted(_ref_ids(track, set()) - set(ids)):
+            v.err(f"{path}.audio[{i}]".lstrip("."), f"ref to unknown layer id {lid!r}.", "give the layer that id (Layer ID node), in the "
+                  "same composition" + (f"; ids here: {', '.join(sorted(ids))}" if ids else ""))
     if not any(refs):
         return
 

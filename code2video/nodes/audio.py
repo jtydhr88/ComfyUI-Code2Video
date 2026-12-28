@@ -71,13 +71,19 @@ def _start_in():
                   "connected Audio Track brings its own.", "s", 0.0)
 
 
+def _added(value: dict | None, steady: float):
+    if value is None:
+        return steady
+    return {"v": 1, "kind": "math", "params": {"op": "add", "a": value, "b": steady}} if steady else value
+
+
 class AudioTrackNode(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
             node_id="C2V_AudioTrack", display_name="Audio Track", category=ACAT,
             description="Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, "
-                        "made louder or quieter, panned, faded, looped.",
+                        "made louder or quieter, panned, faded, looped, its lows or highs cut, set in a room.",
             inputs=[io.MultiType.Input("audio", types=[io.Audio, io.Video], optional=True,
                                        tooltip="The sound: from Load Audio, a speech node, or a video, whose sound "
                                                "it plays."),
@@ -90,17 +96,22 @@ class AudioTrackNode(io.ComfyNode):
                     param_input("audio", "track", "duration", optional=True),
                     number("gain_db", 0.0, "Louder or quieter: 0 = as recorded, -6 = about half, 6 = about double.", "db"),
                     AnimValue.Input("gain", optional=True,
-                                    tooltip="Loudness that changes over time, in dB (Keyframes, Audio Feature, "
-                                            "...); added to gain_db."),
+                                    tooltip="Loudness that changes over time, in dB (Keyframes, Audio Feature, an Anchor that "
+                                            "measures the distance of a 3D object, ...); added to gain_db."),
                     param_input("audio", "track", "pan", optional=True),
                     param_input("audio", "track", "fade_in", optional=True),
                     param_input("audio", "track", "fade_out", optional=True),
-                    param_input("audio", "track", "loop", optional=True)],
+                    param_input("audio", "track", "loop", optional=True),
+                    AnimValue.Input("panning", optional=True,
+                                    tooltip="From left to right over time, -1 to 1: Keyframes, or an Anchor on a layer or a 3D object "
+                                            "(measure x, scale 2, offset -1), so the sound follows it; added to pan."),
+                    *(param_input("audio", "track", n, optional=True) for n in ("low_cut", "high_cut", "reverb", "reverb_size"))],
             outputs=[AudioTrack.Output("track")])
 
     @classmethod
     def execute(cls, audio=None, src="", start=0.0, trim_start=0.0, trim_end=0.0, duration=0.0, gain_db=0.0, gain=None,
-                pan=0.0, fade_in=0.0, fade_out=0.0, loop=False) -> io.NodeOutput:
+                pan=0.0, fade_in=0.0, fade_out=0.0, loop=False, panning=None, low_cut=0.0, high_cut=0.0, reverb=0.0,
+                reverb_size=0.5) -> io.NodeOutput:
         if audio is not None:
             ref = audio_ref(audio)
         elif (src or "").strip():
@@ -108,13 +119,11 @@ class AudioTrackNode(io.ComfyNode):
             resolver().resolve(ref)
         else:
             raise NothingYet("Audio Track: connect a sound to audio or choose a file in src")
-        g = gain_db
-        if gain is not None:
-            g = gain if not gain_db else {"v": 1, "kind": "math", "params": {"op": "add", "a": gain, "b": gain_db}}
         params = {"src": ref, "start": start, "trim_start": trim_start, "trim_end": trim_end, "duration": duration,
-                  "gain": g, "pan": pan, "fade_in": fade_in, "fade_out": fade_out, "loop": loop}
+                  "gain": _added(gain, gain_db), "pan": _added(panning, pan), "fade_in": fade_in, "fade_out": fade_out, "loop": loop,
+                  "low_cut": low_cut, "high_cut": high_cut, "reverb": reverb, **({"reverb_size": reverb_size} if reverb else {})}
         return io.NodeOutput(entry("track", {k: v for k, v in params.items()
-                                             if k in ("src", "start") or v not in (0, 0.0, False)}))
+                                             if k in ("src", "start", "reverb_size") or v not in (0, 0.0, False)}))
 
     @classmethod
     def fingerprint_inputs(cls, audio=None, src="", **kw):

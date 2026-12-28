@@ -62,7 +62,8 @@ With Blender on the same computer, 3D scenes can be path traced by Cycles.
   light / shade step lit by the scene's lights, shadows tinted to the shade colour, rim light, matcap and outlines,
   set per material; VRM MToon and unlit glTF materials are read from the file; straight or premultiplied blending
   that keeps layered hair cards solid with soft edges.
-- **Audio**: audio tracks with gain, fades, ducking and a limiter; Beat Grid, Word Timings and audio bands drive any
+- **Audio**: audio tracks with gain, fades, ducking, low and high cut, reverb and a limiter; a sound can follow a layer or a 3D object from left to
+  right and into the distance; Beat Grid, Word Timings and audio bands drive any
   animatable value; Beat Time gives the time of beat N and the length of a span of beats to a layer's start and
   duration, so a film cuts on the beat; Keyframes can count their times in beats of the track.
 

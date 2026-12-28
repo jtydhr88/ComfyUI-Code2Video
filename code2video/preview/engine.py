@@ -379,14 +379,20 @@ def chrome_frame(c: Comp, sp: Spec) -> np.ndarray:
     return img
 
 
+def _prepared(c: Comp):
+    from ..render.prepare import prepare
+    return prepare(c.composition, values=c.values, resolver=MediaResolver(allow_files=False), check=False)
+
+
 def _mix(c: Comp) -> tuple[np.ndarray, int]:
     from ..render.audio import RATE, mix, plan
+    from ..render.follow import follow
     from ..render.prepare import _fill_video_durations
     from ..schema.values import resolve_composition
     r = MediaResolver(allow_files=False)
     resolved, _ = resolve_composition(c.composition, c.values)
     _fill_video_durations(resolved["layers"], r)
-    data, _ = mix(plan(resolved, r, []), c.frames / c.fps)
+    data, _ = mix(follow(plan(resolved, r, []), lambda: _prepared(c)), c.frames / c.fps)
     return data, RATE
 
 
@@ -448,7 +454,7 @@ def track_file(c: Comp, k: int) -> Path:
     tracks = resolved.get("audio") or []
     if not 0 <= k < len(tracks):
         raise PreviewError("bad_param", f"track must be 0 to {len(tracks) - 1}")
-    data, _ = track_signal(tracks[k], MediaResolver(allow_files=False), c.frames / c.fps)
+    data, _ = track_signal(tracks[k], MediaResolver(allow_files=False), c.frames / c.fps, prepared=lambda: _prepared(c))
     tmp = path.with_suffix(".part")
     tmp.write_bytes(_wav_bytes(data, RATE))
     os.replace(tmp, path)

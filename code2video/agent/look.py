@@ -13,6 +13,7 @@ from ..legible import too_small
 from ..media import MediaResolver
 from ..render import shaders
 from ..render.backend import PER_SCENE, drawn_with
+from ..render.follow import follow
 from ..render.native.errors import NotCovered
 from ..render.prepare import prepare
 from ..render.renderer import Session, frame_count
@@ -395,7 +396,7 @@ def run(comp: dict, resolver: MediaResolver | None = None, step: float = 0.25,
         rep.three_d, found = three_d.survey(prep, frames, engine_3d, whole, beat)
         F += found
     if whole and prep.audio:
-        rep.sound, heard = listen(prep.audio, frame_count(comp_r) / fps)
+        rep.sound, heard = listen(follow(prep.audio, lambda: prep), frame_count(comp_r) / fps)
         F += heard
     F.sort(key=lambda x: ({"error": 0, "warning": 1, "info": 2}[x.level], x.t if x.t is not None else -1))
     return rep

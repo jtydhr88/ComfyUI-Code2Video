@@ -108,6 +108,13 @@ class Anchors(Mapping):
             raise KeyError(name)
         return self.cache[name]
 
+    def distance(self, name: str) -> float | None:
+        pts = self.world_points(name)[1]
+        if pts is None or not len(pts):
+            return None
+        eye = np.asarray(self.st["camera"]["matrix"], np.float64).reshape(4, 4)[:3, 3]
+        return float(np.linalg.norm(pts.mean(0) - eye))
+
     def visible(self, name: str) -> float:
         idx, pts = self.world_points(name)
         if pts is None or not len(pts):

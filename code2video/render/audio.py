@@ -11,12 +11,12 @@ import numpy as np
 
 from ..schema.timing import Clock, intrinsic, sequence_starts
 from ..schema.values import looks_like_anim
+from .follow import follow, refs
+from .limiter import BLOCK, CEILING, limit  # noqa: F401
+from .room import cut, reverberant
 
 RATE = 48000
 CONTROL = 200
-BLOCK = 1 << 17
-CEILING = 10 ** (-1 / 20)
-LIMIT_ATTACK, LIMIT_HOLD = 0.005, 0.06
 
 
 def _num(v, d=0.0) -> float:
@@ -42,6 +42,12 @@ class Placement:
     ducks: list = field(default_factory=list)
     track_start: float = 0.0
     label: str = ""
+    inside: str = ""
+    until: float = math.inf
+    low_cut: float = 0.0
+    high_cut: float = 0.0
+    reverb: float = 0.0
+    reverb_size: float = 0.5
 
 
 def _interval(a: float, b: float, x0: float, x1: float, lo: float, hi: float) -> tuple[float, float] | None:
@@ -80,33 +86,35 @@ class Planner:
 
     def composition(self, comp: dict) -> list[Placement]:
         dur = _num((comp.get("canvas") or {}).get("duration"))
-        self.tracks(comp.get("audio") or [], 0.0, 1.0, 0.0, dur, dur, "audio")
+        self.tracks(comp.get("audio") or [], 0.0, 1.0, 0.0, dur, dur, "")
         self.layers(comp.get("layers") or [], 0.0, 1.0, 0.0, dur, dur, None, "")
         return self.out
 
-    def track(self, t: dict, a: float, b: float, lo: float, hi: float, cend: float, label: str) -> list[Placement]:
+    def track(self, t: dict, a: float, b: float, lo: float, hi: float, cend: float, label: str, inside: str = "") -> list[Placement]:
         p = t.get("params") or {}
         start, trim, trim_end = _num(p.get("start")), _num(p.get("trim_start")), _num(p.get("trim_end"))
         dur, loop = _num(p.get("duration")), bool(p.get("loop"))
         length = dur if dur > 0 else None
         if not loop and trim_end > trim and (length is None or length > trim_end - trim):
             length = trim_end - trim
-        r = _interval(a, b, 0.0, cend, lo, hi)
-        r = r and _interval(a - start, b, 0.0, length if length is not None else math.inf, *r)
+        shown = _interval(a, b, 0.0, cend, lo, hi)
+        r = shown and _interval(a - start, b, 0.0, length if length is not None else math.inf, *shown)
         if not r:
             return []
         pl = Placement(self.resolver.resolve(p["src"]), r[0], r[1], trim + a - start, b, a - start, b,
                        loop=(trim, trim_end if trim_end > trim else None) if loop else None, length=length,
                        volume=_num(p.get("volume"), 1.0), gain=p.get("gain", 0.0), pan=p.get("pan", 0.0),
                        fade_in=_num(p.get("fade_in")), fade_out=_num(p.get("fade_out")),
-                       track_start=(start - a) / b if b else start, label=label)
+                       track_start=(start - a) / b if b else start, label=label, inside=inside, until=shown[1],
+                       low_cut=_num(p.get("low_cut")), high_cut=_num(p.get("high_cut")), reverb=_num(p.get("reverb")),
+                       reverb_size=_num(p.get("reverb_size"), 0.5))
         for k, d in enumerate(p.get("duck") or []):
-            pl.ducks.append((d, self.track(d["track"], a, b, lo, hi, cend, f"{label}.duck[{k}]")))
+            pl.ducks.append((d, self.track(d["track"], a, b, lo, hi, cend, f"{label}.duck[{k}]", inside)))
         return [pl]
 
-    def tracks(self, tracks: list, a, b, lo, hi, cend, prefix) -> None:
+    def tracks(self, tracks: list, a, b, lo, hi, cend, path) -> None:
         for i, t in enumerate(tracks):
-            self.out.extend(self.track(t, a, b, lo, hi, cend, f"{prefix}[{i}]"))
+            self.out.extend(self.track(t, a, b, lo, hi, cend, f"layers[{path}].audio[{i}]" if path else f"audio[{i}]", path))
 
     def layers(self, layers: list, a, b, lo, hi, cend, seq, prefix) -> None:
         starts = sequence_starts(seq) if seq else None
@@ -155,7 +163,7 @@ class Planner:
                 inner = p["composition"]
                 idur = _num((inner.get("canvas") or {}).get("duration"))
                 cend_in = min(own, idur) if idur else own
-                self.tracks(inner.get("audio") or [], la, lb, r[0], r[1], cend_in, f"layers[{path}].audio")
+                self.tracks(inner.get("audio") or [], la, lb, r[0], r[1], cend_in, path)
                 self.layers(inner.get("layers") or [], la, lb, r[0], r[1], cend_in, None, path + "/")
 
 
@@ -283,6 +291,9 @@ def _has_anim(v: Any) -> bool:
 def _control(p: Placement, value: Any, lo: float, hi: float):
     if not _has_anim(value):
         return None
+    if refs(value):
+        raise ValueError("Audio Track: its gain or panning follows a layer through an Anchor, which is measured in the Composition the track is "
+                         "linked to. Link the track to the audio input of that Composition")
     from .. import animeval
     v = copy.deepcopy(value)
 
@@ -403,47 +414,13 @@ def _duck_curve(spec: dict, mains: list[Placement], sources: dict, rate: int, lo
     return (a + (np.arange(nh) + 1.0) * hop) / rate, g
 
 
-def _min_window(x: np.ndarray, back: int, ahead: int) -> np.ndarray:
-    from scipy.ndimage import minimum_filter1d
-    if (back + ahead) % 2:
-        back += 1
-    y = minimum_filter1d(x, size=back + ahead + 1, mode="nearest")
-    d = (back - ahead) // 2
-    return np.concatenate([np.full(d, y[0]), y[:len(y) - d]]) if d > 0 else y
-
-
-def _trailing_mean(x: np.ndarray, n: int) -> np.ndarray:
-    c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)])
-    idx = np.arange(1, len(x) + 1)
-    lo = np.maximum(idx - n, 0)
-    return (c[idx] - c[lo]) / (idx - lo)
-
-
-def limit(buf: np.ndarray, rate: int = RATE, ceiling: float = CEILING) -> dict:
-    n = buf.shape[1]
-    peak = np.empty(n, np.float32)
-    for s in range(0, n, BLOCK):
-        peak[s:s + BLOCK] = np.abs(buf[:, s:s + BLOCK]).max(0)
-    top = float(peak.max()) if n else 0.0
-    if top <= ceiling:
-        return {"peak": top, "reduction_db": 0.0}
-    att, hold = max(int(LIMIT_ATTACK * rate), 1), int(LIMIT_HOLD * rate)
-    margin, low = att + hold + 2, 1.0
-    for s in range(0, n, 8 * BLOCK):
-        e = min(s + 8 * BLOCK, n)
-        a, b = max(s - margin, 0), min(e + margin, n)
-        if peak[a:b].max() <= ceiling:
-            continue
-        req = np.minimum(1.0, ceiling / np.maximum(peak[a:b].astype(np.float64), 1e-12))
-        try:
-            g = np.minimum(_trailing_mean(_min_window(req, hold, att), att + 1), req)
-        except ImportError:
-            g = req
-        g = g[s - a:e - a]
-        low = min(low, float(g.min()))
-        buf[:, s:e] *= g.astype(np.float32)
-    np.clip(buf, -ceiling, ceiling, out=buf)
-    return {"peak": top, "reduction_db": float(-20 * math.log10(max(low, 1e-9)))}
+def _sounding(p: Placement, rate: int, n0: int, n1: int, total: int, sources: dict) -> np.ndarray:
+    alone = np.zeros((2, n1 - n0), np.float32)
+    _render(p, rate, n0, n1, alone, n0, sources)
+    alone = cut(alone, p.low_cut, p.high_cut, rate)
+    if p.reverb <= 0:
+        return alone
+    return reverberant(alone, min(p.reverb, 1.0), p.reverb_size, rate, math.ceil(min(p.until * rate, total)) - n0)
 
 
 def mix(placements: list[Placement], total: float, rate: int = RATE, *, limiter: bool = True,
@@ -453,20 +430,20 @@ def mix(placements: list[Placement], total: float, rate: int = RATE, *, limiter:
     sources = load_sources(placements, rate)
     for p in placements:
         sp = _span(p, sources, rate, n)
-        if heard:
+        if heard or p.low_cut or p.high_cut or p.reverb:
             a, b = sp or (0, 0)
-            alone = np.zeros((2, b - a), np.float32)
-            if sp:
-                _render(p, rate, a, b, alone, a, sources)
-            heard(p, alone)
-            out[:, a:b] += alone
+            alone = _sounding(p, rate, a, b, n, sources) if sp else np.zeros((2, 0), np.float32)
+            if heard:
+                heard(p, alone)
+            out[:, a:a + alone.shape[1]] += alone
         elif sp:
             _render(p, rate, sp[0], sp[1], out, 0, sources)
     info = limit(out, rate) if limiter else {"peak": float(np.abs(out).max()) if out.size else 0.0}
     return out, info
 
 
-def track_signal(track: dict, resolver, total: float | None = None, rate: int = RATE) -> tuple[np.ndarray, float]:
+def track_signal(track: dict, resolver, total: float | None = None, rate: int = RATE,
+                 prepared: Callable[[], Any] | None = None) -> tuple[np.ndarray, float]:
     p = track.get("params") or {}
     start, dur = _num(p.get("start")), _num(p.get("duration"))
     if total:
@@ -474,18 +451,20 @@ def track_signal(track: dict, resolver, total: float | None = None, rate: int = 
     elif p.get("loop") and dur <= 0:
         raise ValueError("a looping track without a duration has no end; set its duration")
     else:
-        end = start + dur if dur > 0 else start + 24 * 3600
+        end = start + 24 * 3600
     pls = Planner(resolver).track(track, 0.0, 1.0, 0.0, end, end, "track")
     a = int(round(start * rate))
     if not pls:
         return np.zeros((2, 0), np.float32), start
+    if prepared:
+        follow(pls, prepared)
     sources = load_sources(pls, rate)
-    sp = _span(pls[0], sources, rate, int(round(end * rate)))
+    samples = int(round(end * rate))
+    sp = _span(pls[0], sources, rate, samples)
     if not sp:
         return np.zeros((2, 0), np.float32), start
-    out = np.zeros((2, sp[1] - a), np.float32)
-    _render(pls[0], rate, sp[0], sp[1], out, a, sources)
-    return out, start
+    alone = _sounding(pls[0], rate, *sp, samples, sources)
+    return np.pad(alone, ((0, 0), (sp[0] - a, 0))), start
 
 
 def write_wav_float(path: str | Path, data: np.ndarray, rate: int) -> None:

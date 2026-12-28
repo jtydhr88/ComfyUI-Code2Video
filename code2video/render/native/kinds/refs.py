@@ -2,16 +2,17 @@ from __future__ import annotations
 
 import math
 import weakref
+from types import SimpleNamespace
 
 import numpy as np
 import skia
 
 from .. import compositor
-from ..evaluate import CURRENT, EPOCH, REF_PASS, Item, evaluate, evaluate_item
+from ..evaluate import CURRENT, EPOCH, REF_PASS, Item, evaluate, evaluate_frame, evaluate_item
 from ..registry import native_anim
-from ..values import kind_defaults
+from ..values import kind_defaults, resolve
 
-MEASURES = ("left", "right", "centerX", "x", "width", "top", "bottom", "centerY", "y", "height", "point", "visible")
+MEASURES = ("left", "right", "centerX", "x", "width", "top", "bottom", "centerY", "y", "height", "point", "visible", "distance")
 _plans: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
 _phase = {"on": False, "pass1": {}}
 
@@ -253,6 +254,12 @@ def visible(target, anchor: str) -> float:
     return target.impl.anchor_visible(st, anchor)
 
 
+def distance(session, target, anchor: str) -> float | None:
+    if target.kind == "group":
+        return next((d for c in reversed(target.children) if is_final(session, c) and (d := distance(session, c, anchor)) is not None), None)
+    return target.impl.anchor_distance(target.cache["st"], anchor)
+
+
 def target_of(session, consumer, lid: str):
     t = consumer.scope.ids.get(lid)
     if t is None:
@@ -274,6 +281,9 @@ def sample(p: dict, t: float, values: dict):
     target = target_of(session, consumer, q["layer"])
     if target is None or q["measure"] not in MEASURES:
         return dflt
+    if q["measure"] == "distance":
+        far = distance(session, target, q.get("anchor") or "")
+        return dflt if far is None else far * q["scale"] + q["offset"]
     if q.get("anchor"):
         target = holder(session, target, q["anchor"]) or target
     if q["measure"] == "visible":
@@ -284,6 +294,21 @@ def sample(p: dict, t: float, values: dict):
     if pt:
         return [v * q["scale"] + q["offset"] for v in m["point"]]
     return m[q["measure"]] * q["scale"] + q["offset"]
+
+
+def read_at(session, n: int, asked: list[tuple]) -> list:
+    evaluate_frame(session, session.roots, float(n))
+    _phase.update(on=True, pass1={})
+    try:
+        out = []
+        for inside, ref, t in asked:
+            scope = (inside.children if inside else session.roots)[0].scope
+            CURRENT[0] = (session, SimpleNamespace(parent=inside, scope=scope))
+            out.append(resolve(ref, t, scope.values))
+        return out
+    finally:
+        CURRENT[0], session.wanted = None, []
+        _phase.update(on=False, pass1={})
 
 
 def ref_pass(session, items: list) -> None:

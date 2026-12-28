@@ -54,6 +54,12 @@
       layers: state.roots.length, warnings: state.warnings.slice() };
   };
 
+  const allOf = nodes => nodes.flatMap(n => [n, ...allOf(n.children)]);
+  const read = asked => {
+    state.current = null;
+    return asked.map(([path, value, t]) => resolve(value, t, (path ? allOf(state.roots).find(n => n.path === path).children : state.roots)[0].scope));
+  };
+
   const loadScript = src => new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = src;
@@ -77,7 +83,7 @@
   })();
 
   window.c2v = {
-    version: VERSION, ready, load, seek, util,
+    version: VERSION, ready, load, seek, read, util,
     registerLayer, registerChain, registerAnim,
     waitFor(p) { waits.push(p); },
     afterSeek(fn) { afterSeek.push(fn); },

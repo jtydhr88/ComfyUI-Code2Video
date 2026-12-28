@@ -3634,8 +3634,8 @@
    "id": "C2V_Anchor",
    "display": "Anchor",
    "category": "Code2Video/Animation",
-   "purpose": "A value read from another layer while the film plays: its left or right edge, middle or width, or a point of it (the end of a line being drawn, the last letter, a point of a chart).",
-   "description": "A value read from another layer while the film plays: its left or right edge, middle or width, or a point of it (the end of a line being drawn, the last letter, a point of a chart). Connect it to Animate, so a label follows that layer.",
+   "purpose": "A value read from another layer while the film plays: its left or right edge, middle or width, or a point of it (the end of a line being drawn, the last letter, a point of a chart, an object in a 3D Scene).",
+   "description": "A value read from another layer while the film plays: its left or right edge, middle or width, or a point of it (the end of a line being drawn, the last letter, a point of a chart, an object in a 3D Scene). Connect it to Animate, so a label follows that layer, or to panning and gain of an Audio Track, so its sound does.",
    "output_node": false,
    "inputs": [
     {
@@ -3655,9 +3655,10 @@
       "x",
       "y",
       "point",
-      "visible"
+      "visible",
+      "distance"
      ],
-     "doc": "What to read from the layer: an edge (left, right, top, bottom), its middle (x, y), its width or height, all as fractions of the canvas; point = x and y together, for a Callout target or a Cursor waypoint; visible = 1 while the point can be seen, else 0."
+     "doc": "What to read from the layer: an edge (left, right, top, bottom), its middle (x, y), its width or height, all as fractions of the canvas; point = x and y together, for a Callout target or a Cursor waypoint; visible = 1 while the point can be seen, else 0; distance = from the camera of a 3D Scene to the object named in anchor, in the units of the scene."
     },
     {
      "name": "layer",
@@ -6194,8 +6195,8 @@
    "id": "C2V_AudioTrack",
    "display": "Audio Track",
    "category": "Code2Video/Audio",
-   "purpose": "Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, made louder or quieter, panned, faded, looped.",
-   "description": "Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, made louder or quieter, panned, faded, looped.",
+   "purpose": "Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, made louder or quieter, panned, faded, looped, its lows or highs cut, set in a room.",
+   "description": "Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, made louder or quieter, panned, faded, looped, its lows or highs cut, set in a room.",
    "output_node": false,
    "inputs": [
     {
@@ -6262,7 +6263,7 @@
      "type": "C2V_ANIM_VALUE",
      "required": false,
      "link": true,
-     "doc": "Loudness that changes over time, in dB (Keyframes, Audio Feature, ...); added to gain_db."
+     "doc": "Loudness that changes over time, in dB (Keyframes, Audio Feature, an Anchor that measures the distance of a 3D object, ...); added to gain_db."
     },
     {
      "name": "pan",
@@ -6297,6 +6298,49 @@
      "required": false,
      "default": false,
      "doc": "Play the sound again and again until duration, or to the end of the film."
+    },
+    {
+     "name": "panning",
+     "type": "C2V_ANIM_VALUE",
+     "required": false,
+     "link": true,
+     "doc": "From left to right over time, -1 to 1: Keyframes, or an Anchor on a layer or a 3D object (measure x, scale 2, offset -1), so the sound follows it; added to pan."
+    },
+    {
+     "name": "low_cut",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "doc": "Takes away what is lower than this, in Hz: 80 clears the rumble under a voice, 300 sounds like a small speaker. 0 = nothing."
+    },
+    {
+     "name": "high_cut",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "doc": "Takes away what is higher than this, in Hz: 5000 sounds farther away, 800 like behind a wall. 0 = nothing."
+    },
+    {
+     "name": "reverb",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "doc": "How much of the room is heard: 0 = the sound alone, 0.2 = in the room, 1 = only the room. The room rings on after the sound ends."
+    },
+    {
+     "name": "reverb_size",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.5,
+     "min": 0,
+     "max": 1,
+     "doc": "How large the room of the reverb is: 0 = a small room (rings for about 0.3 s), 0.5 = a hall (about 1 s), 1 = a cathedral (about 3.5 s)."
     }
    ],
    "outputs": [
@@ -18256,7 +18300,8 @@
     "x",
     "y",
     "point",
-    "visible"
+    "visible",
+    "distance"
    ]
   },
   "C2V_Camera": {

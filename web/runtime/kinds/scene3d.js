@@ -168,6 +168,15 @@
       r.visible = vis;
       return r;
     },
+    distance(el, name) {
+      const s = el._s;
+      if (!s || !s.cam) return null;
+      scene3dWorld(s);
+      const a = anchorPoints(s.T, s, name);
+      if (!a || !a.pts.length) return null;
+      const c = a.pts.reduce((m, v) => m.add(v), new s.T.Vector3()).divideScalar(a.pts.length);
+      return c.distanceTo(new s.T.Vector3().setFromMatrixPosition(s.cam.camera.matrixWorld));
+    },
     drawPost(s, cam, air, ao, bloom) {
       return (s.postReady || (s.postReady = Promise.all(['composer', 'renderPass', 'bokeh', 'output', 'pass'].map(addon)).then(([c, r, b, o, ps]) => {
         const { T, renderer, scene } = s;

@@ -19,6 +19,7 @@ from .backend import choose as choose_backend
 from .backend import fall_back
 from .capture import Screenshot
 from .encode import VideoWriter
+from .follow import follow
 from .motion_blur import average
 from .motion_blur import layered
 from .motion_blur import offsets as blur_offsets
@@ -248,7 +249,7 @@ def render_video(composition: dict, out_path: str | Path, *, values: dict | None
         raise ValueError(f"{'VP9' if transparent else 'H.264'} needs an even width and height, got {c['width']}x{c['height']}")
     data = None
     if prep.audio:
-        data, info = mix(prep.audio, frame_count(prep.composition) / c["fps"])
+        data, info = mix(follow(prep.audio, lambda: prep), frame_count(prep.composition) / c["fps"])
         if info.get("reduction_db", 0) > 0.01:
             prep.warnings.append(f"audio: the limiter lowered peaks by up to {info['reduction_db']:.1f} dB (the sum "
                                  f"peaked at {info['peak']:.2f})")

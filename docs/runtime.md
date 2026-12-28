@@ -39,6 +39,7 @@ await c2v.ready                      // schema.json, presets.json and kind scrip
 const r = await c2v.load(composition, options)
 // r = {frames, width, height, fps, duration, layers, warnings}
 await c2v.seek(frame)                // resolves when every image / video frame needed is decoded
+c2v.read([[path, value, t], ...])      // values as the frame on the page gives them: refs measured in the composition at the precomp path ("" = the film)
 c2v.solo(i | null)                   // show only top-level layer i (determinism diagnosis)
 c2v.state                            // {frame, frames, width, height, fps, duration}
 ```

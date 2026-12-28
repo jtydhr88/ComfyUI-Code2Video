@@ -6238,7 +6238,7 @@
       "name": "measure",
       "type": "enum",
       "default": "x",
-      "doc": "What to read from the layer: an edge (left, right, top, bottom), its middle (x, y), its width or height, all as fractions of the canvas; point = x and y together, for a Callout target or a Cursor waypoint; visible = 1 while the point can be seen, else 0.",
+      "doc": "What to read from the layer: an edge (left, right, top, bottom), its middle (x, y), its width or height, all as fractions of the canvas; point = x and y together, for a Callout target or a Cursor waypoint; visible = 1 while the point can be seen, else 0; distance = from the camera of a 3D Scene to the object named in anchor, in the units of the scene.",
       "animatable": false,
       "required": false,
       "options": [
@@ -6253,7 +6253,8 @@
        "x",
        "y",
        "point",
-       "visible"
+       "visible",
+       "distance"
       ]
      },
      {
@@ -8647,6 +8648,48 @@
       "doc": "Sidechain ducks: [{track, depth, attack, release, threshold, lookahead}]; this track is lowered by depth dB while the given track is above threshold dBFS (Audio Duck node).",
       "animatable": false,
       "required": false
+     },
+     {
+      "name": "low_cut",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Takes away what is lower than this, in Hz: 80 clears the rumble under a voice, 300 sounds like a small speaker. 0 = nothing.",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "unit": "hz"
+     },
+     {
+      "name": "high_cut",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Takes away what is higher than this, in Hz: 5000 sounds farther away, 800 like behind a wall. 0 = nothing.",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "unit": "hz"
+     },
+     {
+      "name": "reverb",
+      "type": "number",
+      "default": 0.0,
+      "doc": "How much of the room is heard: 0 = the sound alone, 0.2 = in the room, 1 = only the room. The room rings on after the sound ends.",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "reverb_size",
+      "type": "number",
+      "default": 0.5,
+      "doc": "How large the room of the reverb is: 0 = a small room (rings for about 0.3 s), 0.5 = a hall (about 1 s), 1 = a cathedral (about 3.5 s).",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
      }
     ]
    }

@@ -85,8 +85,8 @@ Moves and turns a 3D object on top of its own placement: x / y add to its positi
 ## Code2Video/Animation
 
 ### C2V_Anchor (Anchor)
-A value read from another layer while the film plays: its left or right edge, middle or width, or a point of it (the end of a line being drawn, the last letter, a point of a chart).
-- in: `measure`: one of 12 (see combos) =x; `layer`?: C2V_LAYER; `layer_id`?: string =""; `anchor`?: string =""; `scale`?: float =1.0; `offset`?: float =0.0; `default`?: float =0.0
+A value read from another layer while the film plays: its left or right edge, middle or width, or a point of it (the end of a line being drawn, the last letter, a point of a chart, an object in a 3D Scene).
+- in: `measure`: one of 13 (see combos) =x; `layer`?: C2V_LAYER; `layer_id`?: string =""; `anchor`?: string =""; `scale`?: float =1.0; `offset`?: float =0.0; `default`?: float =0.0
 - out: value: C2V_ANIM_VALUE
 - `{"class_type": "C2V_Anchor", "inputs": {"measure": "x"}}`
 
@@ -202,8 +202,8 @@ Turns the loudness of a sound into a changing value, from min when it is silent 
 - `{"class_type": "C2V_AudioFeature", "inputs": {"audio": ["<AUDIO,VIDEO,C2V_AUDIO_TRACK node>", 0], "band": "full", "attack": 0.01, "release": 0.15, "min": 0.0, "max": 1.0}}`
 
 ### C2V_AudioTrack (Audio Track)
-Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, made louder or quieter, panned, faded, looped.
-- in: `audio`?: AUDIO,VIDEO; `src`?: string =""; `start`?: float =0.0; `trim_start`?: float =0.0; `trim_end`?: float =0.0; `duration`?: float =0.0; `gain_db`?: float =0.0; `gain`?: C2V_ANIM_VALUE; `pan`?: float =0.0 [-1..1]; `fade_in`?: float =0.0; `fade_out`?: float =0.0; `loop`?: boolean =false
+Music, narration or an effect for the Composition's audio inputs: placed at start, trimmed, made louder or quieter, panned, faded, looped, its lows or highs cut, set in a room.
+- in: `audio`?: AUDIO,VIDEO; `src`?: string =""; `start`?: float =0.0; `trim_start`?: float =0.0; `trim_end`?: float =0.0; `duration`?: float =0.0; `gain_db`?: float =0.0; `gain`?: C2V_ANIM_VALUE; `pan`?: float =0.0 [-1..1]; `fade_in`?: float =0.0; `fade_out`?: float =0.0; `loop`?: boolean =false; `panning`?: C2V_ANIM_VALUE; `low_cut`?: float =0.0; `high_cut`?: float =0.0; `reverb`?: float =0.0 [0..1]; `reverb_size`?: float =0.5 [0..1]
 - out: track: C2V_AUDIO_TRACK
 - `{"class_type": "C2V_AudioTrack", "inputs": {}}`
 
@@ -651,7 +651,7 @@ Tells when a word is spoken, to start a layer with it, and when every sentence a
 
 - `C2V_3DCamera.easing`: linear, hold, ease, easeIn, easeOut, easeInOut, easeInSine, easeOutSine, easeInOutSine, easeInQuad, easeOutQuad, easeInOutQuad, easeInCubic, easeOutCubic, easeInOutCubic, easeInQuart, easeOutQuart, easeInOutQuart, easeInQuint, easeOutQuint, easeInOutQuint, easeInExpo, easeOutExpo, easeInOutExpo, easeInCirc, easeOutCirc, easeInOutCirc, easeInBack, easeOutBack, easeInOutBack, easeInElastic, easeOutElastic, easeInOutElastic, easeInBounce, easeOutBounce, easeInOutBounce
 - `C2V_3DPrimitive.font`: Inter, Bebas Neue, JetBrains Mono, EB Garamond, Nunito, Montserrat, Kaushan Script, Noto Sans SC, Noto Serif SC, Long Cang
-- `C2V_Anchor.measure`: left, right, top, bottom, centerX, centerY, width, height, x, y, point, visible
+- `C2V_Anchor.measure`: left, right, top, bottom, centerX, centerY, width, height, x, y, point, visible, distance
 - `C2V_Camera.preset`: none, pushIn, pullOut, panLeft, panRight, panUp, panDown, kenBurns, dollyZoom
 - `C2V_Camera.preset_easing`: linear, hold, ease, easeIn, easeOut, easeInOut, easeInSine, easeOutSine, easeInOutSine, easeInQuad, easeOutQuad, easeInOutQuad, easeInCubic, easeOutCubic, easeInOutCubic, easeInQuart, easeOutQuart, easeInOutQuart, easeInQuint, easeOutQuint, easeInOutQuint, easeInExpo, easeOutExpo, easeInOutExpo, easeInCirc, easeOutCirc, easeInOutCirc, easeInBack, easeOutBack, easeInOutBack, easeInElastic, easeOutElastic, easeInOutElastic, easeInBounce, easeOutBounce, easeInOutBounce
 - `C2V_Enter.preset`: fade, slideUp, slideDown, slideLeft, slideRight, scale, pop, morph, blurIn, typewriter, draw, wipeRight, wipeLeft, wipeUp, wipeDown

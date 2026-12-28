@@ -257,6 +257,7 @@ A `ref` value (kind `ref`, made by the Anchor node) is a number measured on anot
   sets one; ids that a ref uses must be unique.
 - `measure`: `left`, `right`, `centerX` (= `x`), `width` as fractions of the canvas width; `top`, `bottom`, `centerY`
   (= `y`), `height` of the height. It is the axis-aligned box on the canvas, after the layer's transform and its parents'.
+  `distance`: from the camera of a 3D Scene to the middle of the object named in `anchor`, in the units of the scene.
 - `anchor`: a named point or box instead of the layer box: shape `head` / `tail`; text `char<N>`, `line<N>`, `last`
   (the last shown grapheme, so a dot can stop at the end of a sentence that types or rises in); chart `bar<s>_<i>` and
   `point<s>_<i>` (series s, item i). Any kind can publish more: an element inside the layer with `data-c2v-anchor="name"`,
@@ -264,7 +265,7 @@ A `ref` value (kind `ref`, made by the Anchor node) is a number measured on anot
 - `value = measure * scale + offset`; while the measured layer is not on screen the value is `default`.
 
 Use it anywhere an animatable number goes: Animate on `x` / `y` (a label that follows a point), on `params.width` (a
-rule as wide as a title), inside Value Math. The value is measured in the frame of the layer that uses it: the
+rule as wide as a title), inside Value Math, on `gain` and `panning` of an Audio Track (`docs/schema.md`, Audio tracks). The value is measured in the frame of the layer that uses it: the
 element that layer sits in (its parent group, moved, scaled or turned, or the composition) with that canvas's width and
 height, so a label inside a transformed group lands on the measured point and a rule beside a plate in a turned group
 gets the plate's own width. Without an anchor the measured layer's box is its four transformed corners (exact for a

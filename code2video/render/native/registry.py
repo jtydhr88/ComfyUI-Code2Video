@@ -40,6 +40,9 @@ class LayerKind:
     def anchor_visible(self, st, name: str) -> float:
         return 1.0
 
+    def anchor_distance(self, st, name: str) -> float | None:
+        return None
+
 
 class ChainKind:
     sparse = False

@@ -18,6 +18,14 @@ register("audio", "track", [
     P("loop", "bool", False, "Play the sound again and again until duration, or to the end of the film.", animatable=False),
     P("duck", "json", None, "Sidechain ducks: [{track, depth, attack, release, threshold, lookahead}]; this track "
       "is lowered by depth dB while the given track is above threshold dBFS (Audio Duck node).", animatable=False),
+    P("low_cut", "number", 0.0, "Takes away what is lower than this, in Hz: 80 clears the rumble under a voice, 300 sounds like a small "
+      "speaker. 0 = nothing.", min=0, animatable=False, unit="hz"),
+    P("high_cut", "number", 0.0, "Takes away what is higher than this, in Hz: 5000 sounds farther away, 800 like behind a wall. 0 = nothing.",
+      min=0, animatable=False, unit="hz"),
+    P("reverb", "number", 0.0, "How much of the room is heard: 0 = the sound alone, 0.2 = in the room, 1 = only the room. The room rings on "
+      "after the sound ends.", min=0, max=1, animatable=False, unit="share"),
+    P("reverb_size", "number", 0.5, "How large the room of the reverb is: 0 = a small room (rings for about 0.3 s), 0.5 = a hall (about 1 s), "
+      "1 = a cathedral (about 3.5 s).", min=0, max=1, animatable=False, unit="share"),
 ], "An audio track mixed by Python into the rendered file (48 kHz stereo, sample-accurate, peak-limited).",
     engine="python")
 

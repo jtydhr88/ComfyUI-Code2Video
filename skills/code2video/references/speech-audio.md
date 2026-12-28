@@ -66,6 +66,11 @@ nothing can be heard, and a mix whose peaks go over full scale.
   `fade_out` of the track fit what is there. Say in one short sentence that the film has no sound when the user may expect some.
 - `C2V_AudioTrack` (`src` file, `start`, `gain_db`, `fade_in`, `fade_out`, `loop`) into the Composition's
   `audio.track<n>`; `C2V_AudioDuck` lowers music under voice.
+- **Sounds in one place**: `reverb` (how much of the room is heard) and `reverb_size` of the Audio Track, the same `reverb_size` on every sound of a scene;
+  `high_cut` makes a sound farther away or muffled, `low_cut` thins it.
+- **A sound that follows a thing on the screen**: a `C2V_Anchor` on the layer, or on a 3D Scene with the object's name in `anchor`. `measure` `x`, `scale` 2,
+  `offset` -1 goes into `panning` of the Audio Track; `measure` `distance`, `scale` -2 (2 dB for every unit of the scene) and `offset` = twice the distance
+  that is to sound as recorded go into `gain`.
 - `c2v_check` prints a film without sound as `info`: nothing to fix.
 
 ## Sound that moves the picture
