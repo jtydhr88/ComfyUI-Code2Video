@@ -90,8 +90,8 @@ class CodeLayers:
     def _next(self, last: str, node, ask: tuple) -> str:
         s = self.session
         if not last:
-            media = {r: reuse.content(s.media_path(r)) for r in (*s.prepared.options.get("fonts", []), *ask[1])}
-            last = self.store.key(reuse.renderer(), s.raster.kind, media, ask[:2], node.key)
+            media = [reuse.content(s.media_path(r)) for r in (*s.prepared.options.get("fonts", []), *ask[1])]
+            last = self.store.key(reuse.digest("code"), s.raster.kind, media, ask[0], node.key)
         return self.store.key(last, ask[2:])
 
     def _ordered(self, node) -> bool:

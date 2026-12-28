@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import re
 from pathlib import Path
 
 from aiohttp import web
@@ -29,7 +30,10 @@ def input_files(kind: str) -> list[str]:
     for at, folders, names in os.walk(root):
         folders[:] = [f for f in folders if not f.startswith(".")]
         found += [Path(at, n) for n in names if not n.startswith(".") and n.lower().endswith(FILES[kind])]
-    return [p.relative_to(root).as_posix() for p in sorted(found, key=lambda p: (-p.stat().st_mtime, p))]
+    first: dict = {}
+    for p in sorted(found, reverse=True):
+        first[re.sub(r"\d+(?=\.vdb$)", "", str(p), flags=re.I)] = p
+    return [p.relative_to(root).as_posix() for p in sorted(first.values(), key=lambda p: (-p.stat().st_mtime, p))]
 
 
 async def get_files(request: web.Request) -> web.Response:

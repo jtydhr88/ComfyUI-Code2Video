@@ -18,7 +18,8 @@ LAYOUTS = ("grid", "random", "ring", "list")
 GEOMETRY = ("size", "segments", "tube", "text", "font", "weight", "text_size", "depth", "bevel", "path", "radius")
 GROUPED = ("model", "primitive", "group", "instances", "emitter")
 EMITTER_SHAPES = ("point", "box", "sphere", "disc")
-MODEL_EXT = (".glb", ".gltf", ".blend", ".fbx", ".obj", ".stl", ".ply")
+BLENDER_EXT = (".blend", ".abc", ".usd", ".usda", ".usdc", ".usdz", ".vdb")
+MODEL_EXT = (".glb", ".gltf", *BLENDER_EXT, ".fbx", ".obj", ".stl", ".ply")
 LIGHT_TYPES = ("ambient", "hemisphere", "directional", "point", "spot", "rectArea")
 
 
@@ -113,13 +114,14 @@ register("layer", "scene3d", [
 ], "A three.js scene as one layer: its own WebGL canvas, transparent by default.", script=SCRIPT)
 
 register("object3d", "model", [
-    P("src", "media", None, "Model file: GLB, GLTF (with its files beside it), BLEND (opened with the Blender installed on the "
-      "machine), FBX, OBJ, STL or PLY.",
+    P("src", "media", None, "Model file: GLB, GLTF (with its files beside it), BLEND, ABC (Alembic), USD, USDA, USDC, USDZ or VDB (OpenVDB, the first file of a "
+      "numbered sequence stands for all of it), opened with the Blender installed on the machine, FBX, OBJ, STL or PLY.",
       required=True, animatable=False),
     *_placement(),
     P("fit", "number", 0.0, "0 = the file's own size and origin; > 0 = centred on the origin and scaled so its "
       "bounding sphere has this diameter.", min=0, animatable=False, unit="scene"),
-    P("animation", "string", "", "Embedded animation clip: its name or index (\"0\"); empty = none.",
+    P("animation", "string", "", "Embedded animation clip: its name or index (\"0\"); empty = none, and for a file opened with Blender whose shapes or "
+      "materials change over time everything in it, as Blender plays it.",
       animatable=False),
     P("animation_speed", "number", 1.0, "Clip seconds per layer second.", unit="times"),
     P("animation_offset", "number", 0.0, "Clip time at the layer start, seconds.", unit="s"),

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from ..schema.registry import REGISTRY
+from .core_3d import BLENDER_EXT
 from .core_3d_checks import walk_objects
 
 
@@ -46,7 +47,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
     from ..media import extract_frames
     from .. import typeface
     from .. import surface3d
-    from ..render.blender import convert
+    from ..render.blender import convert, timed_file
     p = layer.setdefault("params", {})
     fonts: dict[tuple[str, int], str] = {}
     for o, where in walk_objects(p.get("objects") or []):
@@ -58,10 +59,16 @@ def _prepare_scene(layer: dict, ctx) -> None:
                     ref = ctx.resolver.store_file(f)
                     op[key] = ref
             o["params"] = op
-        if o.get("kind") == "model" and ctx.resolver.resolve(op["src"]).suffix.lower() == ".blend":
+        if o.get("kind") == "model" and ctx.resolver.resolve(op["src"]).suffix.lower() in BLENDER_EXT:
             src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.cache / "blend"
-            glb, blend = convert.converted(src, folder)
+            glb, blend, time = convert.converted(src, folder)
             ctx.resolver.used.update(convert.files_of(src, folder))
+            made, op["made_from"] = timed_file.opened(str(time)), convert.identity(src, folder)
+            ctx.warnings.extend(f"{src.name}: {text}" for text in made.notes(p.get("engine", "pygfx")))
+            if made.moves:
+                op["time_file"], op["animation"] = str(time), op.get("animation") or timed_file.CLIP
+                if op.pop("surface", "none") != "none":
+                    ctx.warnings.append(f"{src.name}: surface covers models that stand still; this one moves by itself and keeps its own materials")
             if p.get("engine") == "blender" and op.get("surface", "none") == "none":
                 op["blend_file"] = ctx.resolver.store_file(blend)
                 ctx.url_for(op["blend_file"])

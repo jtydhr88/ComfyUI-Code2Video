@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+from functools import cached_property
 from pathlib import Path
 from typing import Callable
 
@@ -11,6 +12,7 @@ import numpy as np
 from . import parts as P
 from . import scene as S
 from . import toon as TN
+from ...blender.timed_file import CLIP, Timed, opened
 from ...workers import KeptWorker, watched
 from ..raycast import comfy_device
 from ..values import has_anim
@@ -19,9 +21,9 @@ from .emitter import sprites
 from .geometry import primitive_geo
 from .instances import layout as instance_layout
 from .pictures import told
+from .rc_post import untoned
 from .studio import STUDIO
 
-BRIGHT = 16.0
 PASS_NAMES = ("depth", "normal", "object_id")
 PASS_BYTES = {"depth": 4, "normal": 12, "object_id": 4}
 POOL3D = KeptWorker("code2video.render.native.three_d.worker:Handler", "info", name="c2v-3d", start_timeout=120,
@@ -97,6 +99,7 @@ def material_desc(p: dict, media_path, files: list) -> dict:
 class Scene3DLayer:
     interrupt = None
     exposes = False
+    form = ""
     sprites = staticmethod(sprites)
 
     def primitive_desc(self, p: dict, ol: str, files: list, i: int, anim: bool) -> dict:
@@ -118,6 +121,8 @@ class Scene3DLayer:
     def bounds(self, i: int, cur: dict, t: float):
         kind = self.objects[i].get("kind")
         if kind == "model":
+            if i in self.timed:
+                return P.box_now(self.info[i], self.node_worlds(i, cur), self.boxes(i, cur))
             return self.info[i]["bounds"] if i in self.info else None
         if kind == "emitter":
             p = cur["params"][i]
@@ -132,6 +137,32 @@ class Scene3DLayer:
             m, _, _ = instance_layout({**cur["params"][i], "t": t}, t, tm)
             return transform_many(m, corners(lo, hi, self.lattice))
         return lo, hi
+
+    def moment(self, i: int, op: dict, seconds: float) -> float:
+        return self.timed[i].at(str(op.get("animation") or "").strip(), seconds)
+
+    def period(self, i: int, clip, length: float) -> float:
+        return self.timed[i].length if i in self.timed and str(clip or "").strip() == CLIP else length
+
+    def boxes(self, i: int, cur: dict) -> dict | None:
+        if i not in self.timed:
+            return None
+        at = self.moment(i, cur["params"][i], cur["objs"][i]["ct"])
+        return {n: self.timed[i].box(n, at) for n in self.timed[i].nodes}
+
+    def own_time(self, i: int, op: dict, st: dict) -> None:
+        made, inf = self.timed[i], self.info[i]
+        at = st["time"] = self.moment(i, op, st["ct"])
+        given, gone = made.dials(at), {inf["order"].index(n) for n in made.gone(at)}
+        if self.exposes:
+            st["gone"] = sorted(gone)
+            return
+        mat = dict((st.get("parts") or {}).get("mat") or {})
+        for n, prims in inf["prims"].items():
+            for j, m in enumerate(prims):
+                if v := {**given.get(m, {}), **({"vis": False} if inf["order"].index(n) in gone else {}), **mat.get(f"{n}:{j}", {})}:
+                    mat[f"{n}:{j}"] = v
+        st["parts"] = {"rel": {}, **(st.get("parts") or {}), "mat": mat}
 
     def pose(self, i: int, cur: dict) -> tuple[dict, dict]:
         op, st, inf = cur["params"][i], cur["objs"][i], self.info[i]
@@ -174,6 +205,8 @@ class Scene3DLayer:
         self.dyn: dict[int, tuple] = {}
         self.info: dict[int, dict] = {}
         self.fits: dict[int, np.ndarray] = {}
+        self.timed: dict[int, Timed] = {}
+        self.known: dict[str, str] = {}
         self.srcs: dict[int, str] = {}
         self.geos: dict[int, dict] = {}
         self.looks: dict[int, object] = {}
@@ -207,9 +240,14 @@ class Scene3DLayer:
                 if Path(src).suffix.lower() in (".glb", ".gltf"):
                     self.info[i] = P.info(src)
                     self.srcs[i] = src
+                    if p.get("time_file"):
+                        self.timed[i] = made = opened(p["time_file"])
+                        self.info[i] = P.with_boxes(self.info[i], {n: made.whole(n) for n, v in made.nodes.items() if v["volume"]})
+                        d["time"] = p["time_file"]
+                        files.append(d["time"])
                     self.fits[i] = P.fit_matrix(self.info[i], float(p.get("fit") or 0))
                     d["bounds"] = [b.tolist() for b in self.info[i]["bounds"]]
-                    d["parts"] = uses_parts(o)
+                    d["parts"] = uses_parts(o) or i in self.timed
                 looks = {k: lk for k, (lk, _) in self.model_looks(i, p).items() if TN.styled(lk)}
                 if looks:
                     d["looks"] = looks
@@ -219,6 +257,8 @@ class Scene3DLayer:
                     files.append(d["matcap"])
                 files.append(src)
                 d.update(self.model_desc(i, p, src, files))
+                if p.get("made_from"):
+                    self.known |= {f: p["made_from"] for f in (src, d.get("blend"), p.get("time_file")) if f}
             elif kind in ("group", "emitter"):
                 pass
             elif kind == "lights" and p.get("env_map"):
@@ -296,6 +336,22 @@ class Scene3DLayer:
             self.sent = {}
         raise RuntimeError(f"{self.label}: the 3D worker lost the scene twice")
 
+    def durations(self, key: str) -> list[float]:
+        out = [0.0] * len(self.objects)
+        for i, src in self.srcs.items():
+            name, clips = self.desc["objects"][i][key], P.clips(src)
+            if name.strip():
+                at = P.clip_index(clips, name)
+                if at is None:
+                    have = ", ".join(f"{k}: {c['name']}" for k, c in enumerate(clips)) or "none"
+                    raise ValueError(f"{self.desc['objects'][i]['label']}: no animation clip {name!r}; the file has {have}")
+                out[i] = clips[at]["duration"]
+        return out
+
+    @cached_property
+    def lengths(self) -> dict:
+        return {"durations": self.durations("animation"), "durations2": self.durations("animation2")}
+
     def screens(self, t: float) -> list[tuple[Callable, int]]:
         return [(v["draw"], k) for i, v in self.video.items() if "draw" in v
                 for k in {0, S.video_index(self.objects[i]["params"], max(t, 0.0), v)}]
@@ -304,8 +360,8 @@ class Scene3DLayer:
         for draw, k in self.screens(t):
             draw(k)
         p = self.params
-        durations = (self.loaded or {}).get("durations") or [0.0] * len(self.objects)
-        durations2 = (self.loaded or {}).get("durations2") or [0.0] * len(self.objects)
+        lengths = self.loaded or self.lengths
+        durations, durations2 = lengths["durations"], lengths["durations2"]
         shadows = p.get("shadows", "off") != "off"
         objs, cams, lights, emitters = [], [], [], []
         n = len(self.objects)
@@ -340,15 +396,17 @@ class Scene3DLayer:
             if kind == "model":
                 st.update(tint=S.color_lin(op["tint"]) if op.get("tint") else None,
                           metal=float(op.get("metalness", 1)), rough=float(op.get("roughness", 1)),
-                          ct=S.clip_time(op, t, durations[i]))
+                          ct=S.clip_time(op, t, self.period(i, op.get("animation"), durations[i])))
                 if op.get("animation2"):
-                    st.update(ct2=S.clip_time(op, t, durations2[i], True),
+                    st.update(ct2=S.clip_time(op, t, self.period(i, op.get("animation2"), durations2[i]), True),
                               mix=min(max(float(op.get("animation_mix") or 0), 0.0), 1.0))
                 if i in self.info:
                     ps = P.state(self.info[i], op.get("parts") or [], float(op.get("explode") or 0), self.fits[i])
                     self.cur["parts"][i] = ps
                     if ps["rel"] or ps["mat"]:
                         st["parts"] = {"rel": ps["rel"], "mat": ps["mat"]}
+                    if i in self.timed:
+                        self.own_time(i, op, st)
                 if i in self.looks:
                     lv = self.model_looks(i, op)
                     st["toon"] = {k: lv[k][1] for k in self.looks[i] if k in lv}
@@ -386,6 +444,8 @@ class Scene3DLayer:
             c = S.parse_color(p["background"])
             if c:
                 bg = [c[0] / 255 * c[3], c[1] / 255 * c[3], c[2] / 255 * c[3], c[3]]
+                if self.form == "open":
+                    bg = [x * c[3] for x in untoned(tuple(S.color_lin(p["background"])), p.get("tone_mapping", "neutral"))] + [c[3]]
                 under = [x * c[3] for x in S.color_lin(p["background"])] + [c[3]]
         self.lattice = 5 if cp.get("projection") == "fisheye" else 2
         lit = S.lights(lights, shadows)
@@ -396,7 +456,8 @@ class Scene3DLayer:
         return {"objects": objs, "camera": cam, "lights": lit, "air": air, "ao": S.ao(p), "particles": parts,
                 "bloom": S.bloom(p),
                 "shadows": shadows, "skin_shadow": p.get("ray_traced_shadows") or "auto",
-                "post": {"k": k, "tone": p.get("tone_mapping", "neutral"), "exposure": float(p.get("exposure", 1)),
+                "post": {"k": k, "tone": "open" if self.form == "open" else p.get("tone_mapping", "neutral"), "exposure": float(p.get("exposure", 1)),
+                         "deep": bool(self.form),
                          "background": bg, "under": under}}
 
     def frame(self, t: float, w: int, h: int, shadows_off: list[int] | None = None) -> np.ndarray:
@@ -405,20 +466,18 @@ class Scene3DLayer:
             if shadows_off is not None:
                 args["shadows_off"] = list(shadows_off)
             return args
-        res, img = self._call("frame", build, (h, w))
+        res, img = self._call("frame", build, (h, 2 * w if self.form else w))
         self.warnings += [x for x in res.get("warnings") or [] if x not in self.warnings]
-        return img
+        return img.reshape(-1).view(np.float16).reshape(h, w, 4) if self.form else img
 
     def linear(self, t: float, w: int, h: int) -> np.ndarray:
-        params, out = self.params, []
+        params, form = self.params, self.form
         try:
-            for exposure in (1.0, 1 / BRIGHT):
-                self.params = {**params, "background": "", "tone_mapping": "linear", "exposure": exposure}
-                img = self.frame(t, w, h) / 255
-                out.append(S.linear(img[..., :3] / np.maximum(img[..., 3:], 1 / 255)) / exposure)
+            self.params, self.form = {**params, "background": "", "exposure": 1.0}, "open"
+            img = self.frame(t, w, h).astype(np.float32)
         finally:
-            self.params = params
-        return np.where(out[0].max(-1, keepdims=True) < 0.99, *out)
+            self.params, self.form = params, form
+        return S.linear(img[..., :3] / np.maximum(img[..., 3:], 1 / 255))
 
     def light(self, t: float, w: int, h: int, i: int) -> np.ndarray:
         _, buf = self._call("light", lambda: {"state": self.state(max(t, 0.0), w, h), "w": w, "h": h, "light": i},

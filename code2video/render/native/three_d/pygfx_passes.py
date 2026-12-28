@@ -9,7 +9,7 @@ from pygfx.renderers.wgpu.engine.effectpasses import EffectPass, FullQuadPass
 
 from . import lens as LN
 from .pass_wgsl import (AIR_MAX, AIR_STEPS, AIR_WGSL, AO_APPLY_WGSL, AO_RAW_WGSL, AVG_WGSL, BLOOM_SCALES, BLUR_WGSL,
-                        BOKEH_WGSL, BRIGHT_WGSL, COPY_WGSL, DOWN_WGSL, MIX_WGSL, PARTICLE_BLEND, PARTICLE_WGSL, TONE,
+                        BOKEH_WGSL, BRIGHT_WGSL, COPY_WGSL, DOWN_WGSL, MIX_WGSL, OPEN, PARTICLE_BLEND, PARTICLE_WGSL, TONE,
                         TONE_WGSL, bloom_plan)
 
 
@@ -19,7 +19,7 @@ class TonePass(EffectPass):
     wgsl = TONE_WGSL
 
     def configure(self, tone: str, exposure: float, under=None):
-        self._set_template_var(tone=TONE.get(tone, 5), tone_all=under is not None)
+        self._set_template_var(tone=TONE.get(tone, 5), tone_all=under is not None, top=OPEN if tone == "open" else 1.0)
         self._uniform_data["exposure"] = float(exposure)
         self._uniform_data["under"] = under if under is not None else [0.0] * 4
 

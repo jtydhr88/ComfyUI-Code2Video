@@ -338,8 +338,8 @@ class RaycastLayer(Scene3DLayer):
         env = fr["env"] if (st["lights"].get("env_map") or {}).get("background") else None
         post = st["post"]
         dof, ao = st["camera"].get("dof"), st.get("ao")
-        linear = dof or ao
-        out = None if linear else (lambda c: encode(tone(c, post["tone"], post["exposure"])))
+        linear, top = dof or ao, math.inf if post["tone"] == "open" else 1.0
+        out = None if linear else (lambda c: encode(tone(c, post["tone"], post["exposure"]), top))
         occ = torch.zeros(H * W, device=dev) if ao else None
         with torch.no_grad():
             for s in range(0, H * W, CHUNK):
@@ -360,7 +360,7 @@ class RaycastLayer(Scene3DLayer):
                 if env is not None:
                     rest = 1 - alpha[pix]
                     e = env.sample(dirs)
-                    rgb[pix] = rgb[pix] + (e if linear else encode(e)) * rest[:, None]
+                    rgb[pix] = rgb[pix] + (e if linear else encode(e, top)) * rest[:, None]
                     alpha[pix] = 1.0
             if ao:
                 o = blur_ao(occ.reshape(H, W), depth.reshape(H, W), ao["radius"]).reshape(-1) * ao["strength"]
@@ -377,13 +377,15 @@ class RaycastLayer(Scene3DLayer):
                 toned = tone(c, post["tone"], post["exposure"])
                 if not dof:
                     toned = torch.where(torch.isinf(depth.reshape(H, W, 1)), c, toned)
-                img = torch.cat([torch.where(a > 0, encode(toned) * a, 0), a], -1)
+                img = torch.cat([torch.where(a > 0, encode(toned, top) * a, 0), a], -1)
             if st["camera"]["circle"] is not None:
                 img = lens.masked(img, st["camera"])
             if k > 1:
                 img = torch.nn.functional.avg_pool2d(img.permute(2, 0, 1)[None], k)[0].permute(1, 2, 0)
             bg = torch.tensor(post["background"], dtype=torch.float32, device=dev)
             img = img + bg * (1 - img[..., 3:4])
+            if self.form:
+                return img.clamp_min(0).half().cpu().numpy()
             return (img.clamp(0, 1) * 255 + 0.5).to(torch.uint8).cpu().numpy()
 
     def passes(self, t: float, w: int, h: int, names=PASS_NAMES, normal_space: str = "world",

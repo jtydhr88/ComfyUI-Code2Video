@@ -54,6 +54,12 @@
     },
   });
 
+  c2v.registerChain('lensFilm', {
+    load(node) {
+      c2v.core.state.warnings.push(`${node.path}: Lens and Film is drawn by the native renderer; Chrome shows the layer without it`);
+    },
+  });
+
   c2v.registerChain('mask', {
     setup,
     apply(st, p, ctx, r) {

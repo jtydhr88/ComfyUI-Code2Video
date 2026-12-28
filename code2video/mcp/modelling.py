@@ -14,7 +14,7 @@ from .. import apps3d
 from ..agent.build import _close
 from ..agent.client import Stopped, film_sections, root_composition
 from ..apps3d import results
-from ..render.reuse import digest
+from ..render.reuse import pack
 from . import canvas, films, jobs, models, publishing, scope, server
 from .films import Film
 from .models import SCRIPT, Model
@@ -116,7 +116,7 @@ def _facts(film: Film, part: str) -> dict:
 
 
 def _versions(app: apps3d.App) -> dict[str, str]:
-    return {app.name: app.found()["version"], "pack": digest()}
+    return {app.name: app.found()["version"], "pack": pack()}
 
 
 def _pinned(film: Film, now: dict[str, str]) -> list[str]:

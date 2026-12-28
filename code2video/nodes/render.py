@@ -23,6 +23,7 @@ from ..render.chrome import find_chrome
 from ..render.master import MASTERS, files
 from ..render.renderer import frame_count
 from ..render.settle import settled
+from ..render.shots import folder_of
 from ..schema import ValidationError, resolve_composition, validate
 from ..schema.build import composition as build_comp
 from ..schema.timing import content_duration, spans
@@ -136,6 +137,14 @@ class RenderComposition(io.ComfyNode):
             return cls.film(drawn_with(composition, engine_3d), filename_prefix, quality, determinism_check, param_values, transparent, master)
 
     @classmethod
+    def part(cls) -> str:
+        from ..agent.client import part_of
+        prompt = cls.hidden.prompt if cls.hidden else None
+        node = (prompt or {}).get(str(cls.hidden.unique_id)) or {} if prompt else {}
+        link = (node.get("inputs") or {}).get("composition")
+        return part_of(node) or part_of((prompt or {}).get(link[0]) or {} if isinstance(link, list) else {})
+
+    @classmethod
     def film(cls, composition, filename_prefix, quality, determinism_check, param_values, transparent, master) -> io.NodeOutput:
         import folder_paths
         c = composition["canvas"]
@@ -159,7 +168,8 @@ class RenderComposition(io.ComfyNode):
         else:
             r = render_video(composition, path, resolver=media, capture=capture, crf=crf, preset=preset,
                              dither=dither, determinism=determinism_check, transparent=transparent, store=reuse.layers(),
-                             held=reuse.held(), progress=_progress(frame_count(composition)), master=master)
+                             held=reuse.held(), progress=_progress(frame_count(composition)), master=master,
+                             shot=None if quality == "draft" else folder_of(Path(folder_paths.get_output_directory()), filename_prefix, cls.part()))
             for w in r.warnings:
                 print(f"[Code2Video] {w}")
             for e in r.page_errors:
@@ -350,7 +360,7 @@ def composition_findings(comp: dict, values: dict | None, media_exists) -> tuple
     if not rep.ok:
         return of_issues(rep.issues), rep.text()
     comp, _ = resolve_composition(comp, values)
-    bad, look, native = code_findings(comp) + blender_findings(comp), look_findings(comp) + sight(comp), native_findings(comp)
+    bad, look, native = code_findings(comp) + blender_findings(comp, resolver()), look_findings(comp) + sight(comp), native_findings(comp)
     return of_issues(rep.issues) + bad + look + native, "\n".join([
         rep.text(), *look_lines(bad + look), *native_lines(native)])
 

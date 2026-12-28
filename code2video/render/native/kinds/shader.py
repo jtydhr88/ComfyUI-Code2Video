@@ -134,7 +134,7 @@ class Shader(LayerKind):
         except ShaderError as e:
             raise ValueError(compile_error(e, src, offset, label) if e.stage == "fragment" else f"{label}: {e}") \
                 from None
-        c.target("shader", w, h)
+        c.target("shader", w, h, ctx.session.raster.deep)
         gl.glUseProgram(prog)
         t = max(st.ct, 0.0)
         fps = node.scope.fps

@@ -104,6 +104,7 @@ defaults. `c2v_nodes` names `["effects"]` says what each does, a single name (`[
 | Stylize | `pixelate`, `halftone`, `findEdges`, `emboss`, `scatter`, `motionTile`, `crtScanlines`, `filmGrain` |
 | Generate, filling the layer's box | `fractalNoise`, `cellPattern`, `gradientRamp`, `fourColorGradient`, `grid`, `radioWaves` |
 
+- A film made of 3D scenes gets its lens and film look from `C2V_LensAndFilm` (topic `3d`), which works on the light of the scenes.
 - An effect moves when its params do: link a value to `values.value0` and name the param in `value_params`.
 - `image` takes a picture for an effect that needs one: the table of `lut`, a texture of a Custom Effect.
 - `C2V_EffectStack` adds a named set in one node (`gooey`, `lightLeakWarm`, `oldFilm`, `vhs`...; `c2v_nodes` names `["effect_stacks"]`). `gooey`

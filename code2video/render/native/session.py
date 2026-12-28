@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -55,10 +56,10 @@ class NativeSession:
         self.shutter: list[dict] | None = None
         self.metered: dict | None = None
         self.exposures: dict[tuple, np.ndarray] = {}
-        self.store, self.code = store, CodeLayers(self, store)
+        self.store, self.shot, self.code = store, None, CodeLayers(self, store)
         self.ray_layers: list = []
         self.interrupt = None
-        self.deep = False
+        self.open = False
         self._rank: dict[int, int] = {}
         self._ranks(self.roots)
         self.solo: int | None = None
@@ -75,6 +76,25 @@ class NativeSession:
             self._vf[key]["draw"] = made.draw
         self.wanted: list = []
         self.warnings = list(prep.warnings) + ([self.raster.note] if self.raster.note else [])
+
+    @property
+    def deep(self) -> bool:
+        return self.raster.deep
+
+    @deep.setter
+    def deep(self, on: bool) -> None:
+        if on != self.raster.deep:
+            self.raster.deep, self._underlay = on, None
+            self.surface = self.raster.surface(self.width, self.height)
+
+    @contextmanager
+    def light(self, on: bool):
+        was, self.open = self.open, on
+        try:
+            with self.raster.floats(True):
+                yield
+        finally:
+            self.open = was
 
     def media_path(self, ref: str) -> Path:
         return self._files[ref]
@@ -178,6 +198,8 @@ class NativeSession:
         return self.raster.read(self.surface, straight=self.transparent)
 
     def frame(self, n: int, alpha: bool | None = None) -> np.ndarray:
+        if self.shot:
+            self.shot.at = n
         if self.blur and not self.layered:
             acc = None
             if self.films:

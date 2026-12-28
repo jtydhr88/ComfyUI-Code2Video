@@ -20,8 +20,10 @@ report names the node of each finding by its title and the input by its name; `f
     (`code2video/placed.py`: the native renderer lays the frames out without drawing them);
   - no audio (info).
 
-- Blender (`code2video/render/blender/needed.py`): a 3D Scene with `engine` blender, or a `.blend` model on any engine, is an error when no Blender
-  4.5 or newer is found. `c2v_check` reads the engine from `engine_3d` of the film's Render Composition when that names one.
+- Blender (`code2video/render/blender/needed.py`): a 3D Scene with `engine` blender, or a `.blend`, Alembic, USD or OpenVDB model on any engine, is an error when no
+  Blender 4.5 or newer is found. `c2v_check` reads the engine from `engine_3d` of the film's Render Composition when that names one. With a Blender, a warning names what in
+  such a file stands still (a simulation without a bake, a script, a driver written in Python) and, for the fast engines, what only Blender draws (volumes, keyframes inside
+  shader nodes).
 
 ## Checks that look at the picture
 

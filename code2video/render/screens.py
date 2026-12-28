@@ -17,8 +17,9 @@ class LayerFrames:
         self.prep, self.session, self.lock = prep, None, threading.Lock()
         c = prep.composition["canvas"]
         self.count = max(round(c["duration"] * c["fps"]), 1)
-        files = [[str(p), *os.stat(p)[6:9:2]] for p in prep.files.values()]
-        made_from = [prep.composition, prep.options, files, reuse.renderer(), reuse.blender(prep.composition)]
+        files = [reuse.content(p) for p in prep.files.values()]
+        made_from = [reuse.by_content(prep.composition, reuse.known(prep)), prep.options["videoFrames"], files, reuse.digest("film"),
+                     reuse.blender(prep.composition)]
         self.folder = root / hashlib.sha256(json.dumps(made_from, sort_keys=True, default=str).encode()).hexdigest()[:20]
         self.folder.mkdir(parents=True, exist_ok=True)
 

@@ -98,10 +98,11 @@ def test_the_kept_render_the_node_and_the_preview_follow_the_files_of_a_blend_fi
 def test_blender_draws_on_after_it_converted_a_file(room, tmp_path):
     glb = converted(room / "room.blend", tmp_path / "made")[0]
     lay = layer("blender", [o("model", src=str(glb)), VIEW, DAY])
-    before = lay.render(0, 240, 136, None)
+    before = lay.frame(0, 240, 136).astype(int)
     (room / "near.png").unlink()
     converted(room / "room.blend", tmp_path / "made")
-    assert before.any() and np.abs(lay.render(0, 240, 136, None).astype(int) - before).max() <= 3
+    lay.last = (None, None)
+    assert before.any() and np.abs(lay.frame(0, 240, 136) - before).max() <= 3
 
 
 def test_a_cancelled_conversion_ends_blender(room, tmp_path, monkeypatch):

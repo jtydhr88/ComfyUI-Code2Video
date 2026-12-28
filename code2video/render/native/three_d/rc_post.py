@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 from .pass_wgsl import BOKEH_LEAST, BOKEH_MOST, BOKEH_TAP
 
@@ -15,6 +16,8 @@ def _m(rows, dev):
 def tone(c, mode: str, e: float):
     import torch
     dev = c.device
+    if mode == "open":
+        return c * e
     if mode == "linear":
         return (c * e).clamp(0, 1)
     if mode == "reinhard":
@@ -59,10 +62,26 @@ def tone(c, mode: str, e: float):
     return c
 
 
-def encode(c):
+def encode(c, top: float = 1.0):
     import torch
-    c = c.clamp(0, 1)
+    c = c.clamp(0, top)
     return torch.where(c <= 0.0031308, c * 12.92, 1.055 * c.clamp_min(1e-8) ** (1 / 2.4) - 0.055)
+
+
+@lru_cache(maxsize=64)
+def untoned(shown: tuple, mode: str) -> list[float]:
+    import torch
+    from scipy.optimize import least_squares
+    given = torch.tensor(shown, dtype=torch.float64)
+    if mode in ("none", "linear"):
+        return encode(given).tolist()
+    want = encode(given.clamp(1e-6, 0.985)).numpy()
+
+    def off(y):
+        return encode(tone(torch.tensor(y).exp().float(), mode, 1.0).double()).numpy() - want
+    starts = (given.clamp(1e-4, 0.8) * k for k in (1, 3, 12))
+    found = min((least_squares(off, s.log().numpy(), bounds=(-16, 7), diff_step=1e-3) for s in starts), key=lambda r: r.cost)
+    return encode(torch.tensor(found.x).exp(), math.inf).tolist()
 
 
 def blur_ao(occ, depth, radius: float):

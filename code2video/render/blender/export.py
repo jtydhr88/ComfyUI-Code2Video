@@ -1,47 +1,22 @@
 import hashlib
-import re
-from glob import escape, glob
 from pathlib import Path
 
 import bpy
+import numpy as np
 
+from . import gltf_file, moving
+from .source import absolute, opened
+from .timed_file import CLIP
 
-def stack_actions(sc, pick: dict) -> list[str]:
-    used = {o.animation_data.action for o in sc.objects if o.animation_data and o.animation_data.action}
-    used |= {s.action for o in sc.objects if o.animation_data for t in o.animation_data.nla_tracks for s in t.strips}
-    arms = [o for o in sc.objects if o.type == "ARMATURE"]
-    out = []
-    for act in bpy.data.actions:
-        if act in used or not arms:
-            continue
-        paths = {fc.data_path for ly in act.layers for st in ly.strips for cb in st.channelbags for fc in cb.fcurves}
-        bones = {p.split('"')[1] for p in paths if p.startswith('pose.bones["')}
-        arm = sc.objects[pick[act.name]] if act.name in pick else \
-            max(arms, key=lambda o: (len(bones & set(o.data.bones.keys())), -len(o.data.bones)))
-        if act.name not in pick and not bones & set(arm.data.bones.keys()):
-            continue
-        ad = arm.animation_data_create()
-        tr = ad.nla_tracks.new()
-        tr.name = act.name
-        tr.strips.new(act.name, int(act.frame_range[0]), act)
-        out.append(f"{act.name} -> {arm.name}")
-    return out
+FIELDS = {"translation": (0.0, 0.0, 0.0), "rotation": (0.0, 0.0, 0.0, 1.0), "scale": (1.0, 1.0, 1.0)}
+WHOLE = dict(export_animation_mode="SCENE", export_bake_animation=True, export_anim_slide_to_zero=True, export_anim_scene_split_object=False,
+             export_optimize_animation_size=False)
 
 
 def write_glb(path: str, **more) -> None:
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=True, export_cameras=False,
-                              export_lights=False, use_visible=False, export_animation_mode="ACTIONS", export_skins=True,
-                              export_morph=True, export_force_sampling=True, **more)
-
-
-def own_copies(sc) -> None:
-    for o in [o for o in sc.objects if o.instance_type == "COLLECTION" and o.visible_get()]:
-        bpy.ops.object.select_all(action="DESELECT")
-        o.select_set(True)
-        bpy.ops.object.duplicates_make_real(use_base_parent=True, use_hierarchy=True)
-    for x in list(bpy.data.user_map()):
-        if x.library:
-            x.make_local()
+    bpy.ops.export_scene.gltf(**{**dict(filepath=path, export_format="GLB", export_yup=True, export_apply=True, export_cameras=False,
+                                        export_lights=False, use_visible=False, export_animation_mode="ACTIONS", export_skins=True,
+                                        export_morph=True, export_force_sampling=True), **more})
 
 
 def loosen(sc) -> None:
@@ -53,31 +28,88 @@ def loosen(sc) -> None:
         bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def used_files() -> list[str]:
-    series = {bpy.path.abspath(i.filepath, library=i.library) for i in bpy.data.images if i.source == "SEQUENCE"}
-    out = set()
-    for f in bpy.utils.blend_paths(absolute=True):
-        each = re.sub(r"\d+(?=\.\w+$)", "[0-9]*", escape(f)) if f in series else escape(f).replace("<UDIM>", "[0-9]*")
-        out |= {*glob(each)} or {f}
-    return sorted(out)
+def rest_of(node: dict, field: str) -> np.ndarray:
+    return np.array(node.get(field) or FIELDS[field])
 
 
-def convert(src: str, glb: str, blend: str) -> list[str]:
-    bpy.ops.wm.open_mainfile(filepath=src, load_ui=False)
-    files = used_files()
-    sc = bpy.context.scene
-    if bpy.context.mode != "OBJECT":
-        bpy.ops.object.mode_set(mode="OBJECT")
-    own_copies(sc)
-    stack_actions(sc, {})
-    bpy.context.view_layer.update()
-    for o in sc.objects:
-        o["c2v_world"] = [x for row in o.matrix_world for x in row]
-        if o.type == "ARMATURE":
-            o.hide_render = False
-    write_glb(glb, use_renderable=True, use_active_scene=True)
+class Clip:
+    def __init__(self, doc: dict, chunks: bytes | None):
+        self.doc, self.data = doc, bytearray(gltf_file.data_of(chunks))
+        self.moves: dict = {"name": CLIP, "channels": [], "samplers": []}
+
+    def add(self, a: np.ndarray, kind: str, **more) -> int:
+        self.data.extend(b"\0" * (-len(self.data) % 4))
+        views, accessors = self.doc.setdefault("bufferViews", []), self.doc.setdefault("accessors", [])
+        views.append({"buffer": 0, "byteOffset": len(self.data), "byteLength": a.nbytes})
+        self.data.extend(a.tobytes())
+        accessors.append({"bufferView": len(views) - 1, "componentType": 5126, "count": a.size if kind == "SCALAR" else len(a), "type": kind, **more})
+        return len(accessors) - 1
+
+    def channel(self, node: int, path: str, times: np.ndarray, values: np.ndarray, how: str = "LINEAR") -> None:
+        times, values = times.astype(np.float32).ravel(), values.astype(np.float32)
+        kind = {"rotation": "VEC4", "weights": "SCALAR"}.get(path, "VEC3")
+        self.moves["samplers"].append({"input": self.add(times, "SCALAR", min=[float(times.min())], max=[float(times.max())]),
+                                       "output": self.add(values, kind), "interpolation": how})
+        self.moves["channels"].append({"sampler": len(self.moves["samplers"]) - 1, "target": {"node": node, "path": path}})
+
+    def copy(self, other: dict, chunks: bytes | None, end: float) -> None:
+        src, nodes = gltf_file.data_of(chunks), self.doc["nodes"]
+        for anim in other.get("animations") or []:
+            for ch in anim["channels"]:
+                s, node, path = anim["samplers"][ch["sampler"]], ch["target"]["node"], ch["target"]["path"]
+                times, values = (gltf_file.floats(other, src, s[k]) for k in ("input", "output"))
+                if path == "weights" or np.ptp(values, 0).max() > 1e-6 or not np.allclose(values[0], rest_of(nodes[node], path), atol=1e-5):
+                    held = np.concatenate([values, values[-(len(values) // len(times)):]])
+                    self.channel(node, path, np.append(times, end), held, s.get("interpolation", "LINEAR"))
+
+    def still(self, end: float) -> None:
+        i, n = next((i, n) for i, n in enumerate(self.doc["nodes"]) if "matrix" not in n)
+        self.channel(i, "scale", np.array([0.0, end]), np.stack([rest_of(n, "scale")] * 2))
+
+    def close(self) -> bytes:
+        self.doc.setdefault("animations", []).append(self.moves)
+        self.doc["buffers"] = [{"byteLength": len(self.data)}]
+        return gltf_file.chunk(self.data)
+
+
+def plain(doc: dict, dials: dict) -> None:
+    for i, rows in dials.items():
+        m = doc["materials"][i]
+        if "emissive" in rows:
+            (m.get("extensions") or {}).pop("KHR_materials_emissive_strength", None)
+            m["emissiveFactor"] = [min(c, 1.0) for c in rows["emissive"][0]]
+        if "op" in rows:
+            m.setdefault("pbrMetallicRoughness", {}).setdefault("baseColorFactor", [1, 1, 1, 1])[3] = 1.0
+
+
+def write_moving(bake, glb: str, told: list[str], how: dict) -> None:
+    bake.stand()
+    write_glb(glb, **how)
+    whole = str(Path(glb).with_name("whole.glb"))
+    write_glb(whole, **how, **WHOLE)
+    doc, chunks = gltf_file.read(glb)
+    head = moving.finish(bake, doc, told)
+    clip = Clip(doc, chunks)
+    clip.copy(*gltf_file.read(whole), head["count"] / head["fps"])
+    if not clip.moves["channels"]:
+        clip.still(head["count"] / head["fps"])
+    plain(doc, head["materials"])
+    gltf_file.write(doc, clip.close(), Path(glb).with_suffix(""))
+
+
+def convert(src: str, glb: str, blend: str, time: str) -> list[str]:
+    sc, files, told = opened(src)
+    now, how = sc.frame_current, dict(use_renderable=True, use_active_scene=True)
+    bake = moving.Bake(sc, time)
+    sc.frame_set(now)
+    if bake.moves:
+        write_moving(bake, glb, told, how)
+        sc = opened(src)[0]
+    else:
+        write_glb(glb, **how)
+        moving.finish(bake, None, told)
     loosen(sc)
-    bpy.ops.file.make_paths_absolute()
+    absolute()
     sc["c2v_files"] = " ".join(hashlib.sha256(Path(f).read_bytes()).hexdigest() if Path(f).is_file() else "-" for f in files)
-    bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, compress=True, relative_remap=False)
     return files

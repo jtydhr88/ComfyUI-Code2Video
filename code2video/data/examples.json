@@ -23,6 +23,10 @@
   "name": "3D Fisheye Lens",
   "shows": "A fisheye camera projection inside a room: the lens covers 150 degrees and moves close to its subject"
  },
+ "3d_lens_film": {
+  "name": "3D Lens and Film",
+  "shows": "One Lens and Film after the Sequence of two 3D shots: glare, halation, colour fringes, vignette, tone curve and grain on the light of both, with the title above it"
+ },
  "3d_lights": {
   "name": "3D Lights and Shadows",
   "shows": "A spot light whose intensity is keyframed, shadow casting, and reflections from an environment picture"

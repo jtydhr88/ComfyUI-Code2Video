@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import stat
 import threading
 import zlib
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-BUDGET = 4 << 30
+LEAST, SHARE = 4 << 30, 20
 THREADS = 4
 QUEUED = 8
 SET = re.compile(r"[0-9a-f]{64}")
@@ -25,12 +26,41 @@ def linked(entry) -> bool:
     return stat.S_ISLNK(st.st_mode) or bool(getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
 
 
+def packed(reply: dict, picture: np.ndarray) -> bytes:
+    if picture.dtype == np.uint8:
+        kind, pixels = "u1", zlib.compress(picture, 1)
+    else:
+        halves = np.ascontiguousarray(picture, np.float16).view(np.uint8).reshape(-1, 2)
+        kind, pixels = "f2", zlib.compress(np.ascontiguousarray(halves.T), 1)
+    head = json.dumps({**reply, "pixels": kind}).encode()
+    return len(head).to_bytes(4, "little") + head + pixels
+
+
+def unpacked(file: Path, w: int, h: int) -> tuple[dict, np.ndarray] | None:
+    try:
+        data = file.read_bytes()
+        n = int.from_bytes(data[:4], "little")
+        reply = json.loads(data[4:4 + n])
+        half = reply.pop("pixels") == "f2"
+        raw = np.frombuffer(zlib.decompress(memoryview(data)[4 + n:], bufsize=w * h * (8 if half else 4)), np.uint8)
+        return reply, np.ascontiguousarray(raw.reshape(2, -1).T).view(np.float16).reshape(h, w, 4) if half else raw.reshape(h, w, 4)
+    except (OSError, ValueError, KeyError, zlib.error):
+        return None
+
+
+def room(folder: Path) -> int:
+    at = next(p for p in (folder, *folder.absolute().parents) if p.is_dir())
+    return max(LEAST, shutil.disk_usage(at).free // SHARE)
+
+
 class Store:
-    def __init__(self, folder: str | Path, budget: int = BUDGET, held: set[str] | None = None):
-        self.folder, self.budget, self.held = Path(folder), budget, set() if held is None else held
+    def __init__(self, folder: str | Path, budget: int | None = None, held: set[str] | None = None):
+        self.folder, self.held = Path(folder), set() if held is None else held
+        self.budget = room(self.folder) if budget is None else budget
         self.pool = ThreadPoolExecutor(THREADS, thread_name_prefix="c2v-layers")
         self.writes: deque[Future] = deque()
         self.lock = threading.Lock()
+        self.fresh: dict[tuple[str, str], tuple[dict, np.ndarray]] = {}
         self.sizes: dict[str, int] | None = None
         self.read: set[str] = set()
         self.written: set[str] = set()
@@ -48,6 +78,10 @@ class Store:
 
     def get(self, group: str, name: str, w: int, h: int) -> Future:
         self.held.add(group)
+        if (group, name) in self.fresh:
+            got: Future = Future()
+            got.set_result(self.fresh[group, name])
+            return got
         return self.pool.submit(self._read, group, name, w, h)
 
     def put(self, group: str, name: str, reply: dict, picture: np.ndarray) -> None:
@@ -58,6 +92,7 @@ class Store:
             self.sizes = {g: took for _, took, g in self._groups()}
         while len(self.writes) >= QUEUED:
             self.writes.popleft().result()
+        self.fresh[group, name] = reply, picture
         self.writes.append(self.pool.submit(self._write, group, name, reply, picture))
 
     def close(self) -> None:
@@ -104,16 +139,14 @@ class Store:
             pass
 
     def _read(self, group: str, name: str, w: int, h: int) -> tuple[dict, np.ndarray] | None:
-        try:
-            data = (self.folder / group / name).read_bytes()
-            if group not in self.read:
-                self.read.add(group)
+        got = unpacked(self.folder / group / name, w, h)
+        if got and group not in self.read:
+            self.read.add(group)
+            try:
                 os.utime(self.folder / group)
-            n = int.from_bytes(data[:4], "little")
-            raw = zlib.decompress(memoryview(data)[4 + n:], bufsize=w * h * 4)
-            return json.loads(data[4:4 + n]), np.frombuffer(raw, np.uint8).reshape(h, w, 4)
-        except (OSError, ValueError, zlib.error):
-            return None
+            except OSError:
+                pass
+        return got
 
     def _fits(self, group: str, size: int) -> bool:
         if group in self.refused:
@@ -130,8 +163,13 @@ class Store:
         return True
 
     def _write(self, group: str, name: str, reply: dict, picture: np.ndarray) -> None:
-        head = json.dumps(reply).encode()
-        data = len(head).to_bytes(4, "little") + head + zlib.compress(picture, 1)
+        try:
+            self._place(group, name, reply, picture)
+        finally:
+            self.fresh.pop((group, name), None)
+
+    def _place(self, group: str, name: str, reply: dict, picture: np.ndarray) -> None:
+        data = packed(reply, picture)
         file = self.folder / group / name
         part = file.with_suffix(f".{os.getpid()}-{threading.get_ident()}")
         try:

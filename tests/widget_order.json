@@ -767,6 +767,25 @@
   "start",
   "duration"
  ],
+ "C2V_LensAndFilm": [
+  "exposure",
+  "glare",
+  "glare_size",
+  "softness",
+  "chromatic_aberration",
+  "distortion",
+  "vignette",
+  "halation",
+  "halation_size",
+  "halation_color",
+  "contrast",
+  "shadows",
+  "highlights",
+  "grain",
+  "grain_size",
+  "tone_mapping",
+  "value_params"
+ ],
  "C2V_LottieLayer": [
   "src",
   "json",

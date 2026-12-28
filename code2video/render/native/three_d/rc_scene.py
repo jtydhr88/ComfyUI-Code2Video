@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ...blender.timed_file import opened
 from ..raycast import api
 from .geometry import flat_normals
 from .pictures import shared
@@ -212,7 +213,8 @@ class RCScene:
             it = {"kind": "model", "gltf": g, "clip": clip, "clip2": clip2, "slots": slots, "deforms": g.deforms(),
                   "per_prim": per_prim, "prim_keys": [f"{p['node']}:{p['prim']}" for p in g.prims] if per_prim else [],
                   "duration": g.clips[clip]["duration"] if clip is not None else 0.0,
-                  "duration2": g.clips[clip2]["duration"] if clip2 is not None else 0.0, "geo": bind}
+                  "duration2": g.clips[clip2]["duration"] if clip2 is not None else 0.0, "geo": bind,
+                  "timed": opened(o["time"]) if o.get("time") else None}
         elif ext in (".obj", ".stl", ".ply"):
             geo, s = self.trimesh(path, ext)
             s["base"] = (s["factor"].clone(), s["metallic_factor"], s["roughness_factor"])
@@ -221,9 +223,9 @@ class RCScene:
         else:
             raise ValueError(f"{label}: model files {ext} are not drawn here; convert it to GLB")
         inner = np.eye(4)
-        if o.get("fit", 0) > 0 and it["geo"]["pos"].shape[0]:
+        if o.get("fit", 0) > 0 and (o.get("time") or it["geo"]["pos"].shape[0]):
             p = it["geo"]["pos"]
-            lo, hi = p.amin(0).cpu().numpy().astype(np.float64), p.amax(0).cpu().numpy().astype(np.float64)
+            lo, hi = map(np.array, o["bounds"]) if o.get("time") else (x.cpu().numpy().astype(np.float64) for x in (p.amin(0), p.amax(0)))
             c, r = (lo + hi) / 2, float(np.linalg.norm(hi - lo)) / 2
             s = o["fit"] / max(2 * r, 1e-9)
             inner[:3, :3] *= s
@@ -273,10 +275,11 @@ class RCScene:
                 rel = {int(k): np.asarray(v, np.float64).reshape(4, 4)
                        for k, v in ((st.get("parts") or {}).get("rel") or {}).items()}
                 moving = it.get("clip") is not None or it.get("clip2") is not None
-                if it["gltf"] is not None and (moving or rel or it.get("posed")):
+                if it["gltf"] is not None and (moving or rel or it.get("posed") or it["timed"]):
                     mix = st.get("mix", 0.0)
                     picks = [(it["clip"], st.get("ct", 0.0), 1 - mix), (it["clip2"], st.get("ct2", 0.0), mix)]
-                    it["geo"] = it["gltf"].pose(picks, rel, it.get("per_prim", False), it["geo"])
+                    own = (it["timed"], st["time"]) if it["timed"] else None
+                    it["geo"] = it["gltf"].pose(picks, rel, it.get("per_prim", False), it["geo"], own)
                     it["posed"] = bool(rel)
             else:
                 s = it["slots"][0]

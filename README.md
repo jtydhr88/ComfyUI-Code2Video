@@ -45,7 +45,10 @@ With Blender on the same computer, 3D scenes can be path traced by Cycles.
   of view up to 360 degrees, depth of field, bloom (emissive materials and particles glow), tone mapping; the 3D Passes node
   gives depth, normals, object ids, ambient occlusion and shadow passes for generative models. With Blender installed,
   Cycles can path trace the same scene: objects mirrored in each other, bounced light, glass and liquids that refract, soft
-  shadows of area lights; `.blend` models keep their shader nodes and modifiers.
+  shadows of area lights; `.blend` models keep their shader nodes and modifiers. Baked cloth, liquid, smoke, rigid bodies and geometry nodes
+  play in time with the film, from `.blend`, Alembic, USD and OpenVDB files.
+- **One lens and film stock**: Lens and Film gives a whole film the same glare, softness, colour fringes, distortion, vignette, halation, tone
+  curve and grain, worked out on the light of the 3D scenes.
 - **3D particles**: 3D Particle Emitter fills a scene with sparks, embers, fireflies or dust: each particle is born in a
   volume, rises or falls, swirls in turbulence, changes size and colour and fades over its life, flickers, and is
   hidden behind the scene's objects; any frame renders on its own.
@@ -362,9 +365,15 @@ second or more.
 - **One scene**: set `engine` on the 3D Scene node to `blender`. `samples` sets the quality: more samples give a cleaner picture and take longer.
 - **The whole film**: work with the fast engine, and set `engine_3d` on **Render Composition** to `blender` for the final render. Every 3D scene of the film is then drawn by
   Blender, and the scene nodes keep their own settings. **Render Frames** has the same input for a look beforehand.
-- **Quick changes afterwards**: finished 3D frames are kept, so a new title, sound or 2D layer renders in the time of a 2D film.
+- **Quick changes afterwards**: finished 3D frames are kept as light, so a new title, sound or 2D layer, another tone mapping or another setting of Lens and Film renders
+  in the time of a 2D film. The frames of finished films that Blender drew are in `ComfyUI/output/code2video/<film>/shots/`, a folder for every shot and a version
+  for every change of its picture; they stay until you delete them.
 - **Your `.blend` files**: 3D Model takes them like GLB files, with named parts and baked animation. With Blender as the engine they keep their own materials and modifiers; camera and
   lights come from the 3D Scene.
+- **What moves inside a file**: baked cloth, soft bodies, liquids, smoke, rigid bodies and simulation nodes, geometry nodes that follow the scene time, and keyframes on modifiers
+  and materials play in the film. The speed, offset and loop of the 3D Model apply to them. The fast engines draw the same shapes; smoke and other volumes are drawn by Blender.
+- **Files from other 3D programs**: 3D Model opens Alembic (`.abc`), USD (`.usd`, `.usda`, `.usdc`, `.usdz`) and OpenVDB (`.vdb`) through the Blender on your computer. For a
+  numbered VDB sequence choose its first file.
 
 ## Use your own agent
 
@@ -477,8 +486,8 @@ and callouts, lie on a motion track over the shots of a smart edit.
   (ProRes 4444 with alpha for a transparent film), or to `png` for numbered 16-bit pictures and a 24-bit WAV. They are saved beside the video, with the
   captions as a `.vtt` file.
 - **Small changes render faster**: change a title and run again, and the Code Layers you left alone are taken from the
-  previous render, also after a restart. Their pictures are in `ComfyUI/user/__code2video/layers/`, trimmed to 4 GB: the
-  layers used longest ago go first, each with all its pictures.
+  previous render, also after a restart. Their pictures are in `ComfyUI/user/__code2video/layers/`, which takes up to a twentieth of the
+  free disk space (at least 4 GB): the layers used longest ago go first, each with all its pictures.
 - **Speed**: the native renderer draws a 1080p frame of a typical title in about 8 ms (Chrome: 30-90 ms). A 3D layer
   adds 5-10 ms at 1080p.
 - **Lottie**: the native renderer draws Lottie files with ThorVG, including masks, mattes, precomps, gradients, text

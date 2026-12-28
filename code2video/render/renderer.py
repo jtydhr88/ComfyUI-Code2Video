@@ -13,7 +13,7 @@ import numpy as np
 
 from ..media import MediaResolver
 from ..schema.timing import spans
-from . import shaders
+from . import reuse, shaders
 from .audio import mix
 from .backend import choose as choose_backend
 from .backend import fall_back
@@ -30,6 +30,7 @@ from .native.check import media_of
 from .native.errors import NotCovered
 from .page import Page
 from .prepare import Prepared, prepare
+from .shots import Shot
 
 NOISE_MAX, LONE_PIXELS = 4, 4
 _lock = threading.Lock()
@@ -247,7 +248,7 @@ def render_video(composition: dict, out_path: str | Path, *, values: dict | None
                  capture: str = "png", determinism: bool = True, crf: int = 18, preset: str = "medium",
                  dither: bool = False, backend: str = "auto", raster: str = "auto",
                  transparent: bool = False, store: Path | None = None, held: set[str] | None = None,
-                 master: str = "none") -> RenderResult:
+                 master: str = "none", shot: Path | None = None) -> RenderResult:
     prep = prepare(composition, values=values, resolver=resolver or MediaResolver(), check=validate)
     shaders.ready(prep)
     use = choose_backend(backend, prep.composition, prep.warnings, media_of(prep))
@@ -263,7 +264,7 @@ def render_video(composition: dict, out_path: str | Path, *, values: dict | None
     if use == "native":
         try:
             return thread.call(_render_video_native, prep, out_path, data, progress, determinism, crf, preset, dither,
-                               raster, transparent, store, held, master, cues)
+                               raster, transparent, store, held, master, cues, shot)
         except NotCovered as e:
             fall_back(backend, e, prep.warnings)
     return _locked(_render_video(prep, out_path, data, progress, "png" if transparent or master != "none" else capture, determinism, crf,
@@ -388,12 +389,15 @@ def _native_frames(prep, frames, labels, transparent, raster, store, held) -> Fr
 
 
 def _render_video_native(prep: Prepared, out_path, audio_data, progress, determinism, crf, preset, dither, raster,
-                         transparent, store, held, master, cues) -> RenderResult:
+                         transparent, store, held, master, cues, shot) -> RenderResult:
     from .native import NativeSession
     from .native.code.store import Store
     c = prep.composition["canvas"]
     s = NativeSession(prep, transparent, raster, store and Store(store, held=held))
     s.interrupt, s.code.first = _interrupted, 0
+    if shot and s.films:
+        s.shot = Shot(shot, {"width": s.width, "height": s.height, "fps": s.fps, "count": s.frames, "blender": reuse.blender(prep.composition),
+                             "render": reuse.digest("blender")})
     det = {}
     if determinism:
         try:
@@ -421,6 +425,8 @@ def _render_video_native(prep: Prepared, out_path, audio_data, progress, determi
         if pending:
             pending.result()
         writer.close()
+        if s.shot:
+            s.shot.close()
     except BaseException:
         if pending:
             pending.exception()

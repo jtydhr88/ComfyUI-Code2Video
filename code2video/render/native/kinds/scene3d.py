@@ -25,15 +25,15 @@ def scene_layer(node, ctx):
         if params.get("engine") == "raycast":
             s.ray_layers.append(lay)
         if params.get("engine") == "blender":
-            lay.store = s.store
+            lay.store, lay.shot = s.store, s.shot
     return lay
 
 
 def exposed(lay, node, st, session):
-    key = (id(node), int(st.w), int(st.h))
+    key = (id(node), int(st.w), int(st.h), lay.form)
     if key not in session.exposures:
         opened, (t, lay.params) = (m.get(id(node), (st.ct, st.params)) for m in session.shutter)
-        session.exposures[key] = lay.frame(t, *key[1:], opened)
+        session.exposures[key] = lay.frame(t, *key[1:3], opened)
     return session.exposures[key]
 
 
@@ -63,6 +63,7 @@ class Scene3D(LayerKind):
         lay = scene_layer(node, ctx)
         lay.params = st.params
         s = ctx.session
+        lay.form = "open" if s.open else "deep" if s.raster.deep else ""
         if lay.exposes and s.shutter and (node.blur or not s.layered):
             rgba = exposed(lay, node, st, s)
         else:

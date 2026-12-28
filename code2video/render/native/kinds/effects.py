@@ -9,7 +9,7 @@ import numpy as np
 import skia
 from PIL import Image
 
-from .. import compositor
+from .. import compositor, lens_film
 from ..errors import NotCovered
 from ..evaluate import Item
 from ..gl import fx
@@ -32,6 +32,13 @@ class Effect(ChainKind):
             again = resolve_params(raw, {}, ctx.t - back / fps, ctx.node.scope.values)
             p["_held"] = {"time": f / fps, "frame": f, "params": {**p, **again}}
         st.effects.append(p)
+
+
+@native_chain("lensFilm", ends=False)
+class LensFilm(ChainKind):
+    def apply(self, st, p, ctx, r):
+        if not lens_film.rests(p):
+            st.effects.append({"_film": p})
 
 
 def custom_def(p: dict) -> dict:
@@ -117,7 +124,7 @@ def css_filter(d: dict, p: dict, H: float, w: float = 0, h: float = 0) -> skia.I
 
 
 def _is_gl(e: dict) -> bool:
-    return "_step" in e or fx.is_gl(effect_def(e))
+    return "_step" in e or "_film" in e or fx.is_gl(effect_def(e))
 
 
 def plan(item, session) -> tuple[list, list, list]:
@@ -200,18 +207,56 @@ def _run(img: np.ndarray, steps: list, item) -> np.ndarray:
         raise ValueError(f"{item.node.label()}: {e}") from None
 
 
+def _scenes(item):
+    if item.node.kind == "scene3d":
+        yield item
+    for c in item.children:
+        yield from _scenes(c)
+
+
+def film_pad(item, p: dict) -> float:
+    st, scope = item.st, item.node.scope
+    return 0 if st.w >= scope.W and st.h >= scope.H else lens_film.reach(p) * st.h
+
+
+def run_film(shown, light, p: dict, item, pad: int):
+    from ..raycast import api
+    scene = next((s.st.params["tone_mapping"] for s in _scenes(item)), "none")
+    display = scene if p["tone_mapping"] == "scene" else p["tone_mapping"]
+    return lens_film.developed(shown, light, p, item.st.h, round(item.st.own), scene, display, pad, api().device)
+
+
+def shown_and_light(item, session, pad: int, pre: list) -> list[np.ndarray]:
+    blurred, out = session.blurred, []
+    for on in (False, True) if any(_scenes(item)) else (False,):
+        session.blurred = dict(blurred)
+        with session.light(on):
+            img = compositor.content_image(item, session, pad, pre)
+            session.raster.flush()
+        out.append(to_array(img))
+    return out
+
+
 def run_gl(item, session, entries: list, pre: list) -> tuple[skia.Image, int]:
-    st = item.st
-    adjust = item.node.kind == "adjustment"
-    probe = [build_step(e, item, session, 0, 0) for e in entries if "_step" not in e]
-    pad = 0 if adjust else math.ceil(sum(s["pad"] for s in probe)) + math.ceil(_pre_pad(item))
-    img = compositor.content_image(item, session, pad, pre)
-    session.raster.flush()
-    arr = to_array(img)
-    h, w = arr.shape[:2]
-    it = iter(probe)
-    steps = [build_step(e, item, session, w, h) if "_step" in e else next(it) for e in entries]
-    return image_from_array(_run(arr, steps, item)), pad
+    films = [e["_film"] for e in entries if "_film" in e]
+    probe = [build_step(e, item, session, 0, 0) for e in entries if "_step" not in e and "_film" not in e]
+    pad = 0 if item.node.kind == "adjustment" else math.ceil(sum([s["pad"] for s in probe] + [film_pad(item, p) for p in films])) + \
+        math.ceil(_pre_pad(item))
+    if films:
+        arrs = shown_and_light(item, session, pad, pre)
+    else:
+        img = compositor.content_image(item, session, pad, pre)
+        session.raster.flush()
+        arrs = [to_array(img)]
+    h, w = arrs[0].shape[:2]
+    it, steps = iter(probe), []
+    for e in entries:
+        if "_film" in e:
+            arrs = [_run(a, steps, item) for a in arrs]
+            arrs, steps = [run_film(arrs[0], arrs[-1], e["_film"], item, pad)], []
+        else:
+            steps.append(build_step(e, item, session, w, h) if "_step" in e else next(it))
+    return image_from_array(_run(arrs[0], steps, item)), pad
 
 
 compositor.HOOKS["effects"] = plan

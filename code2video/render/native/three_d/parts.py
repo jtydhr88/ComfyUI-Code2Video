@@ -289,9 +289,29 @@ def worlds(inf: dict, trs: dict | None = None, rel: dict | None = None) -> dict:
     return out
 
 
-def part_box(inf: dict, name: str, cur: dict):
+def with_boxes(inf: dict, boxes: dict) -> dict:
+    found = {n: _box(inf["world"][n], *b) for n, b in boxes.items() if b}
+    if not found:
+        return inf
+    own = {**inf["own"], **found}
+    return {**inf, "own": own, "bounds": (np.min([b[0] for b in own.values()], 0), np.max([b[1] for b in own.values()], 0))}
+
+
+def box_now(inf: dict, cur: dict, boxes: dict, nodes=None):
+    found = [_box(cur[n], *boxes[n]) if n in boxes else _box(cur[n] @ np.linalg.inv(inf["world"][n]), *b) for n, b in inf["own"].items()
+             if (nodes is None or n in nodes) and (n not in boxes or boxes[n])]
+    return (np.min([b[0] for b in found], 0), np.max([b[1] for b in found], 0)) if found else None
+
+
+def under(inf: dict, i: int) -> set:
+    return {i}.union(*(under(inf, c) for c in inf["children"].get(i, ())))
+
+
+def part_box(inf: dict, name: str, cur: dict, boxes: dict | None = None):
     for i in inf["order"]:
         if matches(name, inf["names"][i], inf["mesh_names"].get(i, "")):
+            if boxes and boxes.keys() & (own := under(inf, i)):
+                return box_now(inf, cur, boxes, own)
             m = cur[i] @ np.linalg.inv(inf["world"][i])
             if i in inf["sub"]:
                 return _box(m, *inf["sub"][i])

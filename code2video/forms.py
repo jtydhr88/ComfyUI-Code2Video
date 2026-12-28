@@ -61,11 +61,12 @@ def forms() -> dict[str, Any]:
 
 
 def model_names(src: str) -> dict[str, list[str]]:
+    from .kinds.core_3d import BLENDER_EXT
     from .render.blender.convert import converted
     from .render.native.three_d.parts import _doc
     media = MediaResolver(allow_files=False)
     path = media.resolve(src)
-    if path.suffix.lower() == ".blend":
+    if path.suffix.lower() in BLENDER_EXT:
         path = converted(path, media.cache / "blend")[0]
     if path.suffix.lower() not in (".glb", ".gltf"):
         return {"clips": [], "parts": []}

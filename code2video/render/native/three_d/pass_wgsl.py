@@ -4,7 +4,8 @@ import math
 
 from . import lens as LN
 
-TONE = {"none": 0, "linear": 1, "reinhard": 2, "cineon": 3, "aces": 4, "neutral": 5, "agx": 6}
+TONE = {"none": 0, "linear": 1, "reinhard": 2, "cineon": 3, "aces": 4, "neutral": 5, "agx": 6, "open": 7}
+OPEN = 60000.0
 TONE_FN = """
 fn c2v_tone(c0: vec3<f32>, e: f32, tone: i32) -> vec3<f32> {
     if (tone == 1) {
@@ -53,12 +54,14 @@ fn c2v_tone(c0: vec3<f32>, e: f32, tone: i32) -> vec3<f32> {
     c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + 0.4298 * x2 + 0.1191 * c - 0.00232;
     c = pow(max(vec3<f32>(0.0), outset * c), vec3<f32>(2.2));
     return clamp(from2020 * c, vec3<f32>(0.0), vec3<f32>(1.0));
+    } else if (tone == 7) {
+    return c0 * e;
     }
     return c0;
 }
 
-fn c2v_encode(c0: vec3<f32>) -> vec3<f32> {
-    let c = clamp(c0, vec3<f32>(0.0), vec3<f32>(1.0));
+fn c2v_encode(c0: vec3<f32>, top: f32) -> vec3<f32> {
+    let c = clamp(c0, vec3<f32>(0.0), vec3<f32>(top));
     return select(1.055 * pow(c, vec3<f32>(1.0 / 2.4)) - vec3<f32>(0.055), c * 12.92, c <= vec3<f32>(0.0031308));
 }
 """
@@ -74,7 +77,7 @@ fn fs_main(varyings: Varyings) -> @location(0) vec4<f32> {
     $$ else
     if (textureLoad(depthTex, p, 0) < 1.0) { s = c2v_tone(s, u_effect.exposure, {{ tone }}); }
     $$ endif
-    return vec4<f32>(c2v_encode(s) * c.a, c.a);
+    return vec4<f32>(c2v_encode(s, {{ top }}) * c.a, c.a);
 }
 """
 OUT_WGSL = TONE_FN + """
@@ -84,7 +87,7 @@ fn c2v_out(c: vec4<f32>, z: f32) -> vec4<f32> {
     if (o.x == 0.0) { return vec4<f32>(c.rgb * c2v_own, c.a); }
     var s = c.rgb;
     if (z < 0.9999999) { s = c2v_tone(s, o.y, i32(o.z)); }
-    return vec4<f32>(c2v_encode(s) * c2v_own, clamp(c.a, 0.0, 1.0));
+    return vec4<f32>(c2v_encode(s, o.w) * c2v_own, clamp(c.a, 0.0, 1.0));
 }
 """
 OUT_APPLY = "fn apply_virtual_fields_of_fragment_output(outp: ptr<function,FragmentOutput>"
