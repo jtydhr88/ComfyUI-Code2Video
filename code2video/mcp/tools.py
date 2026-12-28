@@ -123,6 +123,19 @@ def _film_props() -> dict:
         "op": _s("list: the films here. write: a whole film. edit: change nodes. get: read it back. canvas: read the workflow in front on "
                  "the user's ComfyUI page, with the changes made there by hand, as a film. delete: take away a film made in this session, a "
                  "test or a draft, with its renders; delivered videos and workflows stay.", enum=["list", "write", "edit", "get", "canvas", "delete"]),
+        "papers": {"anyOf": [OBJECT, TEXTS], "description": (
+            "Texts kept with the film for everyone who works on it: a plan, what the parts agree on, a journal, a part's report. For write and edit: "
+            "{\"<name>\": \"<text>\"} writes the whole text, {\"<name>\": {\"append\": \"<lines>\"}} adds lines at its end without reading it (a journal), null takes one "
+            "away. A name begins with the path of the part it is about, \"<part>/report\": an edit with part writes the papers under that part and the parts inside it, "
+            "also before the part has nodes when a paper is already kept under it; the papers of the whole film are written without part or with part \"\". An edit "
+            "of papers alone needs no rev and leaves the film's rev as it is. Each write makes a new rev of the paper, and every rev stays. For get, instead of nodes: "
+            "[\"<name>\", ...] reads papers in full, {\"<name>\": {\"rev\": 3}} an earlier version, {\"<name>\": {\"last\": 40}} the last 40 lines (next_offset: a text "
+            "goes on on the next page, at character from); [] lists the papers with rev and length, with part those of that part. Without papers, get lists them "
+            "after the nodes.")},
+        "allowance": _s("For edit without part or with part \"\": {\"<part>\": seconds} limits the time that checks, pictures and scripts asked for with that part "
+                        "take, the parts inside it included, waiting for other work on this computer too. It counts from when it is first set; a new number "
+                        "changes the limit and keeps the count, null ends both. Answers for the part then have left, the seconds that remain; at 0 its next "
+                        "call is refused. Only when the user wants a limit.", OBJECT),
         "film": _s("The film's name: letters, digits, - and _. On write it may be left out when title is given; on canvas, to take "
                    "whatever is in front."),
         "title": _s("The film's name for the user, in their language: the tab, the workflow in the list and the video files have it."),
@@ -153,7 +166,7 @@ def table() -> dict[str, dict]:
             "beats, words or frames, motion graphics and animated titles over existing footage, a film whose values are changed and "
             "rendered again); for a 3D shot built from models and code (a product, a mechanism, a set with several cameras), drawn in real "
             "time or path traced by Blender Cycles; or when the effect asked for is one of its own (c2v_nodes finds them). Without topic: the work loop, the list of topics with when to read each, and facts "
-            "about this server (films, files, renderers, how to send a file). With topic: that text. Call it before the first film.",
+            "about this server (films, files, renderers, side_by_side: how many agents can work here at once, how to send a file). With topic: that text. Call it before the first film.",
             {"topic": _s("A topic from the list, e.g. workflow, motion.")}, [], lambda a: guide.guide(**a)),
         "c2v_nodes": _spec(
             "Code2Video nodes", "代码视频：查节点", READS,
@@ -179,7 +192,8 @@ def table() -> dict[str, dict]:
             "Write, change and read films. A film is a named API-format workflow kept on the server. write and edit answer at once with "
             "the film's rev, size, duration, sections, canvas (nodes on the outer canvas and in each part), fields (the values a person can change) and findings: wrong input names, options "
             "and links, invalid values, missing media, script errors. Fix every error with edit, then call c2v_check. A film that is open "
-            "on the user's ComfyUI page is the version there: op canvas reads it, and edit changes it in place; each edit is one undo step for the user.",
+            "on the user's ComfyUI page is the version there: op canvas reads it, and edit changes it in place; each edit is one undo step for the user. "
+            "papers keeps texts with the film, for work that several agents share or another session takes up.",
             _film_props(), ["op"], editing.run),
         "c2v_check": _spec(
             "Check a Code2Video film", "代码视频：检查", WORKS,

@@ -466,7 +466,7 @@ def test_an_app_is_told_only_what_it_has(monkeypatch):
     try:
         start = guide.guide()
         texts = {"start": start["guide"], **{k: guide.guide(k)["text"] for k in start["topics"]}}
-        assert "build" not in texts and set(start["server"]) == {"films", "files_in_input", "renderers"}
+        assert "build" not in texts and set(start["server"]) == {"films", "files_in_input", "renderers", "side_by_side"}
         with pytest.raises(ValueError, match="no topic 'build'"):
             guide.guide("build")
     finally:

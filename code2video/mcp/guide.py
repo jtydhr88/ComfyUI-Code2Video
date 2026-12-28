@@ -9,6 +9,7 @@ from . import films, in_app, server
 
 PACK = Path(__file__).resolve().parents[2]
 SKILL = PACK / "skills" / "code2video"
+SIDE_BY_SIDE = 6
 
 INSTRUCTIONS = """Code2Video makes code-generated video as ComfyUI workflows: layers, keyframes, effects, masks, scenes, sound, and 3D scenes drawn in real time or path traced by Blender Cycles, with the c2v_ tools. Call c2v_guide first: the work loop and the topics to read.
 
@@ -54,7 +55,7 @@ def _server() -> dict:
     base, inputs = server.public(), Path(folder_paths.get_input_directory())
     known = {"films": films.names(), "files_in_input": sum(1 for p in inputs.iterdir() if p.is_file()),
              "renderers": ([] if missing() else ["native"]) + (["chrome"] if chrome_available() else []) +
-             (["blender"] if blender else [])}
+             (["blender"] if blender else []), "side_by_side": SIDE_BY_SIDE}
     if server.host():
         return known
     return {**known,
