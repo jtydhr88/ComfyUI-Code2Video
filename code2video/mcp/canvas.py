@@ -103,10 +103,9 @@ def _broken(wf: dict) -> bool:
 
 
 def push(film: Film, s: Shown, delivered: dict | None = None) -> Shown:
-    if _broken(film.workflow()):
-        return s
     info = object_info(s.prompt, film.workflow())
-    d = changes.diff(s.prompt, delivered, info) if delivered else _to_page(film.workflow(), s.prompt, info)
+    shown = s.prompt if _broken(film.workflow()) else film.workflow()
+    d = changes.diff(s.prompt, delivered, info) if delivered else _to_page(shown, s.prompt, info)
     known = _known(film, s.mark)
     if not delivered and not any(d.values()) and known is not None and not any(changes.diff(known, s.prompt, info).values()):
         return s
@@ -154,10 +153,17 @@ def after_edit(film: Film) -> str:
         s = shows(film)
         if s is None:
             return "the ComfyUI page shows another workflow; the user sees this change when c2v_deliver puts the film on the page"
-        if _broken(film.workflow()):
-            return "the page keeps the film as it was until the errors are fixed"
+        try:
+            film, theirs = take(Film(film.name), s)
+        except films.Moved:
+            return after_edit(film)
+        kept_theirs = f"the user changed film {film.name} on the page: {as_text(theirs)} while this edit was made. That stays, also over a " \
+                      f"value this edit has for the same input. The film is now at rev {film.rev}: read it again before you send another " \
+                      "edit, keeping what the user changed. " if theirs else ""
         behind = _pushed(film, s)
-        return behind or f"the change is on the page, in the tab {s.title!r}, new nodes clear of those that were there; this edit is one undo step"
+        if _broken(film.workflow()):
+            return kept_theirs + "the page keeps the film as it was until the errors are fixed"
+        return kept_theirs + (behind or f"the change is on the page, in the tab {s.title!r}, new nodes clear of those that were there; this edit is one undo step")
 
 
 def _nobody() -> ValueError:

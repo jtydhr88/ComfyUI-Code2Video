@@ -226,7 +226,8 @@ the node. `rev` 0 makes a new part. `title`, `brief`, `poster` and moves between
   no Composition, the answer says so: add one with `edit`, linked to the nodes that are there, in the same tab, instead of writing another film.
 - op `edit` changes the tab in place: fields in the nodes, new nodes beside the ones they belong to, parts made, moved into and renamed, as one undo step for the user, who stays in the part they are looking at. Send what belongs together in one `edit`; a change of the Render Composition alone and the delivery join the step before them. `page` in
   the answer says so. When the user changed the film, or with `part` that part, since your `rev`, `edit` names the changes and asks you to
-  send yours again with the new `rev`.
+  send yours again with the new `rev`. What the user changes while the `edit` is being made stays, also over a value the `edit` has for
+  the same input; `page` names it.
 - `c2v_check`, `c2v_frames`, `c2v_render` and `c2v_deliver` also work on what is on the page.
 - In an app that shows the film itself (`c2v_deliver` answers with the app's own words), the film is the current version and every op works on
   it alone, `canvas` with `film` too.
