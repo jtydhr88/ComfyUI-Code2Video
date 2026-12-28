@@ -153,7 +153,7 @@ def _sound(video: str | Path) -> dict:
 
 
 def inspect(video: str | Path, still: float | None = None, out: Path | None = None, n: int = 16, expected: Expected | None = None) -> dict:
-    steady = Steady()
+    steady = Steady(expected)
     it = frames(video, step=0.1, max_width=320, whole=n if out else 0, every=steady.add)
     info = it.info
     std, empty, black, frozen = [], [], [], []
@@ -186,10 +186,7 @@ def inspect(video: str | Path, still: float | None = None, out: Path | None = No
     if info.get("transparent"):
         rep["problems"] = problems
         return rep
-    rep |= steady.found(info["fps"], expected)
-    if expected and rep["flicker_s"]:
-        problems.append(f"noise that changes from frame to frame in still parts of the picture at {rep['flicker_s']}: more samples on the 3D "
-                        "Scene drawn there")
+    rep |= steady.found(info["fps"])
     if expected and rep["jumps_s"]:
         problems.append(f"one wrong frame, unlike the frames before and after it, which match each other, at {rep['jumps_s']}")
     held = [r for r in frozen if still is not None and r[1] - r[0] >= still]

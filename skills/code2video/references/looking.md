@@ -52,9 +52,10 @@ plan: a still where the plan has a movement is a mistake, a still where it has a
 
 ## After the render
 
-`checks` of `c2v_render` measures the file: duration, size, frames, black or frozen stretches, the loudness of its sound, `flicker_s` (noise that changes
-from frame to frame in still parts, as path tracing with few samples leaves it: more `samples` on that 3D Scene) and `jumps_s` (single wrong frames,
-unlike the frames before and after them, which match each other: look at them with `c2v_frames` `strip`). `c2v_deliver` refuses while `problems` stand there; when the request asks for exactly that,
+`checks` of `c2v_render` measures the file: duration, size, frames, black or frozen stretches, the loudness of its sound, `flicker_s`
+and `jumps_s`. `flicker_s` lists `[start, end, level]` where a 3D Scene drawn by `blender` is on screen and noise changes from frame to frame in still parts:
+`level` is the size of the noise in steps of brightness out of 255. `jumps_s` lists single wrong frames, unlike the frames before and after them, which match
+each other: look at them with `c2v_frames` `strip`. `c2v_deliver` refuses while `problems` stand there; when the request asks for exactly that,
 a long hold or a black opening, `accept` with its words. The sheet of 16 frames is the last look before the user sees the film.
 
 ## When something does not work

@@ -401,8 +401,8 @@ def render(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | No
              list((outputs.get(p["render"]) or {}).get("reused") or []) == [True],
              "item": _video(outputs[p["render"]]) if outputs.get(p["render"]) else None} for p in shown]
     item, renders = _video(outputs.get(last)), [p["render"] for p in shown]
-    made = compositions(whole, place, [dict(film.uses)[k] for k in renders]) if place.here else []
-    expected = Expected.of(zip(made, map(film.values, renders))) if made else None
+    comps = [dict(film.uses)[k] for k in renders] if place.here else []
+    expected = Expected.of(zip(compositions(whole, place, comps), map(film.values, renders), [render_engine(whole, c) for c in comps])) if comps else None
     return Rendered(item, *_look_at(item, place, dest, sheet, still, expected), seconds, done,
                     [_item(x) for p in shown for x in (outputs.get(p["render"]) or {}).get("master") or []])
 

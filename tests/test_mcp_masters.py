@@ -5,7 +5,8 @@ from pathlib import Path
 import av
 import pytest
 
-from tests.test_mcp import errors, mcp, piece  # noqa: F401
+from code2video.render.backend import blender_available
+from tests.test_mcp import boxes, errors, mcp, piece  # noqa: F401
 
 pytestmark = [pytest.mark.native_only, pytest.mark.api]
 
@@ -44,3 +45,15 @@ def test_a_flash_the_film_has_as_a_layer_is_no_jump(mcp):  # noqa: F811
     wf["comp"]["inputs"]["layers.layer2"] = ["flash", 0]
     mcp("film", op="write", film="flash", workflow=wf)
     assert mcp("render", film="flash", quality="draft")["checks"]["jumps_s"] == []
+
+
+@pytest.mark.parametrize("engine", ["pygfx", pytest.param("blender", marks=pytest.mark.skipif(not blender_available(), reason="no Blender"))])
+def test_noise_is_measured_on_a_scene_drawn_by_blender_and_the_film_is_delivered(mcp, engine):  # noqa: F811
+    name, wf = f"grainy-{engine}", boxes()
+    wf["comp"]["inputs"] |= {"duration": 2.0, "layers.layer4": ["grain", 0]}
+    wf["over"] = {"class_type": "C2V_AdjustmentLayer", "inputs": {}}
+    wf["grain"] = {"class_type": "C2V_Effect", "inputs": {"layer": ["over", 0], "effect": "filmGrain", "params": "{\"amount\": 0.3, \"luminance_response\": 0}"}}
+    assert errors(mcp("film", op="write", film=name, workflow=wf)) == []
+    checks = mcp("render", film=name, quality="draft", engine_3d=engine)["checks"]
+    assert bool(checks["flicker_s"]) is (engine == "blender") and checks["problems"] == [], checks
+    assert mcp("deliver", film=name)["delivered"]["filename"] == f"{name}_v1.mp4"

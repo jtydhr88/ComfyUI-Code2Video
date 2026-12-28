@@ -45,6 +45,10 @@ def card(**kw):
     return layer("shape", {"shape": "rect", "width": 0.5, "height": 0.5}, **kw)
 
 
+def scene(engine="blender", **kw):
+    return layer("scene3d", {"objects": [], "engine": engine}, **kw)
+
+
 def shifted(base, x):
     return np.roll(base, round(x), 1)
 
@@ -59,28 +63,44 @@ def told(path, *comps):
 
 
 @pytest.mark.parametrize("quality", [{"crf": 18}, {"crf": 23, "preset": "veryfast"}])
-def test_noise_of_every_frame_is_flicker_and_a_still_picture_is_not(tmp_path, quality):
-    rep = inspect(write(tmp_path / "n.mp4", noisy(picture(), 2.0), **quality), expected=Expected.of([(film(card()), None)]))
-    (a, b), = rep["flicker_s"]
-    assert a < 0.1 and b >= 1.0 and "more samples" in rep["problems"][0] and rep["jumps_s"] == []
-    still = inspect(write(tmp_path / "s.mp4", [picture()] * 30, **quality), expected=Expected.of([(film(card()), None)]))
+def test_noise_of_a_scene_drawn_by_blender_is_measured_and_is_no_problem(tmp_path, quality):
+    path = write(tmp_path / "n.mp4", noisy(picture(), 2.0), **quality)
+    rep = told(path, (film(scene()),))
+    (a, b, level), = rep["flicker_s"]
+    assert a < 0.1 and b >= 1.0 and 0.4 < level < 4 and rep["jumps_s"] == rep["problems"] == []
+    louder = told(write(tmp_path / "l.mp4", noisy(picture(), 3.0), **quality), (film(scene()),))
+    assert louder["flicker_s"][0][2] > level
+    still = told(write(tmp_path / "s.mp4", [picture()] * 30, **quality), (film(scene()),))
     assert still["flicker_s"] == still["jumps_s"] == still["problems"] == []
+    unknown = inspect(path)
+    assert "flicker_s" not in unknown and unknown["problems"] == []
+
+
+@pytest.mark.parametrize("lay", [layer("video", {"src": "input:a.mp4"}), layer("shader", {"glsl": "x"}), layer("particles"), layer("code", {"code": "x"}),
+                                 scene("pygfx"), scene("raycast")], ids=lambda x: x["params"].get("engine", x["kind"]))
+def test_noise_without_a_scene_drawn_by_blender_is_not_measured(tmp_path, lay):
+    rep = told(write(tmp_path / "n.mp4", noisy(picture(), 2.0)), (film(lay),))
+    assert rep["flicker_s"] == rep["problems"] == []
+
+
+def test_flicker_is_measured_while_the_scene_is_on_screen(tmp_path):
+    path = write(tmp_path / "n.mp4", noisy(picture(), 2.0, frames=72))
+    inner = layer("precomp", {"composition": film(scene(), duration=1)}, start=1.0)
+    for lay in (scene(start=1.0, duration=1.0), inner):
+        (a, b, _), = told(path, (film(lay, duration=3),))["flicker_s"]
+        assert 1.0 <= a <= 1.1 and 1.5 <= b < 2.0
+    mesh, traced = film(scene("pygfx"), duration=1.5), film(scene(), duration=1.5)
+    (a, b, _), = told(path, (mesh, None, None), (mesh, None, "blender"))["flicker_s"]
+    assert 1.5 <= a <= 1.6 and b > 2.0
+    assert told(path, (mesh,), (traced, None, "raycast"))["flicker_s"] == []
 
 
 def test_light_that_wavers_and_a_camera_that_moves_are_not_flicker(tmp_path):
     base, rng = picture(), np.random.default_rng(1)
     fire = [base * (1 + 0.02 * rng.normal()) for _ in range(30)]
-    assert inspect(write(tmp_path / "f.mp4", fire))["flicker_s"] == []
+    assert told(write(tmp_path / "f.mp4", fire), (film(scene()),))["flicker_s"] == []
     fine = base + 30 * gaussian_filter(rng.normal(size=(H, W, 1)).astype(np.float32), (2, 2, 0)) / 0.14
-    assert inspect(write(tmp_path / "m.mp4", [shifted(fine, 3 * i) for i in range(30)]))["flicker_s"] == []
-
-
-def test_grain_that_the_film_asks_for_is_no_flicker(tmp_path):
-    path = write(tmp_path / "g.mp4", noisy(picture(), 2.0))
-    grain = card(chain=[{"v": 1, "kind": "effect", "params": {"name": "filmGrain"}}])
-    assert inspect(path, expected=Expected.of([(film(grain), None)]))["flicker_s"] == []
-    unknown = inspect(path)
-    assert unknown["flicker_s"] and unknown["problems"] == []
+    assert told(write(tmp_path / "m.mp4", [shifted(fine, 3 * i) for i in range(30)]), (film(scene()),))["flicker_s"] == []
 
 
 @pytest.mark.parametrize("speed", [0, 4])
