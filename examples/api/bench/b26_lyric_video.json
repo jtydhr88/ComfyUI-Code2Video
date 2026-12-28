@@ -1,0 +1,705 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"lyrics\": {\n  \"type\": \"string\",\n  \"default\": \"Roll the windows down tonight. Chase the sun along the coast. Every road leads back to you. Sing it louder, sing it true.\",\n  \"label\": \"Lyrics, a hint for the transcription\",\n  \"labels\": {\n   \"zh\": \"歌词，给语音识别作提示\"\n  }\n },\n \"word2\": {\n  \"type\": \"string\",\n  \"default\": \"Chase\",\n  \"label\": \"First word of scene 2\",\n  \"labels\": {\n   \"zh\": \"第二幕的第一个词\"\n  }\n },\n \"word3\": {\n  \"type\": \"string\",\n  \"default\": \"Every\",\n  \"label\": \"First word of scene 3\",\n  \"labels\": {\n   \"zh\": \"第三幕的第一个词\"\n  }\n },\n \"word4\": {\n  \"type\": \"string\",\n  \"default\": \"Sing\",\n  \"label\": \"First word of scene 4\",\n  \"labels\": {\n   \"zh\": \"第四幕的第一个词\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Lyrics, colour\",\n  \"labels\": {\n   \"zh\": \"歌词颜色\"\n  }\n },\n \"marker1\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(176,79,216,0.88)\",\n  \"label\": \"Marker 1\",\n  \"labels\": {\n   \"zh\": \"荧光笔颜色 1\"\n  }\n },\n \"marker2\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(63,181,154,0.88)\",\n  \"label\": \"Marker 2\",\n  \"labels\": {\n   \"zh\": \"荧光笔颜色 2\"\n  }\n },\n \"marker3\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(216,198,74,0.88)\",\n  \"label\": \"Marker 3\",\n  \"labels\": {\n   \"zh\": \"荧光笔颜色 3\"\n  }\n },\n \"flash\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(255,236,205,0.7)\",\n  \"label\": \"Flash between scenes\",\n  \"labels\": {\n   \"zh\": \"转场闪光\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadAudio",
+  "_meta": {
+   "title": "Song"
+  },
+  "inputs": {
+   "audio": "c2v_lyric_song.flac"
+  }
+ },
+ "2": {
+  "class_type": "C2V_Transcribe",
+  "_meta": {
+   "title": "Words of the voice"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "model": "small",
+   "language": "en",
+   "prompt": [
+    "form_lyrics",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "C2V_AudioTrack",
+  "_meta": {
+   "title": "Song track"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "fade_out": 1.0
+  }
+ },
+ "4": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Start of scene 2"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": [
+    "form_word2",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": 0.0
+  }
+ },
+ "5": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Start of scene 3"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": [
+    "form_word3",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": 0.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Start of scene 4"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": [
+    "form_word4",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": 0.0
+  }
+ },
+ "7": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "End of the song"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": "",
+   "index": -1,
+   "edge": "end",
+   "offset": 0.9
+  }
+ },
+ "8": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 1"
+  },
+  "inputs": {
+   "file": "c2v_lyric_van.mp4"
+  }
+ },
+ "9": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 1 on screen"
+  },
+  "inputs": {
+   "video": [
+    "8",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "trim_start": 0.0
+  }
+ },
+ "10": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "9",
+    0
+   ],
+   "start": 0.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "10",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.06,
+   "preset_easing": "linear"
+  }
+ },
+ "12": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 2"
+  },
+  "inputs": {
+   "file": "c2v_lyric_guitar.mp4"
+  }
+ },
+ "13": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 2 on screen"
+  },
+  "inputs": {
+   "video": [
+    "12",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "trim_start": 0.0
+  }
+ },
+ "14": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "13",
+    0
+   ],
+   "start": [
+    "4",
+    1
+   ]
+  }
+ },
+ "15": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.06,
+   "preset_easing": "linear"
+  }
+ },
+ "16": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 3"
+  },
+  "inputs": {
+   "file": "c2v_lyric_cliff.mp4"
+  }
+ },
+ "17": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 3 on screen"
+  },
+  "inputs": {
+   "video": [
+    "16",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "trim_start": 0.0
+  }
+ },
+ "18": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 3"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "17",
+    0
+   ],
+   "start": [
+    "5",
+    1
+   ]
+  }
+ },
+ "19": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "18",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.06,
+   "preset_easing": "linear"
+  }
+ },
+ "20": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 4"
+  },
+  "inputs": {
+   "file": "c2v_lyric_van.mp4"
+  }
+ },
+ "21": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 4 on screen"
+  },
+  "inputs": {
+   "video": [
+    "20",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "trim_start": 1.6
+  }
+ },
+ "22": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 4"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "21",
+    0
+   ],
+   "start": [
+    "6",
+    1
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.1,
+   "preset_easing": "linear"
+  }
+ },
+ "24": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Time of flash 1"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": [
+    "form_word2",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": -0.12
+  }
+ },
+ "25": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash into scene 2"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "start": [
+    "24",
+    1
+   ],
+   "duration": 0.36
+  }
+ },
+ "26": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "blend": "screen"
+  }
+ },
+ "27": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "26",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.1,
+   "easing": "easeOutQuad"
+  }
+ },
+ "28": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "27",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.26,
+   "easing": "easeInQuad"
+  }
+ },
+ "29": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Time of flash 2"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": [
+    "form_word3",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": -0.12
+  }
+ },
+ "30": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash into scene 3"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "start": [
+    "29",
+    1
+   ],
+   "duration": 0.36
+  }
+ },
+ "31": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "30",
+    0
+   ],
+   "blend": "screen"
+  }
+ },
+ "32": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "31",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.1,
+   "easing": "easeOutQuad"
+  }
+ },
+ "33": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "32",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.26,
+   "easing": "easeInQuad"
+  }
+ },
+ "34": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Time of flash 3"
+  },
+  "inputs": {
+   "timings": [
+    "2",
+    0
+   ],
+   "word": [
+    "form_word4",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": -0.12
+  }
+ },
+ "35": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash into scene 4"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "start": [
+    "34",
+    1
+   ],
+   "duration": 0.36
+  }
+ },
+ "36": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "blend": "screen"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "36",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.1,
+   "easing": "easeOutQuad"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "37",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.26,
+   "easing": "easeInQuad"
+  }
+ },
+ "39": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "40": {
+  "class_type": "C2V_EffectStack",
+  "inputs": {
+   "layer": [
+    "39",
+    0
+   ],
+   "stack": "filmLook"
+  }
+ },
+ "41": {
+  "class_type": "C2V_CaptionsLayer",
+  "_meta": {
+   "title": "Lyrics"
+  },
+  "inputs": {
+   "captions": [
+    "2",
+    0
+   ],
+   "size": 0.088,
+   "color": "{{text}}",
+   "highlight": "marker",
+   "highlight_color": "#b04fd8",
+   "position": "center",
+   "font": "Kaushan Script",
+   "weight": 400,
+   "max_chars": 15,
+   "max_lines": 3,
+   "marker_colors": "[\"{{marker1}}\", \"{{marker2}}\", \"{{marker3}}\"]",
+   "line_height": 1.12,
+   "page_gap": 0.8,
+   "linger": 0.5,
+   "shadow_color": "rgba(40,20,10,0.55)",
+   "shadow_blur": 0.006,
+   "leave": "words"
+  }
+ },
+ "42": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": [
+    "7",
+    1
+   ],
+   "background": "#000000",
+   "layers.layer0": [
+    "11",
+    0
+   ],
+   "layers.layer1": [
+    "15",
+    0
+   ],
+   "layers.layer2": [
+    "19",
+    0
+   ],
+   "layers.layer3": [
+    "23",
+    0
+   ],
+   "layers.layer4": [
+    "40",
+    0
+   ],
+   "layers.layer5": [
+    "28",
+    0
+   ],
+   "layers.layer6": [
+    "33",
+    0
+   ],
+   "layers.layer7": [
+    "38",
+    0
+   ],
+   "layers.layer8": [
+    "41",
+    0
+   ],
+   "audio.track0": [
+    "3",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "43": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "42",
+    0
+   ]
+  }
+ },
+ "44": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "42",
+    0
+   ],
+   "filename_prefix": "code2video/lyric_video",
+   "quality": "final"
+  }
+ },
+ "form_lyrics": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Lyrics, a hint for the transcription (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "lyrics"
+  }
+ },
+ "form_word2": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "First word of scene 2 (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "word2"
+  }
+ },
+ "form_word3": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "First word of scene 3 (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "word3"
+  }
+ },
+ "form_word4": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "First word of scene 4 (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "word4"
+  }
+ }
+}

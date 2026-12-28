@@ -1,0 +1,11 @@
+/tests/
+/docs/agent/cli.md
+/docs/editors.md
+/docs/extending.md
+/docs/native.md
+/docs/runtime.md
+/src/
+/package.json
+/package-lock.json
+/tsconfig.json
+/vite.config.mts

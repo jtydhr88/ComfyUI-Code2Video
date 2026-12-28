@@ -1,0 +1,14 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Ball\",\n  \"labels\": {\n   \"zh\": \"圆球\"\n  }\n },\n \"square\": {\n  \"type\": \"color\",\n  \"default\": \"#4cc9f0\",\n  \"label\": \"Square\",\n  \"labels\": {\n   \"zh\": \"方块\"\n  }\n },\n \"bg_top\": {\n  \"type\": \"color\",\n  \"default\": \"#14213d\",\n  \"label\": \"Background, top\",\n  \"labels\": {\n   \"zh\": \"背景上方\"\n  }\n },\n \"bg_bottom\": {\n  \"type\": \"color\",\n  \"default\": \"#2a1a4a\",\n  \"label\": \"Background, bottom\",\n  \"labels\": {\n   \"zh\": \"背景下方\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{bg_top}}\"], [1, \"{{bg_bottom}}\"]]}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Ball"}, "inputs": {"shape": "ellipse", "fill": "{{ball}}", "width": 0.15, "height": 0.27}},
+  "3": {"class_type": "C2V_Spring", "inputs": {"from": 0.0, "to": 1.0, "start": 0.3, "stiffness": 180, "damping": 9}},
+  "4": {"class_type": "C2V_Animate", "inputs": {"target": ["2", 0], "property": "scale", "value": ["3", 0]}},
+  "5": {"class_type": "C2V_Transform", "inputs": {"target": ["4", 0], "x": 0.3}},
+  "6": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Square"}, "inputs": {"shape": "rect", "fill": "{{square}}", "width": 0.08, "height": 0.14, "radius": 0.02}},
+  "7": {"class_type": "C2V_Spring", "inputs": {"from": 0.55, "to": 0.85, "start": 0.2, "stiffness": 120, "damping": 14, "targets": "1.4: 0.6\n2.2: 0.75"}},
+  "8": {"class_type": "C2V_Animate", "inputs": {"target": ["6", 0], "property": "x", "value": ["7", 0]}},
+  "9": {"class_type": "C2V_Transform", "inputs": {"target": ["8", 0], "y": 0.5}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["5", 0], "layers.layer2": ["9", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/anim_spring", "quality": "final"}}
+}

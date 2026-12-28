@@ -1,0 +1,45 @@
+{
+ "doc": "Fonts shipped with the runtime (SIL Open Font License 1.1, licence files beside them). fonts.js declares them with the FontFace API; a layer uses one by naming its family in a CSS font-family list.",
+ "generic": {"sans-serif": ["Noto Sans SC"], "serif": ["EB Garamond", "Noto Serif SC"], "monospace": ["JetBrains Mono"], "cursive": ["Kaushan Script", "Long Cang"], "fantasy": ["Bebas Neue"],
+  "system-ui": ["Noto Sans SC"], "ui-sans-serif": ["Noto Sans SC"], "ui-serif": ["EB Garamond", "Noto Serif SC"], "ui-monospace": ["JetBrains Mono"], "ui-rounded": ["Nunito"], "fangsong": ["Noto Serif SC"]},
+ "fallback": ["Noto Sans SC", "Inter", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol"],
+ "fonts": [
+  {"family": "Inter", "role": "sans", "weight": "100 900", "fallback": "sans-serif", "licence": "OFL-Inter.txt",
+   "files": [
+    {"file": "inter-latin-wght-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "inter-latin-ext-wght-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "Bebas Neue", "role": "display", "weight": "400", "fallback": "sans-serif", "licence": "OFL-BebasNeue.txt",
+   "files": [
+    {"file": "bebas-neue-latin-400-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "bebas-neue-latin-ext-400-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "JetBrains Mono", "role": "mono", "weight": "100 800", "fallback": "monospace", "licence": "OFL-JetBrainsMono.txt",
+   "files": [
+    {"file": "jetbrains-mono-latin-wght-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "jetbrains-mono-latin-ext-wght-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "EB Garamond", "role": "serif", "weight": "400 800", "fallback": "sans-serif", "licence": "OFL-EBGaramond.txt",
+   "files": [
+    {"file": "eb-garamond-latin-wght-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "eb-garamond-latin-ext-wght-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "Nunito", "role": "rounded", "weight": "200 1000", "fallback": "sans-serif", "licence": "OFL-Nunito.txt",
+   "files": [
+    {"file": "nunito-latin-wght-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "nunito-latin-ext-wght-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "Montserrat", "role": "wide", "weight": "100 900", "fallback": "sans-serif", "licence": "OFL-Montserrat.txt",
+   "files": [
+    {"file": "montserrat-latin-wght-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "montserrat-latin-ext-wght-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "Kaushan Script", "role": "script", "weight": "400", "fallback": "sans-serif", "licence": "OFL-KaushanScript.txt",
+   "files": [
+    {"file": "kaushan-script-latin-400-normal.woff2", "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"},
+    {"file": "kaushan-script-latin-ext-400-normal.woff2", "unicode_range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]},
+  {"family": "Noto Sans SC", "role": "cjk", "weight": "100 900", "fallback": "sans-serif", "licence": "OFL-NotoSansSC.txt",
+   "note": "Subset of NotoSansSC[wght].ttf from google/fonts: ASCII, the 6763 GB2312 hanzi and symbols, CJK punctuation, full-width forms; variable weight kept",
+   "files": [{"file": "NotoSansSC-GB2312.woff2"}]},
+  {"family": "Noto Serif SC", "role": "cjk-serif", "weight": "200 900", "fallback": "serif", "licence": "OFL-NotoSerifSC.txt",
+   "note": "Subset of NotoSerifSC[wght].ttf from google/fonts: ASCII, GB2312 (hanzi and symbols), the 8105 hanzi of the Table of General Standard Chinese Characters, CJK punctuation, full-width forms; variable weight kept",
+   "files": [{"file": "NotoSerifSC-GB2312-8105.woff2"}]},
+  {"family": "Long Cang", "role": "cjk-script", "weight": "400", "fallback": "sans-serif", "licence": "OFL-LongCang.txt",
+   "note": "LongCang-Regular.ttf from google/fonts as WOFF2: ASCII, the 6763 GB2312 hanzi and symbols",
+   "files": [{"file": "LongCang-Regular.woff2"}]}
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"CUSTOM\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#101828\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text"}, "inputs": {"text": "{{word}}", "size": 0.2, "color": "{{text}}", "weight": 900, "font": "Inter"}},
+  "3": {"class_type": "C2V_CustomEffect", "_meta": {"title": "Ripple effect"}, "inputs": {"glsl": "// horizontal sine ripple travelling down the layer\nvec4 effect(sampler2D tex, vec2 uv, vec2 resolution) {\n  float w = sin(uv.y * u_waves * 6.2831853 - u_time * u_speed) * u_amount / resolution.x;\n  vec4 c = texture2D(tex, uv + vec2(w, 0.0));\n  return mix(c, c * u_tint, 0.5 * (0.5 + 0.5 * sin(uv.y * 20.0 - u_time * 4.0)));\n}", "params": "{\"amount\": {\"type\": \"number\", \"default\": 0.02, \"min\": 0, \"max\": 0.5, \"unit\": \"h\"}, \"waves\": {\"type\": \"number\", \"default\": 3}, \"speed\": {\"type\": \"number\", \"default\": 6}, \"tint\": {\"type\": \"color\", \"default\": \"#ff4060\"}}", "pad": "{\"amount\": 1}"}},
+  "4": {"class_type": "C2V_Effect", "inputs": {"layer": ["2", 0], "effect": "glow", "custom_effect": ["3", 0], "params": "{\"amount\": 0.03}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 2, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["4", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/custom_effect", "quality": "final"}},
+  "22": {"class_type": "C2V_CompositionToJSON", "inputs": {"composition": ["20", 0]}}
+}

@@ -1,0 +1,2088 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"s1\": {\n  \"type\": \"string\",\n  \"default\": \"THE QUIET RIDGE\",\n  \"label\": \"Scene 1, title\",\n  \"labels\": {\n   \"zh\": \"第一幕标题\"\n  }\n },\n \"s1_sub\": {\n  \"type\": \"string\",\n  \"default\": \"HIGHLANDS  ·  FIRST LIGHT\",\n  \"label\": \"Scene 1, small line\",\n  \"labels\": {\n   \"zh\": \"第一幕小字\"\n  }\n },\n \"s2\": {\n  \"type\": \"string\",\n  \"default\": \"STILL WATER\",\n  \"label\": \"Scene 2, title\",\n  \"labels\": {\n   \"zh\": \"第二幕标题\"\n  }\n },\n \"s2_sub\": {\n  \"type\": \"string\",\n  \"default\": \"THE LAKE  ·  BEFORE THE WIND\",\n  \"label\": \"Scene 2, small line\",\n  \"labels\": {\n   \"zh\": \"第二幕小字\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#fff8ee\",\n  \"label\": \"Titles, colour\",\n  \"labels\": {\n   \"zh\": \"标题颜色\"\n  }\n },\n \"leak1\": {\n  \"type\": \"color\",\n  \"default\": \"#ff6a3d\",\n  \"label\": \"Light leak, first colour\",\n  \"labels\": {\n   \"zh\": \"漏光第一种颜色\"\n  }\n },\n \"leak2\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd27a\",\n  \"label\": \"Light leak, second colour\",\n  \"labels\": {\n   \"zh\": \"漏光第二种颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 1",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": "c2v_hiker.jpg"
+  }
+ },
+ "2": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 1, depth",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": "c2v_hiker_depth.png"
+  }
+ },
+ "3": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 1 without the person",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": "c2v_hiker_plate.jpg"
+  }
+ },
+ "4": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 1, mask of the person",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": "c2v_hiker_subject.png"
+  }
+ },
+ "5": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "4",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "6": {
+  "class_type": "GrowMask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "mask": [
+    "5",
+    0
+   ],
+   "expand": 12,
+   "tapered_corners": true
+  }
+ },
+ "7": {
+  "class_type": "C2V_DepthSplit",
+  "_meta": {
+   "title": "Photo 1 cut by depth",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "depth": [
+    "2",
+    0
+   ],
+   "layers": 4,
+   "near": "bright",
+   "split": "quantile",
+   "softness": 0.01,
+   "edges": "0.012, 0.06, 0.35",
+   "max_depth": 3.0,
+   "fit": "cover",
+   "overscan": 1.0,
+   "plate": [
+    "3",
+    0
+   ],
+   "plate_mask": [
+    "6",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "MaskToImage",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "mask": [
+    "7",
+    2
+   ]
+  }
+ },
+ "9": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "7",
+    1
+   ],
+   "batch_index": 0,
+   "length": 1
+  }
+ },
+ "10": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "8",
+    0
+   ],
+   "batch_index": 0,
+   "length": 1
+  }
+ },
+ "11": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "10",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "12": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Far layer",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "9",
+    0
+   ],
+   "mask": [
+    "11",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "13": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "12",
+    0
+   ],
+   "depth": 3.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "14": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "7",
+    1
+   ],
+   "batch_index": 1,
+   "length": 1
+  }
+ },
+ "15": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "8",
+    0
+   ],
+   "batch_index": 1,
+   "length": 1
+  }
+ },
+ "16": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "15",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "17": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Middle layer",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "14",
+    0
+   ],
+   "mask": [
+    "16",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "depth": 2.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "19": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "7",
+    1
+   ],
+   "batch_index": 2,
+   "length": 1
+  }
+ },
+ "20": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "8",
+    0
+   ],
+   "batch_index": 2,
+   "length": 1
+  }
+ },
+ "21": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "20",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "22": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Near layer",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "19",
+    0
+   ],
+   "mask": [
+    "21",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "23": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "22",
+    0
+   ],
+   "depth": 1.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "24": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "7",
+    1
+   ],
+   "batch_index": 3,
+   "length": 1
+  }
+ },
+ "25": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "8",
+    0
+   ],
+   "batch_index": 3,
+   "length": 1
+  }
+ },
+ "26": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "25",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "27": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Person",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "24",
+    0
+   ],
+   "mask": [
+    "26",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "28": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "27",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.00395}"
+  }
+ },
+ "29": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Person, edge",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "image": [
+    "24",
+    0
+   ],
+   "mask": [
+    "26",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "29",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.01282}"
+  }
+ },
+ "31": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "30",
+    0
+   ],
+   "x": 0.08000000000000002,
+   "y": 1.02,
+   "anchor_x": 0.5,
+   "anchor_y": 1.0,
+   "scale_x": 2.3,
+   "scale_y": 2.3,
+   "depth": -0.45,
+   "opacity": 0.92
+  }
+ },
+ "32": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "28",
+    0
+   ],
+   "depth": 0.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "33": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Mist",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 1.8,
+   "height": 0.42
+  }
+ },
+ "34": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "33",
+    0
+   ],
+   "effect": "fractalNoise",
+   "params": "{\"fractal_type\": \"basic\", \"noise_type\": \"softLinear\", \"scale\": 260, \"complexity\": 4, \"contrast\": 140, \"brightness\": -18, \"speed\": 0.08, \"evolution\": 0}"
+  }
+ },
+ "35": {
+  "class_type": "C2V_Mask",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "34",
+    0
+   ],
+   "mode": "shape",
+   "shape": "rect",
+   "x": 0.5,
+   "y": 0.5,
+   "width": 0.8,
+   "height": 0.55,
+   "feather": 0.22
+  }
+ },
+ "36": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.6,
+   "depth": 1.5,
+   "opacity": 0.5,
+   "blend": "screen"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "keys": "0: 0.44\n6.5: 0.56",
+   "easing": "linear"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "36",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "37",
+    0
+   ]
+  }
+ },
+ "39": {
+  "class_type": "C2V_ParticlesLayer",
+  "_meta": {
+   "title": "Dust",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "preset": "dust",
+   "seed": 11,
+   "rate": 40.0,
+   "size": 0.004,
+   "opacity": 0.7,
+   "softness": 0.6,
+   "prewarm": 4.0,
+   "lifetime": 5.0
+  }
+ },
+ "40": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "39",
+    0
+   ],
+   "depth": 0.6,
+   "blend": "screen"
+  }
+ },
+ "41": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Photo 1 in depth",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "13",
+    0
+   ],
+   "layers.layer1": [
+    "18",
+    0
+   ],
+   "layers.layer2": [
+    "38",
+    0
+   ],
+   "layers.layer3": [
+    "23",
+    0
+   ],
+   "layers.layer4": [
+    "40",
+    0
+   ],
+   "layers.layer5": [
+    "32",
+    0
+   ],
+   "layers.layer6": [
+    "31",
+    0
+   ]
+  }
+ },
+ "42": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "keys": "0: 0.5\n6.5: 0.54",
+   "easing": "easeInOutSine"
+  }
+ },
+ "43": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "keys": "0: 1.0\n6.5: 1.1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Camera",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "41",
+    0
+   ],
+   "parallax": true,
+   "x_anim": [
+    "42",
+    0
+   ],
+   "zoom_anim": [
+    "43",
+    0
+   ]
+  }
+ },
+ "45": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Shade at the top",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"rgba(10,14,24,0.55)\"], [0.38, \"rgba(10,14,24,0)\"]]}"
+  }
+ },
+ "46": {
+  "class_type": "C2V_AdjustmentLayer",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {}
+ },
+ "47": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "46",
+    0
+   ],
+   "effect": "bloom",
+   "params": "{\"threshold\": 0.55, \"intensity\": 0.55, \"radius\": 0.03}"
+  }
+ },
+ "48": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "47",
+    0
+   ],
+   "effect": "colorCorrection",
+   "params": "{\"exposure\": 0.12, \"contrast\": -0.12, \"temperature\": 0.12}"
+  }
+ },
+ "49": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "48",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.4, \"radius\": 0.85, \"softness\": 0.55}"
+  }
+ },
+ "50": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1, title",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "text": "{{s1}}",
+   "size": 0.046,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 300,
+   "letter_spacing": 0.62,
+   "shadow_color": "rgba(0,0,0,0.35)",
+   "shadow_blur": 0.012,
+   "start": 0.7,
+   "duration": 5.8
+  }
+ },
+ "51": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "50",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.2
+  }
+ },
+ "52": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "51",
+    0
+   ],
+   "split": "char",
+   "preset": "fade",
+   "duration": 0.7,
+   "stagger": 0.07,
+   "easing": "easeOutSine"
+  }
+ },
+ "53": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "52",
+    0
+   ],
+   "split": "char",
+   "preset": "blur",
+   "duration": 0.7,
+   "stagger": 0.07,
+   "amount": 0.6
+  }
+ },
+ "54": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1, small line",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "text": "{{s1_sub}}",
+   "size": 0.02,
+   "color": "rgba(255,248,238,0.85)",
+   "font": "Inter",
+   "weight": 500,
+   "letter_spacing": 0.5,
+   "start": 1.9,
+   "duration": 4.6
+  }
+ },
+ "55": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "54",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.265
+  }
+ },
+ "56": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "layer": [
+    "55",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.8
+  }
+ },
+ "57": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line under the title",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(255,248,238,0.7)",
+   "width": 0.12,
+   "height": 0.0018,
+   "start": 1.5,
+   "duration": 5.0
+  }
+ },
+ "58": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "57",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.237
+  }
+ },
+ "59": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "keys": "0: 0\n0.9: 0.12",
+   "easing": "easeOutCubic"
+  }
+ },
+ "60": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "target": [
+    "58",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "59",
+    0
+   ]
+  }
+ },
+ "61": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1",
+   "part": "1 The Quiet Ridge"
+  },
+  "inputs": {
+   "duration": 6.5,
+   "layers.layer0": [
+    "44",
+    0
+   ],
+   "layers.layer1": [
+    "45",
+    0
+   ],
+   "layers.layer2": [
+    "49",
+    0
+   ],
+   "layers.layer3": [
+    "53",
+    0
+   ],
+   "layers.layer4": [
+    "56",
+    0
+   ],
+   "layers.layer5": [
+    "60",
+    0
+   ]
+  }
+ },
+ "62": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 2",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": "c2v_lake.jpg"
+  }
+ },
+ "63": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 2, depth",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": "c2v_lake_depth.png"
+  }
+ },
+ "64": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 2 without the subject",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": "c2v_lake_plate.jpg"
+  }
+ },
+ "65": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 2, mask of the subject",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": "c2v_lake_subject.png"
+  }
+ },
+ "66": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "65",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "67": {
+  "class_type": "GrowMask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "mask": [
+    "66",
+    0
+   ],
+   "expand": 12,
+   "tapered_corners": true
+  }
+ },
+ "68": {
+  "class_type": "C2V_DepthSplit",
+  "_meta": {
+   "title": "Photo 2 cut by depth",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "62",
+    0
+   ],
+   "depth": [
+    "63",
+    0
+   ],
+   "layers": 4,
+   "near": "bright",
+   "split": "quantile",
+   "softness": 0.01,
+   "edges": "0.03, 0.12, 0.45",
+   "max_depth": 3.0,
+   "fit": "cover",
+   "overscan": 1.0,
+   "plate": [
+    "64",
+    0
+   ],
+   "plate_mask": [
+    "67",
+    0
+   ]
+  }
+ },
+ "69": {
+  "class_type": "MaskToImage",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "mask": [
+    "68",
+    2
+   ]
+  }
+ },
+ "70": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "68",
+    1
+   ],
+   "batch_index": 0,
+   "length": 1
+  }
+ },
+ "71": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "69",
+    0
+   ],
+   "batch_index": 0,
+   "length": 1
+  }
+ },
+ "72": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "71",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "73": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Far layer",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "70",
+    0
+   ],
+   "mask": [
+    "72",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "74": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "73",
+    0
+   ],
+   "depth": 3.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "75": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "68",
+    1
+   ],
+   "batch_index": 1,
+   "length": 1
+  }
+ },
+ "76": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "69",
+    0
+   ],
+   "batch_index": 1,
+   "length": 1
+  }
+ },
+ "77": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "76",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "78": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Middle layer",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "75",
+    0
+   ],
+   "mask": [
+    "77",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "79": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "78",
+    0
+   ],
+   "depth": 2.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "80": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "68",
+    1
+   ],
+   "batch_index": 2,
+   "length": 1
+  }
+ },
+ "81": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "69",
+    0
+   ],
+   "batch_index": 2,
+   "length": 1
+  }
+ },
+ "82": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "81",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "83": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Near layer",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "80",
+    0
+   ],
+   "mask": [
+    "82",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "84": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "83",
+    0
+   ],
+   "depth": 1.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "85": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "68",
+    1
+   ],
+   "batch_index": 3,
+   "length": 1
+  }
+ },
+ "86": {
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "69",
+    0
+   ],
+   "batch_index": 3,
+   "length": 1
+  }
+ },
+ "87": {
+  "class_type": "ImageToMask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "86",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "88": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Subject",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "85",
+    0
+   ],
+   "mask": [
+    "87",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "89": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "88",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.00395}"
+  }
+ },
+ "90": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Subject, edge",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "image": [
+    "85",
+    0
+   ],
+   "mask": [
+    "87",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "91": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "90",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.01282}"
+  }
+ },
+ "92": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "91",
+    0
+   ],
+   "x": 0.9199999999999999,
+   "y": 1.3,
+   "anchor_x": 0.5,
+   "anchor_y": 1.0,
+   "scale_x": 2.3,
+   "scale_y": 2.3,
+   "depth": -0.45,
+   "opacity": 0.92
+  }
+ },
+ "93": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "89",
+    0
+   ],
+   "depth": 0.0,
+   "scale_x": 1.16,
+   "scale_y": 1.16
+  }
+ },
+ "94": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Mist",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 1.8,
+   "height": 0.42
+  }
+ },
+ "95": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "94",
+    0
+   ],
+   "effect": "fractalNoise",
+   "params": "{\"fractal_type\": \"basic\", \"noise_type\": \"softLinear\", \"scale\": 260, \"complexity\": 4, \"contrast\": 140, \"brightness\": -18, \"speed\": 0.08, \"evolution\": 0}"
+  }
+ },
+ "96": {
+  "class_type": "C2V_Mask",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "95",
+    0
+   ],
+   "mode": "shape",
+   "shape": "rect",
+   "x": 0.5,
+   "y": 0.5,
+   "width": 0.8,
+   "height": 0.55,
+   "feather": 0.22
+  }
+ },
+ "97": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "96",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.6,
+   "depth": 1.5,
+   "opacity": 0.5,
+   "blend": "screen"
+  }
+ },
+ "98": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "keys": "0: 0.56\n6.5: 0.44",
+   "easing": "linear"
+  }
+ },
+ "99": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "97",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "98",
+    0
+   ]
+  }
+ },
+ "100": {
+  "class_type": "C2V_ParticlesLayer",
+  "_meta": {
+   "title": "Dust",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "preset": "dust",
+   "seed": 23,
+   "rate": 40.0,
+   "size": 0.004,
+   "opacity": 0.7,
+   "softness": 0.6,
+   "prewarm": 4.0,
+   "lifetime": 5.0
+  }
+ },
+ "101": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "100",
+    0
+   ],
+   "depth": 0.6,
+   "blend": "screen"
+  }
+ },
+ "102": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Photo 2 in depth",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "74",
+    0
+   ],
+   "layers.layer1": [
+    "79",
+    0
+   ],
+   "layers.layer2": [
+    "99",
+    0
+   ],
+   "layers.layer3": [
+    "84",
+    0
+   ],
+   "layers.layer4": [
+    "101",
+    0
+   ],
+   "layers.layer5": [
+    "93",
+    0
+   ],
+   "layers.layer6": [
+    "92",
+    0
+   ]
+  }
+ },
+ "103": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "keys": "0: 0.53\n6.5: 0.5",
+   "easing": "easeInOutSine"
+  }
+ },
+ "104": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "keys": "0: 1.12\n6.5: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "105": {
+  "class_type": "C2V_Camera",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "102",
+    0
+   ],
+   "parallax": true,
+   "x_anim": [
+    "103",
+    0
+   ],
+   "zoom_anim": [
+    "104",
+    0
+   ]
+  }
+ },
+ "106": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Shade at the top",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"rgba(10,14,24,0.55)\"], [0.38, \"rgba(10,14,24,0)\"]]}"
+  }
+ },
+ "107": {
+  "class_type": "C2V_AdjustmentLayer",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {}
+ },
+ "108": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "107",
+    0
+   ],
+   "effect": "bloom",
+   "params": "{\"threshold\": 0.55, \"intensity\": 0.55, \"radius\": 0.03}"
+  }
+ },
+ "109": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "108",
+    0
+   ],
+   "effect": "colorCorrection",
+   "params": "{\"exposure\": 0.12, \"contrast\": -0.12, \"temperature\": 0.12}"
+  }
+ },
+ "110": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "109",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.4, \"radius\": 0.85, \"softness\": 0.55}"
+  }
+ },
+ "111": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, title",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "text": "{{s2}}",
+   "size": 0.046,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 300,
+   "letter_spacing": 0.62,
+   "shadow_color": "rgba(0,0,0,0.35)",
+   "shadow_blur": 0.012,
+   "start": 0.7,
+   "duration": 5.8
+  }
+ },
+ "112": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "111",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.2
+  }
+ },
+ "113": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "112",
+    0
+   ],
+   "split": "char",
+   "preset": "fade",
+   "duration": 0.7,
+   "stagger": 0.07,
+   "easing": "easeOutSine"
+  }
+ },
+ "114": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "113",
+    0
+   ],
+   "split": "char",
+   "preset": "blur",
+   "duration": 0.7,
+   "stagger": 0.07,
+   "amount": 0.6
+  }
+ },
+ "115": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, small line",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "text": "{{s2_sub}}",
+   "size": 0.02,
+   "color": "rgba(255,248,238,0.85)",
+   "font": "Inter",
+   "weight": 500,
+   "letter_spacing": 0.5,
+   "start": 1.9,
+   "duration": 4.6
+  }
+ },
+ "116": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "115",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.265
+  }
+ },
+ "117": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "layer": [
+    "116",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.8
+  }
+ },
+ "118": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line under the title",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(255,248,238,0.7)",
+   "width": 0.12,
+   "height": 0.0018,
+   "start": 1.5,
+   "duration": 5.0
+  }
+ },
+ "119": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "118",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.237
+  }
+ },
+ "120": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "keys": "0: 0\n0.9: 0.12",
+   "easing": "easeOutCubic"
+  }
+ },
+ "121": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "119",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "120",
+    0
+   ]
+  }
+ },
+ "122": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Sun flare",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.5, \"stops\": [[0, \"rgba(255,196,120,0.95)\"], [0.35, \"rgba(255,150,70,0.45)\"], [0.7, \"rgba(255,120,60,0)\"]]}",
+   "start": 4.0
+  }
+ },
+ "123": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "122",
+    0
+   ],
+   "x": 0.5,
+   "y": 1.25,
+   "scale_x": 1.4,
+   "scale_y": 1.4,
+   "blend": "screen",
+   "opacity": 0.0
+  }
+ },
+ "124": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "keys": "0: 1.25\n2.5: 0.95",
+   "easing": "easeOutSine"
+  }
+ },
+ "125": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "123",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "124",
+    0
+   ]
+  }
+ },
+ "126": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "keys": "0: 0\n2.0: 0.85",
+   "easing": "easeInOutSine"
+  }
+ },
+ "127": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "target": [
+    "125",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "126",
+    0
+   ]
+  }
+ },
+ "128": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2",
+   "part": "2 Still Water"
+  },
+  "inputs": {
+   "duration": 6.5,
+   "layers.layer0": [
+    "105",
+    0
+   ],
+   "layers.layer1": [
+    "106",
+    0
+   ],
+   "layers.layer2": [
+    "127",
+    0
+   ],
+   "layers.layer3": [
+    "110",
+    0
+   ],
+   "layers.layer4": [
+    "114",
+    0
+   ],
+   "layers.layer5": [
+    "117",
+    0
+   ],
+   "layers.layer6": [
+    "121",
+    0
+   ]
+  }
+ },
+ "129": {
+  "class_type": "C2V_Sequence",
+  "_meta": {
+   "title": "Scenes in order"
+  },
+  "inputs": {
+   "scenes.scene0": [
+    "61",
+    0
+   ],
+   "scenes.scene1": [
+    "128",
+    0
+   ],
+   "transition": "crossfade",
+   "transition_duration": 1.0,
+   "easing": "easeInOutSine"
+  }
+ },
+ "130": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {
+   "start": 5.5,
+   "duration": 1.0
+  }
+ },
+ "131": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0\n0.45: 0.7\n1.0: 0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "132": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: -0.1\n1.0: 1.1",
+   "easing": "linear"
+  }
+ },
+ "133": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "130",
+    0
+   ],
+   "effect": "lightLeak",
+   "params": "{\"scale\": 0.9, \"softness\": 0.6, \"angle\": 25, \"position_y\": 0.35, \"color_a\": \"{{leak1}}\", \"color_b\": \"{{leak2}}\", \"blend_mode\": \"screen\", \"shape\": \"organic\"}",
+   "values.value0": [
+    "131",
+    0
+   ],
+   "values.value1": [
+    "132",
+    0
+   ],
+   "value_params": "amount, position_x"
+  }
+ },
+ "134": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 12.0,
+   "background": "#000000",
+   "layers.layer0": [
+    "129",
+    0
+   ],
+   "layers.layer1": [
+    "133",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "135": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "134",
+    0
+   ]
+  }
+ },
+ "136": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "134",
+    0
+   ],
+   "filename_prefix": "code2video/depth_parallax",
+   "quality": "final"
+  }
+ }
+}

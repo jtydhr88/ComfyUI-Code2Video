@@ -1,0 +1,34 @@
+{
+  "version": "0.4.7",
+  "licence": "GPL-3.0-or-later",
+  "repository": "https://github.com/wrong-nebula/sculta",
+  "npm_integrity": "sha512-oeWFnEh7Hopje/6h5GTnkAQCjExSiFHFs/9YKz3mlsMg93T00QEtr/w9lucLIJvlmY+zWeDGt5iK+vtElJ0lOg==",
+  "crates": [
+    "itoa",
+    "memchr",
+    "proc-macro2",
+    "quote",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_json",
+    "smallvec",
+    "syn",
+    "thiserror",
+    "thiserror-impl",
+    "unicode-ident",
+    "zmij"
+  ],
+  "files": {
+    "sculta.wasm": {
+      "source": "https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.7.tgz (package/wasm/sculta.wasm)",
+      "sha256": "480b64e43733e04c195a6591792a0e42acb9086bc082c122cec5c95818f7b7f9",
+      "size": 1702671
+    },
+    "sculta-0.4.7-src.tar.gz": {
+      "source": "https://github.com/wrong-nebula/sculta/archive/refs/tags/v0.4.7.tar.gz (Cargo.toml, Cargo.lock, LICENSE, package.json, crates/)",
+      "sha256": "e44c2c7e775fb75d45c54ecc08a17563f0568383fb10cad32a798d00f2c84c2c",
+      "size": 881567
+    }
+  }
+}

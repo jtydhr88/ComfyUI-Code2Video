@@ -1,0 +1,15 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"text\": {\n  \"type\": \"string\",\n  \"default\": \"beep = flash\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text_color\": {\n  \"type\": \"color\",\n  \"default\": \"#7fe9ff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"flash\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Flash\",\n  \"labels\": {\n   \"zh\": \"闪光\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#101820\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Sound"}, "inputs": {"audio": "c2v_beeps.wav"}},
+  "2": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Sound, first time"}, "inputs": {"audio": ["1", 0], "start": 0.4, "trim_start": 0.1}},
+  "3": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Sound, second time"}, "inputs": {"start": 2.0, "trim_end": 0.6, "loop": true, "duration": 1.2, "gain_db": -3.0, "pan": -0.5, "fade_out": 0.05, "audio": ["1", 0]}},
+  "4": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "5": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Flash 1"}, "inputs": {"fill": "{{flash}}", "start": 0.6, "duration": 0.033333}},
+  "6": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Flash 2"}, "inputs": {"fill": "{{flash}}", "start": 1.2, "duration": 0.033333}},
+  "7": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Flash 3"}, "inputs": {"fill": "{{flash}}", "start": 2.3, "duration": 0.033333}},
+  "8": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Flash 4"}, "inputs": {"fill": "{{flash}}", "start": 2.9, "duration": 0.033333}},
+  "9": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text"}, "inputs": {"text": "{{text}}", "size": 0.12, "color": "{{text_color}}"}},
+  "10": {"class_type": "C2V_Transform", "inputs": {"target": ["9", 0], "y": 0.2}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 320, "height": 180, "fps": 30, "duration": 3.5, "background": "#000000", "layers.layer0": ["4", 0], "layers.layer1": ["5", 0], "layers.layer2": ["6", 0], "layers.layer3": ["7", 0], "layers.layer4": ["8", 0], "layers.layer5": ["10", 0], "audio.track0": ["2", 0], "audio.track1": ["3", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/audio_track", "quality": "final"}}
+}

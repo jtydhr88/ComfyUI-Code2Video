@@ -1,0 +1,15 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"dot\": {\n  \"type\": \"color\",\n  \"default\": \"#ff00ff\",\n  \"label\": \"Dot\",\n  \"labels\": {\n   \"zh\": \"圆点\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadVideo", "_meta": {"title": "Clip"}, "inputs": {"file": "c2v_test_video.mp4"}},
+  "2": {"class_type": "C2V_VideoLayer", "_meta": {"title": "Clip on screen"}, "inputs": {"video": ["1", 0], "fit": "fill"}},
+  "3": {"class_type": "C2V_TimeRemap", "inputs": {"layer": ["2", 0], "speed": 1.0, "reverse": true}},
+  "4": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Dot"}, "inputs": {"shape": "ellipse", "fill": "{{dot}}", "width": 0.06, "height": 0.1}},
+  "5": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0.1\n3: 0.9", "easing": "linear"}},
+  "6": {"class_type": "C2V_Animate", "inputs": {"target": ["4", 0], "property": "x", "value": ["5", 0]}},
+  "7": {"class_type": "C2V_Transform", "inputs": {"target": ["6", 0], "y": 0.8}},
+  "8": {"class_type": "C2V_Group", "_meta": {"title": "Dot with its movement"}, "inputs": {"layers.layer0": ["7", 0], "duration": 3.0}},
+  "9": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n1: 2.5 easeOutCubic\n2: 2.5\n3: 0 easeInOutSine", "easing": "linear"}},
+  "10": {"class_type": "C2V_TimeRemap", "inputs": {"layer": ["8", 0], "curve": ["9", 0]}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["3", 0], "layers.layer1": ["10", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/anim_time_remap", "quality": "final"}}
+}

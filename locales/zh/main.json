@@ -1,0 +1,17 @@
+{
+  "settingsCategories": {
+    "Code2Video": "Code2Video",
+    "Editors": "编辑器"
+  },
+  "nodeCategories": {
+    "Layers": "图层",
+    "Animation": "动画",
+    "Audio": "音频",
+    "Composition": "合成",
+    "Data": "数据",
+    "Effects": "效果",
+    "Render": "渲染",
+    "Timing": "时间",
+    "3D": "3D"
+  }
+}

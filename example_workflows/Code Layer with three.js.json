@@ -1,0 +1,1108 @@
+{
+ "id": "0e9a8191-c19e-5ed2-80bd-e02c844cbd00",
+ "revision": 0,
+ "last_node_id": 12,
+ "last_link_id": 8,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "C2V_BackgroundLayer",
+   "pos": [
+    510.0,
+    30.0
+   ],
+   "size": [
+    270,
+    118
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "fill",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "fill"
+     }
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_BackgroundLayer",
+    "c2v_id": "1"
+   },
+   "widgets_values": [
+    "{{bg}}",
+    0.0,
+    0.0
+   ],
+   "title": "Background"
+  },
+  {
+   "id": 2,
+   "type": "C2V_CodeLayer",
+   "pos": [
+    0.0,
+    924.0
+   ],
+   "size": [
+    400,
+    396
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "code",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "code"
+     }
+    },
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     },
+     "shape": 7
+    },
+    {
+     "name": "three",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "three"
+     },
+     "shape": 7
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "files",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "files"
+     },
+     "shape": 7
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CodeLayer",
+    "c2v_id": "2"
+   },
+   "widgets_values": [
+    "import * as THREE from 'three';\nconst canvas = document.getElementById('stage');\nconst renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, preserveDrawingBuffer: true});\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);\ncamera.position.set(0, 0, 6);\nconst knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.2, 0.38, 160, 24), new THREE.MeshStandardMaterial({color: 0x7fe9ff, roughness: 0.35, metalness: 0.2}));\nscene.add(knot, new THREE.AmbientLight(0xffffff, 0.4));\nconst sun = new THREE.DirectionalLight(0xffffff, 2.5);\nsun.position.set(3, 4, 5);\nscene.add(sun);\nwindow.renderAt = (t, params) => {\n  renderer.setSize(canvas.width, canvas.height, false);\n  camera.aspect = canvas.width / canvas.height;\n  camera.updateProjectionMatrix();\n  knot.rotation.set(t * params.spin, t * params.spin * 1.4, 0);\n  knot.material.color.set(params.color);\n  renderer.render(scene, camera);\n};\n",
+    "{\"spin\": \"{{spin}}\", \"color\": \"keys: 0: #7fe9ff; 3: #ff4d8d\"}",
+    true,
+    "",
+    0.6,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "title": "Turning cube (three.js)"
+  },
+  {
+   "id": 3,
+   "type": "C2V_Transform",
+   "pos": [
+    490.0,
+    924.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 1
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "3"
+   },
+   "widgets_values": [
+    0.33,
+    0.5,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    955.0,
+    924.0
+   ],
+   "size": [
+    270,
+    322
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "c2v_id": "4"
+   },
+   "widgets_values": [
+    "c2v_test_image.png",
+    "image"
+   ],
+   "title": "Picture"
+  },
+  {
+   "id": 5,
+   "type": "C2V_CodeLayer",
+   "pos": [
+    1315.0,
+    924.0
+   ],
+   "size": [
+    400,
+    386
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "code",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "code"
+     }
+    },
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     },
+     "shape": 7
+    },
+    {
+     "name": "three",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "three"
+     },
+     "shape": 7
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": 2,
+     "shape": 7
+    },
+    {
+     "name": "images.image1",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "files",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "files"
+     },
+     "shape": 7
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CodeLayer",
+    "c2v_id": "5"
+   },
+   "widgets_values": [
+    "<!doctype html>\n<script>\nlet img;\nwindow.composition = {\n  async ready() { img = new Image(); img.src = assets[0].url; await img.decode(); },\n  renderAt(t, params) {\n    const c = document.getElementById('stage'), g = c.getContext('2d');\n    g.clearRect(0, 0, c.width, c.height);\n    const s = c.height * 0.55, x = (c.width - s) / 2 + Math.sin(t * 2) * c.width * 0.2;\n    g.save(); g.translate(x + s / 2, c.height * 0.35); g.rotate(t * 0.8); g.drawImage(img, -s / 2, -s / 2, s, s * img.height / img.width); g.restore();\n    for (let i = 0; i < 40; i++) { g.fillStyle = `hsl(${(i * 37 + t * 90) % 360} 90% 60%)`; g.fillRect(Math.random() * c.width, c.height * 0.9 + Math.random() * c.height * 0.08, 6, 6); }\n    g.fillStyle = '#ffffff'; g.font = '700 28px sans-serif'; g.fillText(params.label + ' ' + t.toFixed(1) + ' s', c.width * 0.08, c.height * 0.72);\n  },\n};\n</script>\n",
+    "{\"label\": \"{{label}}\"}",
+    false,
+    "",
+    0.38,
+    0.9,
+    0.0,
+    0.0
+   ],
+   "title": "Panel with the picture"
+  },
+  {
+   "id": 6,
+   "type": "C2V_Transform",
+   "pos": [
+    1805.0,
+    924.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 3
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "6"
+   },
+   "widgets_values": [
+    0.8,
+    0.5,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 10,
+   "type": "C2V_Composition",
+   "pos": [
+    980.0,
+    30.0
+   ],
+   "size": [
+    270,
+    278
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     }
+    },
+    {
+     "name": "layers",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "layers.layer0",
+     "type": "C2V_LAYER",
+     "link": 4
+    },
+    {
+     "name": "layers.layer1",
+     "type": "C2V_LAYER",
+     "link": 5,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer2",
+     "type": "C2V_LAYER",
+     "link": 6,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer3",
+     "type": "C2V_LAYER",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 7,
+     "shape": 7
+    },
+    {
+     "name": "audio",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "audio.track0",
+     "type": "C2V_AUDIO_TRACK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "editor",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "editor"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Composition",
+    "c2v_id": "10"
+   },
+   "widgets_values": [
+    960,
+    540,
+    30,
+    "#000000",
+    3
+   ],
+   "title": "Film"
+  },
+  {
+   "id": 11,
+   "type": "C2V_RenderComposition",
+   "pos": [
+    1710.0,
+    30.0
+   ],
+   "size": [
+    380,
+    122
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "link": 8
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "quality",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quality"
+     },
+     "shape": 7
+    },
+    {
+     "name": "determinism_check",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "determinism_check"
+     },
+     "shape": 7
+    },
+    {
+     "name": "param_values",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "param_values"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transparent",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "transparent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "engine_3d",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "engine_3d"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_RenderComposition",
+    "c2v_id": "11"
+   },
+   "widgets_values": [
+    "code2video/code_layer",
+    "final",
+    true,
+    "",
+    false,
+    "per_scene"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "C2V_CompositionParams",
+   "pos": [
+    510.0,
+    208.0
+   ],
+   "size": [
+    380,
+    188
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CompositionParams",
+    "c2v_id": "form"
+   },
+   "widgets_values": [
+    "{\n \"label\": {\n  \"type\": \"string\",\n  \"default\": \"frame-driven\",\n  \"label\": \"Text in the right panel\",\n  \"labels\": {\n   \"zh\": \"右侧面板文字\"\n  }\n },\n \"spin\": {\n  \"type\": \"number\",\n  \"default\": 0.9,\n  \"label\": \"Turning speed of the cube\",\n  \"labels\": {\n   \"zh\": \"方块旋转速度\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0d1b2a\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   2,
+   4,
+   0,
+   5,
+   4,
+   "IMAGE"
+  ],
+  [
+   3,
+   5,
+   0,
+   6,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   4,
+   1,
+   0,
+   10,
+   5,
+   "C2V_LAYER"
+  ],
+  [
+   5,
+   3,
+   0,
+   10,
+   6,
+   "C2V_LAYER"
+  ],
+  [
+   6,
+   6,
+   0,
+   10,
+   7,
+   "C2V_LAYER"
+  ],
+  [
+   7,
+   12,
+   0,
+   10,
+   10,
+   "C2V_PARAMS"
+  ],
+  [
+   8,
+   10,
+   0,
+   11,
+   0,
+   "C2V_COMPOSITION"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Turning cube (three.js)",
+   "bounding": [
+    -20.0,
+    848.0,
+    815.0,
+    492
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Panel with the picture",
+   "bounding": [
+    935.0,
+    848.0,
+    1175.0,
+    482
+   ],
+   "color": "#8a6d3b",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.634,
+   "offset": [
+    193.50157728706625,
+    173.50157728706625
+   ]
+  }
+ },
+ "version": 0.4
+}

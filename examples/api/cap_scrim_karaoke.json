@@ -1,0 +1,164 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"captions\": {\n  \"type\": \"json\",\n  \"default\": [\n   {\n    \"text\": \"Here\",\n    \"start\": 0.32,\n    \"end\": 0.55\n   },\n   {\n    \"text\": \"is\",\n    \"start\": 0.59,\n    \"end\": 0.76\n   },\n   {\n    \"text\": \"the\",\n    \"start\": 0.79,\n    \"end\": 0.99\n   },\n   {\n    \"text\": \"thing\",\n    \"start\": 1.02,\n    \"end\": 1.29\n   },\n   {\n    \"text\": \"nobody\",\n    \"start\": 1.32,\n    \"end\": 1.62\n   },\n   {\n    \"text\": \"tells\",\n    \"start\": 1.65,\n    \"end\": 1.92\n   },\n   {\n    \"text\": \"you\",\n    \"start\": 1.95,\n    \"end\": 2.15\n   },\n   {\n    \"text\": \"about\",\n    \"start\": 2.19,\n    \"end\": 2.45\n   },\n   {\n    \"text\": \"learning\",\n    \"start\": 2.48,\n    \"end\": 2.84\n   },\n   {\n    \"text\": \"to\",\n    \"start\": 2.88,\n    \"end\": 3.04\n   },\n   {\n    \"text\": \"code:\",\n    \"start\": 3.08,\n    \"end\": 3.31\n   },\n   {\n    \"text\": \"you\",\n    \"start\": 3.51,\n    \"end\": 3.71\n   },\n   {\n    \"text\": \"do\",\n    \"start\": 3.74,\n    \"end\": 3.91\n   },\n   {\n    \"text\": \"not\",\n    \"start\": 3.94,\n    \"end\": 4.14\n   },\n   {\n    \"text\": \"need\",\n    \"start\": 4.18,\n    \"end\": 4.41\n   },\n   {\n    \"text\": \"to\",\n    \"start\": 4.45,\n    \"end\": 4.61\n   },\n   {\n    \"text\": \"be\",\n    \"start\": 4.65,\n    \"end\": 4.81\n   },\n   {\n    \"text\": \"a\",\n    \"start\": 4.85,\n    \"end\": 4.98\n   },\n   {\n    \"text\": \"genius.\",\n    \"start\": 5.02,\n    \"end\": 5.31\n   },\n   {\n    \"text\": \"You\",\n    \"start\": 5.51,\n    \"end\": 5.71\n   },\n   {\n    \"text\": \"need\",\n    \"start\": 5.75,\n    \"end\": 5.98\n   },\n   {\n    \"text\": \"to\",\n    \"start\": 6.01,\n    \"end\": 6.18\n   },\n   {\n    \"text\": \"show\",\n    \"start\": 6.21,\n    \"end\": 6.44\n   },\n   {\n    \"text\": \"up,\",\n    \"start\": 6.48,\n    \"end\": 6.64\n   },\n   {\n    \"text\": \"every\",\n    \"start\": 6.84,\n    \"end\": 7.11\n   },\n   {\n    \"text\": \"single\",\n    \"start\": 7.14,\n    \"end\": 7.44\n   },\n   {\n    \"text\": \"day,\",\n    \"start\": 7.47,\n    \"end\": 7.67\n   },\n   {\n    \"text\": \"and\",\n    \"start\": 7.87,\n    \"end\": 8.07\n   },\n   {\n    \"text\": \"build\",\n    \"start\": 8.11,\n    \"end\": 8.37\n   },\n   {\n    \"text\": \"one\",\n    \"start\": 8.4,\n    \"end\": 8.6\n   },\n   {\n    \"text\": \"small\",\n    \"start\": 8.64,\n    \"end\": 8.9\n   },\n   {\n    \"text\": \"thing.\",\n    \"start\": 8.94,\n    \"end\": 9.2\n   }\n  ],\n  \"label\": \"Words, with times\",\n  \"labels\": {\n   \"zh\": \"字幕的词和时间\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip on screen"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "loop": true,
+   "duration": 9.6,
+   "video": [
+    "load_clip",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dark strip behind the captions"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"rgba(0,0,0,0)\"], [0.55, \"#05080fcc\"], [1, \"#05080fcc\"]]}",
+   "width": 1.0,
+   "height": 0.36
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.82,
+   "opacity": 0.85
+  }
+ },
+ "5": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "easing": "linear",
+   "delay": 0.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_CaptionsLayer",
+  "_meta": {
+   "title": "Captions"
+  },
+  "inputs": {
+   "captions": [
+    "form_captions",
+    0
+   ],
+   "size": 0.048,
+   "color": "{{text}}",
+   "highlight": "karaoke",
+   "highlight_color": "{{accent}}",
+   "position": "bottom",
+   "font": "Inter",
+   "weight": 600,
+   "max_chars": 40,
+   "max_width": 0.7,
+   "max_lines": 2,
+   "margin": 0.085,
+   "shadow_color": "#05070d",
+   "shadow_blur": 0.01,
+   "line_height": 1.22,
+   "start": 0.0
+  }
+ },
+ "7": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Captions with the dark strip"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "6",
+    0
+   ],
+   "start": 0.0,
+   "duration": 9.6
+  }
+ },
+ "8": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 9.6,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "7",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "8",
+    0
+   ],
+   "filename_prefix": "code2video/cap-scrim-karaoke"
+  }
+ },
+ "form_captions": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Words, with times (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "captions"
+  }
+ },
+ "load_clip": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip"
+  },
+  "inputs": {
+   "file": "c2v_city.mp4"
+  }
+ }
+}

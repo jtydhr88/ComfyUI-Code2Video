@@ -1,0 +1,4465 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"day_label\": {\n  \"type\": \"string\",\n  \"default\": \"Busiest day\",\n  \"label\": \"Busiest day, label\",\n  \"labels\": {\n   \"zh\": \"最忙一天的说明\"\n  }\n },\n \"day\": {\n  \"type\": \"string\",\n  \"default\": \"Thursday\",\n  \"label\": \"Busiest day\",\n  \"labels\": {\n   \"zh\": \"最忙的一天\"\n  }\n },\n \"hour_label\": {\n  \"type\": \"string\",\n  \"default\": \"Busiest hour\",\n  \"label\": \"Busiest hour, label\",\n  \"labels\": {\n   \"zh\": \"最忙时段的说明\"\n  }\n },\n \"hour\": {\n  \"type\": \"string\",\n  \"default\": \"12 pm\",\n  \"label\": \"Busiest hour\",\n  \"labels\": {\n   \"zh\": \"最忙的时段\"\n  }\n },\n \"data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\n0,1\\n1,0\\n2,0\\n3,0\\n4,1\\n5,2\\n6,5\\n7,9\\n8,14\\n9,22\\n10,31\\n11,24\\n12,12\\n13,16\\n14,21\\n15,23\\n16,19\\n17,15\\n18,11\\n19,9\\n20,8\\n21,6\\n22,4\\n23,2\",\n  \"label\": \"Work per hour, data\",\n  \"labels\": {\n   \"zh\": \"每小时工作量数据\"\n  }\n },\n \"merged\": {\n  \"type\": \"int\",\n  \"default\": 238,\n  \"label\": \"Pull requests merged\",\n  \"labels\": {\n   \"zh\": \"合并的拉取请求数\"\n  }\n },\n \"merged_label\": {\n  \"type\": \"string\",\n  \"default\": \"pull requests\\nmerged\",\n  \"label\": \"Label under the number\",\n  \"labels\": {\n   \"zh\": \"数字下方的说明\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#7b5cff\",\n  \"label\": \"Glow of the dots\",\n  \"labels\": {\n   \"zh\": \"圆点的辉光\"\n  }\n },\n \"branch\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(123,92,255,0.75)\",\n  \"label\": \"Branches\",\n  \"labels\": {\n   \"zh\": \"分支线条\"\n  }\n },\n \"dot\": {\n  \"type\": \"color\",\n  \"default\": \"#9d86ff\",\n  \"label\": \"Dots, edge\",\n  \"labels\": {\n   \"zh\": \"圆点边缘\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#f4f2ff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"panel\": {\n  \"type\": \"color\",\n  \"default\": \"#22263a\",\n  \"label\": \"Panels\",\n  \"labels\": {\n   \"zh\": \"面板颜色\"\n  }\n },\n \"bars\": {\n  \"type\": \"color\",\n  \"default\": \"#4a4e66\",\n  \"label\": \"Bars\",\n  \"labels\": {\n   \"zh\": \"柱子颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0c0d18\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Panel, day",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.74,
+   "height": 0.1,
+   "radius": 0.018
+  }
+ },
+ "2": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "1",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.2
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Busiest day, label",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "text": "{{day_label}}",
+   "size": 0.03,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.2
+  }
+ },
+ "5": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Reel of days",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "text": "Sunday\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday\nMonday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday\nMonday\nTuesday\nWednesday\n{{day}}",
+   "size": 0.038,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700,
+   "align": "right",
+   "line_height": 1.25
+  }
+ },
+ "6": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "5",
+    0
+   ],
+   "x": 0.78,
+   "y": 0.96,
+   "anchor_x": 1.0
+  }
+ },
+ "7": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "keys": "0: 0.96000\n0.4: 0.96000\n3.0: -0.13250",
+   "easing": "easeOutQuart"
+  }
+ },
+ "8": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "7",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Reel of days in its window",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "8",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "C2V_Mask",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "shape": "rect",
+   "x": 0.68,
+   "y": 0.2,
+   "width": 0.3,
+   "height": 0.085,
+   "feather": 0.022
+  }
+ },
+ "11": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Panel, hour",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.74,
+   "height": 0.1,
+   "radius": 0.018
+  }
+ },
+ "12": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.33
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Busiest hour, label",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "text": "{{hour_label}}",
+   "size": 0.03,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.33
+  }
+ },
+ "15": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Reel of hours",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "text": "12 am\n1 am\n2 am\n3 am\n4 am\n5 am\n6 am\n7 am\n8 am\n9 am\n10 am\n11 am\n12 pm\n1 pm\n2 pm\n3 pm\n4 pm\n5 pm\n6 pm\n7 pm\n8 pm\n9 pm\n10 pm\n11 pm\n12 am\n1 am\n2 am\n3 am\n4 am\n5 am\n6 am\n7 am\n8 am\n9 am\n10 am\n11 am\n12 pm\n1 pm\n2 pm\n3 pm\n4 pm\n5 pm\n6 pm\n7 pm\n8 pm\n9 pm\n10 pm\n11 pm\n12 am\n1 am\n2 am\n3 am\n4 am\n5 am\n6 am\n7 am\n8 am\n9 am\n10 am\n11 am\n12 pm\n1 pm\n2 pm\n3 pm\n4 pm\n5 pm\n6 pm\n7 pm\n8 pm\n9 pm\n10 pm\n11 pm\n12 am\n1 am\n2 am\n3 am\n4 am\n5 am\n6 am\n7 am\n8 am\n9 am\n10 am\n11 am\n{{hour}}",
+   "size": 0.038,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700,
+   "align": "right",
+   "line_height": 1.25
+  }
+ },
+ "16": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "x": 0.78,
+   "y": 2.325,
+   "anchor_x": 1.0
+  }
+ },
+ "17": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "keys": "0: 2.32500\n0.7: 2.32500\n3.4: -0.43000",
+   "easing": "easeOutQuart"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "16",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "17",
+    0
+   ]
+  }
+ },
+ "19": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Reel of hours in its window",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "18",
+    0
+   ]
+  }
+ },
+ "20": {
+  "class_type": "C2V_Mask",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "layer": [
+    "19",
+    0
+   ],
+   "shape": "rect",
+   "x": 0.68,
+   "y": 0.33,
+   "width": 0.3,
+   "height": 0.085,
+   "feather": 0.022
+  }
+ },
+ "21": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Work per hour",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "data": [
+    "form_data",
+    0
+   ],
+   "chart": "bar",
+   "width": 0.78,
+   "height": 0.36,
+   "entrance": "grow",
+   "entrance_duration": 1.6,
+   "start": 1.0,
+   "axis": false,
+   "values": false,
+   "labels": true,
+   "font_size": 0.016,
+   "text_color": "rgba(244,242,255,0.45)",
+   "colors": "[\"{{bars}}\"]",
+   "highlight": 10,
+   "highlight_at": 3.4,
+   "highlight_color": "#ffffff",
+   "tooltip": "",
+   "bar_gap": 0.3,
+   "bar_radius": 0.002,
+   "grid_color": "",
+   "font": "Inter"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.68
+  }
+ },
+ "23": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "4",
+    0
+   ],
+   "layers.layer2": [
+    "10",
+    0
+   ],
+   "layers.layer3": [
+    "12",
+    0
+   ],
+   "layers.layer4": [
+    "14",
+    0
+   ],
+   "layers.layer5": [
+    "20",
+    0
+   ],
+   "layers.layer6": [
+    "22",
+    0
+   ],
+   "duration": 6.4
+  }
+ },
+ "24": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.5,
+   "easing": "easeInCubic"
+  }
+ },
+ "25": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 1",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.0611 1.04 C 0.0442 0.6679 0.1132 -0.0223 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 0.32811089071484645
+  }
+ },
+ "26": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.216: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "27": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "26",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 1",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 0.32811089071484645,
+   "duration": 1.215901178536975
+  }
+ },
+ "29": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.216: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "31": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "29",
+    0
+   ],
+   "path": "M 0.0611 1.04 C 0.0442 0.6679 0.1132 -0.0223 0.5000 0.4200",
+   "progress": [
+    "30",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 2",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7318 1.04 C 0.7539 0.7722 0.8824 -0.0227 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 0.539797789828123
+  }
+ },
+ "33": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.324: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "34": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "32",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "33",
+    0
+   ]
+  }
+ },
+ "35": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 2",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 0.539797789828123,
+   "duration": 1.323875464968642
+  }
+ },
+ "36": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "35",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.324: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "38": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "36",
+    0
+   ],
+   "path": "M 0.7318 1.04 C 0.7539 0.7722 0.8824 -0.0227 0.5000 0.4200",
+   "progress": [
+    "37",
+    0
+   ]
+  }
+ },
+ "39": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 3",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.4213 1.04 C 0.2719 0.5779 0.2459 0.1380 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 0.6125011587850819
+  }
+ },
+ "40": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.199: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "41": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "39",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "40",
+    0
+   ]
+  }
+ },
+ "42": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 3",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 0.6125011587850819,
+   "duration": 1.1992488160950232
+  }
+ },
+ "43": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "42",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.199: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "45": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "43",
+    0
+   ],
+   "path": "M 0.4213 1.04 C 0.2719 0.5779 0.2459 0.1380 0.5000 0.4200",
+   "progress": [
+    "44",
+    0
+   ]
+  }
+ },
+ "46": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 4",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.3473 1.04 C 0.2925 0.8365 0.2079 -0.0066 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 0.763872294551561
+  }
+ },
+ "47": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.374: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "48": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "47",
+    0
+   ]
+  }
+ },
+ "49": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 4",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 0.763872294551561,
+   "duration": 1.3736907305570432
+  }
+ },
+ "50": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "49",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "51": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.374: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "52": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "50",
+    0
+   ],
+   "path": "M 0.3473 1.04 C 0.2925 0.8365 0.2079 -0.0066 0.5000 0.4200",
+   "progress": [
+    "51",
+    0
+   ]
+  }
+ },
+ "53": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 5",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.9084 1.04 C 1.0342 0.6567 0.7908 0.1173 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 0.9707738766993455
+  }
+ },
+ "54": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.115: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "55": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "53",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "54",
+    0
+   ]
+  }
+ },
+ "56": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 5",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 0.9707738766993455,
+   "duration": 1.115184857272032
+  }
+ },
+ "57": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "56",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "58": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.115: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "59": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "57",
+    0
+   ],
+   "path": "M 0.9084 1.04 C 1.0342 0.6567 0.7908 0.1173 0.5000 0.4200",
+   "progress": [
+    "58",
+    0
+   ]
+  }
+ },
+ "60": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 6",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7115 1.04 C 0.8418 0.7453 0.7937 0.1093 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.0118663290676624
+  }
+ },
+ "61": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.197: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "62": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "60",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "61",
+    0
+   ]
+  }
+ },
+ "63": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 6",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.0118663290676624,
+   "duration": 1.1969059405127327
+  }
+ },
+ "64": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "63",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "65": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.197: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "66": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "64",
+    0
+   ],
+   "path": "M 0.7115 1.04 C 0.8418 0.7453 0.7937 0.1093 0.5000 0.4200",
+   "progress": [
+    "65",
+    0
+   ]
+  }
+ },
+ "67": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 7",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.6268 1.04 C 0.6597 0.5624 0.8172 0.0169 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.03433562891788
+  }
+ },
+ "68": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.423: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "69": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "67",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "68",
+    0
+   ]
+  }
+ },
+ "70": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 7",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.03433562891788,
+   "duration": 1.4233818100793583
+  }
+ },
+ "71": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "70",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "72": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.423: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "73": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "71",
+    0
+   ],
+   "path": "M 0.6268 1.04 C 0.6597 0.5624 0.8172 0.0169 0.5000 0.4200",
+   "progress": [
+    "72",
+    0
+   ]
+  }
+ },
+ "74": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 8",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.8026 1.04 C 0.9468 0.8429 0.9487 0.1080 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.1177547540777866
+  }
+ },
+ "75": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.188: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "76": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "74",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "75",
+    0
+   ]
+  }
+ },
+ "77": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 8",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.1177547540777866,
+   "duration": 1.1881490616496135
+  }
+ },
+ "78": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "77",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "79": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.188: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "80": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "78",
+    0
+   ],
+   "path": "M 0.8026 1.04 C 0.9468 0.8429 0.9487 0.1080 0.5000 0.4200",
+   "progress": [
+    "79",
+    0
+   ]
+  }
+ },
+ "81": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 9",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.6114 1.04 C 0.6932 0.7524 0.7687 -0.0114 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.3773131044577296
+  }
+ },
+ "82": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.401: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "83": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "81",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "82",
+    0
+   ]
+  }
+ },
+ "84": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 9",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.3773131044577296,
+   "duration": 1.4006947687817044
+  }
+ },
+ "85": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "84",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "86": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.401: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "87": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "85",
+    0
+   ],
+   "path": "M 0.6114 1.04 C 0.6932 0.7524 0.7687 -0.0114 0.5000 0.4200",
+   "progress": [
+    "86",
+    0
+   ]
+  }
+ },
+ "88": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 10",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.6758 1.04 C 0.6902 0.6698 0.9320 0.0799 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.5008546337094035
+  }
+ },
+ "89": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.198: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "90": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "88",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "89",
+    0
+   ]
+  }
+ },
+ "91": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 10",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.5008546337094035,
+   "duration": 1.1984466229155473
+  }
+ },
+ "92": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "91",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "93": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.198: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "94": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "92",
+    0
+   ],
+   "path": "M 0.6758 1.04 C 0.6902 0.6698 0.9320 0.0799 0.5000 0.4200",
+   "progress": [
+    "93",
+    0
+   ]
+  }
+ },
+ "95": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 11",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.4593 1.04 C 0.3392 0.6834 0.0922 0.0623 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.3883328544908107
+  }
+ },
+ "96": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.149: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "97": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "95",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "96",
+    0
+   ]
+  }
+ },
+ "98": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 11",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.3883328544908107,
+   "duration": 1.1494329738360245
+  }
+ },
+ "99": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "98",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "100": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.149: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "101": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "99",
+    0
+   ],
+   "path": "M 0.4593 1.04 C 0.3392 0.6834 0.0922 0.0623 0.5000 0.4200",
+   "progress": [
+    "100",
+    0
+   ]
+  }
+ },
+ "102": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 12",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.9347 1.04 C 0.9526 0.6082 0.8170 0.0927 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.678228123155347
+  }
+ },
+ "103": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.338: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "104": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "102",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "103",
+    0
+   ]
+  }
+ },
+ "105": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 12",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.678228123155347,
+   "duration": 1.3378432529343576
+  }
+ },
+ "106": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "105",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "107": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.338: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "108": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "106",
+    0
+   ],
+   "path": "M 0.9347 1.04 C 0.9526 0.6082 0.8170 0.0927 0.5000 0.4200",
+   "progress": [
+    "107",
+    0
+   ]
+  }
+ },
+ "109": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 13",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.4983 1.04 C 0.3801 0.6334 0.1755 0.0725 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.7296444249330243
+  }
+ },
+ "110": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.119: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "111": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "109",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "110",
+    0
+   ]
+  }
+ },
+ "112": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 13",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.7296444249330243,
+   "duration": 1.119038047099677
+  }
+ },
+ "113": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "112",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "114": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.119: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "115": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "113",
+    0
+   ],
+   "path": "M 0.4983 1.04 C 0.3801 0.6334 0.1755 0.0725 0.5000 0.4200",
+   "progress": [
+    "114",
+    0
+   ]
+  }
+ },
+ "116": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 14",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.1508 1.04 C 0.1301 0.7675 0.1114 0.1446 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.8683558901243682
+  }
+ },
+ "117": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.227: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "118": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "116",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "117",
+    0
+   ]
+  }
+ },
+ "119": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 14",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.8683558901243682,
+   "duration": 1.227377023882249
+  }
+ },
+ "120": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "119",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "121": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.227: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "122": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "120",
+    0
+   ],
+   "path": "M 0.1508 1.04 C 0.1301 0.7675 0.1114 0.1446 0.5000 0.4200",
+   "progress": [
+    "121",
+    0
+   ]
+  }
+ },
+ "123": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 15",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7389 1.04 C 0.8867 0.6546 0.7522 0.0250 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.852982931735248
+  }
+ },
+ "124": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.188: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "125": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "123",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "124",
+    0
+   ]
+  }
+ },
+ "126": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 15",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.852982931735248,
+   "duration": 1.1880566574377491
+  }
+ },
+ "127": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "126",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "128": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.188: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "129": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "127",
+    0
+   ],
+   "path": "M 0.7389 1.04 C 0.8867 0.6546 0.7522 0.0250 0.5000 0.4200",
+   "progress": [
+    "128",
+    0
+   ]
+  }
+ },
+ "130": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 16",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.0906 1.04 C 0.0719 0.8096 0.2400 0.0728 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 1.939862028160042
+  }
+ },
+ "131": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.197: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "132": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "130",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "131",
+    0
+   ]
+  }
+ },
+ "133": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 16",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 1.939862028160042,
+   "duration": 1.196657682011516
+  }
+ },
+ "134": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "133",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "135": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.197: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "136": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "134",
+    0
+   ],
+   "path": "M 0.0906 1.04 C 0.0719 0.8096 0.2400 0.0728 0.5000 0.4200",
+   "progress": [
+    "135",
+    0
+   ]
+  }
+ },
+ "137": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 17",
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7887 1.04 C 0.8335 0.6051 0.8410 0.0890 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.1252133930500356
+  }
+ },
+ "138": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.530: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "139": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Lines"
+  },
+  "inputs": {
+   "target": [
+    "137",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "138",
+    0
+   ]
+  }
+ },
+ "140": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 17",
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.1252133930500356,
+   "duration": 1.5298610258975702
+  }
+ },
+ "141": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "140",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "142": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.530: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "143": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches In/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "141",
+    0
+   ],
+   "path": "M 0.7887 1.04 C 0.8335 0.6051 0.8410 0.0890 0.5000 0.4200",
+   "progress": [
+    "142",
+    0
+   ]
+  }
+ },
+ "144": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 18",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.4113 1.04 C 0.3327 0.7651 0.1577 0.0934 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.2167242458573657
+  }
+ },
+ "145": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.167: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "146": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "144",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "145",
+    0
+   ]
+  }
+ },
+ "147": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 18",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.2167242458573657,
+   "duration": 1.16681812320491
+  }
+ },
+ "148": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "147",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "149": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.167: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "150": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "148",
+    0
+   ],
+   "path": "M 0.4113 1.04 C 0.3327 0.7651 0.1577 0.0934 0.5000 0.4200",
+   "progress": [
+    "149",
+    0
+   ]
+  }
+ },
+ "151": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 19",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.1611 1.04 C 0.0437 0.7735 0.0614 0.0880 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.3508183385447445
+  }
+ },
+ "152": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.183: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "153": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "151",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "152",
+    0
+   ]
+  }
+ },
+ "154": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 19",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.3508183385447445,
+   "duration": 1.1830860623792097
+  }
+ },
+ "155": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "154",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "156": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.183: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "157": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "155",
+    0
+   ],
+   "path": "M 0.1611 1.04 C 0.0437 0.7735 0.0614 0.0880 0.5000 0.4200",
+   "progress": [
+    "156",
+    0
+   ]
+  }
+ },
+ "158": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 20",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.8178 1.04 C 0.8356 0.6775 0.7781 0.0261 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.388563488016459
+  }
+ },
+ "159": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.313: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "160": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "158",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "159",
+    0
+   ]
+  }
+ },
+ "161": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 20",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.388563488016459,
+   "duration": 1.3127579409268735
+  }
+ },
+ "162": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "161",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "163": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.313: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "164": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "162",
+    0
+   ],
+   "path": "M 0.8178 1.04 C 0.8356 0.6775 0.7781 0.0261 0.5000 0.4200",
+   "progress": [
+    "163",
+    0
+   ]
+  }
+ },
+ "165": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 21",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.6900 1.04 C 0.7712 0.6228 0.9058 0.0970 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.624452623357074
+  }
+ },
+ "166": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.116: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "167": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "165",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "166",
+    0
+   ]
+  }
+ },
+ "168": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 21",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.624452623357074,
+   "duration": 1.116487510771568
+  }
+ },
+ "169": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "168",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "170": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.116: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "171": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "169",
+    0
+   ],
+   "path": "M 0.6900 1.04 C 0.7712 0.6228 0.9058 0.0970 0.5000 0.4200",
+   "progress": [
+    "170",
+    0
+   ]
+  }
+ },
+ "172": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 22",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.6032 1.04 C 0.7375 0.6277 0.7904 0.1128 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.6145002953028413
+  }
+ },
+ "173": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.301: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "174": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "172",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "173",
+    0
+   ]
+  }
+ },
+ "175": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 22",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.6145002953028413,
+   "duration": 1.3006414124123042
+  }
+ },
+ "176": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "175",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "177": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.301: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "178": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "176",
+    0
+   ],
+   "path": "M 0.6032 1.04 C 0.7375 0.6277 0.7904 0.1128 0.5000 0.4200",
+   "progress": [
+    "177",
+    0
+   ]
+  }
+ },
+ "179": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 23",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7859 1.04 C 0.8435 0.6095 0.7929 0.0191 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.8038789669062307
+  }
+ },
+ "180": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.284: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "181": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "179",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "180",
+    0
+   ]
+  }
+ },
+ "182": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 23",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.8038789669062307,
+   "duration": 1.2841277037274677
+  }
+ },
+ "183": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "182",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "184": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.284: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "185": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "183",
+    0
+   ],
+   "path": "M 0.7859 1.04 C 0.8435 0.6095 0.7929 0.0191 0.5000 0.4200",
+   "progress": [
+    "184",
+    0
+   ]
+  }
+ },
+ "186": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 24",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7440 1.04 C 0.7538 0.6247 0.8750 0.0459 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.860256459529216
+  }
+ },
+ "187": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.568: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "188": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "186",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "187",
+    0
+   ]
+  }
+ },
+ "189": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 24",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.860256459529216,
+   "duration": 1.5677119428370554
+  }
+ },
+ "190": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "189",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "191": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.568: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "192": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "190",
+    0
+   ],
+   "path": "M 0.7440 1.04 C 0.7538 0.6247 0.8750 0.0459 0.5000 0.4200",
+   "progress": [
+    "191",
+    0
+   ]
+  }
+ },
+ "193": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 25",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.2996 1.04 C 0.2724 0.5601 0.1535 0.0094 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 2.9596214923067947
+  }
+ },
+ "194": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.103: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "195": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "193",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "194",
+    0
+   ]
+  }
+ },
+ "196": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 25",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 2.9596214923067947,
+   "duration": 1.1027888640061942
+  }
+ },
+ "197": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "196",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "198": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.103: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "199": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "197",
+    0
+   ],
+   "path": "M 0.2996 1.04 C 0.2724 0.5601 0.1535 0.0094 0.5000 0.4200",
+   "progress": [
+    "198",
+    0
+   ]
+  }
+ },
+ "200": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 26",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.0502 1.04 C -0.0068 0.7773 0.1899 0.1325 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.091907843227215
+  }
+ },
+ "201": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.302: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "202": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "200",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "201",
+    0
+   ]
+  }
+ },
+ "203": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 26",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.091907843227215,
+   "duration": 1.3017242979025692
+  }
+ },
+ "204": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "203",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "205": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.302: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "206": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "204",
+    0
+   ],
+   "path": "M 0.0502 1.04 C -0.0068 0.7773 0.1899 0.1325 0.5000 0.4200",
+   "progress": [
+    "205",
+    0
+   ]
+  }
+ },
+ "207": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 27",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7494 1.04 C 0.7844 0.7316 0.9193 0.0582 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.1328741359412344
+  }
+ },
+ "208": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.148: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "209": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "207",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "208",
+    0
+   ]
+  }
+ },
+ "210": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 27",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.1328741359412344,
+   "duration": 1.1479992876587357
+  }
+ },
+ "211": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "210",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "212": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.148: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "213": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "211",
+    0
+   ],
+   "path": "M 0.7494 1.04 C 0.7844 0.7316 0.9193 0.0582 0.5000 0.4200",
+   "progress": [
+    "212",
+    0
+   ]
+  }
+ },
+ "214": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 28",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.5667 1.04 C 0.5948 0.6620 0.8585 0.1382 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.3271667315649385
+  }
+ },
+ "215": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.360: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "216": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "214",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "215",
+    0
+   ]
+  }
+ },
+ "217": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 28",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.3271667315649385,
+   "duration": 1.359662199540431
+  }
+ },
+ "218": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "217",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "219": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.360: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "220": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "218",
+    0
+   ],
+   "path": "M 0.5667 1.04 C 0.5948 0.6620 0.8585 0.1382 0.5000 0.4200",
+   "progress": [
+    "219",
+    0
+   ]
+  }
+ },
+ "221": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 29",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.8225 1.04 C 0.8688 0.6663 0.8854 0.0608 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.3201121412923857
+  }
+ },
+ "222": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.305: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "223": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "221",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "222",
+    0
+   ]
+  }
+ },
+ "224": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 29",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.3201121412923857,
+   "duration": 1.3053510324965496
+  }
+ },
+ "225": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "224",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "226": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.305: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "227": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "225",
+    0
+   ],
+   "path": "M 0.8225 1.04 C 0.8688 0.6663 0.8854 0.0608 0.5000 0.4200",
+   "progress": [
+    "226",
+    0
+   ]
+  }
+ },
+ "228": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 30",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7911 1.04 C 0.8275 0.7617 0.7596 0.1409 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.541606010443159
+  }
+ },
+ "229": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.262: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "230": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "228",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "229",
+    0
+   ]
+  }
+ },
+ "231": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 30",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.541606010443159,
+   "duration": 1.261855631593395
+  }
+ },
+ "232": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "231",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "233": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.262: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "234": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "232",
+    0
+   ],
+   "path": "M 0.7911 1.04 C 0.8275 0.7617 0.7596 0.1409 0.5000 0.4200",
+   "progress": [
+    "233",
+    0
+   ]
+  }
+ },
+ "235": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 31",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.9349 1.04 C 1.0544 0.5685 0.7997 0.0483 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.7260244613041387
+  }
+ },
+ "236": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.170: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "237": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "235",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "236",
+    0
+   ]
+  }
+ },
+ "238": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 31",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.7260244613041387,
+   "duration": 1.1703464439733848
+  }
+ },
+ "239": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "238",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "240": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.170: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "241": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "239",
+    0
+   ],
+   "path": "M 0.9349 1.04 C 1.0544 0.5685 0.7997 0.0483 0.5000 0.4200",
+   "progress": [
+    "240",
+    0
+   ]
+  }
+ },
+ "242": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 32",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.0929 1.04 C 0.0460 0.5634 0.1682 0.0577 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.6924613270560798
+  }
+ },
+ "243": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.171: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "244": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "242",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "243",
+    0
+   ]
+  }
+ },
+ "245": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 32",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.6924613270560798,
+   "duration": 1.1706870931262334
+  }
+ },
+ "246": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "245",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "247": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.171: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "248": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "246",
+    0
+   ],
+   "path": "M 0.0929 1.04 C 0.0460 0.5634 0.1682 0.0577 0.5000 0.4200",
+   "progress": [
+    "247",
+    0
+   ]
+  }
+ },
+ "249": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 33",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.0708 1.04 C -0.0496 0.6820 0.1540 0.0456 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 3.859647974422046
+  }
+ },
+ "250": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.550: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "251": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "249",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "250",
+    0
+   ]
+  }
+ },
+ "252": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 33",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 3.859647974422046,
+   "duration": 1.55037529497907
+  }
+ },
+ "253": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "252",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "254": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.550: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "255": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "253",
+    0
+   ],
+   "path": "M 0.0708 1.04 C -0.0496 0.6820 0.1540 0.0456 0.5000 0.4200",
+   "progress": [
+    "254",
+    0
+   ]
+  }
+ },
+ "256": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch 34",
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.7944 1.04 C 0.9035 0.6517 0.7838 -0.0320 0.5000 0.4200",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.0022,
+   "stroke_color": "{{branch}}",
+   "width": 1.0,
+   "height": 1.0,
+   "line_cap": "round",
+   "start": 4.0088785267820874
+  }
+ },
+ "257": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.128: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "258": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Lines"
+  },
+  "inputs": {
+   "target": [
+    "256",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "257",
+    0
+   ]
+  }
+ },
+ "259": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot 34",
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#2a2140",
+   "width": 0.026,
+   "height": 0.026,
+   "stroke_width": 0.004,
+   "stroke_color": "{{dot}}",
+   "start": 4.0088785267820874,
+   "duration": 1.128444427759994
+  }
+ },
+ "260": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "259",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.4, \"radius\": 0.008, \"threshold\": 0.0, \"color\": \"{{accent}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "261": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "keys": "0: 0\n1.128: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "262": {
+  "class_type": "C2V_MotionPath",
+  "_meta": {
+   "part": "2 Pull Requests/Branches Out/Dots"
+  },
+  "inputs": {
+   "layer": [
+    "260",
+    0
+   ],
+   "path": "M 0.7944 1.04 C 0.9035 0.6517 0.7838 -0.0320 0.5000 0.4200",
+   "progress": [
+    "261",
+    0
+   ]
+  }
+ },
+ "263": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Disc",
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#1d2030",
+   "width": 0.27,
+   "height": 0.27,
+   "stroke_width": 0.003,
+   "stroke_color": "rgba(157,134,255,0.5)"
+  }
+ },
+ "264": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "target": [
+    "263",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.42
+  }
+ },
+ "265": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Pull requests merged",
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": [
+    "form_merged",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "count_duration": 4.0,
+   "easing": "linear",
+   "size": 0.075,
+   "weight": 800,
+   "color": "{{ink}}",
+   "font": "Inter"
+  }
+ },
+ "266": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "target": [
+    "265",
+    0
+   ],
+   "x": 0.53,
+   "y": 0.4
+  }
+ },
+ "267": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Branch icon",
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.006,
+   "stroke_color": "{{ink}}",
+   "line_cap": "round",
+   "width": 0.05,
+   "height": 0.06,
+   "path": "M 0.25 0.1 L 0.25 0.9 M 0.25 0.5 C 0.25 0.3 0.75 0.4 0.75 0.15"
+  }
+ },
+ "268": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "target": [
+    "267",
+    0
+   ],
+   "x": 0.415,
+   "y": 0.4
+  }
+ },
+ "269": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Label under the number",
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "text": "{{merged_label}}",
+   "size": 0.024,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600,
+   "line_height": 1.15
+  }
+ },
+ "270": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "target": [
+    "269",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.48
+  }
+ },
+ "271": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Counter with its label",
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "264",
+    0
+   ],
+   "layers.layer1": [
+    "268",
+    0
+   ],
+   "layers.layer2": [
+    "266",
+    0
+   ],
+   "layers.layer3": [
+    "270",
+    0
+   ],
+   "start": 0.6,
+   "duration": 5.4
+  }
+ },
+ "272": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "2 Pull Requests"
+  },
+  "inputs": {
+   "layer": [
+    "271",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.6,
+   "easing": "easeOutBack"
+  }
+ },
+ "273": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Branches coming in",
+   "part": "2 Pull Requests/Branches In"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "27",
+    0
+   ],
+   "layers.layer1": [
+    "31",
+    0
+   ],
+   "layers.layer2": [
+    "34",
+    0
+   ],
+   "layers.layer3": [
+    "38",
+    0
+   ],
+   "layers.layer4": [
+    "41",
+    0
+   ],
+   "layers.layer5": [
+    "45",
+    0
+   ],
+   "layers.layer6": [
+    "48",
+    0
+   ],
+   "layers.layer7": [
+    "52",
+    0
+   ],
+   "layers.layer8": [
+    "55",
+    0
+   ],
+   "layers.layer9": [
+    "59",
+    0
+   ],
+   "layers.layer10": [
+    "62",
+    0
+   ],
+   "layers.layer11": [
+    "66",
+    0
+   ],
+   "layers.layer12": [
+    "69",
+    0
+   ],
+   "layers.layer13": [
+    "73",
+    0
+   ],
+   "layers.layer14": [
+    "76",
+    0
+   ],
+   "layers.layer15": [
+    "80",
+    0
+   ],
+   "layers.layer16": [
+    "83",
+    0
+   ],
+   "layers.layer17": [
+    "87",
+    0
+   ],
+   "layers.layer18": [
+    "90",
+    0
+   ],
+   "layers.layer19": [
+    "94",
+    0
+   ],
+   "layers.layer20": [
+    "97",
+    0
+   ],
+   "layers.layer21": [
+    "101",
+    0
+   ],
+   "layers.layer22": [
+    "104",
+    0
+   ],
+   "layers.layer23": [
+    "108",
+    0
+   ],
+   "layers.layer24": [
+    "111",
+    0
+   ],
+   "layers.layer25": [
+    "115",
+    0
+   ],
+   "layers.layer26": [
+    "118",
+    0
+   ],
+   "layers.layer27": [
+    "122",
+    0
+   ],
+   "layers.layer28": [
+    "125",
+    0
+   ],
+   "layers.layer29": [
+    "129",
+    0
+   ],
+   "layers.layer30": [
+    "132",
+    0
+   ],
+   "layers.layer31": [
+    "136",
+    0
+   ],
+   "layers.layer32": [
+    "139",
+    0
+   ],
+   "layers.layer33": [
+    "143",
+    0
+   ]
+  }
+ },
+ "274": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Branches going out",
+   "part": "2 Pull Requests/Branches Out"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "146",
+    0
+   ],
+   "layers.layer1": [
+    "150",
+    0
+   ],
+   "layers.layer2": [
+    "153",
+    0
+   ],
+   "layers.layer3": [
+    "157",
+    0
+   ],
+   "layers.layer4": [
+    "160",
+    0
+   ],
+   "layers.layer5": [
+    "164",
+    0
+   ],
+   "layers.layer6": [
+    "167",
+    0
+   ],
+   "layers.layer7": [
+    "171",
+    0
+   ],
+   "layers.layer8": [
+    "174",
+    0
+   ],
+   "layers.layer9": [
+    "178",
+    0
+   ],
+   "layers.layer10": [
+    "181",
+    0
+   ],
+   "layers.layer11": [
+    "185",
+    0
+   ],
+   "layers.layer12": [
+    "188",
+    0
+   ],
+   "layers.layer13": [
+    "192",
+    0
+   ],
+   "layers.layer14": [
+    "195",
+    0
+   ],
+   "layers.layer15": [
+    "199",
+    0
+   ],
+   "layers.layer16": [
+    "202",
+    0
+   ],
+   "layers.layer17": [
+    "206",
+    0
+   ],
+   "layers.layer18": [
+    "209",
+    0
+   ],
+   "layers.layer19": [
+    "213",
+    0
+   ],
+   "layers.layer20": [
+    "216",
+    0
+   ],
+   "layers.layer21": [
+    "220",
+    0
+   ],
+   "layers.layer22": [
+    "223",
+    0
+   ],
+   "layers.layer23": [
+    "227",
+    0
+   ],
+   "layers.layer24": [
+    "230",
+    0
+   ],
+   "layers.layer25": [
+    "234",
+    0
+   ],
+   "layers.layer26": [
+    "237",
+    0
+   ],
+   "layers.layer27": [
+    "241",
+    0
+   ],
+   "layers.layer28": [
+    "244",
+    0
+   ],
+   "layers.layer29": [
+    "248",
+    0
+   ],
+   "layers.layer30": [
+    "251",
+    0
+   ],
+   "layers.layer31": [
+    "255",
+    0
+   ],
+   "layers.layer32": [
+    "258",
+    0
+   ],
+   "layers.layer33": [
+    "262",
+    0
+   ]
+  }
+ },
+ "275": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2",
+   "part": "2 Pull Requests"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "273",
+    0
+   ],
+   "layers.layer1": [
+    "274",
+    0
+   ],
+   "layers.layer2": [
+    "272",
+    0
+   ],
+   "start": 6.0
+  }
+ },
+ "276": {
+  "class_type": "C2V_ParticlesLayer",
+  "_meta": {
+   "title": "Particles"
+  },
+  "inputs": {
+   "preset": "dust",
+   "seed": 3,
+   "colors": "[\"#ffffff\", \"#bfb3ff\"]"
+  }
+ },
+ "277": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1080,
+   "height": 1080,
+   "fps": 30,
+   "duration": 12.0,
+   "background": "{{bg}}",
+   "layers.layer0": [
+    "276",
+    0
+   ],
+   "layers.layer1": [
+    "24",
+    0
+   ],
+   "layers.layer2": [
+    "275",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "278": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "277",
+    0
+   ]
+  }
+ },
+ "279": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "277",
+    0
+   ],
+   "filename_prefix": "code2video/year_review",
+   "quality": "final"
+  }
+ },
+ "form_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Work per hour, data (from the form)",
+   "part": "1 Busiest Day and Hour"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "data"
+  }
+ },
+ "form_merged": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Pull requests merged (from the form)",
+   "part": "2 Pull Requests/Counter"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "merged"
+  }
+ }
+}

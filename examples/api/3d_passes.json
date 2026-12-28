@@ -1,0 +1,21 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Ball\",\n  \"labels\": {\n   \"zh\": \"圆球\"\n  }\n },\n \"box\": {\n  \"type\": \"color\",\n  \"default\": \"#ff7b00\",\n  \"label\": \"Box\",\n  \"labels\": {\n   \"zh\": \"方块\"\n  }\n },\n \"floor\": {\n  \"type\": \"color\",\n  \"default\": \"#d0d0d0\",\n  \"label\": \"Floor\",\n  \"labels\": {\n   \"zh\": \"地面\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#05070a\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_3DPrimitive", "_meta": {"title": "Floor"}, "inputs": {"width": 10.0, "height": 10.0, "color": "{{floor}}", "shape": "plane", "roughness": 0.9, "rotation_x": -90.0, "position_y": -0.5}},
+  "2": {"class_type": "C2V_3DPrimitive", "_meta": {"title": "Ball"}, "inputs": {"width": 1.0, "height": 1.0, "color": "{{ball}}", "shape": "sphere", "metalness": 1.0, "roughness": 0.15, "position_x": -0.8}},
+  "3": {"class_type": "C2V_3DPrimitive", "_meta": {"title": "Box"}, "inputs": {"width": 0.9, "height": 0.9, "color": "{{box}}", "shape": "box", "depth": 0.9, "roughness": 0.5, "position_x": 0.9, "position_y": -0.05, "rotation_y": 30.0}},
+  "4": {"class_type": "C2V_3DModel", "_meta": {"title": "Robot arm"}, "inputs": {"src": "c2v_test_arm.glb", "animation": "spin", "fit": 1.2, "position_y": 0.9, "position_z": -1.0}},
+  "5": {"class_type": "C2V_3DCamera", "inputs": {"position_x": 0.0, "position_y": 2.2, "position_z": 4.5, "target_y": -0.2, "fov": 45.0}},
+  "6": {"class_type": "C2V_3DLights", "_meta": {"title": "Lights"}, "inputs": {"light": "directional", "intensity": 3.0, "position_x": 3.0, "position_y": 5.0, "position_z": 2.0}},
+  "7": {"class_type": "C2V_3DScene", "_meta": {"title": "3D scene"}, "inputs": {"objects.object0": ["1", 0], "objects.object1": ["2", 0], "objects.object2": ["3", 0], "objects.object3": ["4", 0], "objects.object4": ["5", 0], "objects.object5": ["6", 0]}},
+  "8": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 2.0, "background": "#000000", "layers.layer0": ["8", 0], "layers.layer1": ["7", 0], "params": ["form", 0]}},
+  "30": {"class_type": "C2V_3DPasses", "inputs": {"source": ["20", 0], "times": "0, 0.5, 1", "depth": "normalized", "normal_space": "view", "object_index": 3, "ambient_occlusion": true, "ao_radius": 0.8, "shadow": true}},
+  "31": {"class_type": "SaveImage", "inputs": {"images": ["30", 0], "filename_prefix": "code2video/3d_passes_depth"}},
+  "32": {"class_type": "SaveImage", "inputs": {"images": ["30", 1], "filename_prefix": "code2video/3d_passes_normal"}},
+  "33": {"class_type": "MaskToImage", "inputs": {"mask": ["30", 2]}},
+  "34": {"class_type": "SaveImage", "inputs": {"images": ["33", 0], "filename_prefix": "code2video/3d_passes_mask"}},
+  "35": {"class_type": "SaveImage", "inputs": {"images": ["30", 3], "filename_prefix": "code2video/3d_passes_ids"}},
+  "36": {"class_type": "SaveImage", "inputs": {"images": ["30", 4], "filename_prefix": "code2video/3d_passes_ao"}},
+  "37": {"class_type": "MaskToImage", "inputs": {"mask": ["30", 5]}},
+  "38": {"class_type": "SaveImage", "inputs": {"images": ["37", 0], "filename_prefix": "code2video/3d_passes_shadow"}}
+}

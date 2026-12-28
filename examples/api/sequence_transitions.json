@@ -1,0 +1,16 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"s1\": {\n  \"type\": \"string\",\n  \"default\": \"ONE\",\n  \"label\": \"Scene 1, word\",\n  \"labels\": {\n   \"zh\": \"第一幕文字\"\n  }\n },\n \"s2\": {\n  \"type\": \"string\",\n  \"default\": \"TWO\",\n  \"label\": \"Scene 2, word\",\n  \"labels\": {\n   \"zh\": \"第二幕文字\"\n  }\n },\n \"s3\": {\n  \"type\": \"string\",\n  \"default\": \"THREE\",\n  \"label\": \"Scene 3, word\",\n  \"labels\": {\n   \"zh\": \"第三幕文字\"\n  }\n },\n \"bg1\": {\n  \"type\": \"color\",\n  \"default\": \"#c1121f\",\n  \"label\": \"Scene 1, background\",\n  \"labels\": {\n   \"zh\": \"第一幕背景\"\n  }\n },\n \"bg2\": {\n  \"type\": \"color\",\n  \"default\": \"#003049\",\n  \"label\": \"Scene 2, background\",\n  \"labels\": {\n   \"zh\": \"第二幕背景\"\n  }\n },\n \"bg3\": {\n  \"type\": \"color\",\n  \"default\": \"#2a9d8f\",\n  \"label\": \"Scene 3, background\",\n  \"labels\": {\n   \"zh\": \"第三幕背景\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Scene 1, background"}, "inputs": {"fill": "{{bg1}}"}},
+  "2": {"class_type": "C2V_TextLayer", "_meta": {"title": "Scene 1, word"}, "inputs": {"text": "{{s1}}", "size": 0.25, "color": "{{text}}", "weight": 900, "font": "Inter"}},
+  "3": {"class_type": "C2V_Group", "_meta": {"title": "Scene 1"}, "inputs": {"layers.layer0": ["1", 0], "layers.layer1": ["2", 0], "duration": 1.6}},
+  "4": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Scene 2, background"}, "inputs": {"fill": "{{bg2}}"}},
+  "5": {"class_type": "C2V_TextLayer", "_meta": {"title": "Scene 2, word"}, "inputs": {"text": "{{s2}}", "size": 0.25, "color": "{{text}}", "weight": 900, "font": "Inter"}},
+  "6": {"class_type": "C2V_Group", "_meta": {"title": "Scene 2"}, "inputs": {"layers.layer0": ["4", 0], "layers.layer1": ["5", 0], "duration": 1.6}},
+  "7": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Scene 3, background"}, "inputs": {"fill": "{{bg3}}"}},
+  "8": {"class_type": "C2V_TextLayer", "_meta": {"title": "Scene 3, word"}, "inputs": {"text": "{{s3}}", "size": 0.25, "color": "{{text}}", "weight": 900, "font": "Inter"}},
+  "9": {"class_type": "C2V_Group", "_meta": {"title": "Scene 3"}, "inputs": {"layers.layer0": ["7", 0], "layers.layer1": ["8", 0], "duration": 1.6}},
+  "10": {"class_type": "C2V_Sequence", "_meta": {"title": "Scenes in order"}, "inputs": {"scenes.scene0": ["3", 0], "scenes.scene1": ["6", 0], "scenes.scene2": ["9", 0], "transition": "circleOpen", "transition_duration": 0.6, "easing": "easeInOutCubic", "transition_params": "{\"smoothness\": 0.1}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 0, "background": "#000000", "layers.layer0": ["10", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/sequence_transitions", "quality": "final"}},
+  "22": {"class_type": "C2V_CompositionToJSON", "inputs": {"composition": ["20", 0]}}
+}

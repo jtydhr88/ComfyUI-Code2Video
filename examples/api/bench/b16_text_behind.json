@@ -1,0 +1,1058 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"l1\": {\n  \"type\": \"string\",\n  \"default\": \"M\",\n  \"label\": \"Letter 1\",\n  \"labels\": {\n   \"zh\": \"第 1 个字母\"\n  }\n },\n \"l2\": {\n  \"type\": \"string\",\n  \"default\": \"O\",\n  \"label\": \"Letter 2\",\n  \"labels\": {\n   \"zh\": \"第 2 个字母\"\n  }\n },\n \"l3\": {\n  \"type\": \"string\",\n  \"default\": \"V\",\n  \"label\": \"Letter 3\",\n  \"labels\": {\n   \"zh\": \"第 3 个字母\"\n  }\n },\n \"l4\": {\n  \"type\": \"string\",\n  \"default\": \"E\",\n  \"label\": \"Letter 4\",\n  \"labels\": {\n   \"zh\": \"第 4 个字母\"\n  }\n },\n \"row\": {\n  \"type\": \"string\",\n  \"default\": \"MOVE\",\n  \"label\": \"Repeated word in scene 2\",\n  \"labels\": {\n   \"zh\": \"第二幕重复的文字\"\n  }\n },\n \"event\": {\n  \"type\": \"string\",\n  \"default\": \"STREET SEASON\",\n  \"label\": \"Event\",\n  \"labels\": {\n   \"zh\": \"活动名称\"\n  }\n },\n \"info\": {\n  \"type\": \"string\",\n  \"default\": \"LIVE  ·  SATURDAY 10 PM  ·  CITY HALL STEPS\",\n  \"label\": \"Place and time\",\n  \"labels\": {\n   \"zh\": \"时间地点\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#ff5a1f\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#111111\",\n  \"label\": \"Event, colour\",\n  \"labels\": {\n   \"zh\": \"活动名称颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadAudio",
+  "_meta": {
+   "title": "Music"
+  },
+  "inputs": {
+   "audio": "c2v_text_behind_beat.flac"
+  }
+ },
+ "2": {
+  "class_type": "C2V_AudioTrack",
+  "_meta": {
+   "title": "Music track"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "trim_start": 0.411,
+   "fade_out": 0.6,
+   "duration": 10.0
+  }
+ },
+ "3": {
+  "class_type": "C2V_BeatGrid",
+  "_meta": {
+   "title": "Beats of the music"
+  },
+  "inputs": {
+   "audio": [
+    "2",
+    0
+   ],
+   "method": "builtin",
+   "beats_per_bar": 4,
+   "every": 1
+  }
+ },
+ "4": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 1, whole picture"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "duration": 5.0,
+   "video": [
+    "72",
+    0
+   ]
+  }
+ },
+ "5": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Letter 1"
+  },
+  "inputs": {
+   "text": "{{l1}}",
+   "size": 0.62,
+   "color": "{{accent}}",
+   "font": "Bebas Neue",
+   "weight": 400
+  }
+ },
+ "6": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "5",
+    0
+   ],
+   "x": 0.17,
+   "y": 0.5
+  }
+ },
+ "7": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.9\n0.12: 1",
+   "easing": "easeInCubic"
+  }
+ },
+ "8": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "7",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Letter 2"
+  },
+  "inputs": {
+   "text": "{{l2}}",
+   "size": 0.62,
+   "color": "{{accent}}",
+   "font": "Bebas Neue",
+   "weight": 400
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.39,
+   "y": 0.5
+  }
+ },
+ "11": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.9\n0.12: 1",
+   "easing": "easeInCubic"
+  }
+ },
+ "12": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "11",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Letter 3"
+  },
+  "inputs": {
+   "text": "{{l3}}",
+   "size": 0.62,
+   "color": "{{accent}}",
+   "font": "Bebas Neue",
+   "weight": 400
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.61,
+   "y": 0.5
+  }
+ },
+ "15": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.9\n0.12: 1",
+   "easing": "easeInCubic"
+  }
+ },
+ "16": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "15",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Letter 4"
+  },
+  "inputs": {
+   "text": "{{l4}}",
+   "size": 0.62,
+   "color": "{{accent}}",
+   "font": "Bebas Neue",
+   "weight": 400
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.8300000000000001,
+   "y": 0.5
+  }
+ },
+ "19": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.9\n0.12: 1",
+   "easing": "easeInCubic"
+  }
+ },
+ "20": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "19",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "C2V_Stagger",
+  "_meta": {
+   "title": "Letters behind the person"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "8",
+    0
+   ],
+   "layers.layer1": [
+    "12",
+    0
+   ],
+   "layers.layer2": [
+    "16",
+    0
+   ],
+   "layers.layer3": [
+    "20",
+    0
+   ],
+   "times": [
+    "3",
+    0
+   ],
+   "duration": 5.0
+  }
+ },
+ "22": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 1, mask of the person"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_1_matte.mp4"
+  }
+ },
+ "23": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 1, person only"
+  },
+  "inputs": {
+   "mask_video": [
+    "22",
+    0
+   ],
+   "fit": "cover",
+   "width": 1.0,
+   "height": 1.0,
+   "duration": 5.0,
+   "video": [
+    "72",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "effect": "grayscale",
+   "params": "{\"amount\": 1}"
+  }
+ },
+ "25": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "24",
+    0
+   ],
+   "effect": "halftone",
+   "params": "{\"dot_size\": 1.0, \"spacing\": 0.0075, \"angle\": 35, \"color_mode\": \"blackWhite\", \"softness\": 0.6}"
+  }
+ },
+ "27": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 1, mask for the outline"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_1_matte.mp4"
+  }
+ },
+ "28": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 1, person for the outline"
+  },
+  "inputs": {
+   "mask_video": [
+    "27",
+    0
+   ],
+   "fit": "cover",
+   "width": 1.0,
+   "height": 1.0,
+   "duration": 5.0,
+   "video": [
+    "72",
+    0
+   ]
+  }
+ },
+ "29": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "effect": "colorMatrix",
+   "params": "{\"matrix\": [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]}"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "29",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 4.0, \"radius\": 0.005, \"threshold\": 0.0, \"color\": \"#ffffff\", \"source\": \"alpha\", \"blend_mode\": \"normal\"}"
+  }
+ },
+ "31": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "4",
+    0
+   ],
+   "layers.layer1": [
+    "21",
+    0
+   ],
+   "layers.layer2": [
+    "30",
+    0
+   ],
+   "layers.layer3": [
+    "25",
+    0
+   ],
+   "duration": 5.0
+  }
+ },
+ "32": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background of scene 2"
+  },
+  "inputs": {
+   "fill": "{{accent}}",
+   "start": 5.0,
+   "duration": 5.0
+  }
+ },
+ "33": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Row 1"
+  },
+  "inputs": {
+   "text": "{{row}} {{row}} {{row}} {{row}} {{row}} {{row}}",
+   "size": 0.2,
+   "color": "rgba(255,255,255,0.16)",
+   "font": "Bebas Neue",
+   "start": 5.0,
+   "duration": 5.0
+  }
+ },
+ "34": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "33",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.14
+  }
+ },
+ "35": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.58\n5: 0.42",
+   "easing": "linear"
+  }
+ },
+ "36": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "34",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "35",
+    0
+   ]
+  }
+ },
+ "37": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Row 2"
+  },
+  "inputs": {
+   "text": "{{row}} {{row}} {{row}} {{row}} {{row}} {{row}}",
+   "size": 0.2,
+   "color": "rgba(255,255,255,0.16)",
+   "font": "Bebas Neue",
+   "start": 5.0,
+   "duration": 5.0
+  }
+ },
+ "38": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "37",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.38
+  }
+ },
+ "39": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.42\n5: 0.58",
+   "easing": "linear"
+  }
+ },
+ "40": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "38",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "39",
+    0
+   ]
+  }
+ },
+ "41": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Row 3"
+  },
+  "inputs": {
+   "text": "{{row}} {{row}} {{row}} {{row}} {{row}} {{row}}",
+   "size": 0.2,
+   "color": "rgba(255,255,255,0.16)",
+   "font": "Bebas Neue",
+   "start": 5.0,
+   "duration": 5.0
+  }
+ },
+ "42": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "41",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.62
+  }
+ },
+ "43": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.58\n5: 0.42",
+   "easing": "linear"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "42",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "43",
+    0
+   ]
+  }
+ },
+ "45": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Row 4"
+  },
+  "inputs": {
+   "text": "{{row}} {{row}} {{row}} {{row}} {{row}} {{row}}",
+   "size": 0.2,
+   "color": "rgba(255,255,255,0.16)",
+   "font": "Bebas Neue",
+   "start": 5.0,
+   "duration": 5.0
+  }
+ },
+ "46": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "45",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.86
+  }
+ },
+ "47": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.42\n5: 0.58",
+   "easing": "linear"
+  }
+ },
+ "48": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "47",
+    0
+   ]
+  }
+ },
+ "49": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "White card"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.46,
+   "height": 0.62
+  }
+ },
+ "50": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "49",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.6
+  }
+ },
+ "51": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 2 in the card"
+  },
+  "inputs": {
+   "fit": "cover",
+   "width": 0.46,
+   "height": 0.86,
+   "video": [
+    "load_clip_2",
+    0
+   ]
+  }
+ },
+ "52": {
+  "class_type": "C2V_Mask",
+  "inputs": {
+   "layer": [
+    "51",
+    0
+   ],
+   "mode": "shape",
+   "shape": "rect",
+   "x": 0.5,
+   "y": 0.635,
+   "width": 0.9,
+   "height": 0.66
+  }
+ },
+ "53": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "52",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "54": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 2, mask of the person"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_2_matte.mp4"
+  }
+ },
+ "55": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 2, person only"
+  },
+  "inputs": {
+   "mask_video": [
+    "54",
+    0
+   ],
+   "fit": "cover",
+   "width": 0.46,
+   "height": 0.86,
+   "video": [
+    "load_clip_2",
+    0
+   ]
+  }
+ },
+ "56": {
+  "class_type": "C2V_Mask",
+  "inputs": {
+   "layer": [
+    "55",
+    0
+   ],
+   "mode": "shape",
+   "shape": "rect",
+   "x": 0.5,
+   "y": 0.635,
+   "width": 0.9,
+   "height": 0.66,
+   "invert": true
+  }
+ },
+ "57": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "56",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "58": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with the person"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "50",
+    0
+   ],
+   "layers.layer1": [
+    "53",
+    0
+   ],
+   "layers.layer2": [
+    "57",
+    0
+   ]
+  }
+ },
+ "59": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "58",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5,
+   "rotation": -5,
+   "scale_x": 1.05,
+   "scale_y": 1.05
+  }
+ },
+ "60": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card in scene 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "59",
+    0
+   ],
+   "start": 5.0,
+   "duration": 5.0
+  }
+ },
+ "61": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Event"
+  },
+  "inputs": {
+   "text": "{{event}}",
+   "size": 0.13,
+   "color": "{{ink}}",
+   "font": "Bebas Neue",
+   "background": "#ffffff",
+   "padding": 0.012,
+   "start": 8.5,
+   "duration": 1.5
+  }
+ },
+ "62": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "61",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.83,
+   "rotation": -5
+  }
+ },
+ "63": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "62",
+    0
+   ],
+   "preset": "scale",
+   "duration": 0.15,
+   "easing": "easeOutBack"
+  }
+ },
+ "64": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Place and time"
+  },
+  "inputs": {
+   "text": "{{info}}",
+   "size": 0.034,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 700,
+   "letter_spacing": 0.12,
+   "start": 9.0,
+   "duration": 1.0
+  }
+ },
+ "65": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "64",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.94,
+   "rotation": -5
+  }
+ },
+ "66": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "65",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.12
+  }
+ },
+ "67": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "32",
+    0
+   ],
+   "layers.layer1": [
+    "36",
+    0
+   ],
+   "layers.layer2": [
+    "40",
+    0
+   ],
+   "layers.layer3": [
+    "44",
+    0
+   ],
+   "layers.layer4": [
+    "48",
+    0
+   ],
+   "layers.layer5": [
+    "60",
+    0
+   ],
+   "layers.layer6": [
+    "63",
+    0
+   ],
+   "layers.layer7": [
+    "66",
+    0
+   ]
+  }
+ },
+ "68": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "duration": 10.0,
+   "background": "#000000",
+   "layers.layer0": [
+    "31",
+    0
+   ],
+   "layers.layer1": [
+    "67",
+    0
+   ],
+   "audio.track0": [
+    "2",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "69": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "68",
+    0
+   ]
+  }
+ },
+ "70": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "68",
+    0
+   ],
+   "filename_prefix": "code2video/text_behind",
+   "quality": "final"
+  }
+ },
+ "71": {
+  "class_type": "C2V_RenderLayer",
+  "inputs": {
+   "source": [
+    "still_film",
+    0
+   ],
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "start": 2.0,
+   "end": 2.5,
+   "alpha": "straight"
+  }
+ },
+ "72": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 1"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_1.mp4"
+  }
+ },
+ "73": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "72",
+    0
+   ]
+  }
+ },
+ "74": {
+  "class_type": "ImageFromBatch",
+  "inputs": {
+   "image": [
+    "73",
+    0
+   ],
+   "batch_index": 48,
+   "length": 12
+  }
+ },
+ "75": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "74",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": 1920,
+   "height": 1080,
+   "crop": "center"
+  }
+ },
+ "76": {
+  "class_type": "InvertMask",
+  "inputs": {
+   "mask": [
+    "71",
+    1
+   ]
+  }
+ },
+ "77": {
+  "class_type": "ImageCompositeMasked",
+  "inputs": {
+   "destination": [
+    "75",
+    0
+   ],
+   "source": [
+    "71",
+    0
+   ],
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "mask": [
+    "76",
+    0
+   ]
+  }
+ },
+ "78": {
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save a still"
+  },
+  "inputs": {
+   "images": [
+    "77",
+    0
+   ],
+   "filename_prefix": "code2video/outside_composite"
+  }
+ },
+ "load_clip_2": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 2"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_2.mp4"
+  }
+ },
+ "still_film": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film of this layer alone"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "duration": 10.0,
+   "background": "#000000",
+   "layers.layer0": [
+    "21",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ }
+}

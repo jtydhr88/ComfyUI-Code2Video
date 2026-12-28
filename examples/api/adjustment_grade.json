@@ -1,0 +1,15 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"ABOVE\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#00f5d4\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Circle\",\n  \"labels\": {\n   \"zh\": \"圆形\"\n  }\n },\n \"bg_start\": {\n  \"type\": \"color\",\n  \"default\": \"#ff5400\",\n  \"label\": \"Background, left\",\n  \"labels\": {\n   \"zh\": \"背景左侧\"\n  }\n },\n \"bg_end\": {\n  \"type\": \"color\",\n  \"default\": \"#3a86ff\",\n  \"label\": \"Background, right\",\n  \"labels\": {\n   \"zh\": \"背景右侧\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 120, \"stops\": [[0, \"{{bg_start}}\"], [1, \"{{bg_end}}\"]]}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Circle"}, "inputs": {"shape": "ellipse", "fill": "{{ball}}", "width": 0.25, "height": 0.44}},
+  "3": {"class_type": "C2V_Transform", "inputs": {"target": ["2", 0], "x": 0.3, "y": 0.5}},
+  "4": {"class_type": "C2V_AdjustmentLayer", "inputs": {"start": 1.0, "duration": 1.0}},
+  "5": {"class_type": "C2V_Effect", "inputs": {"layer": ["4", 0], "effect": "grayscale", "params": "{\"amount\": 1}"}},
+  "6": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text"}, "inputs": {"text": "{{word}}", "size": 0.14, "color": "{{text}}", "weight": 900, "font": "Inter"}},
+  "7": {"class_type": "C2V_Transform", "inputs": {"target": ["6", 0], "x": 0.7, "y": 0.5}},
+  "8": {"class_type": "C2V_AdjustmentLayer", "inputs": {"start": 2.0}},
+  "9": {"class_type": "C2V_Effect", "inputs": {"layer": ["8", 0], "effect": "vignette", "params": "{\"intensity\": 0.9}"}},
+  "10": {"class_type": "C2V_Effect", "inputs": {"layer": ["9", 0], "effect": "filmGrain", "params": "{\"amount\": 0.3}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["3", 0], "layers.layer2": ["5", 0], "layers.layer3": ["7", 0], "layers.layer4": ["10", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/adjustment_grade", "quality": "final"}}
+}

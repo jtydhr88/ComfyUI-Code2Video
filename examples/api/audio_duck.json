@@ -1,0 +1,12 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"text\": {\n  \"type\": \"string\",\n  \"default\": \"music ducks under the voice\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text_color\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"bg_start\": {\n  \"type\": \"color\",\n  \"default\": \"#1d3557\",\n  \"label\": \"Background, top left\",\n  \"labels\": {\n   \"zh\": \"背景左上\"\n  }\n },\n \"bg_end\": {\n  \"type\": \"color\",\n  \"default\": \"#457b9d\",\n  \"label\": \"Background, bottom right\",\n  \"labels\": {\n   \"zh\": \"背景右下\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Music"}, "inputs": {"audio": "c2v_music.wav"}},
+  "2": {"class_type": "LoadAudio", "_meta": {"title": "Voice"}, "inputs": {"audio": "c2v_voice.wav"}},
+  "3": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Music track"}, "inputs": {"audio": ["1", 0], "gain_db": -2.0}},
+  "4": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Voice track"}, "inputs": {"audio": ["2", 0], "start": 0.5}},
+  "5": {"class_type": "C2V_AudioDuck", "_meta": {"title": "Music, quieter under the voice"}, "inputs": {"main": ["4", 0], "ducked": ["3", 0], "depth": 12.0, "threshold": -40.0, "attack": 0.03, "release": 0.3, "lookahead": 0.05}},
+  "6": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 135, \"stops\": [[0, \"{{bg_start}}\"], [1, \"{{bg_end}}\"]]}"}},
+  "7": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text"}, "inputs": {"text": "{{text}}", "size": 0.08, "color": "{{text_color}}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 480, "height": 270, "fps": 30, "duration": 6.5, "background": "#000000", "layers.layer0": ["6", 0], "layers.layer1": ["7", 0], "audio.track0": ["5", 0], "audio.track1": ["4", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/audio_duck", "quality": "final"}}
+}

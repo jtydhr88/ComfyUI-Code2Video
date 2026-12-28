@@ -1,0 +1,372 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"label\": {\n  \"type\": \"string\",\n  \"default\": \"Total renders this month\",\n  \"label\": \"Label\",\n  \"doc\": \"label above the number (<= 32 characters)\",\n  \"docs\": {\n   \"zh\": \"数字上方的说明（不超过 32 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"标签文字\"\n  }\n },\n \"prefix\": {\n  \"type\": \"string\",\n  \"default\": \"\",\n  \"label\": \"Prefix\",\n  \"doc\": \"prefix, e.g. $ or +\",\n  \"docs\": {\n   \"zh\": \"数字前面的符号，如 $ 或 +\"\n  },\n  \"labels\": {\n   \"zh\": \"前缀\"\n  }\n },\n \"suffix\": {\n  \"type\": \"string\",\n  \"default\": \"\",\n  \"label\": \"Suffix\",\n  \"doc\": \"suffix, e.g. % or K\",\n  \"docs\": {\n   \"zh\": \"数字后面的符号，如 % 或 K\"\n  },\n  \"labels\": {\n   \"zh\": \"后缀\"\n  }\n },\n \"unit\": {\n  \"type\": \"string\",\n  \"default\": \"UP 24% ON NOVEMBER\",\n  \"label\": \"Line under the number\",\n  \"doc\": \"line under the number in the accent (caps, <= 28 characters)\",\n  \"docs\": {\n   \"zh\": \"数字下方的一行强调色文字（英文用大写，不超过 28 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"数字下方的文字\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"number\": {\n  \"type\": \"number\",\n  \"default\": 112315,\n  \"label\": \"Number\",\n  \"labels\": {\n   \"zh\": \"数字\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Label"
+  },
+  "inputs": {
+   "text": "{{label}}",
+   "size": 0.04,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 600,
+   "letter_spacing": -0.005
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "y": 0.33
+  }
+ },
+ "5": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.45,
+   "stagger": 0.1,
+   "delay": 0.0,
+   "easing": "easeOutQuart",
+   "amount": 0.6
+  }
+ },
+ "6": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Number"
+  },
+  "inputs": {
+   "from": 0,
+   "to": [
+    "form_number",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "{{prefix}}",
+   "suffix": "{{suffix}}",
+   "font": "Inter",
+   "count_duration": 1.6,
+   "delay": 0.0,
+   "size": 0.2,
+   "weight": 800,
+   "color": "#ffffff",
+   "easing": "easeOutExpo",
+   "letter_spacing": -0.03,
+   "start": 0.25
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "y": 0.5
+  }
+ },
+ "8": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.8,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "9": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Number, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "8",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.016, \"threshold\": 0.4}"
+  }
+ },
+ "11": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line under the number"
+  },
+  "inputs": {
+   "text": "{{unit}}",
+   "size": 0.032,
+   "color": "{{accent}}",
+   "font": "JetBrains Mono",
+   "weight": 600,
+   "letter_spacing": 0.2
+  }
+ },
+ "12": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "y": 0.665
+  }
+ },
+ "13": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "12",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.5,
+   "easing": "easeOutQuart",
+   "delay": 0.9
+  }
+ },
+ "14": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line, empty"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.36,
+   "height": 0.006,
+   "radius": 0.003
+  }
+ },
+ "15": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "x": 0.32,
+   "y": 0.735,
+   "anchor_x": 0.0,
+   "opacity": 0.14
+  }
+ },
+ "16": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.5,
+   "easing": "easeOutQuart",
+   "delay": 0.6
+  }
+ },
+ "17": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line, filled"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.0,
+   "height": 0.006,
+   "radius": 0.003
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.32,
+   "y": 0.735,
+   "anchor_x": 0.0
+  }
+ },
+ "19": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.8: 0\n2.2: 0.36",
+   "easing": "easeOutQuart"
+  }
+ },
+ "20": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "multiply",
+   "a": [
+    "19",
+    0
+   ],
+   "b_value": 0.72
+  }
+ },
+ "21": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "10",
+    0
+   ],
+   "layers.layer2": [
+    "13",
+    0
+   ],
+   "layers.layer3": [
+    "16",
+    0
+   ],
+   "layers.layer4": [
+    "21",
+    0
+   ],
+   "start": 0.0,
+   "duration": 4.5
+  }
+ },
+ "23": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1\n4.5: 1.03",
+   "easing": "easeInOutSine"
+  }
+ },
+ "24": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "22",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "23",
+    0
+   ]
+  }
+ },
+ "25": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "24",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "easeInCubic"
+  }
+ },
+ "26": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 4.5,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "25",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "27": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "26",
+    0
+   ],
+   "filename_prefix": "code2video/num-hero-counter"
+  }
+ },
+ "form_number": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Number (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "number"
+  }
+ }
+}

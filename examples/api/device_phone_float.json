@@ -1,0 +1,701 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"headline\": {\n  \"type\": \"string\",\n  \"default\": \"Your day, already planned\",\n  \"label\": \"Headline\",\n  \"doc\": \"one-line headline (<= 5 words)\",\n  \"docs\": {\n   \"zh\": \"一行大标题（英文不超过 5 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"大标题\"\n  }\n },\n \"left_label\": {\n  \"type\": \"string\",\n  \"default\": \"Focus time\",\n  \"label\": \"Left label\",\n  \"doc\": \"left card label\",\n  \"docs\": {\n   \"zh\": \"左侧卡片的说明\"\n  },\n  \"labels\": {\n   \"zh\": \"左侧说明\"\n  }\n },\n \"left_value\": {\n  \"type\": \"string\",\n  \"default\": \"5h 42m\",\n  \"label\": \"Left value\",\n  \"doc\": \"left card value\",\n  \"docs\": {\n   \"zh\": \"左侧卡片的数值\"\n  },\n  \"labels\": {\n   \"zh\": \"左侧数值\"\n  }\n },\n \"right_label\": {\n  \"type\": \"string\",\n  \"default\": \"Due today\",\n  \"label\": \"Right label\",\n  \"doc\": \"right card label\",\n  \"docs\": {\n   \"zh\": \"右侧卡片的说明\"\n  },\n  \"labels\": {\n   \"zh\": \"右侧说明\"\n  }\n },\n \"right_value\": {\n  \"type\": \"string\",\n  \"default\": \"3 tasks\",\n  \"label\": \"Right value\",\n  \"doc\": \"right card value\",\n  \"docs\": {\n   \"zh\": \"右侧卡片的数值\"\n  },\n  \"labels\": {\n   \"zh\": \"右侧数值\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"panel\": {\n  \"type\": \"color\",\n  \"default\": \"#1c273b\",\n  \"label\": \"Small cards\",\n  \"labels\": {\n   \"zh\": \"小卡片底色\"\n  }\n },\n \"glow\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Glow behind\",\n  \"labels\": {\n   \"zh\": \"背后的光晕\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Glow behind"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.5, \"stops\": [[0, \"{{glow}}\"], [0.62, \"{{glow}}00\"]]}",
+   "width": 0.9,
+   "height": 1.5
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.62
+  }
+ },
+ "5": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.1,
+   "amplitude": 0.05,
+   "offset": 1.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "5",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline"
+  },
+  "inputs": {
+   "text": "{{headline}}",
+   "size": 0.08,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03
+  }
+ },
+ "8": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.13
+  }
+ },
+ "9": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.55,
+   "stagger": 0.12,
+   "delay": 0.1,
+   "easing": "easeOutQuart"
+  }
+ },
+ "10": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Screenshot on screen"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "image": [
+    "load_screenshot",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "C2V_DeviceMockup",
+  "_meta": {
+   "title": "Phone"
+  },
+  "inputs": {
+   "device": "phone",
+   "screen": [
+    "10",
+    0
+   ],
+   "screen_fit": "cover",
+   "width": 0.17,
+   "theme": "dark",
+   "shadow": 0.6
+  }
+ },
+ "12": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.61
+  }
+ },
+ "13": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.3: -7\n1.4: 0",
+   "easing": "easeOutQuart"
+  }
+ },
+ "14": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "12",
+    0
+   ],
+   "property": "rotation",
+   "value": [
+    "13",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.25,
+   "amplitude": 0.006,
+   "offset": 0.61
+  }
+ },
+ "16": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "15",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.9,
+   "easing": "easeOutQuart",
+   "delay": 0.3
+  }
+ },
+ "18": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Left card"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.14,
+   "height": 0.105,
+   "radius": 0.02
+  }
+ },
+ "19": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "18",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.012, \"blur\": 0.035, \"color\": \"#00000073\"}"
+  }
+ },
+ "20": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Left card, accent bar"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.004,
+   "height": 0.055,
+   "radius": 0.002
+  }
+ },
+ "21": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "x": 0.444,
+   "y": 0.5
+  }
+ },
+ "22": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Left label"
+  },
+  "inputs": {
+   "text": "{{left_label}}",
+   "size": 0.028,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "23": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "22",
+    0
+   ],
+   "x": 0.456,
+   "y": 0.478,
+   "anchor_x": 0.0,
+   "opacity": 0.7
+  }
+ },
+ "24": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Left value"
+  },
+  "inputs": {
+   "text": "{{left_value}}",
+   "size": 0.04,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "align": "left",
+   "letter_spacing": -0.01
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "x": 0.456,
+   "y": 0.528,
+   "anchor_x": 0.0
+  }
+ },
+ "26": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Left card with its number"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "19",
+    0
+   ],
+   "layers.layer1": [
+    "21",
+    0
+   ],
+   "layers.layer2": [
+    "23",
+    0
+   ],
+   "layers.layer3": [
+    "25",
+    0
+   ],
+   "start": 1.2
+  }
+ },
+ "27": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "26",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.55,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "28": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.35,
+   "amplitude": 0.008,
+   "offset": 0.0,
+   "phase": 0.0
+  }
+ },
+ "29": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a_value": 0.3,
+   "b_value": 0.0
+  }
+ },
+ "30": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "28",
+    0
+   ],
+   "b_value": 0.46
+  }
+ },
+ "31": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "29",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "30",
+    0
+   ]
+  }
+ },
+ "33": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Right card"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.14,
+   "height": 0.105,
+   "radius": 0.02
+  }
+ },
+ "34": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "33",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.012, \"blur\": 0.035, \"color\": \"#00000073\"}"
+  }
+ },
+ "35": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Right card, accent bar"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.004,
+   "height": 0.055,
+   "radius": 0.002
+  }
+ },
+ "36": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "x": 0.444,
+   "y": 0.5
+  }
+ },
+ "37": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Right label"
+  },
+  "inputs": {
+   "text": "{{right_label}}",
+   "size": 0.028,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "37",
+    0
+   ],
+   "x": 0.456,
+   "y": 0.478,
+   "anchor_x": 0.0,
+   "opacity": 0.7
+  }
+ },
+ "39": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Right value"
+  },
+  "inputs": {
+   "text": "{{right_value}}",
+   "size": 0.04,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "align": "left",
+   "letter_spacing": -0.01
+  }
+ },
+ "40": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "39",
+    0
+   ],
+   "x": 0.456,
+   "y": 0.528,
+   "anchor_x": 0.0
+  }
+ },
+ "41": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Right card with its number"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "34",
+    0
+   ],
+   "layers.layer1": [
+    "36",
+    0
+   ],
+   "layers.layer2": [
+    "38",
+    0
+   ],
+   "layers.layer3": [
+    "40",
+    0
+   ],
+   "start": 1.38
+  }
+ },
+ "42": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "41",
+    0
+   ],
+   "preset": "slideLeft",
+   "duration": 0.55,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "43": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.35,
+   "amplitude": 0.008,
+   "offset": 0.0,
+   "phase": 0.5
+  }
+ },
+ "44": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a_value": 0.7,
+   "b_value": 0.0
+  }
+ },
+ "45": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "43",
+    0
+   ],
+   "b_value": 0.68
+  }
+ },
+ "46": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "42",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "44",
+    0
+   ]
+  }
+ },
+ "47": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "45",
+    0
+   ]
+  }
+ },
+ "48": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "49": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "48",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.85, \"softness\": 0.55}"
+  }
+ },
+ "50": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "49",
+    0
+   ],
+   "effect": "filmGrain",
+   "params": "{\"amount\": 0.05, \"grain_size\": 0.0012}"
+  }
+ },
+ "51": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "6",
+    0
+   ],
+   "layers.layer2": [
+    "50",
+    0
+   ],
+   "layers.layer3": [
+    "9",
+    0
+   ],
+   "layers.layer4": [
+    "17",
+    0
+   ],
+   "layers.layer5": [
+    "32",
+    0
+   ],
+   "layers.layer6": [
+    "47",
+    0
+   ],
+   "start": 0.0,
+   "duration": 6.0
+  }
+ },
+ "52": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "51",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "53": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "52",
+    0
+   ],
+   "filename_prefix": "code2video/device-phone-float"
+  }
+ },
+ "load_screenshot": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Screenshot"
+  },
+  "inputs": {
+   "image": "c2v_kit_phone.png"
+  }
+ }
+}

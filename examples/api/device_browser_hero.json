@@ -1,0 +1,714 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"eyebrow\": {\n  \"type\": \"string\",\n  \"default\": \"PRODUCT 3.0\",\n  \"label\": \"Eyebrow\",\n  \"doc\": \"small caps label (<= 20 characters)\",\n  \"docs\": {\n   \"zh\": \"大标题上方的小字（不超过 20 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"眉题\"\n  }\n },\n \"headline\": {\n  \"type\": \"string\",\n  \"default\": \"Plan launches in one board\",\n  \"label\": \"Headline\",\n  \"doc\": \"headline, wraps to 2 lines (<= 6 words)\",\n  \"docs\": {\n   \"zh\": \"大标题，会折成两行（英文不超过 6 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"大标题\"\n  }\n },\n \"subline\": {\n  \"type\": \"string\",\n  \"default\": \"Tasks, owners and dates in one view your whole team reads.\",\n  \"label\": \"Subline\",\n  \"doc\": \"supporting line (<= 64 characters)\",\n  \"docs\": {\n   \"zh\": \"补充说明的一行字（不超过 64 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"副标题\"\n  }\n },\n \"cta\": {\n  \"type\": \"string\",\n  \"default\": \"Try it free\",\n  \"label\": \"Button\",\n  \"doc\": \"button text (<= 16 characters)\",\n  \"docs\": {\n   \"zh\": \"按钮上的文字（不超过 16 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"按钮文字\"\n  }\n },\n \"stat_label\": {\n  \"type\": \"string\",\n  \"default\": \"Shipped on time\",\n  \"label\": \"Stat label\",\n  \"doc\": \"floating card label\",\n  \"docs\": {\n   \"zh\": \"悬浮卡片上的说明\"\n  },\n  \"labels\": {\n   \"zh\": \"大数字的说明\"\n  }\n },\n \"stat_value\": {\n  \"type\": \"string\",\n  \"default\": \"+38%\",\n  \"label\": \"Stat value\",\n  \"doc\": \"floating card value\",\n  \"docs\": {\n   \"zh\": \"悬浮卡片上的数值\"\n  },\n  \"labels\": {\n   \"zh\": \"大数字\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"panel\": {\n  \"type\": \"color\",\n  \"default\": \"#1c273b\",\n  \"label\": \"Small card\",\n  \"labels\": {\n   \"zh\": \"小卡片底色\"\n  }\n },\n \"glow\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Glow behind\",\n  \"labels\": {\n   \"zh\": \"背后的光晕\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Glow behind"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.5, \"stops\": [[0, \"{{glow}}\"], [0.62, \"{{glow}}00\"]]}",
+   "width": 0.9,
+   "height": 1.5
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.66,
+   "y": 0.5
+  }
+ },
+ "5": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.1,
+   "amplitude": 0.05,
+   "offset": 1.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "5",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Eyebrow"
+  },
+  "inputs": {
+   "text": "{{eyebrow}}",
+   "size": 0.028,
+   "color": "{{accent}}",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.2,
+   "align": "left"
+  }
+ },
+ "8": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.3,
+   "anchor_x": 0.0
+  }
+ },
+ "9": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.45,
+   "easing": "easeOutQuart",
+   "delay": 0.1
+  }
+ },
+ "10": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline"
+  },
+  "inputs": {
+   "text": "{{headline}}",
+   "size": 0.085,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "line_height": 1.04,
+   "max_width": 0.36,
+   "align": "left"
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.335,
+   "anchor_x": 0.0,
+   "anchor_y": 0.0
+  }
+ },
+ "12": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "11",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.55,
+   "stagger": 0.11,
+   "delay": 0.25,
+   "easing": "easeOutQuart"
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Subline"
+  },
+  "inputs": {
+   "text": "{{subline}}",
+   "size": 0.034,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "max_width": 0.34,
+   "align": "left",
+   "line_height": 1.3
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.57,
+   "anchor_x": 0.0,
+   "anchor_y": 0.0
+  }
+ },
+ "15": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.5,
+   "easing": "easeOutQuart",
+   "delay": 0.85
+  }
+ },
+ "16": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Button 2"
+  },
+  "inputs": {
+   "text": "{{cta}}",
+   "size": 0.03,
+   "color": "#0c101c",
+   "font": "Inter",
+   "weight": 700,
+   "align": "left"
+  }
+ },
+ "17": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "16",
+    0
+   ],
+   "x": 0.078,
+   "y": 0.735,
+   "anchor_x": 0.0
+  }
+ },
+ "18": {
+  "class_type": "C2V_LayerId",
+  "inputs": {
+   "layer": [
+    "17",
+    0
+   ],
+   "id": "dh_cta"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "width",
+   "layer_id": "dh_cta",
+   "scale": 1.0,
+   "offset": 0.036
+  }
+ },
+ "20": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Button plate"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.1,
+   "height": 0.068,
+   "radius": 0.034
+  }
+ },
+ "21": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.735,
+   "anchor_x": 0.0
+  }
+ },
+ "22": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "19",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Button 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "22",
+    0
+   ],
+   "layers.layer1": [
+    "18",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.45,
+   "easing": "easeOutQuart",
+   "delay": 1.15
+  }
+ },
+ "25": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Screenshot on screen"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "image": [
+    "load_screenshot",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "C2V_DeviceMockup",
+  "_meta": {
+   "title": "Browser window"
+  },
+  "inputs": {
+   "device": "browser",
+   "screen": [
+    "25",
+    0
+   ],
+   "screen_fit": "cover",
+   "width": 0.48,
+   "theme": "dark",
+   "title": "",
+   "url": "",
+   "shadow": 0.55,
+   "reflection": 0.0
+  }
+ },
+ "27": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "26",
+    0
+   ],
+   "x": 0.71,
+   "y": 0.5,
+   "perspective": 2.4
+  }
+ },
+ "28": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.2: -20\n1.5: -6\n6.0: 0",
+   "easing": "easeOutQuart"
+  }
+ },
+ "29": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "property": "rotation_y",
+   "value": [
+    "28",
+    0
+   ]
+  }
+ },
+ "30": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.2: 0.94\n1.5: 1\n6.0: 1.04",
+   "easing": "easeOutQuart"
+  }
+ },
+ "31": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "29",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "30",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "31",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.8,
+   "easing": "easeOutQuart",
+   "delay": 0.2
+  }
+ },
+ "33": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Small card"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.15,
+   "height": 0.105,
+   "radius": 0.02
+  }
+ },
+ "34": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "33",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.012, \"blur\": 0.035, \"color\": \"#00000073\"}"
+  }
+ },
+ "35": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Accent bar"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.004,
+   "height": 0.055,
+   "radius": 0.002
+  }
+ },
+ "36": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "x": 0.439,
+   "y": 0.5
+  }
+ },
+ "37": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Stat label"
+  },
+  "inputs": {
+   "text": "{{stat_label}}",
+   "size": 0.028,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "37",
+    0
+   ],
+   "x": 0.451,
+   "y": 0.478,
+   "anchor_x": 0.0,
+   "opacity": 0.7
+  }
+ },
+ "39": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Stat value"
+  },
+  "inputs": {
+   "text": "{{stat_value}}",
+   "size": 0.04,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "align": "left",
+   "letter_spacing": -0.01
+  }
+ },
+ "40": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "39",
+    0
+   ],
+   "x": 0.451,
+   "y": 0.528,
+   "anchor_x": 0.0
+  }
+ },
+ "41": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Small card with its number"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "34",
+    0
+   ],
+   "layers.layer1": [
+    "36",
+    0
+   ],
+   "layers.layer2": [
+    "38",
+    0
+   ],
+   "layers.layer3": [
+    "40",
+    0
+   ],
+   "start": 1.35
+  }
+ },
+ "42": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "41",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.55,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "43": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.35,
+   "amplitude": 0.008,
+   "offset": 0.0,
+   "phase": 0.0
+  }
+ },
+ "44": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a_value": 0.52,
+   "b_value": 0.0
+  }
+ },
+ "45": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "43",
+    0
+   ],
+   "b_value": 0.79
+  }
+ },
+ "46": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "42",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "44",
+    0
+   ]
+  }
+ },
+ "47": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "45",
+    0
+   ]
+  }
+ },
+ "48": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "49": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "48",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.85, \"softness\": 0.55}"
+  }
+ },
+ "50": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "49",
+    0
+   ],
+   "effect": "filmGrain",
+   "params": "{\"amount\": 0.05, \"grain_size\": 0.0012}"
+  }
+ },
+ "51": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "6",
+    0
+   ],
+   "layers.layer2": [
+    "50",
+    0
+   ],
+   "layers.layer3": [
+    "9",
+    0
+   ],
+   "layers.layer4": [
+    "12",
+    0
+   ],
+   "layers.layer5": [
+    "15",
+    0
+   ],
+   "layers.layer6": [
+    "24",
+    0
+   ],
+   "layers.layer7": [
+    "32",
+    0
+   ],
+   "layers.layer8": [
+    "47",
+    0
+   ],
+   "start": 0.0,
+   "duration": 6.0
+  }
+ },
+ "52": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "51",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "53": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "52",
+    0
+   ],
+   "filename_prefix": "code2video/device-browser-hero"
+  }
+ },
+ "load_screenshot": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Screenshot"
+  },
+  "inputs": {
+   "image": "c2v_kit_app.png"
+  }
+ }
+}

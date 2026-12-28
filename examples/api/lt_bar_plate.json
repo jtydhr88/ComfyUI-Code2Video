@@ -1,0 +1,380 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"name\": {\n  \"type\": \"string\",\n  \"default\": \"Maya Okafor\",\n  \"label\": \"Name\",\n  \"doc\": \"the person's name (<= 22 characters)\",\n  \"docs\": {\n   \"zh\": \"人物姓名（不超过 22 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"姓名\"\n  }\n },\n \"role\": {\n  \"type\": \"string\",\n  \"default\": \"Head of Design, Flowline\",\n  \"label\": \"Role\",\n  \"doc\": \"role / title (<= 34 characters)\",\n  \"docs\": {\n   \"zh\": \"身份或职务（不超过 34 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"身份\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Name, colour\",\n  \"labels\": {\n   \"zh\": \"姓名颜色\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip on screen"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "loop": true,
+   "duration": 5.5,
+   "video": [
+    "load_clip",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Accent bar"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.0042,
+   "height": 0.0
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.845,
+   "anchor_x": 0.0
+  }
+ },
+ "5": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0\n0.35: 0.13",
+   "easing": "easeOutExpo"
+  }
+ },
+ "6": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "property": "params.height",
+   "value": [
+    "5",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "width",
+   "layer_id": "lt_name",
+   "scale": 1.0,
+   "offset": 0.042
+  }
+ },
+ "8": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Plate"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#121a2ce6",
+   "width": 0.25,
+   "height": 0.13,
+   "radius": 0.004
+  }
+ },
+ "9": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.008, \"blur\": 0.025, \"color\": \"#00000073\"}"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.0642,
+   "y": 0.845,
+   "anchor_x": 0.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "7",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "11",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.5,
+   "easing": "easeInOutCubic",
+   "delay": 0.15
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Name"
+  },
+  "inputs": {
+   "text": "{{name}}",
+   "size": 0.056,
+   "color": "{{text}}",
+   "font": "Inter",
+   "weight": 700,
+   "letter_spacing": -0.01,
+   "align": "left"
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.08499999999999999,
+   "y": 0.825,
+   "anchor_x": 0.0
+  }
+ },
+ "15": {
+  "class_type": "C2V_LayerId",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "id": "lt_name"
+  }
+ },
+ "16": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.5,
+   "stagger": 0.12,
+   "delay": 0.4,
+   "easing": "easeOutQuart"
+  }
+ },
+ "17": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Role"
+  },
+  "inputs": {
+   "text": "{{role}}",
+   "size": 0.03,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.08499999999999999,
+   "y": 0.875,
+   "anchor_x": 0.0
+  }
+ },
+ "19": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "18",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.45,
+   "easing": "easeOutQuart",
+   "delay": 0.7
+  }
+ },
+ "20": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Lower third"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "12",
+    0
+   ],
+   "layers.layer1": [
+    "6",
+    0
+   ],
+   "layers.layer2": [
+    "16",
+    0
+   ],
+   "layers.layer3": [
+    "19",
+    0
+   ],
+   "start": 0.5,
+   "duration": 5.0
+  }
+ },
+ "21": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.5\n5.0: 0.506",
+   "easing": "easeOutSine"
+  }
+ },
+ "22": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "21",
+    0
+   ],
+   "b_value": 0.06
+  }
+ },
+ "23": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "22",
+    0
+   ],
+   "b_value": -0.06
+  }
+ },
+ "24": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a_value": 0.845,
+   "b_value": -0.345
+  }
+ },
+ "25": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "23",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "24",
+    0
+   ]
+  }
+ },
+ "27": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "26",
+    0
+   ],
+   "preset": "wipeLeft",
+   "duration": 0.35,
+   "easing": "easeInCubic"
+  }
+ },
+ "28": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 5.5,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "27",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "29": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "28",
+    0
+   ],
+   "filename_prefix": "code2video/lt-bar-plate"
+  }
+ },
+ "load_clip": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip"
+  },
+  "inputs": {
+   "file": "c2v_city.mp4"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"t1\": {\n  \"type\": \"string\",\n  \"default\": \"GRADIENT\",\n  \"label\": \"Text with a gradient\",\n  \"labels\": {\n   \"zh\": \"渐变文字\"\n  }\n },\n \"t2\": {\n  \"type\": \"string\",\n  \"default\": \"Variable weight\",\n  \"label\": \"Text with changing weight\",\n  \"labels\": {\n   \"zh\": \"字重变化的文字\"\n  }\n },\n \"t3\": {\n  \"type\": \"string\",\n  \"default\": \"> render --final\",\n  \"label\": \"Typed text\",\n  \"labels\": {\n   \"zh\": \"打字效果的文字\"\n  }\n },\n \"t4\": {\n  \"type\": \"string\",\n  \"default\": \"1,111,111 tabular\",\n  \"label\": \"Line of numbers\",\n  \"labels\": {\n   \"zh\": \"数字文字\"\n  }\n },\n \"g1\": {\n  \"type\": \"color\",\n  \"default\": \"#ff006e\",\n  \"label\": \"Gradient, colour 1\",\n  \"labels\": {\n   \"zh\": \"渐变颜色 1\"\n  }\n },\n \"g2\": {\n  \"type\": \"color\",\n  \"default\": \"#ffbe0b\",\n  \"label\": \"Gradient, colour 2\",\n  \"labels\": {\n   \"zh\": \"渐变颜色 2\"\n  }\n },\n \"g3\": {\n  \"type\": \"color\",\n  \"default\": \"#3a86ff\",\n  \"label\": \"Gradient, colour 3\",\n  \"labels\": {\n   \"zh\": \"渐变颜色 3\"\n  }\n },\n \"typed\": {\n  \"type\": \"color\",\n  \"default\": \"#7fe9ff\",\n  \"label\": \"Typed text, colour\",\n  \"labels\": {\n   \"zh\": \"打字文字颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0d1b2a\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text with a gradient"}, "inputs": {"text": "{{t1}}", "size": 0.16, "font": "Inter", "weight": 900, "color": "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0, \"{{g1}}\"], [0.5, \"{{g2}}\"], [1, \"{{g3}}\"]]}"}},
+  "3": {"class_type": "C2V_Transform", "inputs": {"target": ["2", 0], "y": 0.2}},
+  "4": {"class_type": "C2V_TextAnimator", "inputs": {"layer": ["3", 0], "split": "char", "preset": "rise", "duration": 0.5, "stagger": 0.06}},
+  "5": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text with changing weight"}, "inputs": {"text": "{{t2}}", "size": 0.09, "font": "Inter", "color": "#e0e1dd"}},
+  "6": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: {\"wght\": 100}\n1.5: {\"wght\": 900}\n3: {\"wght\": 100}", "easing": "easeInOutSine"}},
+  "7": {"class_type": "C2V_Animate", "inputs": {"target": ["5", 0], "property": "params.variation", "value": ["6", 0]}},
+  "8": {"class_type": "C2V_Transform", "inputs": {"target": ["7", 0], "y": 0.45}},
+  "9": {"class_type": "C2V_TextLayer", "_meta": {"title": "Typed text"}, "inputs": {"text": "{{t3}}", "size": 0.07, "font": "JetBrains Mono", "color": "{{typed}}", "caret": "bar", "caret_blink": 0.5, "align": "left"}},
+  "10": {"class_type": "C2V_Transform", "inputs": {"target": ["9", 0], "x": 0.2, "y": 0.67, "anchor_x": 0.0}},
+  "11": {"class_type": "C2V_Enter", "inputs": {"layer": ["10", 0], "preset": "typewriter", "duration": 1.2, "delay": 0.3}},
+  "12": {"class_type": "C2V_TextLayer", "_meta": {"title": "Line of numbers"}, "inputs": {"text": "{{t4}}", "size": 0.06, "font": "Inter", "color": "#ffffff", "font_features": "tnum", "auto_fit": "scale", "fit_width": 0.5}},
+  "13": {"class_type": "C2V_Transform", "inputs": {"target": ["12", 0], "y": 0.87}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["4", 0], "layers.layer2": ["8", 0], "layers.layer3": ["11", 0], "layers.layer4": ["13", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_CheckComposition", "inputs": {"composition": ["20", 0]}},
+  "22": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/shapes_text_style", "quality": "final"}}
+}

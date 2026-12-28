@@ -1,0 +1,2051 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"head\": {\n  \"type\": \"string\",\n  \"default\": \"DEPARTURES\",\n  \"label\": \"Board title\",\n  \"labels\": {\n   \"zh\": \"标题\"\n  }\n },\n \"clock1\": {\n  \"type\": \"string\",\n  \"default\": \"08:42\",\n  \"label\": \"Clock\",\n  \"labels\": {\n   \"zh\": \"时钟\"\n  }\n },\n \"clock2\": {\n  \"type\": \"string\",\n  \"default\": \"08:43\",\n  \"label\": \"Clock, a minute later\",\n  \"labels\": {\n   \"zh\": \"一分钟后的时钟\"\n  }\n },\n \"h1\": {\n  \"type\": \"string\",\n  \"default\": \"TIME\",\n  \"label\": \"Column 1\",\n  \"labels\": {\n   \"zh\": \"第 1 列标题\"\n  }\n },\n \"h2\": {\n  \"type\": \"string\",\n  \"default\": \"DESTINATION\",\n  \"label\": \"Column 2\",\n  \"labels\": {\n   \"zh\": \"第 2 列标题\"\n  }\n },\n \"h3\": {\n  \"type\": \"string\",\n  \"default\": \"GATE\",\n  \"label\": \"Column 3\",\n  \"labels\": {\n   \"zh\": \"第 3 列标题\"\n  }\n },\n \"h4\": {\n  \"type\": \"string\",\n  \"default\": \"REMARKS\",\n  \"label\": \"Column 4\",\n  \"labels\": {\n   \"zh\": \"第 4 列标题\"\n  }\n },\n \"t1\": {\n  \"type\": \"string\",\n  \"default\": \"09:05\",\n  \"label\": \"Flight 1, time\",\n  \"labels\": {\n   \"zh\": \"航班 1 时间\"\n  }\n },\n \"d1\": {\n  \"type\": \"string\",\n  \"default\": \"LISBON    \",\n  \"label\": \"Flight 1, destination\",\n  \"labels\": {\n   \"zh\": \"航班 1 目的地\"\n  }\n },\n \"g1\": {\n  \"type\": \"string\",\n  \"default\": \"A04\",\n  \"label\": \"Flight 1, gate\",\n  \"labels\": {\n   \"zh\": \"航班 1 登机口\"\n  }\n },\n \"g1b\": {\n  \"type\": \"string\",\n  \"default\": \"A06\",\n  \"label\": \"Flight 1, new gate\",\n  \"labels\": {\n   \"zh\": \"航班 1 新登机口\"\n  }\n },\n \"r1\": {\n  \"type\": \"string\",\n  \"default\": \"ON TIME \",\n  \"label\": \"Flight 1, status\",\n  \"labels\": {\n   \"zh\": \"航班 1 状态\"\n  }\n },\n \"r1b\": {\n  \"type\": \"string\",\n  \"default\": \"BOARDING\",\n  \"label\": \"Flight 1, new status\",\n  \"labels\": {\n   \"zh\": \"航班 1 新状态\"\n  }\n },\n \"t2\": {\n  \"type\": \"string\",\n  \"default\": \"09:20\",\n  \"label\": \"Flight 2, time\",\n  \"labels\": {\n   \"zh\": \"航班 2 时间\"\n  }\n },\n \"d2\": {\n  \"type\": \"string\",\n  \"default\": \"REYKJAVIK \",\n  \"label\": \"Flight 2, destination\",\n  \"labels\": {\n   \"zh\": \"航班 2 目的地\"\n  }\n },\n \"g2\": {\n  \"type\": \"string\",\n  \"default\": \"B12\",\n  \"label\": \"Flight 2, gate\",\n  \"labels\": {\n   \"zh\": \"航班 2 登机口\"\n  }\n },\n \"r2\": {\n  \"type\": \"string\",\n  \"default\": \"ON TIME \",\n  \"label\": \"Flight 2, status\",\n  \"labels\": {\n   \"zh\": \"航班 2 状态\"\n  }\n },\n \"t3\": {\n  \"type\": \"string\",\n  \"default\": \"09:35\",\n  \"label\": \"Flight 3, time\",\n  \"labels\": {\n   \"zh\": \"航班 3 时间\"\n  }\n },\n \"d3\": {\n  \"type\": \"string\",\n  \"default\": \"KYOTO     \",\n  \"label\": \"Flight 3, destination\",\n  \"labels\": {\n   \"zh\": \"航班 3 目的地\"\n  }\n },\n \"g3\": {\n  \"type\": \"string\",\n  \"default\": \"C07\",\n  \"label\": \"Flight 3, gate\",\n  \"labels\": {\n   \"zh\": \"航班 3 登机口\"\n  }\n },\n \"r3\": {\n  \"type\": \"string\",\n  \"default\": \"DELAYED \",\n  \"label\": \"Flight 3, status\",\n  \"labels\": {\n   \"zh\": \"航班 3 状态\"\n  }\n },\n \"t4\": {\n  \"type\": \"string\",\n  \"default\": \"09:50\",\n  \"label\": \"Flight 4, time\",\n  \"labels\": {\n   \"zh\": \"航班 4 时间\"\n  }\n },\n \"d4\": {\n  \"type\": \"string\",\n  \"default\": \"MONTREAL  \",\n  \"label\": \"Flight 4, destination\",\n  \"labels\": {\n   \"zh\": \"航班 4 目的地\"\n  }\n },\n \"g4\": {\n  \"type\": \"string\",\n  \"default\": \"D21\",\n  \"label\": \"Flight 4, gate\",\n  \"labels\": {\n   \"zh\": \"航班 4 登机口\"\n  }\n },\n \"r4\": {\n  \"type\": \"string\",\n  \"default\": \"ON TIME \",\n  \"label\": \"Flight 4, status\",\n  \"labels\": {\n   \"zh\": \"航班 4 状态\"\n  }\n },\n \"t5\": {\n  \"type\": \"string\",\n  \"default\": \"10:10\",\n  \"label\": \"Flight 5, time\",\n  \"labels\": {\n   \"zh\": \"航班 5 时间\"\n  }\n },\n \"d5\": {\n  \"type\": \"string\",\n  \"default\": \"CAPE TOWN \",\n  \"label\": \"Flight 5, destination\",\n  \"labels\": {\n   \"zh\": \"航班 5 目的地\"\n  }\n },\n \"g5\": {\n  \"type\": \"string\",\n  \"default\": \"A18\",\n  \"label\": \"Flight 5, gate\",\n  \"labels\": {\n   \"zh\": \"航班 5 登机口\"\n  }\n },\n \"r5\": {\n  \"type\": \"string\",\n  \"default\": \"CANCELED\",\n  \"label\": \"Flight 5, status\",\n  \"labels\": {\n   \"zh\": \"航班 5 状态\"\n  }\n },\n \"amber\": {\n  \"type\": \"color\",\n  \"default\": \"#ffc94a\",\n  \"label\": \"Title and new status\",\n  \"labels\": {\n   \"zh\": \"标题和新状态颜色\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#f4f1ea\",\n  \"label\": \"Letters\",\n  \"labels\": {\n   \"zh\": \"字母颜色\"\n  }\n },\n \"red\": {\n  \"type\": \"color\",\n  \"default\": \"#ff6b5a\",\n  \"label\": \"Cancelled flight\",\n  \"labels\": {\n   \"zh\": \"取消航班的颜色\"\n  }\n },\n \"board\": {\n  \"type\": \"color\",\n  \"default\": \"#111317\",\n  \"label\": \"Board\",\n  \"labels\": {\n   \"zh\": \"显示牌底色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"stops\": [[0, \"#2a2d35\"], [0.55, \"#17191e\"], [1, \"#0b0c0f\"]]}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Board",
+   "part": "Header"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{board}}",
+   "width": 0.89,
+   "height": 0.76,
+   "radius": 0.012,
+   "stroke_width": 0.0015,
+   "stroke_color": "#2c3038"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "2",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.006, \"blur\": 0.02, \"color\": \"#00000099\"}"
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.53
+  }
+ },
+ "5": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.5
+  }
+ },
+ "6": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Board title",
+   "part": "Header"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.062,
+   "weight": 700,
+   "color": "{{amber}}",
+   "style": "flap",
+   "text": "{{head}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 0.35,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "7": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "6",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "8": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.215,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "9": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Clock",
+   "part": "Header"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.05,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{clock1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 0.55,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 7.0,
+   "card_gap": 0.12
+  }
+ },
+ "10": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.91,
+   "y": 0.215,
+   "anchor_x": 1.0,
+   "anchor_y": 0.5
+  }
+ },
+ "12": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Clock, a minute later",
+   "part": "Header"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.05,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{clock2}}",
+   "from_text": "{{clock1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 0.0,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 7.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "13": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "12",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.91,
+   "y": 0.215,
+   "anchor_x": 1.0,
+   "anchor_y": 0.5
+  }
+ },
+ "15": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line under the title",
+   "part": "Header"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#2c3038",
+   "width": 0.856,
+   "height": 0.0018
+  }
+ },
+ "16": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.29
+  }
+ },
+ "17": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.7,
+   "delay": 0.3
+  }
+ },
+ "18": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Column 1",
+   "part": "Header"
+  },
+  "inputs": {
+   "text": "{{h1}}",
+   "size": 0.017,
+   "color": "#8a8f9c",
+   "font": "Inter",
+   "weight": 600,
+   "letter_spacing": 0.18,
+   "align": "left"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.318,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "20": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "19",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "delay": 0.6
+  }
+ },
+ "21": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Column 2",
+   "part": "Header"
+  },
+  "inputs": {
+   "text": "{{h2}}",
+   "size": 0.017,
+   "color": "#8a8f9c",
+   "font": "Inter",
+   "weight": 600,
+   "letter_spacing": 0.18,
+   "align": "left"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "x": 0.25977568359375003,
+   "y": 0.318,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "23": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "delay": 0.6799999999999999
+  }
+ },
+ "24": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Column 3",
+   "part": "Header"
+  },
+  "inputs": {
+   "text": "{{h3}}",
+   "size": 0.017,
+   "color": "#8a8f9c",
+   "font": "Inter",
+   "weight": 600,
+   "letter_spacing": 0.18,
+   "align": "left"
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.318,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "26": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "25",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "delay": 0.76
+  }
+ },
+ "27": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Column 4",
+   "part": "Header"
+  },
+  "inputs": {
+   "text": "{{h4}}",
+   "size": 0.017,
+   "color": "#8a8f9c",
+   "font": "Inter",
+   "weight": 600,
+   "letter_spacing": 0.18,
+   "align": "left"
+  }
+ },
+ "28": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.318,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "29": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "Header"
+  },
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "delay": 0.84
+  }
+ },
+ "30": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 1, time",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{t1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 0.9,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "31": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "layer": [
+    "30",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "32": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.385,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "33": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 1, destination",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{d1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.11,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "34": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "layer": [
+    "33",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "35": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "34",
+    0
+   ],
+   "x": 0.25977568359375003,
+   "y": 0.385,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "36": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 1, gate",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{g1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.495,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 6.0,
+   "card_gap": 0.12
+  }
+ },
+ "37": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "layer": [
+    "36",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "37",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.385,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "39": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 1, new gate",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{g1b}}",
+   "from_text": "{{g1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 0.0,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 6.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "40": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "layer": [
+    "39",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "41": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "40",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.385,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "42": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 1, status",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{r1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.6350000000000002,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 6.0,
+   "card_gap": 0.12
+  }
+ },
+ "43": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "layer": [
+    "42",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "43",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.385,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "45": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 1, new status",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{amber}}",
+   "style": "flap",
+   "text": "{{r1b}}",
+   "from_text": "{{r1}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 0.15,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 6.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "46": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "layer": [
+    "45",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "47": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.385,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "48": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 2, time",
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{t2}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.2,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "49": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "layer": [
+    "48",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "50": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "target": [
+    "49",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.493,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "51": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 2, destination",
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{d2}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.41,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "52": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "layer": [
+    "51",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "53": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "target": [
+    "52",
+    0
+   ],
+   "x": 0.25977568359375003,
+   "y": 0.493,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "54": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 2, gate",
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{g2}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.795,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "55": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "layer": [
+    "54",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "56": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "target": [
+    "55",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.493,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "57": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 2, status",
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{r2}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.935,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "58": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "layer": [
+    "57",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "59": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Reykjavik"
+  },
+  "inputs": {
+   "target": [
+    "58",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.493,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "60": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 3, time",
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{t3}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.5,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "61": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "layer": [
+    "60",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "62": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "target": [
+    "61",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.601,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "63": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 3, destination",
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{d3}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.71,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "64": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "layer": [
+    "63",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "65": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "target": [
+    "64",
+    0
+   ],
+   "x": 0.25977568359375003,
+   "y": 0.601,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "66": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 3, gate",
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{g3}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.095,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "67": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "layer": [
+    "66",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "68": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "target": [
+    "67",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.601,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "69": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 3, status",
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{r3}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.2350000000000003,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "70": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "layer": [
+    "69",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "71": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Kyoto"
+  },
+  "inputs": {
+   "target": [
+    "70",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.601,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "72": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 4, time",
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{t4}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 1.7999999999999998,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "73": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "layer": [
+    "72",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "74": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "target": [
+    "73",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.7090000000000001,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "75": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 4, destination",
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{d4}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.01,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "76": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "layer": [
+    "75",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "77": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "target": [
+    "76",
+    0
+   ],
+   "x": 0.25977568359375003,
+   "y": 0.7090000000000001,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "78": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 4, gate",
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{g4}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.395,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "79": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "layer": [
+    "78",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "80": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "target": [
+    "79",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.7090000000000001,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "81": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 4, status",
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{r4}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.535,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "82": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "layer": [
+    "81",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "83": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Montreal"
+  },
+  "inputs": {
+   "target": [
+    "82",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.7090000000000001,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "84": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 5, time",
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{t5}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.1,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "85": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "layer": [
+    "84",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "86": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "target": [
+    "85",
+    0
+   ],
+   "x": 0.09,
+   "y": 0.817,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "87": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 5, destination",
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{d5}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.31,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "88": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "layer": [
+    "87",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "89": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "target": [
+    "88",
+    0
+   ],
+   "x": 0.25977568359375003,
+   "y": 0.817,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "90": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 5, gate",
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{ink}}",
+   "style": "flap",
+   "text": "{{g5}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.6950000000000003,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "91": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "layer": [
+    "90",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "92": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "target": [
+    "91",
+    0
+   ],
+   "x": 0.571031103515625,
+   "y": 0.817,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "93": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Flight 5, status",
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "from": 0.0,
+   "to": 0.0,
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.04,
+   "weight": 700,
+   "color": "{{red}}",
+   "style": "flap",
+   "text": "{{r5}}",
+   "characters": " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+   "step_time": 0.055,
+   "stagger": 0.035,
+   "delay": 2.835,
+   "roll_time": 0.7,
+   "card_color": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"#3a3d46\"], [0.5, \"#2b2e36\"], [0.5, \"#1b1d23\"], [1, \"#121318\"]]}",
+   "card_radius": 0.1,
+   "start": 0.0,
+   "duration": 0.0,
+   "card_gap": 0.12
+  }
+ },
+ "94": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "layer": [
+    "93",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.0035, \"blur\": 0.005, \"color\": \"#000000d9\"}"
+  }
+ },
+ "95": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Cape Town"
+  },
+  "inputs": {
+   "target": [
+    "94",
+    0
+   ],
+   "x": 0.684214892578125,
+   "y": 0.817,
+   "anchor_x": 0.0,
+   "anchor_y": 0.5
+  }
+ },
+ "96": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Light beside the new status",
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{{amber}}",
+   "width": 0.011,
+   "height": 0.0196,
+   "start": 6.0
+  }
+ },
+ "97": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "96",
+    0
+   ],
+   "x": 0.925,
+   "y": 0.385
+  }
+ },
+ "98": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "keys": "0: 1\n0.4: 0.2\n0.8: 1\n1.2: 0.2\n1.6: 1\n2.0: 0.2\n2.4: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "99": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Flight Lisbon"
+  },
+  "inputs": {
+   "target": [
+    "97",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "98",
+    0
+   ]
+  }
+ },
+ "100": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "101": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "100",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.45, \"radius\": 0.9, \"softness\": 0.6}"
+  }
+ },
+ "102": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 10.0,
+   "background": "#0b0c0f",
+   "layers.layer0": [
+    "1",
+    0
+   ],
+   "layers.layer1": [
+    "5",
+    0
+   ],
+   "layers.layer2": [
+    "8",
+    0
+   ],
+   "layers.layer3": [
+    "11",
+    0
+   ],
+   "layers.layer4": [
+    "14",
+    0
+   ],
+   "layers.layer5": [
+    "17",
+    0
+   ],
+   "layers.layer6": [
+    "20",
+    0
+   ],
+   "layers.layer7": [
+    "23",
+    0
+   ],
+   "layers.layer8": [
+    "26",
+    0
+   ],
+   "layers.layer9": [
+    "29",
+    0
+   ],
+   "layers.layer10": [
+    "32",
+    0
+   ],
+   "layers.layer11": [
+    "35",
+    0
+   ],
+   "layers.layer12": [
+    "38",
+    0
+   ],
+   "layers.layer13": [
+    "41",
+    0
+   ],
+   "layers.layer14": [
+    "44",
+    0
+   ],
+   "layers.layer15": [
+    "47",
+    0
+   ],
+   "layers.layer16": [
+    "50",
+    0
+   ],
+   "layers.layer17": [
+    "53",
+    0
+   ],
+   "layers.layer18": [
+    "56",
+    0
+   ],
+   "layers.layer19": [
+    "59",
+    0
+   ],
+   "layers.layer20": [
+    "62",
+    0
+   ],
+   "layers.layer21": [
+    "65",
+    0
+   ],
+   "layers.layer22": [
+    "68",
+    0
+   ],
+   "layers.layer23": [
+    "71",
+    0
+   ],
+   "layers.layer24": [
+    "74",
+    0
+   ],
+   "layers.layer25": [
+    "77",
+    0
+   ],
+   "layers.layer26": [
+    "80",
+    0
+   ],
+   "layers.layer27": [
+    "83",
+    0
+   ],
+   "layers.layer28": [
+    "86",
+    0
+   ],
+   "layers.layer29": [
+    "89",
+    0
+   ],
+   "layers.layer30": [
+    "92",
+    0
+   ],
+   "layers.layer31": [
+    "95",
+    0
+   ],
+   "layers.layer32": [
+    "99",
+    0
+   ],
+   "layers.layer33": [
+    "101",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "103": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "102",
+    0
+   ]
+  }
+ },
+ "104": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "102",
+    0
+   ],
+   "filename_prefix": "code2video/split_flap_board",
+   "quality": "final"
+  }
+ }
+}

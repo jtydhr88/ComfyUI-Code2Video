@@ -1,0 +1,13 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"bar1\": {\n  \"type\": \"color\",\n  \"default\": \"#4cc9f0\",\n  \"label\": \"Bars, bottom\",\n  \"labels\": {\n   \"zh\": \"频谱下方颜色\"\n  }\n },\n \"bar2\": {\n  \"type\": \"color\",\n  \"default\": \"#f72585\",\n  \"label\": \"Bars, top\",\n  \"labels\": {\n   \"zh\": \"频谱上方颜色\"\n  }\n },\n \"wave\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Waveform\",\n  \"labels\": {\n   \"zh\": \"波形颜色\"\n  }\n },\n \"playhead\": {\n  \"type\": \"color\",\n  \"default\": \"#ff0000\",\n  \"label\": \"Playhead\",\n  \"labels\": {\n   \"zh\": \"播放头颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0d1b2a\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Sound"}, "inputs": {"audio": "c2v_sweep.wav"}},
+  "2": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Sound track"}, "inputs": {"audio": ["1", 0]}},
+  "3": {"class_type": "C2V_AudioBands", "inputs": {"audio": ["2", 0], "bands": 16, "normalize": "global", "scale": "db"}},
+  "4": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "5": {"class_type": "C2V_SpectrumLayer", "_meta": {"title": "Sound bars"}, "inputs": {"levels": ["3", 0], "mode": "spectrum", "style": "bars", "fill": "{\"type\": \"linear\", \"angle\": 0, \"stops\": [[0, \"{{bar1}}\"], [1, \"{{bar2}}\"]]}", "width": 0.8, "height": 0.5, "gap": 0.25, "peak_hold": 0.4, "peak_color": "#ffffff"}},
+  "6": {"class_type": "C2V_Transform", "inputs": {"target": ["5", 0], "y": 0.4}},
+  "7": {"class_type": "C2V_SpectrumLayer", "_meta": {"title": "Waveform"}, "inputs": {"audio": ["2", 0], "mode": "waveform", "style": "mirror", "fill": "{{wave}}", "width": 0.8, "height": 0.15, "bands": 120, "playhead_color": "{{playhead}}"}},
+  "8": {"class_type": "C2V_Transform", "inputs": {"target": ["7", 0], "y": 0.85}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 4.0, "background": "#000000", "layers.layer0": ["4", 0], "layers.layer1": ["6", 0], "layers.layer2": ["8", 0], "audio.track0": ["2", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/spectrum", "quality": "final"}}
+}

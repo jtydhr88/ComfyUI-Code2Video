@@ -1,0 +1,22 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Ball\",\n  \"labels\": {\n   \"zh\": \"圆球\"\n  }\n },\n \"pad1\": {\n  \"type\": \"color\",\n  \"default\": \"#ff595e\",\n  \"label\": \"Pad 1\",\n  \"labels\": {\n   \"zh\": \"踏板 1\"\n  }\n },\n \"pad2\": {\n  \"type\": \"color\",\n  \"default\": \"#ffca3a\",\n  \"label\": \"Pad 2\",\n  \"labels\": {\n   \"zh\": \"踏板 2\"\n  }\n },\n \"pad3\": {\n  \"type\": \"color\",\n  \"default\": \"#8ac926\",\n  \"label\": \"Pad 3\",\n  \"labels\": {\n   \"zh\": \"踏板 3\"\n  }\n },\n \"pad4\": {\n  \"type\": \"color\",\n  \"default\": \"#1982c4\",\n  \"label\": \"Pad 4\",\n  \"labels\": {\n   \"zh\": \"踏板 4\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#10131c\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Music"}, "inputs": {"audio": "c2v_click120.wav"}},
+  "2": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Music track"}, "inputs": {"audio": ["1", 0], "start": 0.5}},
+  "3": {"class_type": "C2V_BeatGrid", "_meta": {"title": "Beats of the music"}, "inputs": {"audio": ["2", 0], "method": "builtin", "beats_per_bar": 4}},
+  "4": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "5": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Pad 1"}, "inputs": {"shape": "rect", "width": 0.18, "height": 0.04, "radius": 0.5, "fill": "{{pad1}}"}},
+  "6": {"class_type": "C2V_Transform", "inputs": {"target": ["5", 0], "x": 0.14, "y": 0.72}},
+  "7": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Pad 2"}, "inputs": {"shape": "rect", "width": 0.18, "height": 0.04, "radius": 0.5, "fill": "{{pad2}}"}},
+  "8": {"class_type": "C2V_Transform", "inputs": {"target": ["7", 0], "x": 0.38, "y": 0.72}},
+  "9": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Pad 3"}, "inputs": {"shape": "rect", "width": 0.18, "height": 0.04, "radius": 0.5, "fill": "{{pad3}}"}},
+  "10": {"class_type": "C2V_Transform", "inputs": {"target": ["9", 0], "x": 0.62, "y": 0.72}},
+  "11": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Pad 4"}, "inputs": {"shape": "rect", "width": 0.18, "height": 0.04, "radius": 0.5, "fill": "{{pad4}}"}},
+  "12": {"class_type": "C2V_Transform", "inputs": {"target": ["11", 0], "x": 0.86, "y": 0.72}},
+  "13": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0.14\n1: 0.38\n2: 0.62\n3: 0.86\n4: 0.62\n5: 0.38\n6: 0.14", "easing": "linear", "times": ["3", 0], "time_unit": "beats"}},
+  "14": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0.64 easeOutQuad\n0.5: 0.3 easeInQuad\n1: 0.64 easeOutQuad\n1.5: 0.3 easeInQuad\n2: 0.64 easeOutQuad\n2.5: 0.3 easeInQuad\n3: 0.64 easeOutQuad\n3.5: 0.3 easeInQuad\n4: 0.64 easeOutQuad\n4.5: 0.3 easeInQuad\n5: 0.64 easeOutQuad\n5.5: 0.3 easeInQuad\n6: 0.64", "easing": "linear", "times": ["3", 0], "time_unit": "beats"}},
+  "15": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Ball that jumps on the beat"}, "inputs": {"shape": "ellipse", "width": 0.0675, "height": 0.12, "fill": "{{ball}}"}},
+  "16": {"class_type": "C2V_Animate", "inputs": {"target": ["15", 0], "property": "x", "value": ["13", 0]}},
+  "17": {"class_type": "C2V_Animate", "inputs": {"target": ["16", 0], "property": "y", "value": ["14", 0]}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 60, "duration": 4.5, "background": "#000000", "layers.layer0": ["4", 0], "layers.layer1": ["6", 0], "layers.layer2": ["8", 0], "layers.layer3": ["10", 0], "layers.layer4": ["12", 0], "layers.layer5": ["17", 0], "audio.track0": ["2", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/beat_path", "quality": "final"}}
+}

@@ -1,0 +1,125 @@
+{
+  "effects": {
+    "bloom": {
+      "knee": "过渡宽度"
+    },
+    "channelBlur": {
+      "dimensions": "方向"
+    },
+    "colorCorrection": {
+      "temperature": "色温"
+    },
+    "crtScanlines": {
+      "brightness_roll_off": "边缘变暗"
+    },
+    "curves": {
+      "master": "总曲线"
+    },
+    "digitalBlocks": {
+      "block_amount": "方块比例"
+    },
+    "displacement": {
+      "axis": "方向轴"
+    },
+    "emboss": {
+      "relief": "浮雕高度"
+    },
+    "lensFlare": {
+      "ghosts": "光斑数"
+    },
+    "liftGammaGain": {
+      "lift": "暗部"
+    },
+    "lut": {
+      "space": "色彩空间"
+    },
+    "polarCoordinates": {
+      "conversion": "转换方向"
+    },
+    "radioWaves": {
+      "producer_x": "波源 x",
+      "producer_y": "波源 y",
+      "expansion": "扩张速度"
+    },
+    "rgbSplit": {
+      "axis": "方向轴"
+    },
+    "scatter": {
+      "grain": "颗粒方向"
+    },
+    "sliceGlitch": {
+      "axis": "方向轴"
+    },
+    "tiltShift": {
+      "band": "清晰带宽度"
+    },
+    "vhsDistortion": {
+      "tracking_amount": "跟踪错位"
+    },
+    "waveWarp": {
+      "axis": "方向轴"
+    }
+  },
+  "transitions": {
+    "butterflyWaveScrawler": {
+      "waves": "波纹数"
+    },
+    "colorPhase": {
+      "from_step": "开始时刻",
+      "to_step": "结束时刻"
+    },
+    "crazyParametricFun": {
+      "a": "大圆半径",
+      "b": "小圆半径"
+    },
+    "crosshatch": {
+      "fade_edge": "首尾淡化"
+    },
+    "cube": {
+      "floating": "倒影间距"
+    },
+    "fadeColor": {
+      "color_phase": "停留时长"
+    },
+    "hexagonalize": {
+      "steps": "级数"
+    },
+    "inkBleed": {
+      "drops": "墨滴数"
+    },
+    "kaleidoscope": {
+      "power": "幂次"
+    },
+    "mosaic": {
+      "endx": "横向格数",
+      "endy": "纵向格数"
+    },
+    "pixelize": {
+      "squares_min": "方格数",
+      "steps": "级数"
+    },
+    "polkaDotsCurtain": {
+      "dots": "圆点数"
+    },
+    "rgbSplitSnap": {
+      "axis": "方向轴"
+    },
+    "shatter": {
+      "shards": "碎片行数"
+    }
+  },
+  "nodes": {
+    "C2V_3DInstances": {
+      "region": "贴图区域"
+    },
+    "C2V_3DLights": {
+      "volume": "光柱浓度"
+    },
+    "C2V_3DModel": {
+      "point": "位置"
+    },
+    "C2V_3DScriptModel": {
+      "point": "位置"
+    }
+  }
+}

@@ -1,0 +1,510 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"text\": {\n  \"type\": \"string\",\n  \"default\": \"Blocked by QA\",\n  \"label\": \"Text\",\n  \"doc\": \"label on the tab (<= 3 words)\",\n  \"docs\": {\n   \"zh\": \"标签上的文字（英文不超过 3 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Screenshot on screen"
+  },
+  "inputs": {
+   "width": 0.72,
+   "height": 0.7999999999999998,
+   "fit": "contain",
+   "radius": 0.012,
+   "image": [
+    "load_screenshot",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "3",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.012, \"blur\": 0.035, \"color\": \"#00000073\"}"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "6": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Frame"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(0,0,0,0)",
+   "width": 0.19,
+   "height": 0.115,
+   "radius": 0.01,
+   "stroke_width": 0.005,
+   "stroke_color": "{{accent}}",
+   "line_cap": "round",
+   "line_join": "round"
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.549,
+   "y": 0.393
+  }
+ },
+ "8": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0\n0.7: 1",
+   "easing": "easeInOutCubic"
+  }
+ },
+ "9": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "8",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Frame, corners"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(0,0,0,0)",
+   "width": 0.19,
+   "height": 0.115,
+   "radius": 0.012,
+   "stroke_width": 0.014,
+   "stroke_color": "{{accent}}"
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.549,
+   "y": 0.393
+  }
+ },
+ "12": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "11",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.012}"
+  }
+ },
+ "13": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.6,
+   "amplitude": 0.12,
+   "offset": 0.3
+  }
+ },
+ "14": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "12",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "13",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.5,
+   "easing": "linear",
+   "delay": 0.6
+  }
+ },
+ "16": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "multiply",
+   "a_value": 0.19,
+   "b_value": -0.5
+  }
+ },
+ "17": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "16",
+    0
+   ],
+   "b_value": 0.549
+  }
+ },
+ "18": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "multiply",
+   "a_value": 0.115,
+   "b_value": -0.5
+  }
+ },
+ "19": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "18",
+    0
+   ],
+   "b_value": 0.393
+  }
+ },
+ "20": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "19",
+    0
+   ],
+   "b_value": -0.026
+  }
+ },
+ "21": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "17",
+    0
+   ],
+   "b_value": 0.012
+  }
+ },
+ "22": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "width",
+   "layer_id": "cb_tab",
+   "scale": 1.0,
+   "offset": 0.024
+  }
+ },
+ "23": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Plate of the label"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.1,
+   "height": 0.052,
+   "radius": 0.008
+  }
+ },
+ "24": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "23",
+    0
+   ],
+   "anchor_x": 0.0,
+   "anchor_y": 1.0
+  }
+ },
+ "25": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "17",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "19",
+    0
+   ]
+  }
+ },
+ "27": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "26",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "22",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "27",
+    0
+   ],
+   "preset": "wipeUp",
+   "duration": 0.4,
+   "easing": "easeOutQuart",
+   "delay": 0.5
+  }
+ },
+ "29": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Label"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.032,
+   "color": "#0c101c",
+   "font": "Inter",
+   "weight": 700,
+   "align": "left"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "29",
+    0
+   ],
+   "anchor_x": 0.0
+  }
+ },
+ "31": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "30",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "21",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "20",
+    0
+   ]
+  }
+ },
+ "33": {
+  "class_type": "C2V_LayerId",
+  "inputs": {
+   "layer": [
+    "32",
+    0
+   ],
+   "id": "cb_tab"
+  }
+ },
+ "34": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "33",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "linear",
+   "delay": 0.8
+  }
+ },
+ "35": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Frame with its label"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "15",
+    0
+   ],
+   "layers.layer1": [
+    "9",
+    0
+   ],
+   "layers.layer2": [
+    "28",
+    0
+   ],
+   "layers.layer3": [
+    "34",
+    0
+   ],
+   "start": 0.3,
+   "duration": 4.5
+  }
+ },
+ "36": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "35",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "easeInCubic"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Everything the camera shows"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "36",
+    0
+   ]
+  }
+ },
+ "38": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "37",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.06,
+   "preset_easing": "easeInOutSine"
+  }
+ },
+ "39": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 4.8,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "38",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "40": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "39",
+    0
+   ],
+   "filename_prefix": "code2video/callout-box-frame"
+  }
+ },
+ "load_screenshot": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Screenshot"
+  },
+  "inputs": {
+   "image": "c2v_kit_app.png"
+  }
+ }
+}

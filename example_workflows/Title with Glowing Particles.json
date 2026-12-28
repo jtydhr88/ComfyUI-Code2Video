@@ -1,0 +1,6551 @@
+{
+ "id": "ce63c184-a276-5a86-a1ac-44ccb170a049",
+ "revision": 0,
+ "last_node_id": 30,
+ "last_link_id": 28,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "C2V_ShaderLayer",
+   "pos": [
+    5218.0,
+    30.0
+   ],
+   "size": [
+    400,
+    404
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "code",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "code"
+     }
+    },
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "uniforms",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "uniforms"
+     },
+     "shape": 7
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      17
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ShaderLayer",
+    "c2v_id": "1"
+   },
+   "widgets_values": [
+    "#version 300 es\nprecision highp float;\nuniform vec2 u_resolution;\nuniform float u_time;\nin vec2 v_texCoord;\nout vec4 fragColor0;\nfloat h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }\nfloat n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }\nvoid main() {\n  vec2 uv = v_texCoord;\n  vec3 top = vec3(0.02, 0.04, 0.12), bottom = vec3(0.05, 0.12, 0.32);\n  float c = n(uv * vec2(3.0, 2.0) + vec2(u_time * 0.05, 0.0)) * 0.08;\n  fragColor0 = vec4(mix(top, bottom, uv.y) + c * vec3(0.3, 0.5, 1.0), 1.0);\n}\n",
+    "gradientFlow",
+    "",
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "title": "Sky"
+  },
+  {
+   "id": 2,
+   "type": "C2V_ParticlesLayer",
+   "pos": [
+    4768.0,
+    30.0
+   ],
+   "size": [
+    360,
+    1488
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "emitter",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "emitter"
+     },
+     "shape": 7
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rate",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rate"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bursts",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "bursts"
+     },
+     "shape": 7
+    },
+    {
+     "name": "colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_layer",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emitter_layer"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "prewarm",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "prewarm"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "direction",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "direction"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spread",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spread"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radial",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "radial"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gravity",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "gravity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "drag",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "drag"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "color_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sprite",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sprite"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "streak_length",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "streak_length"
+     },
+     "shape": 7
+    },
+    {
+     "name": "aspect",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aspect"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flip",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "flip"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_particles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_particles"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      18
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ParticlesLayer",
+    "c2v_id": "2"
+   },
+   "widgets_values": [
+    "none",
+    11,
+    "fixed",
+    "box",
+    0.5,
+    0.5,
+    10.0,
+    "",
+    "{{dust}}, #ffffff",
+    "",
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    10.0,
+    10.0,
+    0.0,
+    0.015,
+    0.6,
+    -90.0,
+    360.0,
+    false,
+    "[0.0, 0.0]",
+    0.0,
+    0.02,
+    0.25,
+    0.3,
+    0.004,
+    -1.0,
+    0.2,
+    0.9,
+    -1.0,
+    0.0,
+    0.0,
+    "pick",
+    "glow",
+    0.1,
+    0.0,
+    0.06,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.0,
+    "normal",
+    20000,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "showAdvanced": true,
+   "title": "Dust, far"
+  },
+  {
+   "id": 3,
+   "type": "C2V_ParticlesLayer",
+   "pos": [
+    4318.0,
+    30.0
+   ],
+   "size": [
+    360,
+    1488
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "emitter",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "emitter"
+     },
+     "shape": 7
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rate",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rate"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bursts",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "bursts"
+     },
+     "shape": 7
+    },
+    {
+     "name": "colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_layer",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emitter_layer"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "prewarm",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "prewarm"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "direction",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "direction"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spread",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spread"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radial",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "radial"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gravity",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "gravity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "drag",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "drag"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "color_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sprite",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sprite"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "streak_length",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "streak_length"
+     },
+     "shape": 7
+    },
+    {
+     "name": "aspect",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aspect"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flip",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "flip"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_particles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_particles"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      19
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ParticlesLayer",
+    "c2v_id": "3"
+   },
+   "widgets_values": [
+    "none",
+    12,
+    "fixed",
+    "box",
+    0.5,
+    0.5,
+    10.0,
+    "",
+    "{{dust}}, #ffffff",
+    "",
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    10.0,
+    10.0,
+    0.0,
+    0.015,
+    0.6,
+    -90.0,
+    360.0,
+    false,
+    "[0.0, 0.0]",
+    0.0,
+    0.02,
+    0.25,
+    0.3,
+    0.008,
+    -1.0,
+    0.2,
+    0.6,
+    -1.0,
+    0.0,
+    0.0,
+    "pick",
+    "glow",
+    0.5,
+    0.0,
+    0.06,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.0,
+    "normal",
+    20000,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "showAdvanced": true,
+   "title": "Dust, middle"
+  },
+  {
+   "id": 4,
+   "type": "C2V_ParticlesLayer",
+   "pos": [
+    3868.0,
+    30.0
+   ],
+   "size": [
+    360,
+    1488
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "emitter",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "emitter"
+     },
+     "shape": 7
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rate",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rate"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bursts",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "bursts"
+     },
+     "shape": 7
+    },
+    {
+     "name": "colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_layer",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emitter_layer"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "prewarm",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "prewarm"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "direction",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "direction"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spread",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spread"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radial",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "radial"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gravity",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "gravity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "drag",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "drag"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "color_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sprite",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sprite"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "streak_length",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "streak_length"
+     },
+     "shape": 7
+    },
+    {
+     "name": "aspect",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aspect"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flip",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "flip"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_particles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_particles"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      20
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ParticlesLayer",
+    "c2v_id": "4"
+   },
+   "widgets_values": [
+    "none",
+    13,
+    "fixed",
+    "box",
+    0.5,
+    0.5,
+    10.0,
+    "",
+    "{{dust}}, #ffffff",
+    "",
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    10.0,
+    10.0,
+    0.0,
+    0.015,
+    0.6,
+    -90.0,
+    360.0,
+    false,
+    "[0.0, 0.0]",
+    0.0,
+    0.02,
+    0.25,
+    0.3,
+    0.016,
+    -1.0,
+    0.2,
+    0.35,
+    -1.0,
+    0.0,
+    0.0,
+    "pick",
+    "glow",
+    0.9,
+    0.0,
+    0.06,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.0,
+    "normal",
+    20000,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "showAdvanced": true,
+   "title": "Dust, near"
+  },
+  {
+   "id": 5,
+   "type": "C2V_Keyframes",
+   "pos": [
+    3970.0,
+    1834.0
+   ],
+   "size": [
+    400,
+    152
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "keys"
+     }
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "curve",
+     "type": "CURVE",
+     "link": null,
+     "widget": {
+      "name": "curve"
+     },
+     "shape": 7
+    },
+    {
+     "name": "times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "time_unit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "time_unit"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "C2V_ANIM_VALUE",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Keyframes",
+    "c2v_id": "5"
+   },
+   "widgets_values": [
+    "0.3: 0.18\n0.9: 0.82",
+    "linear",
+    {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "interpolation": "monotone_cubic"
+    },
+    "",
+    "seconds"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "C2V_ParticlesLayer",
+   "pos": [
+    3520.0,
+    1834.0
+   ],
+   "size": [
+    360,
+    1464
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "emitter",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "emitter"
+     },
+     "shape": 7
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rate",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rate"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bursts",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "bursts"
+     },
+     "shape": 7
+    },
+    {
+     "name": "colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_layer",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emitter_layer"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "prewarm",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "prewarm"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "direction",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "direction"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spread",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spread"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radial",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "radial"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gravity",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "gravity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "drag",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "drag"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "color_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sprite",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sprite"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "streak_length",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "streak_length"
+     },
+     "shape": 7
+    },
+    {
+     "name": "aspect",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aspect"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flip",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "flip"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_particles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_particles"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ParticlesLayer",
+    "c2v_id": "6"
+   },
+   "widgets_values": [
+    "sparks",
+    21,
+    "fixed",
+    "line",
+    0.5,
+    0.45,
+    500,
+    "",
+    "#fffbe6, #ffc14d, #ff6a00, #a11a00",
+    "",
+    0.0,
+    0.12,
+    0.0,
+    0.3,
+    0.9,
+    0.0,
+    0.9,
+    0.4,
+    0.35,
+    0.5,
+    -90.0,
+    120.0,
+    false,
+    "[0, 1.1]",
+    1.2,
+    0.0,
+    0.25,
+    0.3,
+    0.004,
+    -1.0,
+    0.4,
+    1.0,
+    -1.0,
+    0,
+    0.4,
+    "life",
+    "streak",
+    0.0,
+    0.0,
+    0.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.0,
+    "add",
+    20000,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "showAdvanced": true,
+   "title": "Sparks along the title"
+  },
+  {
+   "id": 7,
+   "type": "C2V_Animate",
+   "pos": [
+    4520.0,
+    1834.0
+   ],
+   "size": [
+    278,
+    106
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 1
+    },
+    {
+     "name": "property",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "property"
+     }
+    },
+    {
+     "name": "value",
+     "type": "C2V_ANIM_VALUE",
+     "link": 2,
+     "shape": 7
+    },
+    {
+     "name": "value_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value_json"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "animated layer",
+     "type": "C2V_LAYER",
+     "links": [
+      22
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Animate",
+    "c2v_id": "7"
+   },
+   "widgets_values": [
+    "params.x",
+    ""
+   ]
+  },
+  {
+   "id": 8,
+   "type": "C2V_TextLayer",
+   "pos": [
+    490.0,
+    1834.0
+   ],
+   "size": [
+    400,
+    1000
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "italic",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "italic"
+     },
+     "shape": 7
+    },
+    {
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "line_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "letter_spacing",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "letter_spacing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stroke_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "stroke_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shadow_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     },
+     "shape": 7
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "caret"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "caret_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret_blink",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "caret_blink"
+     },
+     "shape": 7
+    },
+    {
+     "name": "variation",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "variation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_features",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_features"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_offset",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "path_offset"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "path_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "path_shift"
+     },
+     "shape": 7
+    },
+    {
+     "name": "auto_fit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "auto_fit"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fit_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fit_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "markup",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "markup"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_TextLayer",
+    "c2v_id": "8"
+   },
+   "widgets_values": [
+    "{{title}}",
+    0.2,
+    "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0.0, \"{{grad1}}\"], [0.5, \"{{grad2}}\"], [1.0, \"{{grad3}}\"]]}",
+    "Bebas Neue",
+    "",
+    400,
+    false,
+    "center",
+    1.2,
+    0.08,
+    0.0,
+    0.0,
+    "#000000",
+    "",
+    0.0,
+    0.0,
+    0.0,
+    "",
+    0.0,
+    "none",
+    "",
+    1.0,
+    "{}",
+    "",
+    "",
+    0.0,
+    false,
+    0.0,
+    "none",
+    0.0,
+    0.0,
+    0.0,
+    false
+   ],
+   "showAdvanced": true,
+   "title": "Title"
+  },
+  {
+   "id": 9,
+   "type": "C2V_Transform",
+   "pos": [
+    980.0,
+    1834.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 3
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "9"
+   },
+   "widgets_values": [
+    0.5,
+    0.45,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 10,
+   "type": "C2V_TextAnimator",
+   "pos": [
+    1530.0,
+    1834.0
+   ],
+   "size": [
+    380,
+    534
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 4
+    },
+    {
+     "name": "split",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "split"
+     }
+    },
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     }
+    },
+    {
+     "name": "stagger",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stagger"
+     }
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "order",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "order"
+     },
+     "shape": 7
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "delay",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "delay"
+     },
+     "shape": 7
+    },
+    {
+     "name": "amount",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "amount"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing_custom",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "easing_custom"
+     },
+     "shape": 7
+    },
+    {
+     "name": "properties",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "properties"
+     },
+     "shape": 7
+    },
+    {
+     "name": "characters",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "characters"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "space"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_TextAnimator",
+    "c2v_id": "10"
+   },
+   "widgets_values": [
+    "char",
+    "fade",
+    0.3,
+    0.1,
+    "in",
+    "forward",
+    5,
+    "fixed",
+    0.3,
+    1.0,
+    "auto",
+    "",
+    "{\"dx\": [[-1.2, 1.2], 0], \"dy\": [[-0.9, 0.9], 0]}",
+    "",
+    4.0,
+    "unit"
+   ],
+   "showAdvanced": true
+  },
+  {
+   "id": 11,
+   "type": "C2V_TextLayer",
+   "pos": [
+    0.0,
+    1834.0
+   ],
+   "size": [
+    400,
+    1000
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "italic",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "italic"
+     },
+     "shape": 7
+    },
+    {
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "line_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "letter_spacing",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "letter_spacing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stroke_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "stroke_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shadow_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     },
+     "shape": 7
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "caret"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "caret_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret_blink",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "caret_blink"
+     },
+     "shape": 7
+    },
+    {
+     "name": "variation",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "variation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_features",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_features"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_offset",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "path_offset"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "path_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "path_shift"
+     },
+     "shape": 7
+    },
+    {
+     "name": "auto_fit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "auto_fit"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fit_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fit_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "markup",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "markup"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_TextLayer",
+    "c2v_id": "11"
+   },
+   "widgets_values": [
+    "{{title}}",
+    0.2,
+    "#ff8a3d",
+    "Bebas Neue",
+    "",
+    400,
+    false,
+    "center",
+    1.2,
+    0.08,
+    0.0,
+    0.0,
+    "#000000",
+    "",
+    0.0,
+    0.0,
+    0.0,
+    "",
+    0.0,
+    "none",
+    "",
+    1.0,
+    "{}",
+    "",
+    "",
+    0.0,
+    false,
+    0.0,
+    "none",
+    0.0,
+    0.0,
+    0.0,
+    false
+   ],
+   "showAdvanced": true,
+   "title": "Title, warm copy"
+  },
+  {
+   "id": 12,
+   "type": "C2V_Transform",
+   "pos": [
+    490.0,
+    3102.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 5
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "12"
+   },
+   "widgets_values": [
+    0.5,
+    0.45,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 13,
+   "type": "C2V_TextAnimator",
+   "pos": [
+    980.0,
+    2176.0
+   ],
+   "size": [
+    380,
+    534
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 6
+    },
+    {
+     "name": "split",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "split"
+     }
+    },
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     }
+    },
+    {
+     "name": "stagger",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stagger"
+     }
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "order",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "order"
+     },
+     "shape": 7
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "delay",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "delay"
+     },
+     "shape": 7
+    },
+    {
+     "name": "amount",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "amount"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing_custom",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "easing_custom"
+     },
+     "shape": 7
+    },
+    {
+     "name": "properties",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "properties"
+     },
+     "shape": 7
+    },
+    {
+     "name": "characters",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "characters"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "space"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_TextAnimator",
+    "c2v_id": "13"
+   },
+   "widgets_values": [
+    "char",
+    "fade",
+    0.3,
+    0.1,
+    "in",
+    "forward",
+    5,
+    "fixed",
+    0.3,
+    1.0,
+    "auto",
+    "",
+    "{\"dx\": [[-1.2, 1.2], 0], \"dy\": [[-0.9, 0.9], 0]}",
+    "",
+    4.0,
+    "unit"
+   ],
+   "showAdvanced": true
+  },
+  {
+   "id": 14,
+   "type": "C2V_Animate",
+   "pos": [
+    1530.0,
+    2428.0
+   ],
+   "size": [
+    278,
+    106
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 7
+    },
+    {
+     "name": "property",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "property"
+     }
+    },
+    {
+     "name": "value",
+     "type": "C2V_ANIM_VALUE",
+     "link": 8,
+     "shape": 7
+    },
+    {
+     "name": "value_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value_json"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "animated layer",
+     "type": "C2V_LAYER",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Animate",
+    "c2v_id": "14"
+   },
+   "widgets_values": [
+    "opacity",
+    ""
+   ]
+  },
+  {
+   "id": 15,
+   "type": "C2V_Keyframes",
+   "pos": [
+    980.0,
+    2770.0
+   ],
+   "size": [
+    400,
+    152
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "keys"
+     }
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "curve",
+     "type": "CURVE",
+     "link": null,
+     "widget": {
+      "name": "curve"
+     },
+     "shape": 7
+    },
+    {
+     "name": "times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "time_unit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "time_unit"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "C2V_ANIM_VALUE",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Keyframes",
+    "c2v_id": "15"
+   },
+   "widgets_values": [
+    "0.3: 1\n1.2: 0",
+    "easeInCubic",
+    {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "interpolation": "monotone_cubic"
+    },
+    "",
+    "seconds"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "C2V_Group",
+   "pos": [
+    2000.0,
+    1834.0
+   ],
+   "size": [
+    320,
+    182
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layers",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "layers.layer0",
+     "type": "C2V_LAYER",
+     "link": 9
+    },
+    {
+     "name": "layers.layer1",
+     "type": "C2V_LAYER",
+     "link": 10,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer2",
+     "type": "C2V_LAYER",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "layout",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "layout"
+     },
+     "shape": 7
+    },
+    {
+     "name": "columns",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "columns"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rows",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "rows"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gap",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "gap"
+     },
+     "shape": 7
+    },
+    {
+     "name": "area",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "area"
+     },
+     "shape": 7
+    },
+    {
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     },
+     "shape": 7
+    },
+    {
+     "name": "justify",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "justify"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fill",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "fill"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reflow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "reflow"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Group",
+    "c2v_id": "16"
+   },
+   "widgets_values": [
+    0.0,
+    0.0,
+    "none",
+    0,
+    0,
+    0.02,
+    "[0, 0, 1, 1]",
+    "center",
+    "start",
+    false,
+    false
+   ],
+   "title": "Title and its copy"
+  },
+  {
+   "id": 18,
+   "type": "C2V_Effect",
+   "pos": [
+    2410.0,
+    1834.0
+   ],
+   "size": [
+    380,
+    348
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 11
+    },
+    {
+     "name": "effect",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "effect"
+     }
+    },
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     },
+     "shape": 7
+    },
+    {
+     "name": "custom_effect",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "values",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "values.value0",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "value_params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value_params"
+     },
+     "shape": 7
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "image_param",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "image_param"
+     },
+     "shape": 7
+    },
+    {
+     "name": "image_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "image_src"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Effect",
+    "c2v_id": "18"
+   },
+   "widgets_values": [
+    "glow",
+    "{\"radius\": 0.018, \"intensity\": 0.7, \"threshold\": 0.3, \"source\": \"alpha\", \"color\": \"{{glow}}\"}",
+    "",
+    "image",
+    ""
+   ]
+  },
+  {
+   "id": 19,
+   "type": "C2V_Effect",
+   "pos": [
+    2960.0,
+    1834.0
+   ],
+   "size": [
+    380,
+    426
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 12
+    },
+    {
+     "name": "effect",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "effect"
+     }
+    },
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     },
+     "shape": 7
+    },
+    {
+     "name": "custom_effect",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "values",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "values.value0",
+     "type": "C2V_ANIM_VALUE",
+     "link": 13,
+     "shape": 7
+    },
+    {
+     "name": "values.value1",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "value_params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value_params"
+     },
+     "shape": 7
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "image_param",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "image_param"
+     },
+     "shape": 7
+    },
+    {
+     "name": "image_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "image_src"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      21
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Effect",
+    "c2v_id": "19"
+   },
+   "widgets_values": [
+    "lightSweep",
+    "{\"angle\": 25, \"width\": 0.1, \"intensity\": 1.6}",
+    "progress",
+    "image",
+    ""
+   ]
+  },
+  {
+   "id": 20,
+   "type": "C2V_Keyframes",
+   "pos": [
+    2410.0,
+    2242.0
+   ],
+   "size": [
+    400,
+    152
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "keys",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "keys"
+     }
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "curve",
+     "type": "CURVE",
+     "link": null,
+     "widget": {
+      "name": "curve"
+     },
+     "shape": 7
+    },
+    {
+     "name": "times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "time_unit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "time_unit"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "C2V_ANIM_VALUE",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Keyframes",
+    "c2v_id": "20"
+   },
+   "widgets_values": [
+    "2.07: 0\n2.43: 1",
+    "linear",
+    {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "interpolation": "monotone_cubic"
+    },
+    "",
+    "seconds"
+   ]
+  },
+  {
+   "id": 22,
+   "type": "C2V_CounterLayer",
+   "pos": [
+    5808.0,
+    1834.0
+   ],
+   "size": [
+    295,
+    522
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "from",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "from"
+     }
+    },
+    {
+     "name": "to",
+     "type": "FLOAT",
+     "link": 14,
+     "widget": {
+      "name": "to"
+     }
+    },
+    {
+     "name": "decimals",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "decimals"
+     }
+    },
+    {
+     "name": "prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "prefix"
+     }
+    },
+    {
+     "name": "suffix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "suffix"
+     }
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "count_duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "count_duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "delay",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "delay"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "separator",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "separator"
+     },
+     "shape": 7
+    },
+    {
+     "name": "decimal_mark",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "decimal_mark"
+     },
+     "shape": 7
+    },
+    {
+     "name": "locale",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "locale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tabular",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tabular"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "letter_spacing",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "letter_spacing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shadow_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "style",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "style"
+     },
+     "shape": 7
+    },
+    {
+     "name": "digits",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "digits"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rounding",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "rounding"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roll_time",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roll_time"
+     },
+     "shape": 7
+    },
+    {
+     "name": "card_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "card_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "card_gap",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "card_gap"
+     },
+     "shape": 7
+    },
+    {
+     "name": "card_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "card_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "from_text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "from_text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "characters",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "characters"
+     },
+     "shape": 7
+    },
+    {
+     "name": "step_time",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "step_time"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stagger",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stagger"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CounterLayer",
+    "c2v_id": "22"
+   },
+   "widgets_values": [
+    0,
+    1000.0,
+    0,
+    "",
+    "",
+    "Inter",
+    "",
+    1.0,
+    0.0,
+    "easeOutCubic",
+    ",",
+    ".",
+    "",
+    true,
+    0.09,
+    700,
+    "#ffffff",
+    0.0,
+    "",
+    0.0,
+    "plain",
+    0,
+    "nearest",
+    1.0,
+    "#1d1f27",
+    0.06,
+    0.08,
+    "",
+    "",
+    " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/",
+    0.06,
+    0.05,
+    5.0,
+    0.0
+   ],
+   "title": "Number"
+  },
+  {
+   "id": 23,
+   "type": "C2V_Transform",
+   "pos": [
+    6193.0,
+    1834.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 15
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      16
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "23"
+   },
+   "widgets_values": [
+    0.5,
+    0.68,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 24,
+   "type": "C2V_Enter",
+   "pos": [
+    6568.0,
+    1834.0
+   ],
+   "size": [
+    270,
+    146
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 16
+    },
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "delay",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "delay"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      23
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Enter",
+    "c2v_id": "24"
+   },
+   "widgets_values": [
+    "fade",
+    0.2,
+    "auto",
+    0.0
+   ]
+  },
+  {
+   "id": 25,
+   "type": "C2V_ParticlesLayer",
+   "pos": [
+    3418.0,
+    30.0
+   ],
+   "size": [
+    360,
+    1668
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "emitter",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "emitter"
+     },
+     "shape": 7
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rate",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rate"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bursts",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "bursts"
+     },
+     "shape": 7
+    },
+    {
+     "name": "colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_layer",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emitter_layer"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emitter_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emit_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emit_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "prewarm",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "prewarm"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lifetime_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lifetime_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "speed_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "speed_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "direction",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "direction"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spread",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spread"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radial",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "radial"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gravity",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "gravity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "drag",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "drag"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "turbulence_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "turbulence_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "color_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_mode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sprite",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sprite"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "softness_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "softness_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "streak_length",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "streak_length"
+     },
+     "shape": 7
+    },
+    {
+     "name": "aspect",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aspect"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin"
+     },
+     "shape": 7
+    },
+    {
+     "name": "spin_var",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "spin_var"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flip",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "flip"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "twinkle_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "twinkle_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_particles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_particles"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emitter_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_image",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "sprite_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      24
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ParticlesLayer",
+    "c2v_id": "25"
+   },
+   "widgets_values": [
+    "confettiBurst",
+    31,
+    "fixed",
+    "point",
+    0.5,
+    0.68,
+    0,
+    "6.0: 60",
+    "#ef476f, #ffd166, #06d6a0, #118ab2, #f78c6b, #ffffff, #9b5de5",
+    "",
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.8,
+    0.1,
+    0.9,
+    0.45,
+    -90,
+    360,
+    false,
+    "[0, 0.9]",
+    1.6,
+    0.0,
+    0.25,
+    0.3,
+    0.016,
+    -1.0,
+    0.3,
+    1.0,
+    -1.0,
+    0,
+    0.35,
+    "pick",
+    "square",
+    0.0,
+    0.0,
+    0.06,
+    0.55,
+    0.0,
+    180,
+    0.0,
+    500,
+    1.5,
+    0.0,
+    3.0,
+    "normal",
+    20000,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "showAdvanced": true,
+   "title": "Burst at the end"
+  },
+  {
+   "id": 26,
+   "type": "C2V_Composition",
+   "pos": [
+    5728.0,
+    30.0
+   ],
+   "size": [
+    270,
+    398
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     }
+    },
+    {
+     "name": "layers",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "layers.layer0",
+     "type": "C2V_LAYER",
+     "link": 17
+    },
+    {
+     "name": "layers.layer1",
+     "type": "C2V_LAYER",
+     "link": 18,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer2",
+     "type": "C2V_LAYER",
+     "link": 19,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer3",
+     "type": "C2V_LAYER",
+     "link": 20,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer4",
+     "type": "C2V_LAYER",
+     "link": 21,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer5",
+     "type": "C2V_LAYER",
+     "link": 22,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer6",
+     "type": "C2V_LAYER",
+     "link": 23,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer7",
+     "type": "C2V_LAYER",
+     "link": 24,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer8",
+     "type": "C2V_LAYER",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 25,
+     "shape": 7
+    },
+    {
+     "name": "audio",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "audio.track0",
+     "type": "C2V_AUDIO_TRACK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "editor",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "editor"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "links": [
+      26,
+      27
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Composition",
+    "c2v_id": "26"
+   },
+   "widgets_values": [
+    1920,
+    1080,
+    30,
+    "#000000",
+    8.0
+   ],
+   "title": "Film"
+  },
+  {
+   "id": 27,
+   "type": "C2V_CheckComposition",
+   "pos": [
+    6458.0,
+    30.0
+   ],
+   "size": [
+    380,
+    144
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "link": 26
+    },
+    {
+     "name": "param_values",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "param_values"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 0
+    },
+    {
+     "name": "ok",
+     "type": "BOOLEAN",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CheckComposition",
+    "c2v_id": "27"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 28,
+   "type": "C2V_RenderComposition",
+   "pos": [
+    6458.0,
+    234.0
+   ],
+   "size": [
+    380,
+    122
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "link": 27
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "quality",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quality"
+     },
+     "shape": 7
+    },
+    {
+     "name": "determinism_check",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "determinism_check"
+     },
+     "shape": 7
+    },
+    {
+     "name": "param_values",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "param_values"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transparent",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "transparent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "engine_3d",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "engine_3d"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_RenderComposition",
+    "c2v_id": "28"
+   },
+   "widgets_values": [
+    "code2video/particles_glow_title",
+    "final",
+    true,
+    "",
+    false,
+    "per_scene"
+   ]
+  },
+  {
+   "id": 29,
+   "type": "C2V_CompositionParams",
+   "pos": [
+    4978.0,
+    1834.0
+   ],
+   "size": [
+    380,
+    286
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "links": [
+      25,
+      28
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CompositionParams",
+    "c2v_id": "form"
+   },
+   "widgets_values": [
+    "{\n \"title\": {\n  \"type\": \"string\",\n  \"default\": \"AURORA\",\n  \"label\": \"Title\",\n  \"labels\": {\n   \"zh\": \"标题\"\n  }\n },\n \"number\": {\n  \"type\": \"int\",\n  \"default\": 10000,\n  \"label\": \"Number\",\n  \"labels\": {\n   \"zh\": \"数字\"\n  }\n },\n \"grad1\": {\n  \"type\": \"color\",\n  \"default\": \"#ff7a59\",\n  \"label\": \"Title, bottom colour\",\n  \"labels\": {\n   \"zh\": \"标题渐变颜色 1\"\n  }\n },\n \"grad2\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Title, middle colour\",\n  \"labels\": {\n   \"zh\": \"标题渐变颜色 2\"\n  }\n },\n \"grad3\": {\n  \"type\": \"color\",\n  \"default\": \"#7fe9ff\",\n  \"label\": \"Title, last colour\",\n  \"labels\": {\n   \"zh\": \"标题渐变颜色 3\"\n  }\n },\n \"glow\": {\n  \"type\": \"color\",\n  \"default\": \"#ff9a5a\",\n  \"label\": \"Glow\",\n  \"labels\": {\n   \"zh\": \"辉光\"\n  }\n },\n \"dust\": {\n  \"type\": \"color\",\n  \"default\": \"#bfd7ff\",\n  \"label\": \"Dust\",\n  \"labels\": {\n   \"zh\": \"微尘\"\n  }\n }\n}"
+   ]
+  },
+  {
+   "id": 30,
+   "type": "C2V_FormValue",
+   "pos": [
+    5448.0,
+    1834.0
+   ],
+   "size": [
+    270,
+    102
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 28
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 0
+    },
+    {
+     "name": "number",
+     "type": "FLOAT",
+     "links": [
+      14
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "integer",
+     "type": "INT",
+     "links": null,
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_FormValue",
+    "c2v_id": "form_number"
+   },
+   "widgets_values": [
+    "number"
+   ],
+   "title": "Number (from the form)"
+  }
+ ],
+ "links": [
+  [
+   1,
+   6,
+   0,
+   7,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   2,
+   5,
+   0,
+   7,
+   2,
+   "C2V_ANIM_VALUE"
+  ],
+  [
+   3,
+   8,
+   0,
+   9,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   4,
+   9,
+   0,
+   10,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   5,
+   11,
+   0,
+   12,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   6,
+   12,
+   0,
+   13,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   7,
+   13,
+   0,
+   14,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   8,
+   15,
+   0,
+   14,
+   2,
+   "C2V_ANIM_VALUE"
+  ],
+  [
+   9,
+   10,
+   0,
+   16,
+   1,
+   "C2V_LAYER"
+  ],
+  [
+   10,
+   14,
+   0,
+   16,
+   2,
+   "C2V_LAYER"
+  ],
+  [
+   11,
+   16,
+   0,
+   18,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   12,
+   18,
+   0,
+   19,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   13,
+   20,
+   0,
+   19,
+   5,
+   "C2V_ANIM_VALUE"
+  ],
+  [
+   14,
+   30,
+   1,
+   22,
+   1,
+   "FLOAT"
+  ],
+  [
+   15,
+   22,
+   0,
+   23,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   16,
+   23,
+   0,
+   24,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   17,
+   1,
+   0,
+   26,
+   5,
+   "C2V_LAYER"
+  ],
+  [
+   18,
+   2,
+   0,
+   26,
+   6,
+   "C2V_LAYER"
+  ],
+  [
+   19,
+   3,
+   0,
+   26,
+   7,
+   "C2V_LAYER"
+  ],
+  [
+   20,
+   4,
+   0,
+   26,
+   8,
+   "C2V_LAYER"
+  ],
+  [
+   21,
+   19,
+   0,
+   26,
+   9,
+   "C2V_LAYER"
+  ],
+  [
+   22,
+   7,
+   0,
+   26,
+   10,
+   "C2V_LAYER"
+  ],
+  [
+   23,
+   24,
+   0,
+   26,
+   11,
+   "C2V_LAYER"
+  ],
+  [
+   24,
+   25,
+   0,
+   26,
+   12,
+   "C2V_LAYER"
+  ],
+  [
+   25,
+   29,
+   0,
+   26,
+   15,
+   "C2V_PARAMS"
+  ],
+  [
+   26,
+   26,
+   0,
+   27,
+   0,
+   "C2V_COMPOSITION"
+  ],
+  [
+   27,
+   26,
+   0,
+   28,
+   0,
+   "C2V_COMPOSITION"
+  ],
+  [
+   28,
+   29,
+   0,
+   30,
+   0,
+   "C2V_PARAMS"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "layer4: Effect",
+   "bounding": [
+    -20.0,
+    1758.0,
+    3380.0,
+    1646
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Sparks along the title",
+   "bounding": [
+    3500.0,
+    1758.0,
+    1318.0,
+    1560
+   ],
+   "color": "#8a6d3b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Number",
+   "bounding": [
+    4958.0,
+    1758.0,
+    1900.0,
+    618
+   ],
+   "color": "#4b7a4b",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.223,
+   "offset": [
+    513.2735426008969,
+    493.27354260089686
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,19 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"Draw on\",\n  \"label\": \"Handwritten word\",\n  \"labels\": {\n   \"zh\": \"手写文字\"\n  }\n },\n \"g1\": {\n  \"type\": \"color\",\n  \"default\": \"#ff5f6d\",\n  \"label\": \"Curve, left\",\n  \"labels\": {\n   \"zh\": \"曲线左侧颜色\"\n  }\n },\n \"g2\": {\n  \"type\": \"color\",\n  \"default\": \"#ffc371\",\n  \"label\": \"Curve, right\",\n  \"labels\": {\n   \"zh\": \"曲线右侧颜色\"\n  }\n },\n \"frame\": {\n  \"type\": \"color\",\n  \"default\": \"#7fe9ff\",\n  \"label\": \"Dashed frame\",\n  \"labels\": {\n   \"zh\": \"虚线框颜色\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Handwritten word, colour\",\n  \"labels\": {\n   \"zh\": \"手写文字颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#111418\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Curve"}, "inputs": {"shape": "path", "fill": "", "path": "M0 0.9 C0.25 -0.4, 0.75 1.4, 1 0.1", "width": 0.5, "height": 0.35, "stroke_width": 0.012, "stroke_color": "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0, \"{{g1}}\"], [1, \"{{g2}}\"]]}", "line_cap": "round"}},
+  "3": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0.2: 0\n1.8: 1", "easing": "easeInOutCubic"}},
+  "4": {"class_type": "C2V_Animate", "inputs": {"target": ["2", 0], "property": "params.trim_end", "value": ["3", 0]}},
+  "5": {"class_type": "C2V_Transform", "inputs": {"target": ["4", 0], "x": 0.3, "y": 0.3}},
+  "6": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Dashed frame"}, "inputs": {"shape": "rect", "fill": "", "width": 0.28, "height": 0.4, "radius": 0.04, "stroke_width": 0.006, "stroke_color": "{{frame}}", "dash": "[0.03, 0.015]", "line_cap": "round"}},
+  "7": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n3: -0.3", "easing": "linear"}},
+  "8": {"class_type": "C2V_Animate", "inputs": {"target": ["6", 0], "property": "params.dash_offset", "value": ["7", 0]}},
+  "9": {"class_type": "C2V_Transform", "inputs": {"target": ["8", 0], "x": 0.78, "y": 0.3}},
+  "10": {"class_type": "C2V_Enter", "inputs": {"layer": ["9", 0], "preset": "draw", "duration": 1.2}},
+  "11": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Handwritten word"}, "inputs": {"shape": "text", "fill": "", "text": "{{word}}", "font": "Inter", "font_size": 0.2, "weight": 700, "stroke_width": 0.004, "stroke_color": "{{text}}", "line_join": "round"}},
+  "12": {"class_type": "C2V_Transform", "inputs": {"target": ["11", 0], "y": 0.75}},
+  "13": {"class_type": "C2V_Enter", "inputs": {"layer": ["12", 0], "preset": "draw", "duration": 2.4, "easing": "linear"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["5", 0], "layers.layer2": ["10", 0], "layers.layer3": ["13", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_CheckComposition", "inputs": {"composition": ["20", 0]}},
+  "22": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/shapes_trim_draw", "quality": "final"}}
+}

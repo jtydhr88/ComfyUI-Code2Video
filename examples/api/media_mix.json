@@ -1,0 +1,18 @@
+{
+  "1": {"class_type": "LoadImage", "_meta": {"title": "Photo"}, "inputs": {"image": "c2v_test_image.png"}},
+  "2": {"class_type": "LoadVideo", "_meta": {"title": "Clip"}, "inputs": {"file": "c2v_test_video.mp4"}},
+  "3": {"class_type": "C2V_VideoLayer", "_meta": {"title": "Clip on screen"}, "inputs": {"video": ["2", 0], "fit": "cover", "audio": true}},
+  "4": {"class_type": "C2V_ImageLayer", "_meta": {"title": "Photo, large"}, "inputs": {"image": ["1", 0], "mask": ["1", 1], "width": 0.3, "height": 0.4, "radius": 0.02}},
+  "5": {"class_type": "C2V_Transform", "inputs": {"target": ["4", 0], "x": 0.78, "y": 0.42, "rotation": -6}},
+  "6": {"class_type": "C2V_Enter", "inputs": {"layer": ["5", 0], "preset": "slideLeft", "duration": 0.6, "delay": 0.3}},
+  "7": {"class_type": "C2V_ImageLayer", "_meta": {"title": "Photo, small"}, "inputs": {"width": 0.18, "height": 0.25, "start": 1.0, "duration": 1.5, "image": ["1", 0], "mask": ["1", 1]}},
+  "8": {"class_type": "C2V_Transform", "inputs": {"target": ["7", 0], "x": 0.2, "y": 0.66, "rotation_y": 25, "perspective": 2}},
+  "9": {"class_type": "C2V_Exit", "inputs": {"layer": ["8", 0], "preset": "scale", "duration": 0.5}},
+  "10": {"class_type": "C2V_TextLayer", "_meta": {"title": "Caption"}, "inputs": {"text": "{{caption}}", "size": 0.07, "color": "{{text}}", "stroke_width": 0.004, "stroke_color": "#000000", "shadow_color": "#000000aa", "shadow_blur": 0.01, "shadow_y": 0.005}},
+  "11": {"class_type": "C2V_Transform", "inputs": {"target": ["10", 0], "y": 0.88}},
+  "12": {"class_type": "C2V_Enter", "inputs": {"layer": ["11", 0], "preset": "fade"}},
+  "13": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"caption\": {\n  \"type\": \"string\",\n  \"default\": \"Image + video + text\",\n  \"label\": \"Caption\",\n  \"labels\": {\n   \"zh\": \"说明文字\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Caption, colour\",\n  \"labels\": {\n   \"zh\": \"说明文字颜色\"\n  }\n }\n}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 0, "height": 0, "fps": 0, "duration": 0, "background": "#000000", "layers.layer0": ["3", 0], "layers.layer1": ["6", 0], "layers.layer2": ["9", 0], "layers.layer3": ["12", 0], "params": ["13", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/media_mix", "quality": "final", "param_values": "{\"caption\": \"Mixed media, frame-accurate\"}"}},
+  "22": {"class_type": "C2V_CompositionToJSON", "inputs": {"composition": ["20", 0]}}
+}

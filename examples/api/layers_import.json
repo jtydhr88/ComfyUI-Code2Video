@@ -1,0 +1,13 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#1d3557\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadImage", "_meta": {"title": "Photo"}, "inputs": {"image": "c2v_test_image.png"}},
+  "2": {"class_type": "LoadImage", "_meta": {"title": "Card"}, "inputs": {"image": "c2v_test_card2.png"}},
+  "3": {"class_type": "AddLayer", "_meta": {"title": "Photo as a layer"}, "inputs": {"image": ["1", 0], "mask": ["1", 1], "name": "photo", "x": 40, "y": 60}},
+  "4": {"class_type": "AddLayer", "_meta": {"title": "Card as a layer"}, "inputs": {"layers": ["3", 0], "image": ["2", 0], "name": "card", "x": 520, "y": 200, "width": 320, "height": 180, "rotation": 15.0, "opacity": 0.8, "flip_h": true}},
+  "5": {"class_type": "C2V_LayersImport", "_meta": {"title": "Both layers, brought in"}, "inputs": {"layers": ["4", 0]}},
+  "6": {"class_type": "C2V_Enter", "inputs": {"layer": ["5", 0], "preset": "fade", "duration": 0.5}},
+  "7": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 858, "height": 420, "fps": 30, "duration": 2.0, "background": "#000000", "layers.layer0": ["7", 0], "layers.layer1": ["6", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/layers_import", "quality": "final"}},
+  "22": {"class_type": "C2V_CompositionToJSON", "inputs": {"composition": ["20", 0]}}
+}

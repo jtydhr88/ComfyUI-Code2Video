@@ -1,0 +1,1995 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"s1\": {\n  \"type\": \"string\",\n  \"default\": \"Turn your numbers into\",\n  \"label\": \"Scene 1\",\n  \"labels\": {\n   \"zh\": \"第一幕文字\"\n  }\n },\n \"s2\": {\n  \"type\": \"string\",\n  \"default\": \"Living\",\n  \"label\": \"Scene 2\",\n  \"labels\": {\n   \"zh\": \"第二幕文字\"\n  }\n },\n \"s3\": {\n  \"type\": \"string\",\n  \"default\": \"stories\",\n  \"label\": \"Scene 3\",\n  \"labels\": {\n   \"zh\": \"第三幕文字\"\n  }\n },\n \"s4\": {\n  \"type\": \"string\",\n  \"default\": \"Choose from dozens of\",\n  \"label\": \"Scene 4\",\n  \"labels\": {\n   \"zh\": \"第四幕文字\"\n  }\n },\n \"s5\": {\n  \"type\": \"string\",\n  \"default\": \"Ready-made layouts\",\n  \"label\": \"Scene 5\",\n  \"labels\": {\n   \"zh\": \"第五幕文字\"\n  }\n },\n \"card1\": {\n  \"type\": \"string\",\n  \"default\": \"Followers\",\n  \"label\": \"Card 1, label\",\n  \"labels\": {\n   \"zh\": \"卡片 1 说明\"\n  }\n },\n \"card1_n\": {\n  \"type\": \"int\",\n  \"default\": 41,\n  \"label\": \"Card 1, number\",\n  \"labels\": {\n   \"zh\": \"卡片 1 数字\"\n  }\n },\n \"card2\": {\n  \"type\": \"string\",\n  \"default\": \"Monthly revenue\",\n  \"label\": \"Card 2, label\",\n  \"labels\": {\n   \"zh\": \"卡片 2 说明\"\n  }\n },\n \"card2_n\": {\n  \"type\": \"int\",\n  \"default\": 644,\n  \"label\": \"Card 2, number\",\n  \"labels\": {\n   \"zh\": \"卡片 2 数字\"\n  }\n },\n \"card2_data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\na,3\\nb,4\\nc,3.4\\nd,5\\ne,4.6\\nf,6\\ng,5.4\\nh,7\",\n  \"label\": \"Card 2, line chart data\",\n  \"labels\": {\n   \"zh\": \"卡片 2 折线图数据\"\n  }\n },\n \"card3\": {\n  \"type\": \"string\",\n  \"default\": \"Shipping streak\",\n  \"label\": \"Card 3, label\",\n  \"labels\": {\n   \"zh\": \"卡片 3 说明\"\n  }\n },\n \"card3_n\": {\n  \"type\": \"int\",\n  \"default\": 12,\n  \"label\": \"Card 3, number\",\n  \"labels\": {\n   \"zh\": \"卡片 3 数字\"\n  }\n },\n \"card3_unit\": {\n  \"type\": \"string\",\n  \"default\": \" days\",\n  \"label\": \"Card 3, unit\",\n  \"labels\": {\n   \"zh\": \"卡片 3 单位\"\n  }\n },\n \"card4_data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\nM,4\\nT,6\\nW,5\\nT,8\\nF,7\\nS,9\\nS,11\",\n  \"label\": \"Card 4, bar chart data\",\n  \"labels\": {\n   \"zh\": \"卡片 4 柱状图数据\"\n  }\n },\n \"brand\": {\n  \"type\": \"string\",\n  \"default\": \"Pulseboard\",\n  \"label\": \"Card 5, brand\",\n  \"labels\": {\n   \"zh\": \"卡片 5 品牌名\"\n  }\n },\n \"grad1\": {\n  \"type\": \"color\",\n  \"default\": \"#b46cf0\",\n  \"label\": \"Words, first colour\",\n  \"labels\": {\n   \"zh\": \"渐变文字颜色 1\"\n  }\n },\n \"grad2\": {\n  \"type\": \"color\",\n  \"default\": \"#d79ab8\",\n  \"label\": \"Words, middle colour\",\n  \"labels\": {\n   \"zh\": \"渐变文字颜色 2\"\n  }\n },\n \"grad3\": {\n  \"type\": \"color\",\n  \"default\": \"#e8c46a\",\n  \"label\": \"Words, last colour\",\n  \"labels\": {\n   \"zh\": \"渐变文字颜色 3\"\n  }\n },\n \"line\": {\n  \"type\": \"color\",\n  \"default\": \"#8ee6a8\",\n  \"label\": \"Card 2, line\",\n  \"labels\": {\n   \"zh\": \"卡片 2 折线颜色\"\n  }\n },\n \"bars\": {\n  \"type\": \"color\",\n  \"default\": \"#f7b267\",\n  \"label\": \"Card 4, bars\",\n  \"labels\": {\n   \"zh\": \"卡片 4 柱子颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1 2",
+   "part": "1 Turn Your Numbers Into"
+  },
+  "inputs": {
+   "text": "{{s1}}",
+   "size": 0.062,
+   "color": "#121216",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "2": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "1 Turn Your Numbers Into"
+  },
+  "inputs": {
+   "layer": [
+    "1",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.35,
+   "stagger": 0.16,
+   "amount": 0.4,
+   "delay": 0.1,
+   "easing": "easeOutCubic"
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "1 Turn Your Numbers Into"
+  },
+  "inputs": {
+   "layer": [
+    "2",
+    0
+   ],
+   "split": "word",
+   "preset": "fade",
+   "duration": 0.25,
+   "stagger": 0.16,
+   "delay": 0.1
+  }
+ },
+ "4": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background",
+   "part": "1 Turn Your Numbers Into"
+  },
+  "inputs": {
+   "fill": "#fbfbfa"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1 1",
+   "part": "1 Turn Your Numbers Into"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "4",
+    0
+   ],
+   "layers.layer1": [
+    "3",
+    0
+   ],
+   "duration": 1.5
+  }
+ },
+ "6": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2 2",
+   "part": "2 Living"
+  },
+  "inputs": {
+   "text": "{{s2}}",
+   "size": 0.21,
+   "color": "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0, \"{{grad1}}\"], [0.55, \"{{grad2}}\"], [1, \"{{grad3}}\"]]}",
+   "font": "Inter",
+   "weight": 700,
+   "letter_spacing": -0.01
+  }
+ },
+ "7": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "2 Living"
+  },
+  "inputs": {
+   "layer": [
+    "6",
+    0
+   ],
+   "split": "char",
+   "preset": "blur",
+   "duration": 0.4,
+   "stagger": 0.04,
+   "amount": 0.8
+  }
+ },
+ "8": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "2 Living"
+  },
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "split": "char",
+   "preset": "fade",
+   "duration": 0.3,
+   "stagger": 0.04
+  }
+ },
+ "9": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background",
+   "part": "2 Living"
+  },
+  "inputs": {
+   "fill": "#000000"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2 1",
+   "part": "2 Living"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "9",
+    0
+   ],
+   "layers.layer1": [
+    "8",
+    0
+   ],
+   "duration": 1.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 3 2",
+   "part": "3 Stories"
+  },
+  "inputs": {
+   "text": "{{s3}}",
+   "size": 0.3,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 700,
+   "letter_spacing": -0.01
+  }
+ },
+ "12": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "3 Stories"
+  },
+  "inputs": {
+   "keys": "0: 1.35\n0.6: 1.0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "13": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "3 Stories"
+  },
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background",
+   "part": "3 Stories"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"stops\": [[0, \"#27242e\"], [1, \"#0d0c10\"]]}"
+  }
+ },
+ "15": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 3 1",
+   "part": "3 Stories"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "14",
+    0
+   ],
+   "layers.layer1": [
+    "13",
+    0
+   ],
+   "duration": 0.8
+  }
+ },
+ "16": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 4 2",
+   "part": "4 Choose from Dozens"
+  },
+  "inputs": {
+   "text": "{{s4}}",
+   "size": 0.078,
+   "color": "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0, \"{{grad1}}\"], [0.55, \"{{grad2}}\"], [1, \"{{grad3}}\"]]}",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "17": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "4 Choose from Dozens"
+  },
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "split": "word",
+   "preset": "none",
+   "duration": 0.45,
+   "stagger": 0.14,
+   "properties": "{\"x\": [0.06, 0], \"opacity\": [0, 1]}",
+   "easing": "easeOutCubic"
+  }
+ },
+ "18": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background",
+   "part": "4 Choose from Dozens"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"stops\": [[0, \"#211f27\"], [1, \"#0d0c10\"]]}"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 4 1",
+   "part": "4 Choose from Dozens"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "18",
+    0
+   ],
+   "layers.layer1": [
+    "17",
+    0
+   ],
+   "duration": 1.5
+  }
+ },
+ "20": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 5 2",
+   "part": "5 Ready-made Layouts"
+  },
+  "inputs": {
+   "text": "{{s5}}",
+   "size": 0.1,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 700,
+   "caret": "bar",
+   "caret_color": "#ffffff",
+   "caret_blink": 0.5
+  }
+ },
+ "21": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "5 Ready-made Layouts"
+  },
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "split": "char",
+   "preset": "typewriter",
+   "duration": 0.06,
+   "stagger": 0.06,
+   "delay": 0.15
+  }
+ },
+ "22": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background",
+   "part": "5 Ready-made Layouts"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"stops\": [[0, \"#211f27\"], [1, \"#0d0c10\"]]}"
+  }
+ },
+ "23": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 5 1",
+   "part": "5 Ready-made Layouts"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "22",
+    0
+   ],
+   "layers.layer1": [
+    "21",
+    0
+   ],
+   "duration": 1.6
+  }
+ },
+ "24": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Card",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "shape": "rect",
+   "width": 0.42,
+   "height": 0.4666666666666667,
+   "radius": 0.022,
+   "fill": "{\"type\": \"linear\", \"angle\": 120, \"stops\": [[0, \"#f6e7c6\"], [0.55, \"#f3a67a\"], [1, \"#ea6f7c\"]]}",
+   "stroke_width": 0.0012,
+   "stroke_color": "#ffffff55"
+  }
+ },
+ "25": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "layer": [
+    "24",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": -0.004, \"y\": 0.008, \"blur\": 0.022, \"color\": \"#00000099\"}"
+  }
+ },
+ "26": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "27": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Card 1, label",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "text": "{{card1}}",
+   "size": 0.034,
+   "color": "#2a1f22",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "28": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.42
+  }
+ },
+ "29": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Number box",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#141218",
+   "width": 0.16,
+   "height": 0.085,
+   "radius": 0.0425
+  }
+ },
+ "30": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "target": [
+    "29",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.52
+  }
+ },
+ "31": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Round avatar",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{\"type\": \"radial\", \"stops\": [[0, \"#ffd36a\"], [1, \"#ff5a2a\"]]}",
+   "width": 0.04,
+   "height": 0.0711
+  }
+ },
+ "32": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "x": 0.448,
+   "y": 0.52
+  }
+ },
+ "33": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Card 1, number",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "from": 0,
+   "to": [
+    "form_card1_n",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "+",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.042,
+   "weight": 700,
+   "color": "#ffffff",
+   "count_duration": 1.0,
+   "delay": 0.35
+  }
+ },
+ "34": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "target": [
+    "33",
+    0
+   ],
+   "x": 0.53,
+   "y": 0.52
+  }
+ },
+ "35": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with its contents",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "26",
+    0
+   ],
+   "layers.layer1": [
+    "28",
+    0
+   ],
+   "layers.layer2": [
+    "30",
+    0
+   ],
+   "layers.layer3": [
+    "32",
+    0
+   ],
+   "layers.layer4": [
+    "34",
+    0
+   ]
+  }
+ },
+ "36": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "37": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "0.15: 1.45\n0.6: 0.55\n1.05: 0.55\n1.5: 0.5058\n1.95: 0.5058\n2.4: 0.4616\n2.85: 0.4616\n3.3: 0.41740000000000005\n3.75: 0.41740000000000005\n4.2: 0.37320000000000003",
+   "easing": "easeOutCubic"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "36",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "37",
+    0
+   ]
+  }
+ },
+ "39": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "0.15: 0.68\n0.6: 0.57\n1.05: 0.57\n1.5: 0.5102\n1.95: 0.5102\n2.4: 0.45039999999999997\n2.85: 0.45039999999999997\n3.3: 0.39059999999999995\n3.75: 0.39059999999999995\n4.2: 0.3308",
+   "easing": "easeOutCubic"
+  }
+ },
+ "40": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "38",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "39",
+    0
+   ]
+  }
+ },
+ "41": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "0.15: 1.3\n1.05: 1.3\n1.5: 1.2349999999999999\n1.95: 1.2349999999999999\n2.4: 1.17325\n2.85: 1.17325\n3.3: 1.1145874999999998\n3.75: 1.1145874999999998\n4.2: 1.058858125",
+   "easing": "easeOutCubic"
+  }
+ },
+ "42": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "40",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "41",
+    0
+   ]
+  }
+ },
+ "43": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "0.15: -7\n0.6: 0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "42",
+    0
+   ],
+   "property": "rotation",
+   "value": [
+    "43",
+    0
+   ]
+  }
+ },
+ "45": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Card",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "shape": "rect",
+   "width": 0.42,
+   "height": 0.4666666666666667,
+   "radius": 0.022,
+   "fill": "{\"type\": \"linear\", \"angle\": 120, \"stops\": [[0, \"#8c6cf2\"], [0.55, \"#c79bf0\"], [1, \"#f0b8d8\"]]}",
+   "stroke_width": 0.0012,
+   "stroke_color": "#ffffff55"
+  }
+ },
+ "46": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "layer": [
+    "45",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": -0.004, \"y\": 0.008, \"blur\": 0.022, \"color\": \"#00000099\"}"
+  }
+ },
+ "47": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "48": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Number box",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#141218ee",
+   "width": 0.27,
+   "height": 0.16,
+   "radius": 0.016
+  }
+ },
+ "49": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "target": [
+    "48",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "50": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Card 2, label",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "text": "{{card2}}",
+   "size": 0.016,
+   "color": "#c9c3d6",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "51": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "target": [
+    "50",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.455
+  }
+ },
+ "52": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Card 2, number",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "from": 620,
+   "to": [
+    "form_card2_n",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "$",
+   "suffix": "",
+   "font": "Inter",
+   "size": 0.05,
+   "weight": 700,
+   "color": "#ffffff",
+   "count_duration": 1.1,
+   "delay": 0.3
+  }
+ },
+ "53": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "target": [
+    "52",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.52
+  }
+ },
+ "54": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Line chart",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "data": [
+    "form_card2_data",
+    0
+   ],
+   "chart": "line",
+   "width": 0.11,
+   "height": 0.06,
+   "entrance": "draw",
+   "axis": false,
+   "labels": false,
+   "values": false,
+   "entrance_duration": 1.1,
+   "colors": "[\"{{line}}\"]",
+   "line_width": 0.003,
+   "dots": false,
+   "grid_color": ""
+  }
+ },
+ "55": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "target": [
+    "54",
+    0
+   ],
+   "x": 0.565,
+   "y": 0.52
+  }
+ },
+ "56": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with its contents",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "47",
+    0
+   ],
+   "layers.layer1": [
+    "49",
+    0
+   ],
+   "layers.layer2": [
+    "51",
+    0
+   ],
+   "layers.layer3": [
+    "53",
+    0
+   ],
+   "layers.layer4": [
+    "55",
+    0
+   ]
+  }
+ },
+ "57": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "56",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "58": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.05: 1.45\n1.5: 0.55\n1.95: 0.55\n2.4: 0.5058\n2.85: 0.5058\n3.3: 0.4616\n3.75: 0.4616\n4.2: 0.41740000000000005",
+   "easing": "easeOutCubic"
+  }
+ },
+ "59": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "57",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "58",
+    0
+   ]
+  }
+ },
+ "60": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.05: 0.68\n1.5: 0.57\n1.95: 0.57\n2.4: 0.5102\n2.85: 0.5102\n3.3: 0.45039999999999997\n3.75: 0.45039999999999997\n4.2: 0.39059999999999995",
+   "easing": "easeOutCubic"
+  }
+ },
+ "61": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "59",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "60",
+    0
+   ]
+  }
+ },
+ "62": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.05: 1.3\n1.95: 1.3\n2.4: 1.2349999999999999\n2.85: 1.2349999999999999\n3.3: 1.17325\n3.75: 1.17325\n4.2: 1.1145874999999998",
+   "easing": "easeOutCubic"
+  }
+ },
+ "63": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "61",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "62",
+    0
+   ]
+  }
+ },
+ "64": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.05: -7\n1.5: 0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "65": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "63",
+    0
+   ],
+   "property": "rotation",
+   "value": [
+    "64",
+    0
+   ]
+  }
+ },
+ "66": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Card",
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "shape": "rect",
+   "width": 0.42,
+   "height": 0.4666666666666667,
+   "radius": 0.022,
+   "fill": "{\"type\": \"linear\", \"angle\": 120, \"stops\": [[0, \"#a9b6ff\"], [0.55, \"#cfa8f4\"], [1, \"#f1c6e6\"]]}",
+   "stroke_width": 0.0012,
+   "stroke_color": "#ffffff55"
+  }
+ },
+ "67": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "layer": [
+    "66",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": -0.004, \"y\": 0.008, \"blur\": 0.022, \"color\": \"#00000099\"}"
+  }
+ },
+ "68": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "target": [
+    "67",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "69": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Card 3, label",
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "text": "{{card3}}",
+   "size": 0.02,
+   "color": "#ffffffcc",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "70": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "target": [
+    "69",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.43
+  }
+ },
+ "71": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Card 3, number",
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "from": 0,
+   "to": [
+    "form_card3_n",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "{{card3_unit}}",
+   "font": "Inter",
+   "size": 0.1,
+   "weight": 700,
+   "color": "#ffffff",
+   "count_duration": 0.9,
+   "delay": 0.3
+  }
+ },
+ "72": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "target": [
+    "71",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.52
+  }
+ },
+ "73": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with its contents",
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "68",
+    0
+   ],
+   "layers.layer1": [
+    "70",
+    0
+   ],
+   "layers.layer2": [
+    "72",
+    0
+   ]
+  }
+ },
+ "74": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "73",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "75": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.95: 1.45\n2.4: 0.55\n2.85: 0.55\n3.3: 0.5058\n3.75: 0.5058\n4.2: 0.4616",
+   "easing": "easeOutCubic"
+  }
+ },
+ "76": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "74",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "75",
+    0
+   ]
+  }
+ },
+ "77": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.95: 0.68\n2.4: 0.57\n2.85: 0.57\n3.3: 0.5102\n3.75: 0.5102\n4.2: 0.45039999999999997",
+   "easing": "easeOutCubic"
+  }
+ },
+ "78": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "76",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "77",
+    0
+   ]
+  }
+ },
+ "79": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.95: 1.3\n2.85: 1.3\n3.3: 1.2349999999999999\n3.75: 1.2349999999999999\n4.2: 1.17325",
+   "easing": "easeOutCubic"
+  }
+ },
+ "80": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "78",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "79",
+    0
+   ]
+  }
+ },
+ "81": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "1.95: -7\n2.4: 0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "82": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "80",
+    0
+   ],
+   "property": "rotation",
+   "value": [
+    "81",
+    0
+   ]
+  }
+ },
+ "83": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Card",
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "shape": "rect",
+   "width": 0.42,
+   "height": 0.4666666666666667,
+   "radius": 0.022,
+   "fill": "{\"type\": \"linear\", \"angle\": 120, \"stops\": [[0, \"#f2a3c1\"], [0.55, \"#f5c48a\"], [1, \"#f7df9a\"]]}",
+   "stroke_width": 0.0012,
+   "stroke_color": "#ffffff55"
+  }
+ },
+ "84": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "layer": [
+    "83",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": -0.004, \"y\": 0.008, \"blur\": 0.022, \"color\": \"#00000099\"}"
+  }
+ },
+ "85": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "target": [
+    "84",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "86": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Chart box",
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#141218ee",
+   "width": 0.26,
+   "height": 0.2,
+   "radius": 0.016
+  }
+ },
+ "87": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "target": [
+    "86",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "88": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Bar chart",
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "data": [
+    "form_card4_data",
+    0
+   ],
+   "chart": "bar",
+   "width": 0.22,
+   "height": 0.15,
+   "entrance": "grow",
+   "axis": false,
+   "labels": false,
+   "values": false,
+   "entrance_duration": 0.8,
+   "colors": "[\"{{bars}}\"]",
+   "bar_radius": 0.004,
+   "grid_color": ""
+  }
+ },
+ "89": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "target": [
+    "88",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "90": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with its contents",
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "85",
+    0
+   ],
+   "layers.layer1": [
+    "87",
+    0
+   ],
+   "layers.layer2": [
+    "89",
+    0
+   ]
+  }
+ },
+ "91": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "90",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "92": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "2.85: 1.45\n3.3: 0.55\n3.75: 0.55\n4.2: 0.5058",
+   "easing": "easeOutCubic"
+  }
+ },
+ "93": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "91",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "92",
+    0
+   ]
+  }
+ },
+ "94": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "2.85: 0.68\n3.3: 0.57\n3.75: 0.57\n4.2: 0.5102",
+   "easing": "easeOutCubic"
+  }
+ },
+ "95": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "93",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "94",
+    0
+   ]
+  }
+ },
+ "96": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "2.85: 1.3\n3.75: 1.3\n4.2: 1.2349999999999999",
+   "easing": "easeOutCubic"
+  }
+ },
+ "97": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "95",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "96",
+    0
+   ]
+  }
+ },
+ "98": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "2.85: -7\n3.3: 0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "99": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "97",
+    0
+   ],
+   "property": "rotation",
+   "value": [
+    "98",
+    0
+   ]
+  }
+ },
+ "100": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Card",
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "shape": "rect",
+   "width": 0.42,
+   "height": 0.4666666666666667,
+   "radius": 0.022,
+   "fill": "{\"type\": \"linear\", \"angle\": 120, \"stops\": [[0, \"#5e3be0\"], [0.55, \"#9a5cf0\"], [1, \"#e07ad0\"]]}",
+   "stroke_width": 0.0012,
+   "stroke_color": "#ffffff55"
+  }
+ },
+ "101": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "layer": [
+    "100",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": -0.004, \"y\": 0.008, \"blur\": 0.022, \"color\": \"#00000099\"}"
+  }
+ },
+ "102": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "target": [
+    "101",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "103": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Logo disc",
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#141218",
+   "width": 0.06,
+   "height": 0.1067
+  }
+ },
+ "104": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "target": [
+    "103",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.5
+  }
+ },
+ "105": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Logo bars",
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "#ffffff",
+   "path": "M 0 1 L 0 0.62 L 0.24 0.62 L 0.24 1 Z M 0.38 1 L 0.38 0.3 L 0.62 0.3 L 0.62 1 Z M 0.76 1 L 0.76 0 L 1 0 L 1 1 Z",
+   "width": 0.026,
+   "height": 0.042
+  }
+ },
+ "106": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "target": [
+    "105",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.5
+  }
+ },
+ "107": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Card 5, brand",
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "text": "{{brand}}",
+   "size": 0.06,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800
+  }
+ },
+ "108": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "target": [
+    "107",
+    0
+   ],
+   "x": 0.535,
+   "y": 0.5
+  }
+ },
+ "109": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with its contents",
+   "part": "6 Cards/Pulseboard"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "102",
+    0
+   ],
+   "layers.layer1": [
+    "104",
+    0
+   ],
+   "layers.layer2": [
+    "106",
+    0
+   ],
+   "layers.layer3": [
+    "108",
+    0
+   ]
+  }
+ },
+ "110": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "109",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "111": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "3.75: 1.45\n4.2: 0.55",
+   "easing": "easeOutCubic"
+  }
+ },
+ "112": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "110",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "111",
+    0
+   ]
+  }
+ },
+ "113": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "3.75: 0.68\n4.2: 0.57",
+   "easing": "easeOutCubic"
+  }
+ },
+ "114": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "112",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "113",
+    0
+   ]
+  }
+ },
+ "115": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "3.75: 1.3",
+   "easing": "easeOutCubic"
+  }
+ },
+ "116": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "114",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "115",
+    0
+   ]
+  }
+ },
+ "117": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "keys": "3.75: -7\n4.2: 0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "118": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "116",
+    0
+   ],
+   "property": "rotation",
+   "value": [
+    "117",
+    0
+   ]
+  }
+ },
+ "119": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Purple glow",
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "width": 0.7,
+   "height": 0.9,
+   "fill": "{\"type\": \"radial\", \"stops\": [[0, \"#6b3bd455\"], [1, \"#6b3bd400\"]], \"size\": \"closest-side\"}"
+  }
+ },
+ "120": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "target": [
+    "119",
+    0
+   ],
+   "x": 0.58,
+   "y": 0.55
+  }
+ },
+ "121": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background",
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.58, \"cy\": 0.55, \"stops\": [[0, \"#2b1f45\"], [0.5, \"#16121e\"], [1, \"#09080c\"]]}"
+  }
+ },
+ "122": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 6, cards",
+   "part": "6 Cards"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "121",
+    0
+   ],
+   "layers.layer1": [
+    "120",
+    0
+   ],
+   "layers.layer2": [
+    "44",
+    0
+   ],
+   "layers.layer3": [
+    "65",
+    0
+   ],
+   "layers.layer4": [
+    "82",
+    0
+   ],
+   "layers.layer5": [
+    "99",
+    0
+   ],
+   "layers.layer6": [
+    "118",
+    0
+   ],
+   "duration": 5.6
+  }
+ },
+ "123": {
+  "class_type": "C2V_Sequence",
+  "_meta": {
+   "title": "Scenes in order"
+  },
+  "inputs": {
+   "scenes.scene0": [
+    "5",
+    0
+   ],
+   "scenes.scene1": [
+    "10",
+    0
+   ],
+   "scenes.scene2": [
+    "15",
+    0
+   ],
+   "scenes.scene3": [
+    "19",
+    0
+   ],
+   "scenes.scene4": [
+    "23",
+    0
+   ],
+   "scenes.scene5": [
+    "122",
+    0
+   ],
+   "transition": "cut",
+   "transition_duration": 0.0
+  }
+ },
+ "124": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 12.0,
+   "background": "#111015",
+   "layers.layer0": [
+    "123",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "125": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "124",
+    0
+   ]
+  }
+ },
+ "126": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "124",
+    0
+   ],
+   "filename_prefix": "code2video/promo_cuts_cards",
+   "quality": "final"
+  }
+ },
+ "form_card1_n": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Card 1, number (from the form)",
+   "part": "6 Cards/Followers"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "card1_n"
+  }
+ },
+ "form_card2_n": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Card 2, number (from the form)",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "card2_n"
+  }
+ },
+ "form_card2_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Card 2, line chart data (from the form)",
+   "part": "6 Cards/Monthly Revenue"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "card2_data"
+  }
+ },
+ "form_card3_n": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Card 3, number (from the form)",
+   "part": "6 Cards/Shipping Streak"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "card3_n"
+  }
+ },
+ "form_card4_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Card 4, bar chart data (from the form)",
+   "part": "6 Cards/Bar Chart"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "card4_data"
+  }
+ }
+}

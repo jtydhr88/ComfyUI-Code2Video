@@ -1,0 +1,403 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"name\": {\n  \"type\": \"string\",\n  \"default\": \"Maya Okafor\",\n  \"label\": \"Name\",\n  \"doc\": \"the person's name (<= 22 characters)\",\n  \"docs\": {\n   \"zh\": \"人物姓名（不超过 22 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"姓名\"\n  }\n },\n \"role\": {\n  \"type\": \"string\",\n  \"default\": \"Head of Design, Flowline\",\n  \"label\": \"Role\",\n  \"doc\": \"role / title (<= 34 characters)\",\n  \"docs\": {\n   \"zh\": \"身份或职务（不超过 34 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"身份\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Name, colour\",\n  \"labels\": {\n   \"zh\": \"姓名颜色\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip on screen"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "loop": true,
+   "duration": 5.5,
+   "video": [
+    "load_clip",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dark strip at the bottom"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"rgba(0,0,0,0)\"], [1, \"#05080fcc\"]]}",
+   "width": 1.0,
+   "height": 0.45
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.775
+  }
+ },
+ "5": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.5,
+   "easing": "linear",
+   "delay": 0.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.0,
+   "height": 0.0055,
+   "radius": 0.003
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.845,
+   "anchor_x": 0.0
+  }
+ },
+ "8": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.1: 0\n0.7: 0.2\n5.0: 0.215",
+   "easing": "easeOutExpo"
+  }
+ },
+ "9": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "8",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Name"
+  },
+  "inputs": {
+   "text": "{{name}}",
+   "size": 0.056,
+   "color": "{{text}}",
+   "font": "Inter",
+   "weight": 700,
+   "letter_spacing": -0.01,
+   "align": "left"
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.8009999999999999,
+   "anchor_x": 0.0
+  }
+ },
+ "12": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.3: 0.87\n0.85: 0.8009999999999999",
+   "easing": "easeOutQuart"
+  }
+ },
+ "13": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Name, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "13",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "C2V_Mask",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "shape": "rect",
+   "x": 0.3,
+   "y": 0.7849999999999999,
+   "width": 0.6,
+   "height": 0.11
+  }
+ },
+ "16": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Role"
+  },
+  "inputs": {
+   "text": "{{role}}",
+   "size": 0.03,
+   "color": "#d3d9e6",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.04,
+   "align": "left",
+   "start": 0.8
+  }
+ },
+ "17": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "16",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.879,
+   "anchor_x": 0.0
+  }
+ },
+ "18": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.857\n0.45: 0.879",
+   "easing": "easeOutQuart"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "18",
+    0
+   ]
+  }
+ },
+ "20": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Role, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "19",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "C2V_Mask",
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "shape": "rect",
+   "x": 0.3,
+   "y": 0.88,
+   "width": 0.6,
+   "height": 0.06
+  }
+ },
+ "22": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Lower third"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "9",
+    0
+   ],
+   "layers.layer2": [
+    "15",
+    0
+   ],
+   "layers.layer3": [
+    "21",
+    0
+   ],
+   "start": 0.5,
+   "duration": 5.0
+  }
+ },
+ "23": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.5\n5.0: 0.5",
+   "easing": "easeOutSine"
+  }
+ },
+ "24": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "23",
+    0
+   ],
+   "b_value": 0.06
+  }
+ },
+ "25": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "24",
+    0
+   ],
+   "b_value": -0.06
+  }
+ },
+ "26": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a_value": 0.845,
+   "b_value": -0.345
+  }
+ },
+ "27": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "22",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "25",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "26",
+    0
+   ]
+  }
+ },
+ "29": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.35,
+   "easing": "easeInCubic"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 5.5,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "29",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "31": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "30",
+    0
+   ],
+   "filename_prefix": "code2video/lt-line-scrim"
+  }
+ },
+ "load_clip": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip"
+  },
+  "inputs": {
+   "file": "c2v_city.mp4"
+  }
+ }
+}

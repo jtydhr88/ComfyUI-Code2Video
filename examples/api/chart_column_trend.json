@@ -1,0 +1,390 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"headline\": {\n  \"type\": \"string\",\n  \"default\": \"Weekly renders keep climbing\",\n  \"label\": \"Headline\",\n  \"doc\": \"takeaway headline (<= 6 words, wraps to 2 lines)\",\n  \"docs\": {\n   \"zh\": \"说出结论的大标题（英文不超过 6 个词，会折成两行）\"\n  },\n  \"labels\": {\n   \"zh\": \"大标题\"\n  }\n },\n \"stat_label\": {\n  \"type\": \"string\",\n  \"default\": \"vs. last quarter\",\n  \"label\": \"Stat label\",\n  \"doc\": \"label under the counter\",\n  \"docs\": {\n   \"zh\": \"大数字下面的说明\"\n  },\n  \"labels\": {\n   \"zh\": \"大数字的说明\"\n  }\n },\n \"stat_prefix\": {\n  \"type\": \"string\",\n  \"default\": \"+\",\n  \"label\": \"Stat prefix\",\n  \"doc\": \"counter prefix\",\n  \"docs\": {\n   \"zh\": \"大数字前面的符号或文字\"\n  },\n  \"labels\": {\n   \"zh\": \"大数字前缀\"\n  }\n },\n \"stat_suffix\": {\n  \"type\": \"string\",\n  \"default\": \"%\",\n  \"label\": \"Stat suffix\",\n  \"doc\": \"counter suffix\",\n  \"docs\": {\n   \"zh\": \"大数字后面的符号或单位\"\n  },\n  \"labels\": {\n   \"zh\": \"大数字后缀\"\n  }\n },\n \"source\": {\n  \"type\": \"string\",\n  \"default\": \"Source: internal telemetry, Jan-Aug 2026\",\n  \"label\": \"Source\",\n  \"doc\": \"source line at the foot\",\n  \"docs\": {\n   \"zh\": \"画面底部的数据来源\"\n  },\n  \"labels\": {\n   \"zh\": \"数据来源\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"accent2\": {\n  \"type\": \"color\",\n  \"default\": \"#38bdf9\",\n  \"label\": \"Second colour\",\n  \"labels\": {\n   \"zh\": \"第二种颜色\"\n  }\n },\n \"stat\": {\n  \"type\": \"number\",\n  \"default\": 38,\n  \"label\": \"Large number\",\n  \"labels\": {\n   \"zh\": \"大数字\"\n  }\n },\n \"data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\nJan,42\\nFeb,48\\nMar,51\\nApr,57\\nMay,63\\nJun,66\\nJul,74\\nAug,88\",\n  \"label\": \"Chart, data\",\n  \"labels\": {\n   \"zh\": \"图表数据\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline"
+  },
+  "inputs": {
+   "text": "{{headline}}",
+   "size": 0.08,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "align": "left",
+   "max_width": 0.5,
+   "line_height": 1.05
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.09,
+   "anchor_x": 0.0,
+   "anchor_y": 0.0
+  }
+ },
+ "5": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.5,
+   "stagger": 0.1,
+   "delay": 0.0,
+   "easing": "easeOutQuart"
+  }
+ },
+ "6": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Stat label"
+  },
+  "inputs": {
+   "text": "{{stat_label}}",
+   "size": 0.03,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "align": "right",
+   "letter_spacing": 0.0
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.94,
+   "y": 0.27,
+   "anchor_x": 1.0
+  }
+ },
+ "8": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "easing": "linear",
+   "delay": 0.6
+  }
+ },
+ "9": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Large number"
+  },
+  "inputs": {
+   "from": 0,
+   "to": [
+    "form_stat",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "{{stat_prefix}}",
+   "suffix": "{{stat_suffix}}",
+   "font": "Inter",
+   "count_duration": 1.6,
+   "delay": 0.0,
+   "size": 0.15,
+   "weight": 800,
+   "color": "{{accent}}",
+   "easing": "easeOutExpo",
+   "letter_spacing": -0.03,
+   "start": 0.3
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.94,
+   "y": 0.16,
+   "anchor_x": 1.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "10",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.7,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "12": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Large number, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "11",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "12",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.014, \"threshold\": 0.3}"
+  }
+ },
+ "14": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Chart"
+  },
+  "inputs": {
+   "data": [
+    "form_data",
+    0
+   ],
+   "chart": "bar",
+   "width": 0.88,
+   "height": 0.52,
+   "entrance": "grow",
+   "font_size": 0.03,
+   "axis": false,
+   "labels": true,
+   "values": true,
+   "legend": false,
+   "entrance_duration": 1.2,
+   "highlight": 7,
+   "highlight_at": 1.8,
+   "highlight_color": "{{accent}}",
+   "tooltip": "",
+   "colors": "[\"{{accent2}}\"]",
+   "bar_radius": 0.006,
+   "bar_gap": 0.3,
+   "dim_others": 0.55,
+   "easing": "easeOutQuart",
+   "start": 0.5,
+   "font": "Inter",
+   "text_color": "#ffffff",
+   "axis_color": "#ffffff26",
+   "grid_color": "#ffffff1a",
+   "track_color": "#ffffff1a",
+   "cell_color": "#ffffff1a",
+   "tooltip_fill": "#1c273b",
+   "tooltip_color": "#ffffff"
+  }
+ },
+ "15": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.58
+  }
+ },
+ "16": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Source"
+  },
+  "inputs": {
+   "text": "{{source}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left",
+   "letter_spacing": 0.0
+  }
+ },
+ "17": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "16",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.915,
+   "anchor_x": 0.0
+  }
+ },
+ "18": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "17",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "easing": "linear",
+   "delay": 1.3
+  }
+ },
+ "19": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole chart page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "8",
+    0
+   ],
+   "layers.layer2": [
+    "13",
+    0
+   ],
+   "layers.layer3": [
+    "15",
+    0
+   ],
+   "layers.layer4": [
+    "18",
+    0
+   ],
+   "start": 0.0,
+   "duration": 6.0
+  }
+ },
+ "20": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1\n6.0: 1.025",
+   "easing": "easeInOutSine"
+  }
+ },
+ "21": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "19",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "21",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "easeInCubic"
+  }
+ },
+ "23": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "22",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "23",
+    0
+   ],
+   "filename_prefix": "code2video/chart-column-trend"
+  }
+ },
+ "form_stat": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Large number (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "stat"
+  }
+ },
+ "form_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Chart, data (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "data"
+  }
+ }
+}

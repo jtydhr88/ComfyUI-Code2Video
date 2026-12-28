@@ -1,0 +1,21 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"MATTE\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"grad1\": {\n  \"type\": \"color\",\n  \"default\": \"#ff006e\",\n  \"label\": \"Text, left\",\n  \"labels\": {\n   \"zh\": \"文字左侧颜色\"\n  }\n },\n \"grad2\": {\n  \"type\": \"color\",\n  \"default\": \"#00f5d4\",\n  \"label\": \"Text, right\",\n  \"labels\": {\n   \"zh\": \"文字右侧颜色\"\n  }\n },\n \"box\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Box\",\n  \"labels\": {\n   \"zh\": \"方块\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#14213d\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_ImageLayer", "_meta": {"title": "Photo with a round mask"}, "inputs": {"width": 0.4, "height": 0.6, "fit": "cover", "image": ["13", 0], "mask": ["13", 1]}},
+  "3": {"class_type": "C2V_Transform", "inputs": {"target": ["2", 0], "x": 0.22, "y": 0.5}},
+  "4": {"class_type": "C2V_Mask", "inputs": {"layer": ["3", 0], "mode": "shape", "shape": "ellipse", "feather": 0.015, "values.value0": ["5", 0], "value_params": "width"}},
+  "5": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0.3\n1.5: 1", "easing": "easeOutCubic"}},
+  "7": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Colour seen through the text"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0, \"{{grad1}}\"], [1, \"{{grad2}}\"]]}"}},
+  "8": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text used as a mask"}, "inputs": {"text": "{{word}}", "size": 0.22, "color": "#ffffff", "weight": 900, "font": "Inter"}},
+  "9": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0.55\n2: 0.75", "easing": "easeInOutSine"}},
+  "10": {"class_type": "C2V_Animate", "inputs": {"target": ["8", 0], "property": "x", "value": ["9", 0]}},
+  "11": {"class_type": "C2V_Transform", "inputs": {"target": ["10", 0], "y": 0.3}},
+  "12": {"class_type": "C2V_Mask", "inputs": {"layer": ["7", 0], "mode": "layer", "source": ["11", 0], "matte": "alpha"}},
+  "13": {"class_type": "LoadImage", "_meta": {"title": "Photo"}, "inputs": {"image": "c2v_test_image.png"}},
+  "14": {"class_type": "ImageToMask", "inputs": {"image": ["13", 0], "channel": "green"}},
+  "15": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Box with the photo as its mask"}, "inputs": {"shape": "rect", "fill": "{{box}}", "width": 0.3, "height": 0.35}},
+  "16": {"class_type": "C2V_Transform", "inputs": {"target": ["15", 0], "x": 0.75, "y": 0.75}},
+  "17": {"class_type": "C2V_Mask", "inputs": {"layer": ["16", 0], "mode": "image", "mask": ["14", 0]}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 2, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["4", 0], "layers.layer2": ["12", 0], "layers.layer3": ["17", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/masks", "quality": "final"}}
+}

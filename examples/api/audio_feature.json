@@ -1,0 +1,11 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#f72585\",\n  \"label\": \"Circle\",\n  \"labels\": {\n   \"zh\": \"圆形\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0b0b12\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Music"}, "inputs": {"audio": "c2v_music.wav"}},
+  "2": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Music track"}, "inputs": {"audio": ["1", 0], "duration": 4.0}},
+  "3": {"class_type": "C2V_AudioFeature", "_meta": {"title": "Bass level"}, "inputs": {"audio": ["2", 0], "band": "low", "attack": 0.0, "release": 0.12, "min": 0.6, "max": 1.4}},
+  "4": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "5": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Circle that beats"}, "inputs": {"shape": "ellipse", "width": 0.25, "height": 0.444, "fill": "{{ball}}"}},
+  "6": {"class_type": "C2V_Animate", "inputs": {"target": ["5", 0], "property": "scale", "value": ["3", 0]}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 480, "height": 270, "fps": 30, "duration": 4.0, "background": "#000000", "layers.layer0": ["4", 0], "layers.layer1": ["6", 0], "audio.track0": ["2", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/audio_feature", "quality": "final"}}
+}

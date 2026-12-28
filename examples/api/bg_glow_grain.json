@@ -1,0 +1,239 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"accent2\": {\n  \"type\": \"color\",\n  \"default\": \"#38bdf9\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n },\n \"glow\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Blue glow\",\n  \"labels\": {\n   \"zh\": \"蓝色光晕\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{bg}}\"], [1, \"{{bg}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Blue glow"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.5, \"stops\": [[0, \"{{glow}}\"], [0.62, \"{{glow}}00\"]]}",
+   "width": 0.95,
+   "height": 1.6
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.45
+  }
+ },
+ "5": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.1,
+   "amplitude": 0.07,
+   "offset": 0.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "add",
+   "a": [
+    "5",
+    0
+   ],
+   "b_value": 0.42
+  }
+ },
+ "7": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "6",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.11,
+   "amplitude": 0.06,
+   "offset": 1.0,
+   "phase": 0.25
+  }
+ },
+ "9": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "8",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Glow in the accent colour"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.5, \"stops\": [[0, \"{{accent2}}\"], [0.6, \"{{accent2}}00\"]]}",
+   "width": 0.6,
+   "height": 1.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.92,
+   "y": 0.95,
+   "opacity": 0.35,
+   "blend": "screen"
+  }
+ },
+ "12": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.05,
+   "amplitude": 0.04,
+   "offset": 0.95
+  }
+ },
+ "13": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "opacity": 0.35
+  }
+ },
+ "15": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "16": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.85, \"softness\": 0.55}"
+  }
+ },
+ "17": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "effect": "filmGrain",
+   "params": "{\"amount\": 0.05, \"grain_size\": 0.0012}"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole background"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "9",
+    0
+   ],
+   "layers.layer2": [
+    "14",
+    0
+   ],
+   "layers.layer3": [
+    "17",
+    0
+   ],
+   "start": 0.0,
+   "duration": 0.0
+  }
+ },
+ "19": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "18",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "20": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "19",
+    0
+   ],
+   "filename_prefix": "code2video/bg-glow-grain"
+  }
+ }
+}

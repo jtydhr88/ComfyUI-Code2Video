@@ -1,0 +1,15 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"quarter\",\n  \"label\": \"Word that brings in the star\",\n  \"labels\": {\n   \"zh\": \"星星出现时念到的词\"\n  }\n },\n \"mark\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Spoken word and star\",\n  \"labels\": {\n   \"zh\": \"正在念的词和星星\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Captions, colour\",\n  \"labels\": {\n   \"zh\": \"字幕颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#22223b\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Speech"}, "inputs": {"audio": "c2v_speech.wav"}},
+  "2": {"class_type": "C2V_Transcribe", "_meta": {"title": "Words of the voice"}, "inputs": {"audio": ["1", 0], "model": "base", "language": "en"}},
+  "3": {"class_type": "C2V_WordTimings", "_meta": {"title": "When the star appears"}, "inputs": {"timings": ["2", 0], "word": ["form_word", 0]}},
+  "4": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Speech track"}, "inputs": {"audio": ["1", 0]}},
+  "5": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "6": {"class_type": "C2V_CaptionsLayer", "_meta": {"title": "Captions"}, "inputs": {"captions": ["2", 0], "size": 0.08, "color": "{{text}}", "highlight": "karaoke", "highlight_color": "{{mark}}", "position": "center"}},
+  "7": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Star"}, "inputs": {"shape": "star", "width": 0.12, "height": 0.2, "fill": "{{mark}}", "start": ["3", 1]}},
+  "8": {"class_type": "C2V_Transform", "inputs": {"target": ["7", 0], "y": 0.2}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 480, "height": 270, "fps": 30, "duration": 0, "background": "#000000", "layers.layer0": ["5", 0], "layers.layer1": ["6", 0], "layers.layer2": ["8", 0], "audio.track0": ["4", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/transcribe", "quality": "final"}},
+  "22": {"class_type": "PreviewAny", "inputs": {"source": ["2", 0]}},
+  "form_word": {"class_type": "C2V_FormValue", "_meta": {"title": "Word that brings in the star (from the form)"}, "inputs": {"params": ["form", 0], "name": "word"}}
+}

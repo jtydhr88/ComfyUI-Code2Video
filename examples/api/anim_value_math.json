@@ -1,0 +1,21 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"shape\": {\n  \"type\": \"color\",\n  \"default\": \"#f72585\",\n  \"label\": \"Polygon\",\n  \"labels\": {\n   \"zh\": \"多边形\"\n  }\n },\n \"bar\": {\n  \"type\": \"color\",\n  \"default\": \"#b5179e\",\n  \"label\": \"Bar\",\n  \"labels\": {\n   \"zh\": \"横条\"\n  }\n },\n \"bg_top\": {\n  \"type\": \"color\",\n  \"default\": \"#14213d\",\n  \"label\": \"Background, top\",\n  \"labels\": {\n   \"zh\": \"背景上方\"\n  }\n },\n \"bg_bottom\": {\n  \"type\": \"color\",\n  \"default\": \"#2a1a4a\",\n  \"label\": \"Background, bottom\",\n  \"labels\": {\n   \"zh\": \"背景下方\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{bg_top}}\"], [1, \"{{bg_bottom}}\"]]}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Polygon"}, "inputs": {"shape": "polygon", "sides": 5, "fill": "{{shape}}", "width": 0.14, "height": 0.25}},
+  "3": {"class_type": "C2V_Oscillator", "inputs": {"wave": "sine", "frequency": 0.5, "amplitude": 1, "offset": 0}},
+  "4": {"class_type": "C2V_ValueMath", "inputs": {"op": "remap", "a": ["3", 0], "in_min": -1, "in_max": 1, "out_min": -45, "out_max": 45}},
+  "5": {"class_type": "C2V_Animate", "inputs": {"target": ["2", 0], "property": "rotation", "value": ["4", 0]}},
+  "6": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0.15\n2.5: 0.85", "easing": "easeInOutCubic"}},
+  "7": {"class_type": "C2V_Oscillator", "inputs": {"wave": "sine", "frequency": 2, "amplitude": 0.05, "offset": 0}},
+  "8": {"class_type": "C2V_ValueMath", "inputs": {"op": "add", "a": ["6", 0], "b": ["7", 0]}},
+  "9": {"class_type": "C2V_Animate", "inputs": {"target": ["5", 0], "property": "x", "value": ["8", 0]}},
+  "10": {"class_type": "C2V_Transform", "inputs": {"target": ["9", 0], "y": 0.35}},
+  "11": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Bar"}, "inputs": {"shape": "rect", "fill": "{{bar}}", "width": 0.3, "height": 0.06}},
+  "12": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n0.75: 1 easeOutQuad\n1: 1", "easing": "linear"}},
+  "13": {"class_type": "C2V_ValueMath", "inputs": {"op": "loop", "a": ["12", 0], "period": 1.0}},
+  "14": {"class_type": "C2V_ValueMath", "inputs": {"op": "multiply", "a": ["13", 0], "b_value": 0.6}},
+  "15": {"class_type": "C2V_Animate", "inputs": {"target": ["11", 0], "property": "params.width", "value": ["14", 0]}},
+  "16": {"class_type": "C2V_Transform", "inputs": {"target": ["15", 0], "y": 0.75}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["10", 0], "layers.layer2": ["16", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/anim_value_math", "quality": "final"}}
+}

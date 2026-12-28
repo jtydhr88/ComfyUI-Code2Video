@@ -1,0 +1,876 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"title\": {\n  \"type\": \"string\",\n  \"default\": \"小镇公园调查 · 2026\",\n  \"label\": \"Title\",\n  \"labels\": {\n   \"zh\": \"标题\"\n  }\n },\n \"data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\n每周至少一次,62\\n每月一两次,26\\n很少去,12\",\n  \"label\": \"Bar chart, data\",\n  \"labels\": {\n   \"zh\": \"条形图数据\"\n  }\n },\n \"chart_title\": {\n  \"type\": \"string\",\n  \"default\": \"多久去一次公园\",\n  \"label\": \"Bar chart, title\",\n  \"labels\": {\n   \"zh\": \"条形图标题\"\n  }\n },\n \"gauge\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\n骑自行车,38\",\n  \"label\": \"Dial, name and share\",\n  \"labels\": {\n   \"zh\": \"仪表盘名称和占比\"\n  }\n },\n \"prompt\": {\n  \"type\": \"string\",\n  \"default\": \"以下是普通话的句子，使用简体中文。\",\n  \"label\": \"Hint for the transcription\",\n  \"labels\": {\n   \"zh\": \"语音识别提示\"\n  }\n },\n \"word1\": {\n  \"type\": \"string\",\n  \"default\": \"62\",\n  \"label\": \"Word that brings in the bar chart\",\n  \"labels\": {\n   \"zh\": \"条形图出现时念到的词\"\n  }\n },\n \"word2\": {\n  \"type\": \"string\",\n  \"default\": \"38\",\n  \"label\": \"Word that brings in the dial\",\n  \"labels\": {\n   \"zh\": \"仪表盘出现时念到的词\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#c8442f\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#1f2d4a\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"grey\": {\n  \"type\": \"color\",\n  \"default\": \"#7d8aa3\",\n  \"label\": \"Third bar\",\n  \"labels\": {\n   \"zh\": \"第三根条的颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadAudio",
+  "_meta": {
+   "title": "Narration"
+  },
+  "inputs": {
+   "audio": "c2v_explainer_voice.flac"
+  }
+ },
+ "2": {
+  "class_type": "LoadAudio",
+  "_meta": {
+   "title": "Music"
+  },
+  "inputs": {
+   "audio": "c2v_explainer_music.flac"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Transcribe",
+  "_meta": {
+   "title": "Words of the voice"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "model": "small",
+   "language": "zh",
+   "prompt": [
+    "form_prompt",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "C2V_AudioTrack",
+  "_meta": {
+   "title": "Narration track"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "start": 0.5
+  }
+ },
+ "5": {
+  "class_type": "C2V_AudioTrack",
+  "_meta": {
+   "title": "Music track"
+  },
+  "inputs": {
+   "audio": [
+    "2",
+    0
+   ],
+   "loop": true,
+   "gain_db": -6.0,
+   "fade_in": 0.4,
+   "fade_out": 0.8
+  }
+ },
+ "6": {
+  "class_type": "C2V_AudioDuck",
+  "_meta": {
+   "title": "Music, quieter under the voice"
+  },
+  "inputs": {
+   "main": [
+    "4",
+    0
+   ],
+   "ducked": [
+    "5",
+    0
+   ],
+   "depth": 14.0,
+   "threshold": -38.0,
+   "attack": 0.05,
+   "release": 0.35
+  }
+ },
+ "7": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "End of the narration"
+  },
+  "inputs": {
+   "timings": [
+    "3",
+    0
+   ],
+   "word": "",
+   "index": -1,
+   "edge": "end",
+   "offset": 1.5
+  }
+ },
+ "8": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "Start of the narration"
+  },
+  "inputs": {
+   "timings": [
+    "3",
+    0
+   ],
+   "word": "",
+   "index": 0,
+   "edge": "start",
+   "offset": 0.5
+  }
+ },
+ "9": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "When the bar chart appears"
+  },
+  "inputs": {
+   "timings": [
+    "3",
+    0
+   ],
+   "word": [
+    "form_word1",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": 0.5
+  }
+ },
+ "10": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "When the dial appears"
+  },
+  "inputs": {
+   "timings": [
+    "3",
+    0
+   ],
+   "word": [
+    "form_word2",
+    0
+   ],
+   "index": 0,
+   "edge": "start",
+   "offset": 0.5
+  }
+ },
+ "11": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Paper"
+  },
+  "inputs": {
+   "image": "c2v_paper.jpg"
+  }
+ },
+ "12": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Paper background"
+  },
+  "inputs": {
+   "image": [
+    "11",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "13": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Drawing 1, park bench"
+  },
+  "inputs": {
+   "image": "c2v_drawn_park_bench.png"
+  }
+ },
+ "14": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Bench, cut-out edge"
+  },
+  "inputs": {
+   "image": [
+    "13",
+    0
+   ],
+   "mask": [
+    "13",
+    1
+   ],
+   "width": 0.3,
+   "height": 0.48,
+   "fit": "contain"
+  }
+ },
+ "15": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "effect": "colorMatrix",
+   "params": "{\"matrix\": [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]}"
+  }
+ },
+ "16": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 4.0, \"radius\": 0.007, \"threshold\": 0.0, \"color\": \"#ffffff\", \"source\": \"alpha\", \"blend_mode\": \"normal\"}"
+  }
+ },
+ "17": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0.006, \"y\": 0.01, \"blur\": 0.012, \"color\": \"#1f2d4a55\"}"
+  }
+ },
+ "18": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Bench"
+  },
+  "inputs": {
+   "image": [
+    "13",
+    0
+   ],
+   "mask": [
+    "13",
+    1
+   ],
+   "width": 0.3,
+   "height": 0.48,
+   "fit": "contain"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Bench with its shadow"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "17",
+    0
+   ],
+   "layers.layer1": [
+    "18",
+    0
+   ],
+   "start": [
+    "8",
+    1
+   ]
+  }
+ },
+ "20": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "19",
+    0
+   ],
+   "x": 0.25,
+   "y": 0.36,
+   "rotation": -4
+  }
+ },
+ "21": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.55,
+   "easing": "easeOutBack"
+  }
+ },
+ "22": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Arrow"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.006,
+   "stroke_color": "{{accent}}",
+   "line_cap": "round",
+   "line_join": "round",
+   "width": 0.2,
+   "height": 0.2,
+   "path": "M 0.95 0.1 C 0.75 0.07 0.48 0.17 0.32 0.46 L 0.22 0.7 M 0.22 0.7 L 0.15 0.54 M 0.22 0.7 L 0.37 0.6",
+   "start": [
+    "8",
+    1
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "22",
+    0
+   ],
+   "x": 0.47,
+   "y": 0.2
+  }
+ },
+ "24": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "preset": "draw",
+   "duration": 0.7,
+   "delay": 0.5
+  }
+ },
+ "25": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Title"
+  },
+  "inputs": {
+   "text": "{{title}}",
+   "size": 0.042,
+   "color": "#ffffff",
+   "font": "Noto Sans SC",
+   "weight": 700,
+   "background": "{{accent}}",
+   "padding": 0.014,
+   "start": [
+    "8",
+    1
+   ]
+  }
+ },
+ "26": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "x": 0.27,
+   "y": 0.1,
+   "rotation": -2
+  }
+ },
+ "27": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "26",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.45,
+   "delay": 0.9
+  }
+ },
+ "28": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Bar chart"
+  },
+  "inputs": {
+   "data": [
+    "form_data",
+    0
+   ],
+   "chart": "hbar",
+   "width": 0.44,
+   "height": 0.32,
+   "entrance": "grow",
+   "font": "Noto Sans SC",
+   "font_size": 0.034,
+   "axis": false,
+   "labels": true,
+   "values": true,
+   "suffix": "%",
+   "entrance_duration": 1.4,
+   "start": [
+    "9",
+    1
+   ],
+   "text_color": "{{ink}}",
+   "colors": "[\"{{accent}}\", \"{{ink}}\", \"{{grey}}\"]",
+   "bar_radius": 0.006
+  }
+ },
+ "29": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "28",
+    0
+   ],
+   "x": 0.7,
+   "y": 0.33
+  }
+ },
+ "30": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Bar chart, title"
+  },
+  "inputs": {
+   "text": "{{chart_title}}",
+   "size": 0.032,
+   "color": "{{ink}}",
+   "font": "Noto Sans SC",
+   "weight": 700,
+   "start": [
+    "9",
+    1
+   ]
+  }
+ },
+ "31": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "30",
+    0
+   ],
+   "x": 0.7,
+   "y": 0.12
+  }
+ },
+ "32": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "31",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.4
+  }
+ },
+ "33": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Dial"
+  },
+  "inputs": {
+   "data": [
+    "form_gauge",
+    0
+   ],
+   "chart": "gauge",
+   "width": 0.26,
+   "height": 0.34,
+   "entrance": "grow",
+   "font": "Noto Sans SC",
+   "font_size": 0.045,
+   "labels": true,
+   "values": true,
+   "suffix": "%",
+   "entrance_duration": 1.5,
+   "start": [
+    "10",
+    1
+   ],
+   "text_color": "{{ink}}",
+   "colors": "[\"{{accent}}\"]",
+   "track_color": "rgba(31,45,74,0.15)",
+   "min": "0",
+   "max": "100",
+   "inner_radius": 0.8
+  }
+ },
+ "34": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "33",
+    0
+   ],
+   "x": 0.7,
+   "y": 0.64
+  }
+ },
+ "35": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Drawing 2, bicycle"
+  },
+  "inputs": {
+   "image": "c2v_drawn_bicycle.png"
+  }
+ },
+ "36": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Bicycle, cut-out edge"
+  },
+  "inputs": {
+   "image": [
+    "35",
+    0
+   ],
+   "mask": [
+    "35",
+    1
+   ],
+   "width": 0.26,
+   "height": 0.41600000000000004,
+   "fit": "contain"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "36",
+    0
+   ],
+   "effect": "colorMatrix",
+   "params": "{\"matrix\": [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]}"
+  }
+ },
+ "38": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "37",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 4.0, \"radius\": 0.007, \"threshold\": 0.0, \"color\": \"#ffffff\", \"source\": \"alpha\", \"blend_mode\": \"normal\"}"
+  }
+ },
+ "39": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "38",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0.006, \"y\": 0.01, \"blur\": 0.012, \"color\": \"#1f2d4a55\"}"
+  }
+ },
+ "40": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Bicycle"
+  },
+  "inputs": {
+   "image": [
+    "35",
+    0
+   ],
+   "mask": [
+    "35",
+    1
+   ],
+   "width": 0.26,
+   "height": 0.41600000000000004,
+   "fit": "contain"
+  }
+ },
+ "41": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Bicycle with its shadow"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "39",
+    0
+   ],
+   "layers.layer1": [
+    "40",
+    0
+   ],
+   "start": [
+    "10",
+    1
+   ]
+  }
+ },
+ "42": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "41",
+    0
+   ],
+   "x": 0.33,
+   "y": 0.6,
+   "rotation": 3
+  }
+ },
+ "43": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "42",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.55,
+   "easing": "easeOutBack"
+  }
+ },
+ "44": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "45": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "44",
+    0
+   ],
+   "effect": "colorCorrection",
+   "params": "{\"temperature\": -0.25}"
+  }
+ },
+ "46": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {
+   "start": [
+    "10",
+    1
+   ]
+  }
+ },
+ "47": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0\n1.5: 0.6",
+   "easing": "easeInOutSine"
+  }
+ },
+ "48": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "46",
+    0
+   ],
+   "effect": "colorCorrection",
+   "params": "{}",
+   "values.value0": [
+    "47",
+    0
+   ],
+   "value_params": "temperature"
+  }
+ },
+ "49": {
+  "class_type": "C2V_CaptionsLayer",
+  "_meta": {
+   "title": "Captions"
+  },
+  "inputs": {
+   "captions": [
+    "3",
+    0
+   ],
+   "size": 0.05,
+   "color": "{{ink}}",
+   "highlight": "karaoke",
+   "highlight_color": "{{accent}}",
+   "position": "bottom",
+   "font": "Noto Sans SC",
+   "weight": 700,
+   "max_chars": 18,
+   "max_lines": 2,
+   "margin": 0.07,
+   "start": 0.5,
+   "background": "rgba(255,250,240,0.82)",
+   "padding": 0.014,
+   "radius": 0.01,
+   "shadow_color": ""
+  }
+ },
+ "50": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": [
+    "7",
+    1
+   ],
+   "background": "#f1e9da",
+   "layers.layer0": [
+    "12",
+    0
+   ],
+   "layers.layer1": [
+    "21",
+    0
+   ],
+   "layers.layer2": [
+    "24",
+    0
+   ],
+   "layers.layer3": [
+    "27",
+    0
+   ],
+   "layers.layer4": [
+    "32",
+    0
+   ],
+   "layers.layer5": [
+    "29",
+    0
+   ],
+   "layers.layer6": [
+    "43",
+    0
+   ],
+   "layers.layer7": [
+    "34",
+    0
+   ],
+   "layers.layer8": [
+    "45",
+    0
+   ],
+   "layers.layer9": [
+    "48",
+    0
+   ],
+   "layers.layer10": [
+    "49",
+    0
+   ],
+   "audio.track0": [
+    "6",
+    0
+   ],
+   "audio.track1": [
+    "4",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "51": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "50",
+    0
+   ]
+  }
+ },
+ "52": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "50",
+    0
+   ],
+   "filename_prefix": "code2video/narrated_explainer",
+   "quality": "final"
+  }
+ },
+ "form_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Bar chart, data (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "data"
+  }
+ },
+ "form_gauge": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Dial, name and share (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "gauge"
+  }
+ },
+ "form_prompt": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Hint for the transcription (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "prompt"
+  }
+ },
+ "form_word1": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Word that brings in the bar chart (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "word1"
+  }
+ },
+ "form_word2": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Word that brings in the dial (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "word2"
+  }
+ }
+}

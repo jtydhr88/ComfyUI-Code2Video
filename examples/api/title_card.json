@@ -1,0 +1,531 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"chip\": {\n  \"type\": \"string\",\n  \"default\": \"NEW FEATURE\",\n  \"label\": \"Chip\",\n  \"doc\": \"accent chip text (caps, <= 18 characters)\",\n  \"docs\": {\n   \"zh\": \"强调色标签里的文字（英文用大写，不超过 18 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"标签\"\n  }\n },\n \"headline\": {\n  \"type\": \"string\",\n  \"default\": \"Scenes that build themselves\",\n  \"label\": \"Headline\",\n  \"doc\": \"headline, wraps to two lines (<= 6 words)\",\n  \"docs\": {\n   \"zh\": \"大标题，会折成两行（英文不超过 6 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"大标题\"\n  }\n },\n \"subline\": {\n  \"type\": \"string\",\n  \"default\": \"Drop in a block, set three params, render.\",\n  \"label\": \"Subline\",\n  \"doc\": \"supporting line (<= 48 characters)\",\n  \"docs\": {\n   \"zh\": \"补充说明的一行字（不超过 48 个字符）\"\n  },\n  \"labels\": {\n   \"zh\": \"副标题\"\n  }\n },\n \"footer_left\": {\n  \"type\": \"string\",\n  \"default\": \"Release 4.2\",\n  \"label\": \"Footer left\",\n  \"doc\": \"footer label, left\",\n  \"docs\": {\n   \"zh\": \"底部左侧的小字\"\n  },\n  \"labels\": {\n   \"zh\": \"底部左侧\"\n  }\n },\n \"footer_right\": {\n  \"type\": \"string\",\n  \"default\": \"December 2026\",\n  \"label\": \"Footer right\",\n  \"doc\": \"footer label, right\",\n  \"docs\": {\n   \"zh\": \"底部右侧的小字\"\n  },\n  \"labels\": {\n   \"zh\": \"底部右侧\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"card\": {\n  \"type\": \"color\",\n  \"default\": \"#1c273b\",\n  \"label\": \"Card\",\n  \"labels\": {\n   \"zh\": \"卡片颜色\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Card"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{card}}",
+   "width": 0.6,
+   "height": 0.58,
+   "radius": 0.02
+  }
+ },
+ "4": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "3",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.012, \"blur\": 0.035, \"color\": \"#00000073\"}"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.94\n0.6: 1",
+   "easing": "easeOutQuart"
+  }
+ },
+ "7": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "5",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "6",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "linear",
+   "delay": 0.0
+  }
+ },
+ "9": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Chip"
+  },
+  "inputs": {
+   "text": "{{chip}}",
+   "size": 0.028,
+   "color": "#0c101c",
+   "font": "JetBrains Mono",
+   "weight": 600,
+   "letter_spacing": 0.2,
+   "align": "left"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.252,
+   "y": 0.305,
+   "anchor_x": 0.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_LayerId",
+  "inputs": {
+   "layer": [
+    "10",
+    0
+   ],
+   "id": "tc_chip"
+  }
+ },
+ "12": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "width",
+   "layer_id": "tc_chip",
+   "scale": 1.0,
+   "offset": 0.024
+  }
+ },
+ "13": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Chip plate"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.1,
+   "height": 0.05,
+   "radius": 0.004
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.305,
+   "anchor_x": 0.0
+  }
+ },
+ "15": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "12",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Chip with its plate"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "15",
+    0
+   ],
+   "layers.layer1": [
+    "11",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.4,
+   "easing": "easeOutQuart",
+   "delay": 0.3
+  }
+ },
+ "18": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline"
+  },
+  "inputs": {
+   "text": "{{headline}}",
+   "size": 0.1,
+   "color": "{{text}}",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "line_height": 1.04,
+   "max_width": 0.52,
+   "align": "left"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.462,
+   "anchor_x": 0.0
+  }
+ },
+ "20": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "19",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.55,
+   "stagger": 0.12,
+   "delay": 0.45,
+   "easing": "easeOutQuart"
+  }
+ },
+ "21": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Subline"
+  },
+  "inputs": {
+   "text": "{{subline}}",
+   "size": 0.032,
+   "color": "{{text}}",
+   "font": "Inter",
+   "weight": 500,
+   "max_width": 0.52,
+   "align": "left"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.615,
+   "anchor_x": 0.0,
+   "opacity": 0.72
+  }
+ },
+ "23": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.5,
+   "easing": "easeOutQuart",
+   "delay": 1.0
+  }
+ },
+ "24": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line above the footer"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.52,
+   "height": 0.0025
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.672,
+   "anchor_x": 0.0,
+   "opacity": 0.18
+  }
+ },
+ "26": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "25",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.6,
+   "easing": "easeOutQuart",
+   "delay": 1.2
+  }
+ },
+ "27": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Footer left"
+  },
+  "inputs": {
+   "text": "{{footer_left}}",
+   "size": 0.028,
+   "color": "{{text}}",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.08,
+   "align": "left"
+  }
+ },
+ "28": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.715,
+   "anchor_x": 0.0,
+   "opacity": 0.65
+  }
+ },
+ "29": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.35,
+   "easing": "linear",
+   "delay": 1.35
+  }
+ },
+ "30": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Footer right"
+  },
+  "inputs": {
+   "text": "{{footer_right}}",
+   "size": 0.028,
+   "color": "{{text}}",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.08,
+   "align": "right"
+  }
+ },
+ "31": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "30",
+    0
+   ],
+   "x": 0.76,
+   "y": 0.715,
+   "anchor_x": 1.0,
+   "opacity": 0.65
+  }
+ },
+ "32": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "31",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.35,
+   "easing": "linear",
+   "delay": 1.45
+  }
+ },
+ "33": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Card with its texts"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "8",
+    0
+   ],
+   "layers.layer1": [
+    "17",
+    0
+   ],
+   "layers.layer2": [
+    "20",
+    0
+   ],
+   "layers.layer3": [
+    "23",
+    0
+   ],
+   "layers.layer4": [
+    "26",
+    0
+   ],
+   "layers.layer5": [
+    "29",
+    0
+   ],
+   "layers.layer6": [
+    "32",
+    0
+   ]
+  }
+ },
+ "34": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "33",
+    0
+   ],
+   "y": 0.5
+  }
+ },
+ "35": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "34",
+    0
+   ],
+   "start": 0.0,
+   "duration": 4.5
+  }
+ },
+ "36": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.0\n4.5: 1.025",
+   "easing": "easeOutSine"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "36",
+    0
+   ]
+  }
+ },
+ "38": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "37",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.35,
+   "easing": "easeInCubic"
+  }
+ },
+ "39": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 4.5,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "38",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "40": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "39",
+    0
+   ],
+   "filename_prefix": "code2video/title-card"
+  }
+ }
+}

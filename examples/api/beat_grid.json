@@ -1,0 +1,15 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"flash\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Flash\",\n  \"labels\": {\n   \"zh\": \"闪光\"\n  }\n },\n \"square\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Square\",\n  \"labels\": {\n   \"zh\": \"方块\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#000000\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadAudio", "_meta": {"title": "Music"}, "inputs": {"audio": "c2v_click120.wav"}},
+  "2": {"class_type": "C2V_AudioTrack", "_meta": {"title": "Music track"}, "inputs": {"audio": ["1", 0], "start": 0.5}},
+  "3": {"class_type": "C2V_BeatGrid", "_meta": {"title": "Beats of the music"}, "inputs": {"audio": ["2", 0], "method": "auto", "beats_per_bar": 4}},
+  "4": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "5": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Flash on the beat"}, "inputs": {"fill": "{{flash}}"}},
+  "6": {"class_type": "C2V_Keyframes", "inputs": {"keys": "-0.2: 0 hold\n-0.0167: 1 hold\n0.05: 0", "easing": "linear", "times": ["3", 0]}},
+  "7": {"class_type": "C2V_Animate", "inputs": {"target": ["5", 0], "property": "opacity", "value": ["6", 0]}},
+  "8": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Square on the beat"}, "inputs": {"shape": "rect", "width": 0.1, "height": 0.2, "fill": "{{square}}"}},
+  "9": {"class_type": "C2V_Transform", "inputs": {"target": ["8", 0], "y": 0.25}},
+  "10": {"class_type": "C2V_Stagger", "inputs": {"layers.layer0": ["9", 0], "interval": 0.0, "times": ["3", 2], "preset": "pop", "preset_duration": 0.2}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 320, "height": 180, "fps": 30, "duration": 4.5, "background": "#000000", "layers.layer0": ["4", 0], "layers.layer1": ["7", 0], "layers.layer2": ["10", 0], "audio.track0": ["2", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/beat_grid", "quality": "final"}}
+}

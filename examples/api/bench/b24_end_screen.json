@@ -1,0 +1,1025 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"w1\": {\n  \"type\": \"string\",\n  \"default\": \"Watch\",\n  \"label\": \"Headline, word 1\",\n  \"labels\": {\n   \"zh\": \"标题第 1 个词\"\n  }\n },\n \"w2\": {\n  \"type\": \"string\",\n  \"default\": \"More\",\n  \"label\": \"Headline, word 2\",\n  \"labels\": {\n   \"zh\": \"标题第 2 个词\"\n  }\n },\n \"w3\": {\n  \"type\": \"string\",\n  \"default\": \"From\",\n  \"label\": \"Headline, word 3\",\n  \"labels\": {\n   \"zh\": \"标题第 3 个词\"\n  }\n },\n \"w4\": {\n  \"type\": \"string\",\n  \"default\": \"Us\",\n  \"label\": \"Headline, word 4\",\n  \"labels\": {\n   \"zh\": \"标题第 4 个词\"\n  }\n },\n \"video1\": {\n  \"type\": \"string\",\n  \"default\": \"Night run, part two\",\n  \"label\": \"Video 1, title\",\n  \"labels\": {\n   \"zh\": \"视频 1 标题\"\n  }\n },\n \"video2\": {\n  \"type\": \"string\",\n  \"default\": \"Behind the build\",\n  \"label\": \"Video 2, title\",\n  \"labels\": {\n   \"zh\": \"视频 2 标题\"\n  }\n },\n \"subscribe\": {\n  \"type\": \"string\",\n  \"default\": \"Subscribe\",\n  \"label\": \"Button\",\n  \"labels\": {\n   \"zh\": \"按钮文字\"\n  }\n },\n \"red\": {\n  \"type\": \"color\",\n  \"default\": \"#e52421\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Headline, colour\",\n  \"labels\": {\n   \"zh\": \"标题颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip behind, on screen"
+  },
+  "inputs": {
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "loop": true,
+   "video": [
+    "load_clip_behind",
+    0
+   ]
+  }
+ },
+ "2": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "1",
+    0
+   ],
+   "effect": "colorCorrection",
+   "params": "{\"exposure\": -0.15, \"contrast\": 0.05}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "2",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "4": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.4: 0.5\n1: 0.36",
+   "easing": "easeInOutCubic"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Flash 1"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.4,
+   "height": 0.5,
+   "start": 0.45,
+   "duration": 7.749999999999999
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.25
+  }
+ },
+ "8": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "preset": "wipeDown",
+   "duration": 0.35,
+   "easing": "easeOutCubic"
+  }
+ },
+ "9": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "preset": "wipeUp",
+   "duration": 0.4
+  }
+ },
+ "10": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Flash 2"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.4,
+   "height": 0.5,
+   "start": 0.65,
+   "duration": 7.549999999999999
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.75
+  }
+ },
+ "12": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "11",
+    0
+   ],
+   "preset": "wipeLeft",
+   "duration": 0.35,
+   "easing": "easeOutCubic"
+  }
+ },
+ "13": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "12",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.4
+  }
+ },
+ "14": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline, word 1"
+  },
+  "inputs": {
+   "text": "{{w1}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Montserrat",
+   "weight": 700,
+   "align": "right",
+   "shadow_color": "rgba(0,0,0,0.35)",
+   "shadow_blur": 0.012,
+   "letter_spacing": -0.02,
+   "start": 0.85,
+   "duration": 7.15
+  }
+ },
+ "15": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.17,
+   "anchor_x": 1.0
+  }
+ },
+ "16": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "17": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "18": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "17",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "19": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline, word 2"
+  },
+  "inputs": {
+   "text": "{{w2}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Montserrat",
+   "weight": 700,
+   "align": "right",
+   "shadow_color": "rgba(0,0,0,0.35)",
+   "shadow_blur": 0.012,
+   "letter_spacing": -0.02,
+   "start": 0.95,
+   "duration": 7.050000000000001
+  }
+ },
+ "20": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "19",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.335,
+   "anchor_x": 1.0
+  }
+ },
+ "21": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "21",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "23": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "24": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline, word 3"
+  },
+  "inputs": {
+   "text": "{{w3}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Montserrat",
+   "weight": 700,
+   "align": "right",
+   "shadow_color": "rgba(0,0,0,0.35)",
+   "shadow_blur": 0.012,
+   "letter_spacing": -0.02,
+   "start": 1.05,
+   "duration": 6.95
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.5,
+   "anchor_x": 1.0
+  }
+ },
+ "26": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "25",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "27": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "26",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "28": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "27",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "29": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline, word 4"
+  },
+  "inputs": {
+   "text": "{{w4}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Montserrat",
+   "weight": 700,
+   "align": "right",
+   "shadow_color": "rgba(0,0,0,0.35)",
+   "shadow_blur": 0.012,
+   "letter_spacing": -0.02,
+   "start": 1.15,
+   "duration": 6.8500000000000005
+  }
+ },
+ "30": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "29",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.665,
+   "anchor_x": 1.0
+  }
+ },
+ "31": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "30",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "32": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "31",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "33": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "32",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "34": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Video 1, picture"
+  },
+  "inputs": {
+   "width": 0.33,
+   "height": 0.33,
+   "fit": "cover",
+   "loop": true,
+   "trim_start": 0.0,
+   "video": [
+    "load_video_1",
+    0
+   ]
+  }
+ },
+ "35": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "34",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.26
+  }
+ },
+ "36": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Video 1, progress bar"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{red}}",
+   "width": 0.33,
+   "height": 0.011
+  }
+ },
+ "37": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "36",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.43050000000000005
+  }
+ },
+ "38": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "37",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.4,
+   "delay": 0.35,
+   "easing": "easeOutCubic"
+  }
+ },
+ "39": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Video 1, title"
+  },
+  "inputs": {
+   "text": "{{video1}}",
+   "size": 0.019,
+   "color": "#111111",
+   "font": "Inter",
+   "weight": 800,
+   "align": "right"
+  }
+ },
+ "40": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "39",
+    0
+   ],
+   "x": 0.9650000000000001,
+   "y": 0.4600000000000001,
+   "anchor_x": 1.0
+  }
+ },
+ "41": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "40",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "delay": 0.5
+  }
+ },
+ "42": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Video 1 with its title"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "35",
+    0
+   ],
+   "layers.layer1": [
+    "38",
+    0
+   ],
+   "layers.layer2": [
+    "41",
+    0
+   ],
+   "start": 1.05,
+   "duration": 6.95
+  }
+ },
+ "43": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "42",
+    0
+   ],
+   "preset": "slideLeft",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "43",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.25
+  }
+ },
+ "45": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "44",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.4,
+   "easing": "easeInCubic"
+  }
+ },
+ "46": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Video 2, picture"
+  },
+  "inputs": {
+   "width": 0.33,
+   "height": 0.33,
+   "fit": "cover",
+   "loop": true,
+   "trim_start": 0.5,
+   "video": [
+    "load_video_2",
+    0
+   ]
+  }
+ },
+ "47": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.6599999999999999
+  }
+ },
+ "48": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Video 2, progress bar"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{red}}",
+   "width": 0.33,
+   "height": 0.011
+  }
+ },
+ "49": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "48",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.8304999999999999
+  }
+ },
+ "50": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "49",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.4,
+   "delay": 0.35,
+   "easing": "easeOutCubic"
+  }
+ },
+ "51": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Video 2, title"
+  },
+  "inputs": {
+   "text": "{{video2}}",
+   "size": 0.019,
+   "color": "#111111",
+   "font": "Inter",
+   "weight": 800,
+   "align": "right"
+  }
+ },
+ "52": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "51",
+    0
+   ],
+   "x": 0.9650000000000001,
+   "y": 0.86,
+   "anchor_x": 1.0
+  }
+ },
+ "53": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "52",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "delay": 0.5
+  }
+ },
+ "54": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Video 2 with its title"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "47",
+    0
+   ],
+   "layers.layer1": [
+    "50",
+    0
+   ],
+   "layers.layer2": [
+    "53",
+    0
+   ],
+   "start": 1.25,
+   "duration": 6.75
+  }
+ },
+ "55": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "54",
+    0
+   ],
+   "preset": "slideLeft",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "56": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "55",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.25
+  }
+ },
+ "57": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "56",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.4,
+   "easing": "easeInCubic"
+  }
+ },
+ "58": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Button plate"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.21,
+   "height": 0.095,
+   "radius": 0.01
+  }
+ },
+ "59": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "58",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.004, \"blur\": 0.01, \"color\": \"#00000055\"}"
+  }
+ },
+ "60": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Button logo"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{red}}",
+   "width": 0.042,
+   "height": 0.05,
+   "radius": 0.011
+  }
+ },
+ "61": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Play triangle"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "#ffffff",
+   "path": "M 0 0 L 1 0.5 L 0 1 Z",
+   "width": 0.012,
+   "height": 0.022
+  }
+ },
+ "62": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Button"
+  },
+  "inputs": {
+   "text": "{{subscribe}}",
+   "size": 0.037,
+   "color": "#1a1a1a",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "63": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "59",
+    0
+   ],
+   "x": 0.45999999999999996,
+   "y": 0.86
+  }
+ },
+ "64": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "60",
+    0
+   ],
+   "x": 0.39399999999999996,
+   "y": 0.86
+  }
+ },
+ "65": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "61",
+    0
+   ],
+   "x": 0.39499999999999996,
+   "y": 0.86
+  }
+ },
+ "66": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "62",
+    0
+   ],
+   "x": 0.482,
+   "y": 0.86
+  }
+ },
+ "67": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Subscribe button"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "63",
+    0
+   ],
+   "layers.layer1": [
+    "64",
+    0
+   ],
+   "layers.layer2": [
+    "65",
+    0
+   ],
+   "layers.layer3": [
+    "66",
+    0
+   ],
+   "start": 1.9,
+   "duration": 6.1
+  }
+ },
+ "68": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "67",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.5
+  }
+ },
+ "69": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "68",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3
+  }
+ },
+ "70": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Black at the end"
+  },
+  "inputs": {
+   "fill": "#000000",
+   "start": 8.0
+  }
+ },
+ "71": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "70",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4
+  }
+ },
+ "72": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 9.0,
+   "background": "#000000",
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "9",
+    0
+   ],
+   "layers.layer2": [
+    "13",
+    0
+   ],
+   "layers.layer3": [
+    "18",
+    0
+   ],
+   "layers.layer4": [
+    "23",
+    0
+   ],
+   "layers.layer5": [
+    "28",
+    0
+   ],
+   "layers.layer6": [
+    "33",
+    0
+   ],
+   "layers.layer7": [
+    "45",
+    0
+   ],
+   "layers.layer8": [
+    "57",
+    0
+   ],
+   "layers.layer9": [
+    "69",
+    0
+   ],
+   "layers.layer10": [
+    "71",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "73": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "72",
+    0
+   ]
+  }
+ },
+ "74": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "72",
+    0
+   ],
+   "filename_prefix": "code2video/end_screen",
+   "quality": "final"
+  }
+ },
+ "load_clip_behind": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip behind"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_1.mp4"
+  }
+ },
+ "load_video_1": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Video 1"
+  },
+  "inputs": {
+   "file": "c2v_text_behind_2.mp4"
+  }
+ },
+ "load_video_2": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Video 2"
+  },
+  "inputs": {
+   "file": "c2v_product_backdrop.mp4"
+  }
+ }
+}

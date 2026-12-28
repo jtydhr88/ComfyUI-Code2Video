@@ -1,0 +1,21 @@
+[
+  {"name": "point_default", "W": 640, "H": 360, "t": 1.3, "duration": 3, "params": {"seed": 3}},
+  {"name": "line_gravity", "W": 640, "H": 360, "t": 0.9, "duration": 3,
+   "params": {"seed": 5, "emitter": "line", "emitter_width": 0.5, "emitter_angle": 20, "gravity": [0, 0.8], "rate": 120, "colors": ["#ff0000", "#00ff00", "#0000ff"]}},
+  {"name": "box_turbulence_life", "W": 960, "H": 540, "t": 2.2, "duration": 4,
+   "params": {"seed": 7, "emitter": "box", "emitter_width": 0.8, "emitter_height": 0.4, "turbulence": 0.05, "turbulence_scale": 0.1, "color_mode": "life", "colors": ["#ffffff", "#ff9900", "#330000"], "size_end": 0.002, "opacity_end": 0.2, "rate": 80, "lifetime": 1.5}},
+  {"name": "circle_radial_drag", "W": 640, "H": 360, "t": 1.0, "duration": 3,
+   "params": {"seed": 11, "emitter": "circle", "emitter_width": 0.3, "emitter_height": 0.3, "radial": true, "drag": 2.5, "speed": 0.6, "spread": 20, "rate": 200}},
+  {"name": "ring_streak", "W": 640, "H": 360, "t": 0.7, "duration": 3,
+   "params": {"seed": 13, "emitter": "ring", "emitter_width": 0.2, "emitter_height": 0.2, "radial": true, "sprite": "streak", "speed": 0.8, "rate": 150, "blend": "add"}},
+  {"name": "confetti_burst", "W": 960, "H": 540, "t": 1.4, "duration": 3,
+   "params": {"preset": "confettiBurst", "seed": 9, "x": 0.5, "y": 0.55, "bursts": [[1.0, 90]]}},
+  {"name": "snow_prewarm", "W": 960, "H": 540, "t": 0.5, "duration": 3, "params": {"preset": "snow", "seed": 5, "rate": 12}},
+  {"name": "sparks", "W": 960, "H": 540, "t": 1.2, "duration": 3, "params": {"preset": "sparks", "seed": 3, "x": 0.2, "y": 0.95, "emit_end": 2.0}},
+  {"name": "bokeh", "W": 960, "H": 540, "t": 2.0, "duration": 3, "params": {"preset": "bokeh", "seed": 2}},
+  {"name": "embers_starfield", "W": 640, "H": 360, "t": 1.7, "duration": 3, "params": {"preset": "starfield", "seed": 4, "max_particles": 150}},
+  {"name": "dust_max", "W": 640, "H": 360, "t": 2.5, "duration": 3, "params": {"preset": "dust", "seed": 8, "max_particles": 25, "spin": 90, "spin_var": 40, "rotation_var": 30, "softness": 0.4, "softness_var": 0.3}},
+  {"name": "embers", "W": 640, "H": 360, "t": 2.0, "duration": 3, "params": {"preset": "embers", "seed": 6}},
+  {"name": "confetti", "W": 640, "H": 360, "t": 1.1, "duration": 3, "params": {"preset": "confetti", "seed": 1, "fade_in": 0, "fade_out": 0}},
+  {"name": "big_seed", "W": 320, "H": 180, "t": 0.6, "duration": 2, "params": {"seed": 987654321, "rate": 60, "turbulence": 0.1}}
+]

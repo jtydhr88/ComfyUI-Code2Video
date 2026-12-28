@@ -1,0 +1,19 @@
+{
+  "version": "0.18.0",
+  "licence": "MIT",
+  "repository": "https://github.com/quickjs-ng/quickjs",
+  "compiler": "zig 0.15.2",
+  "build": "zig cc -target wasm32-wasi -mexec-model=reactor -mcpu=generic+simd128+bulk_memory+sign_ext+nontrapping_fptoint -O3 -DNDEBUG -D_GNU_SOURCE -fno-sanitize=all -fno-strict-aliasing -w -Wl,-z,stack-size=4194304 -Wl,--strip-all glue.c quickjs-amalgam.c -o quickjs.wasm",
+  "files": {
+    "quickjs.wasm": {
+      "source": "built from quickjs-ng-0.18.0-src.tar.gz",
+      "sha256": "12f54fe10d182c496ddd0503b20347765fd9928da5a6ccfc9abfa7dbcd6d70f0",
+      "size": 1036577
+    },
+    "quickjs-ng-0.18.0-src.tar.gz": {
+      "source": "https://github.com/quickjs-ng/quickjs/releases/download/v0.18.0/quickjs-amalgam.zip (quickjs-amalgam.c, quickjs.h); https://raw.githubusercontent.com/quickjs-ng/quickjs/v0.18.0/LICENSE; glue.c is Code2Video's own",
+      "sha256": "28fe6c61c8608d6e942b8a382ca4e5b90eb359fa9ee03eb13b2e4fb21dbd76b7",
+      "size": 570991
+    }
+  }
+}

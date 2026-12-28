@@ -1,0 +1,20 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"petal1\": {\n  \"type\": \"color\",\n  \"default\": \"#f4a261\",\n  \"label\": \"Petals, first colour\",\n  \"labels\": {\n   \"zh\": \"花瓣第一种颜色\"\n  }\n },\n \"petal2\": {\n  \"type\": \"color\",\n  \"default\": \"#e76f51\",\n  \"label\": \"Petals, second colour\",\n  \"labels\": {\n   \"zh\": \"花瓣第二种颜色\"\n  }\n },\n \"square\": {\n  \"type\": \"color\",\n  \"default\": \"#2a9d8f\",\n  \"label\": \"Squares\",\n  \"labels\": {\n   \"zh\": \"方块颜色\"\n  }\n },\n \"trail\": {\n  \"type\": \"color\",\n  \"default\": \"#e9c46a\",\n  \"label\": \"Dot with a trail\",\n  \"labels\": {\n   \"zh\": \"带拖尾的圆点\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#14110f\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Petal"}, "inputs": {"shape": "ellipse", "fill": "{{petal1}}", "width": 0.025, "height": 0.1}},
+  "3": {"class_type": "C2V_Transform", "inputs": {"target": ["2", 0], "x": 0.25, "y": 0.3}},
+  "4": {"class_type": "C2V_Enter", "inputs": {"layer": ["3", 0], "preset": "scale", "duration": 0.4}},
+  "5": {"class_type": "C2V_Repeater", "inputs": {"layer": ["4", 0], "copies": 10, "mode": "radial", "x": 0.0, "y": 0.0, "rotation": 0.0, "scale": 1.0, "delay": 0.08, "center_x": 0.25, "center_y": 0.5, "vary": "[{\"property\": \"params.fill\", \"from\": \"{{petal1}}\", \"to\": \"{{petal2}}\", \"mode\": \"pingpong\"}]"}},
+  "6": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Square"}, "inputs": {"shape": "rect", "fill": "{{square}}", "width": 0.05, "height": 0.089, "radius": 0.01}},
+  "7": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n3: 360", "easing": "linear"}},
+  "8": {"class_type": "C2V_Animate", "inputs": {"target": ["6", 0], "property": "rotation", "value": ["7", 0]}},
+  "9": {"class_type": "C2V_Group", "_meta": {"title": "Row of squares"}, "inputs": {"layers.layer0": ["8", 0]}},
+  "10": {"class_type": "C2V_Transform", "inputs": {"target": ["9", 0], "x": 0.5, "y": 0.25}},
+  "11": {"class_type": "C2V_Repeater", "inputs": {"layer": ["10", 0], "copies": 9, "mode": "grid", "x": 0.08, "y": 0.18, "rotation": 0.0, "scale": 1.0, "delay": 0.1, "columns": 3, "start_opacity": 1.0, "end_opacity": 0.35}},
+  "12": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Dot with a trail"}, "inputs": {"shape": "ellipse", "fill": "{{trail}}", "width": 0.04, "height": 0.071}},
+  "14": {"class_type": "C2V_MotionPath", "inputs": {"layer": ["12", 0], "points": "[[0.7, 0.8], [0.95, 0.5], [0.7, 0.2], [0.95, 0.2]]", "smooth": true, "easing": "easeInOutSine"}},
+  "15": {"class_type": "C2V_Echo", "inputs": {"layer": ["14", 0], "count": 8, "time": -0.04, "intensity": 0.7, "decay": 0.75}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["5", 0], "layers.layer2": ["11", 0], "layers.layer3": ["15", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_CheckComposition", "inputs": {"composition": ["20", 0]}},
+  "22": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/shapes_repeater_echo", "quality": "final"}}
+}

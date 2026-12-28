@@ -1,0 +1,21 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"line1\": {\n  \"type\": \"string\",\n  \"default\": \"Revenue\",\n  \"label\": \"Title\",\n  \"labels\": {\n   \"zh\": \"标题\"\n  }\n },\n \"line2\": {\n  \"type\": \"string\",\n  \"default\": \"up 24% this quarter\",\n  \"label\": \"Line 2\",\n  \"labels\": {\n   \"zh\": \"第二行\"\n  }\n },\n \"line3\": {\n  \"type\": \"string\",\n  \"default\": \"three lines, one gap\",\n  \"label\": \"Line 3\",\n  \"labels\": {\n   \"zh\": \"第三行\"\n  }\n },\n \"box1\": {\n  \"type\": \"color\",\n  \"default\": \"#c1121f\",\n  \"label\": \"Box 1 and line 3\",\n  \"labels\": {\n   \"zh\": \"方块 1 和第三行\"\n  }\n },\n \"box2\": {\n  \"type\": \"color\",\n  \"default\": \"#780000\",\n  \"label\": \"Box 2\",\n  \"labels\": {\n   \"zh\": \"方块 2\"\n  }\n },\n \"box3\": {\n  \"type\": \"color\",\n  \"default\": \"#003049\",\n  \"label\": \"Box 3, title and line 2\",\n  \"labels\": {\n   \"zh\": \"方块 3、标题和第二行\"\n  }\n },\n \"box4\": {\n  \"type\": \"color\",\n  \"default\": \"#669bbc\",\n  \"label\": \"Box 4\",\n  \"labels\": {\n   \"zh\": \"方块 4\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#fdf0d5\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Box 1"}, "inputs": {"shape": "rect", "fill": "{{box1}}", "radius": 0.02}},
+  "3": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Box 2"}, "inputs": {"shape": "rect", "fill": "{{box2}}", "radius": 0.02}},
+  "4": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Box 3"}, "inputs": {"shape": "rect", "fill": "{{box3}}", "radius": 0.02}},
+  "5": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Box 4"}, "inputs": {"shape": "rect", "fill": "{{box4}}", "radius": 0.02}},
+  "6": {"class_type": "C2V_Enter", "inputs": {"layer": ["2", 0], "preset": "pop", "duration": 0.5}},
+  "7": {"class_type": "C2V_Enter", "inputs": {"layer": ["3", 0], "preset": "pop", "duration": 0.5, "delay": 0.15}},
+  "8": {"class_type": "C2V_Enter", "inputs": {"layer": ["4", 0], "preset": "pop", "duration": 0.5, "delay": 0.3}},
+  "9": {"class_type": "C2V_Enter", "inputs": {"layer": ["5", 0], "preset": "pop", "duration": 0.5, "delay": 0.45}},
+  "10": {"class_type": "C2V_Group", "_meta": {"title": "Grid of boxes"}, "inputs": {"layers.layer0": ["6", 0], "layers.layer1": ["7", 0], "layers.layer2": ["8", 0], "layers.layer3": ["9", 0], "layout": "grid", "columns": 2, "gap": 0.025, "area": "[0.05, 0.08, 0.42, 0.84]", "fill": true}},
+  "11": {"class_type": "C2V_TextLayer", "_meta": {"title": "Title"}, "inputs": {"text": "{{line1}}", "size": 0.07, "font": "Inter", "weight": 800, "color": "{{box3}}"}},
+  "12": {"class_type": "C2V_TextLayer", "_meta": {"title": "Line 2"}, "inputs": {"text": "{{line2}}", "size": 0.045, "font": "Inter", "color": "{{box3}}"}},
+  "13": {"class_type": "C2V_TextLayer", "_meta": {"title": "Line 3"}, "inputs": {"text": "{{line3}}", "size": 0.045, "font": "Inter", "color": "{{box1}}"}},
+  "14": {"class_type": "C2V_Enter", "inputs": {"layer": ["13", 0], "preset": "slideUp", "duration": 0.5, "delay": 0.8}},
+  "15": {"class_type": "C2V_Group", "_meta": {"title": "Column of lines"}, "inputs": {"layers.layer0": ["11", 0], "layers.layer1": ["12", 0], "layers.layer2": ["14", 0], "layout": "column", "gap": 0.03, "area": "[0.55, 0.1, 0.4, 0.8]", "align": "start", "justify": "center"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["10", 0], "layers.layer2": ["15", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_CheckComposition", "inputs": {"composition": ["20", 0]}},
+  "22": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/shapes_layout", "quality": "final"}}
+}

@@ -1,0 +1,397 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"line1\": {\n  \"type\": \"string\",\n  \"default\": \"Make it simple.\",\n  \"label\": \"First and last line\",\n  \"labels\": {\n   \"zh\": \"第一句和最后一句\"\n  }\n },\n \"line2\": {\n  \"type\": \"string\",\n  \"default\": \"Ship it sooner.\",\n  \"label\": \"Line 2\",\n  \"labels\": {\n   \"zh\": \"第二句\"\n  }\n },\n \"line3\": {\n  \"type\": \"string\",\n  \"default\": \"Keep it human.\",\n  \"label\": \"Line 3\",\n  \"labels\": {\n   \"zh\": \"第三句\"\n  }\n },\n \"line4\": {\n  \"type\": \"string\",\n  \"default\": \"Build what lasts.\",\n  \"label\": \"Line 4\",\n  \"labels\": {\n   \"zh\": \"第四句\"\n  }\n },\n \"line5\": {\n  \"type\": \"string\",\n  \"default\": \"Start small today.\",\n  \"label\": \"Line 5\",\n  \"labels\": {\n   \"zh\": \"第五句\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#0b0b0d\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#fdfdfc\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 1"
+  },
+  "inputs": {
+   "text": "{{line1}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Nunito",
+   "weight": 900,
+   "letter_spacing": -0.02,
+   "start": 0.0,
+   "duration": 2.0
+  }
+ },
+ "2": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "1",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "4": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "2",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "7": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 2"
+  },
+  "inputs": {
+   "text": "{{line2}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Nunito",
+   "weight": 900,
+   "letter_spacing": -0.02,
+   "start": 1.65,
+   "duration": 2.35
+  }
+ },
+ "8": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "9": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 3"
+  },
+  "inputs": {
+   "text": "{{line3}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Nunito",
+   "weight": 900,
+   "letter_spacing": -0.02,
+   "start": 3.65,
+   "duration": 2.35
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "15": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "16": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "19": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 4"
+  },
+  "inputs": {
+   "text": "{{line4}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Nunito",
+   "weight": 900,
+   "letter_spacing": -0.02,
+   "start": 5.65,
+   "duration": 2.3499999999999996
+  }
+ },
+ "20": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "19",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "21": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "21",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "25": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 5"
+  },
+  "inputs": {
+   "text": "{{line5}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Nunito",
+   "weight": 900,
+   "letter_spacing": -0.02,
+   "start": 7.65,
+   "duration": 2.3499999999999996
+  }
+ },
+ "26": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "27": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "26",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "28": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "27",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "31": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 1 again at the end"
+  },
+  "inputs": {
+   "text": "{{line1}}",
+   "size": 0.15,
+   "color": "{{ink}}",
+   "font": "Nunito",
+   "weight": 900,
+   "letter_spacing": -0.02,
+   "start": 9.65,
+   "duration": 2.3499999999999996
+  }
+ },
+ "32": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "33": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "32",
+    0
+   ],
+   "preset": "morph",
+   "duration": 0.35,
+   "easing": "auto"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "All lines"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "4",
+    0
+   ],
+   "layers.layer1": [
+    "10",
+    0
+   ],
+   "layers.layer2": [
+    "16",
+    0
+   ],
+   "layers.layer3": [
+    "22",
+    0
+   ],
+   "layers.layer4": [
+    "28",
+    0
+   ],
+   "layers.layer5": [
+    "33",
+    0
+   ]
+  }
+ },
+ "38": {
+  "class_type": "C2V_EffectStack",
+  "inputs": {
+   "layer": [
+    "37",
+    0
+   ],
+   "stack": "gooey"
+  }
+ },
+ "39": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "38",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.01, \"blur\": 0.036, \"color\": \"#0000007a\"}"
+  }
+ },
+ "40": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "41": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 12.0,
+   "background": "{{bg}}",
+   "layers.layer0": [
+    "40",
+    0
+   ],
+   "layers.layer1": [
+    "39",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "42": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "41",
+    0
+   ]
+  }
+ },
+ "43": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "41",
+    0
+   ],
+   "filename_prefix": "code2video/morph_text",
+   "quality": "final"
+  }
+ }
+}

@@ -1,0 +1,3098 @@
+{
+ "id": "34f4c57a-69ad-5dd7-887f-d43b01d91e38",
+ "revision": 0,
+ "last_node_id": 25,
+ "last_link_id": 23,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadAudio",
+   "pos": [
+    1170.0,
+    30.0
+   ],
+   "size": [
+    270,
+    136
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "audio"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadAudio",
+    "c2v_id": "1"
+   },
+   "widgets_values": [
+    "c2v_voice.wav",
+    ""
+   ],
+   "title": "Narration"
+  },
+  {
+   "id": 2,
+   "type": "LoadAudio",
+   "pos": [
+    2630.0,
+    984.0
+   ],
+   "size": [
+    270,
+    136
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "audio"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadAudio",
+    "c2v_id": "2"
+   },
+   "widgets_values": [
+    "c2v_music.wav",
+    ""
+   ],
+   "title": "Music"
+  },
+  {
+   "id": 3,
+   "type": "C2V_AudioTrack",
+   "pos": [
+    1660.0,
+    30.0
+   ],
+   "size": [
+    270,
+    306
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO,VIDEO",
+     "link": 1,
+     "shape": 7
+    },
+    {
+     "name": "src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "trim_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "trim_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gain_db",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "gain_db"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gain",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "pan",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pan"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "loop"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "track",
+     "type": "C2V_AUDIO_TRACK",
+     "links": [
+      3,
+      19
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_AudioTrack",
+    "c2v_id": "3"
+   },
+   "widgets_values": [
+    "",
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ],
+   "title": "Narration track"
+  },
+  {
+   "id": 4,
+   "type": "C2V_AudioTrack",
+   "pos": [
+    2990.0,
+    984.0
+   ],
+   "size": [
+    270,
+    306
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO,VIDEO",
+     "link": 2,
+     "shape": 7
+    },
+    {
+     "name": "src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "trim_end",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "trim_end"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gain_db",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "gain_db"
+     },
+     "shape": 7
+    },
+    {
+     "name": "gain",
+     "type": "C2V_ANIM_VALUE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "pan",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pan"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_in",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_in"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fade_out",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fade_out"
+     },
+     "shape": 7
+    },
+    {
+     "name": "loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "loop"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "track",
+     "type": "C2V_AUDIO_TRACK",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_AudioTrack",
+    "c2v_id": "4"
+   },
+   "widgets_values": [
+    "",
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -4.0,
+    0.0,
+    0.3,
+    0.8,
+    true
+   ],
+   "title": "Music track"
+  },
+  {
+   "id": 5,
+   "type": "C2V_AudioDuck",
+   "pos": [
+    3350.0,
+    984.0
+   ],
+   "size": [
+    270,
+    194
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "main",
+     "type": "C2V_AUDIO_TRACK",
+     "link": 3
+    },
+    {
+     "name": "ducked",
+     "type": "C2V_AUDIO_TRACK",
+     "link": 4
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     }
+    },
+    {
+     "name": "threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "threshold"
+     }
+    },
+    {
+     "name": "attack",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "attack"
+     }
+    },
+    {
+     "name": "release",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "release"
+     }
+    },
+    {
+     "name": "lookahead",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lookahead"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "track",
+     "type": "C2V_AUDIO_TRACK",
+     "links": [
+      18
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_AudioDuck",
+    "c2v_id": "5"
+   },
+   "widgets_values": [
+    14.0,
+    -40.0,
+    0.04,
+    0.35,
+    0.05
+   ],
+   "title": "Music, quieter under the voice"
+  },
+  {
+   "id": 6,
+   "type": "C2V_WordTimings",
+   "pos": [
+    1170.0,
+    226.0
+   ],
+   "size": [
+    400,
+    324
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "timings",
+     "type": "STRING",
+     "link": 5,
+     "widget": {
+      "name": "timings"
+     }
+    },
+    {
+     "name": "word",
+     "type": "STRING",
+     "link": 6,
+     "widget": {
+      "name": "word"
+     },
+     "shape": 7
+    },
+    {
+     "name": "index",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "index"
+     },
+     "shape": 7
+    },
+    {
+     "name": "occurrence",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "occurrence"
+     },
+     "shape": 7
+    },
+    {
+     "name": "edge",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "edge"
+     },
+     "shape": 7
+    },
+    {
+     "name": "offset",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "offset"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pause",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pause"
+     },
+     "shape": 7
+    },
+    {
+     "name": "missing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "missing"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "words",
+     "type": "STRING",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "time",
+     "type": "FLOAT",
+     "links": [
+      10
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "sentences",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 2
+    },
+    {
+     "name": "phrases",
+     "type": "STRING",
+     "links": null,
+     "slot_index": 3
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_WordTimings",
+    "c2v_id": "6"
+   },
+   "widgets_values": [
+    "",
+    "",
+    0,
+    1,
+    "start",
+    0.5,
+    0.35,
+    "error"
+   ],
+   "title": "When the chart appears"
+  },
+  {
+   "id": 10,
+   "type": "C2V_BackgroundLayer",
+   "pos": [
+    2020.0,
+    30.0
+   ],
+   "size": [
+    270,
+    118
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "fill",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "fill"
+     }
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_BackgroundLayer",
+    "c2v_id": "10"
+   },
+   "widgets_values": [
+    "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{bg_top}}\"], [1, \"{{bg_bottom}}\"]]}",
+    0.0,
+    0.0
+   ],
+   "title": "Background"
+  },
+  {
+   "id": 11,
+   "type": "C2V_TextLayer",
+   "pos": [
+    0.0,
+    984.0
+   ],
+   "size": [
+    400,
+    1000
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "italic",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "italic"
+     },
+     "shape": 7
+    },
+    {
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "line_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "letter_spacing",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "letter_spacing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stroke_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "stroke_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shadow_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     },
+     "shape": 7
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "caret"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "caret_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "caret_blink",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "caret_blink"
+     },
+     "shape": 7
+    },
+    {
+     "name": "variation",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "variation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_features",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_features"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_offset",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "path_offset"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "path_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path_shift",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "path_shift"
+     },
+     "shape": 7
+    },
+    {
+     "name": "auto_fit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "auto_fit"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fit_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fit_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "markup",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "markup"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_TextLayer",
+    "c2v_id": "11"
+   },
+   "widgets_values": [
+    "{{title}}",
+    0.075,
+    "{{text}}",
+    "Inter",
+    "",
+    700,
+    false,
+    "center",
+    1.2,
+    0.0,
+    0.0,
+    0.0,
+    "#000000",
+    "",
+    0.0,
+    0.0,
+    0.0,
+    "",
+    0.0,
+    "none",
+    "",
+    1.0,
+    "{}",
+    "",
+    "",
+    0.0,
+    false,
+    0.0,
+    "none",
+    0.0,
+    0.0,
+    0.0,
+    false
+   ],
+   "showAdvanced": true,
+   "title": "Title"
+  },
+  {
+   "id": 12,
+   "type": "C2V_Transform",
+   "pos": [
+    490.0,
+    984.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 7
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "12"
+   },
+   "widgets_values": [
+    0.5,
+    0.12,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 13,
+   "type": "C2V_Enter",
+   "pos": [
+    865.0,
+    984.0
+   ],
+   "size": [
+    270,
+    146
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 8
+    },
+    {
+     "name": "preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "preset"
+     }
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "delay",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "delay"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Enter",
+    "c2v_id": "13"
+   },
+   "widgets_values": [
+    "slideUp",
+    0.6,
+    "auto",
+    0.0
+   ]
+  },
+  {
+   "id": 14,
+   "type": "C2V_ChartLayer",
+   "pos": [
+    1675.0,
+    984.0
+   ],
+   "size": [
+    400,
+    710
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "data",
+     "type": "STRING",
+     "link": 9,
+     "widget": {
+      "name": "data"
+     }
+    },
+    {
+     "name": "chart",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "chart"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "entrance",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "entrance"
+     }
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "axis_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "axis_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "grid_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "grid_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "axis",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "axis"
+     },
+     "shape": 7
+    },
+    {
+     "name": "labels",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "labels"
+     },
+     "shape": 7
+    },
+    {
+     "name": "values",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "values"
+     },
+     "shape": 7
+    },
+    {
+     "name": "legend",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "legend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "decimals",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "decimals"
+     },
+     "shape": 7
+    },
+    {
+     "name": "separator",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "separator"
+     },
+     "shape": 7
+    },
+    {
+     "name": "decimal_mark",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "decimal_mark"
+     },
+     "shape": 7
+    },
+    {
+     "name": "locale",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "locale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "prefix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "suffix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "suffix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "entrance_duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "entrance_duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bar_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bar_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bar_gap",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bar_gap"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "line_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "dots",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "dots"
+     },
+     "shape": 7
+    },
+    {
+     "name": "inner_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "inner_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "top_n",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top_n"
+     },
+     "shape": 7
+    },
+    {
+     "name": "period",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "period"
+     },
+     "shape": 7
+    },
+    {
+     "name": "period_position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "period_position"
+     },
+     "shape": 7
+    },
+    {
+     "name": "highlight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "highlight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "highlight_series",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "highlight_series"
+     },
+     "shape": 7
+    },
+    {
+     "name": "highlight_at",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "highlight_at"
+     },
+     "shape": 7
+    },
+    {
+     "name": "highlight_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "highlight_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "dim_others",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "dim_others"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tooltip",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "tooltip"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tooltip_fill",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "tooltip_fill"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tooltip_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "tooltip_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cells",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "cells"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cell_gap",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cell_gap"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cell_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "cell_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sweep",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "sweep"
+     },
+     "shape": 7
+    },
+    {
+     "name": "track_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "track_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "min",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "min"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "max"
+     },
+     "shape": 7
+    },
+    {
+     "name": "steps",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": 10,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_ChartLayer",
+    "c2v_id": "14"
+   },
+   "widgets_values": [
+    "label,value\nA,3\nB,5\nC,2",
+    "bar",
+    0.6,
+    0.45,
+    "grow",
+    "Inter",
+    "",
+    "[\"#4cc9f0\", \"#f72585\", \"#ffd166\", \"#06d6a0\", \"#9b5de5\", \"#ff8c42\", \"#3a86ff\", \"#ef476f\", \"#8ac926\", \"#ffca3a\"]",
+    0.028,
+    "#ffffff",
+    "rgba(255,255,255,0.6)",
+    "rgba(255,255,255,0.15)",
+    true,
+    true,
+    true,
+    false,
+    0,
+    ",",
+    ".",
+    "",
+    "",
+    "",
+    1.0,
+    "easeOutCubic",
+    0.004,
+    0.25,
+    0.005,
+    true,
+    0.55,
+    8,
+    1.0,
+    "bottom",
+    -1,
+    0,
+    0.0,
+    "#ffd166",
+    0.4,
+    "{label}: {value}",
+    "#ffffff",
+    "#111111",
+    20,
+    0.2,
+    "rgba(255,255,255,0.15)",
+    -135.0,
+    270.0,
+    "rgba(255,255,255,0.15)",
+    "",
+    "",
+    "",
+    0.0,
+    0.0
+   ],
+   "title": "Chart"
+  },
+  {
+   "id": 15,
+   "type": "C2V_Transform",
+   "pos": [
+    2165.0,
+    984.0
+   ],
+   "size": [
+    285,
+    282
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "target",
+     "type": "C2V_LAYER,C2V_OBJECT3D",
+     "link": 11
+    },
+    {
+     "name": "x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "anchor_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "anchor_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "perspective",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "perspective"
+     },
+     "shape": 7
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "motion_blur",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "motion_blur"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "placed layer",
+     "type": "C2V_LAYER",
+     "links": [
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Transform",
+    "c2v_id": "15"
+   },
+   "widgets_values": [
+    0.5,
+    0.47,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    "normal",
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    false
+   ]
+  },
+  {
+   "id": 16,
+   "type": "C2V_CaptionsLayer",
+   "pos": [
+    2020.0,
+    208.0
+   ],
+   "size": [
+    400,
+    636
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "captions",
+     "type": "STRING",
+     "link": 12,
+     "widget": {
+      "name": "captions"
+     }
+    },
+    {
+     "name": "size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "size"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "highlight",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "highlight"
+     }
+    },
+    {
+     "name": "highlight_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "highlight_color"
+     }
+    },
+    {
+     "name": "position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "position"
+     }
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pop_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pop_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pop_from",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pop_from"
+     },
+     "shape": 7
+    },
+    {
+     "name": "leave",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "leave"
+     },
+     "shape": 7
+    },
+    {
+     "name": "marker_colors",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "marker_colors"
+     },
+     "shape": 7
+    },
+    {
+     "name": "uppercase",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "uppercase"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_chars",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_chars"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_lines",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_lines"
+     },
+     "shape": 7
+    },
+    {
+     "name": "page_gap",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "page_gap"
+     },
+     "shape": 7
+    },
+    {
+     "name": "linger",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "linger"
+     },
+     "shape": 7
+    },
+    {
+     "name": "margin",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "margin"
+     },
+     "shape": 7
+    },
+    {
+     "name": "align",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "align"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "line_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "letter_spacing",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "letter_spacing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stroke_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stroke_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "stroke_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shadow_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shadow_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     },
+     "shape": 7
+    },
+    {
+     "name": "padding",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "padding"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "key_words",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "key_words"
+     },
+     "shape": 7
+    },
+    {
+     "name": "key_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "key_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "key_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "key_scale"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      16
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CaptionsLayer",
+    "c2v_id": "16"
+   },
+   "widgets_values": [
+    "",
+    0.06,
+    "#ffffff",
+    "karaoke",
+    "{{mark}}",
+    "bottom",
+    "Inter",
+    "",
+    700,
+    1.2,
+    1.0,
+    "page",
+    "[]",
+    false,
+    32,
+    0.8,
+    2,
+    0.8,
+    0.4,
+    0.1,
+    "center",
+    1.25,
+    0.0,
+    0.0,
+    "#000000",
+    "rgba(0,0,0,0.75)",
+    0.008,
+    "",
+    0.012,
+    0.01,
+    0.5,
+    0.0,
+    "",
+    "#39e75f",
+    1.25
+   ],
+   "title": "Captions"
+  },
+  {
+   "id": 20,
+   "type": "C2V_Composition",
+   "pos": [
+    2510.0,
+    30.0
+   ],
+   "size": [
+    270,
+    338
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     }
+    },
+    {
+     "name": "layers",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "layers.layer0",
+     "type": "C2V_LAYER",
+     "link": 13
+    },
+    {
+     "name": "layers.layer1",
+     "type": "C2V_LAYER",
+     "link": 14,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer2",
+     "type": "C2V_LAYER",
+     "link": 15,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer3",
+     "type": "C2V_LAYER",
+     "link": 16,
+     "shape": 7
+    },
+    {
+     "name": "layers.layer4",
+     "type": "C2V_LAYER",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 17,
+     "shape": 7
+    },
+    {
+     "name": "audio",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "audio.track0",
+     "type": "C2V_AUDIO_TRACK",
+     "link": 18,
+     "shape": 7
+    },
+    {
+     "name": "audio.track1",
+     "type": "C2V_AUDIO_TRACK",
+     "link": 19,
+     "shape": 7
+    },
+    {
+     "name": "audio.track2",
+     "type": "C2V_AUDIO_TRACK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "editor",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "editor"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "links": [
+      20
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Composition",
+    "c2v_id": "20"
+   },
+   "widgets_values": [
+    640,
+    360,
+    30,
+    "#000000",
+    7.0
+   ],
+   "title": "Film"
+  },
+  {
+   "id": 21,
+   "type": "C2V_RenderComposition",
+   "pos": [
+    3240.0,
+    30.0
+   ],
+   "size": [
+    380,
+    122
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "link": 20
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "quality",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quality"
+     },
+     "shape": 7
+    },
+    {
+     "name": "determinism_check",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "determinism_check"
+     },
+     "shape": 7
+    },
+    {
+     "name": "param_values",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "param_values"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transparent",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "transparent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "engine_3d",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "engine_3d"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_RenderComposition",
+    "c2v_id": "21"
+   },
+   "widgets_values": [
+    "code2video/narrated_explainer",
+    "final",
+    true,
+    "",
+    false,
+    "per_scene"
+   ]
+  },
+  {
+   "id": 22,
+   "type": "C2V_CompositionParams",
+   "pos": [
+    265.0,
+    30.0
+   ],
+   "size": [
+    380,
+    352
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "links": [
+      17,
+      21,
+      22,
+      23
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CompositionParams",
+    "c2v_id": "form"
+   },
+   "widgets_values": [
+    "{\n \"title\": {\n  \"type\": \"string\",\n  \"default\": \"Quarterly revenue\",\n  \"label\": \"Title\",\n  \"labels\": {\n   \"zh\": \"标题\"\n  }\n },\n \"data\": {\n  \"type\": \"json\",\n  \"default\": {\n   \"labels\": [\n    \"Q1\",\n    \"Q2\",\n    \"Q3\",\n    \"Q4\"\n   ],\n   \"series\": [\n    {\n     \"name\": \"Revenue\",\n     \"values\": [\n      12,\n      18,\n      23,\n      31\n     ]\n    }\n   ]\n  },\n  \"label\": \"Chart, data\",\n  \"labels\": {\n   \"zh\": \"图表数据\"\n  }\n },\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"chart\",\n  \"label\": \"Word that brings in the chart\",\n  \"labels\": {\n   \"zh\": \"图表出现时念到的词\"\n  }\n },\n \"timings\": {\n  \"type\": \"json\",\n  \"default\": [\n   [\n    \"Revenue\",\n    0.3,\n    0.8\n   ],\n   [\n    \"grew\",\n    0.9,\n    1.2\n   ],\n   [\n    \"every\",\n    1.3,\n    1.65\n   ],\n   [\n    \"quarter.\",\n    1.75,\n    2.3\n   ],\n   [\n    \"The\",\n    2.8,\n    2.95\n   ],\n   [\n    \"chart\",\n    3.05,\n    3.4\n   ],\n   [\n    \"shows\",\n    3.5,\n    3.85\n   ],\n   [\n    \"why,\",\n    3.95,\n    4.3\n   ],\n   [\n    \"and\",\n    4.8,\n    4.95\n   ],\n   [\n    \"where\",\n    5.05,\n    5.4\n   ],\n   [\n    \"next.\",\n    5.5,\n    6.0\n   ]\n  ],\n  \"label\": \"Words of the voice, with times\",\n  \"labels\": {\n   \"zh\": \"旁白的词和时间\"\n  }\n },\n \"mark\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Spoken word\",\n  \"labels\": {\n   \"zh\": \"正在念的词\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Title, colour\",\n  \"labels\": {\n   \"zh\": \"标题颜色\"\n  }\n },\n \"bg_top\": {\n  \"type\": \"color\",\n  \"default\": \"#1d2b64\",\n  \"label\": \"Background, top\",\n  \"labels\": {\n   \"zh\": \"背景上方\"\n  }\n },\n \"bg_bottom\": {\n  \"type\": \"color\",\n  \"default\": \"#0b1020\",\n  \"label\": \"Background, bottom\",\n  \"labels\": {\n   \"zh\": \"背景下方\"\n  }\n }\n}"
+   ]
+  },
+  {
+   "id": 23,
+   "type": "C2V_FormValue",
+   "pos": [
+    1315.0,
+    984.0
+   ],
+   "size": [
+    270,
+    102
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 21
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "number",
+     "type": "FLOAT",
+     "links": null,
+     "slot_index": 1
+    },
+    {
+     "name": "integer",
+     "type": "INT",
+     "links": null,
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_FormValue",
+    "c2v_id": "form_data"
+   },
+   "widgets_values": [
+    "data"
+   ],
+   "title": "Chart, data (from the form)"
+  },
+  {
+   "id": 24,
+   "type": "C2V_FormValue",
+   "pos": [
+    735.0,
+    30.0
+   ],
+   "size": [
+    334,
+    102
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 22
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "number",
+     "type": "FLOAT",
+     "links": null,
+     "slot_index": 1
+    },
+    {
+     "name": "integer",
+     "type": "INT",
+     "links": null,
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_FormValue",
+    "c2v_id": "form_word"
+   },
+   "widgets_values": [
+    "word"
+   ],
+   "title": "Word that brings in the chart (from the form)"
+  },
+  {
+   "id": 25,
+   "type": "C2V_FormValue",
+   "pos": [
+    735.0,
+    192.0
+   ],
+   "size": [
+    345,
+    102
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 23
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "number",
+     "type": "FLOAT",
+     "links": null,
+     "slot_index": 1
+    },
+    {
+     "name": "integer",
+     "type": "INT",
+     "links": null,
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_FormValue",
+    "c2v_id": "form_timings"
+   },
+   "widgets_values": [
+    "timings"
+   ],
+   "title": "Words of the voice, with times (from the form)"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "AUDIO"
+  ],
+  [
+   2,
+   2,
+   0,
+   4,
+   0,
+   "AUDIO"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "C2V_AUDIO_TRACK"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   1,
+   "C2V_AUDIO_TRACK"
+  ],
+  [
+   5,
+   25,
+   0,
+   6,
+   0,
+   "STRING"
+  ],
+  [
+   6,
+   24,
+   0,
+   6,
+   1,
+   "STRING"
+  ],
+  [
+   7,
+   11,
+   0,
+   12,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   8,
+   12,
+   0,
+   13,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   9,
+   23,
+   0,
+   14,
+   0,
+   "STRING"
+  ],
+  [
+   10,
+   6,
+   1,
+   14,
+   49,
+   "FLOAT"
+  ],
+  [
+   11,
+   14,
+   0,
+   15,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   12,
+   6,
+   0,
+   16,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   10,
+   0,
+   20,
+   5,
+   "C2V_LAYER"
+  ],
+  [
+   14,
+   13,
+   0,
+   20,
+   6,
+   "C2V_LAYER"
+  ],
+  [
+   15,
+   15,
+   0,
+   20,
+   7,
+   "C2V_LAYER"
+  ],
+  [
+   16,
+   16,
+   0,
+   20,
+   8,
+   "C2V_LAYER"
+  ],
+  [
+   17,
+   22,
+   0,
+   20,
+   11,
+   "C2V_PARAMS"
+  ],
+  [
+   18,
+   5,
+   0,
+   20,
+   13,
+   "C2V_AUDIO_TRACK"
+  ],
+  [
+   19,
+   3,
+   0,
+   20,
+   14,
+   "C2V_AUDIO_TRACK"
+  ],
+  [
+   20,
+   20,
+   0,
+   21,
+   0,
+   "C2V_COMPOSITION"
+  ],
+  [
+   21,
+   22,
+   0,
+   23,
+   0,
+   "C2V_PARAMS"
+  ],
+  [
+   22,
+   22,
+   0,
+   24,
+   0,
+   "C2V_PARAMS"
+  ],
+  [
+   23,
+   22,
+   0,
+   25,
+   0,
+   "C2V_PARAMS"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Title",
+   "bounding": [
+    -20.0,
+    908.0,
+    1175.0,
+    1304
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Chart",
+   "bounding": [
+    1295.0,
+    908.0,
+    1175.0,
+    964
+   ],
+   "color": "#8a6d3b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Music, quieter under the voice",
+   "bounding": [
+    2610.0,
+    908.0,
+    1030.0,
+    430
+   ],
+   "color": "#4b7a4b",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.393,
+   "offset": [
+    299.8982188295165,
+    279.8982188295165
+   ]
+  }
+ },
+ "version": 0.4
+}

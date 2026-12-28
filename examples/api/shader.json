@@ -1,0 +1,11 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"line\": {\n  \"type\": \"color\",\n  \"default\": \"#00e5ff\",\n  \"label\": \"Wave lines\",\n  \"labels\": {\n   \"zh\": \"波纹线条颜色\"\n  }\n },\n \"speed\": {\n  \"type\": \"number\",\n  \"default\": 0.8,\n  \"label\": \"Speed of the waves\",\n  \"labels\": {\n   \"zh\": \"波纹速度\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_ShaderLayer", "_meta": {"title": "Moving background"}, "inputs": {"code": "", "preset": "grid", "uniforms": "{\"speed\": \"{{speed}}\", \"line\": \"{{line}}\"}"}},
+  "2": {"class_type": "LoadImage", "_meta": {"title": "Picture"}, "inputs": {"image": "c2v_test_image.png"}},
+  "3": {"class_type": "C2V_ShaderLayer", "_meta": {"title": "Picture with waves"}, "inputs": {"code": "#version 300 es\nprecision highp float;\nuniform sampler2D u_image0;\nuniform float u_time;\nuniform float u_wave;\nin vec2 v_texCoord;\nout vec4 fragColor0;\nvoid main() {\n    vec2 uv = v_texCoord;\n    uv.x += sin(uv.y * 18.0 + u_time * 4.0) * 0.02 * u_wave;\n    vec4 c = texture(u_image0, uv);\n    fragColor0 = vec4(c.rgb, c.a);\n}\n", "preset": "gradientFlow", "uniforms": "{\"wave\": \"keys: 0: 0; 2: 1 easeInOutSine\"}", "images.image0": ["2", 0], "width": 0.35, "height": 0.45}},
+  "4": {"class_type": "C2V_Transform", "inputs": {"target": ["3", 0], "x": 0.3, "y": 0.35}},
+  "5": {"class_type": "C2V_ShaderLayer", "_meta": {"title": "Ring"}, "inputs": {"code": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n    vec2 uv = fragCoord / iResolution.xy - 0.5;\n    float r = length(uv);\n    float ring = smoothstep(0.02, 0.0, abs(r - 0.3 - 0.1 * sin(iTime * 3.0)));\n    fragColor = vec4(vec3(1.0, 0.8, 0.2) * ring, ring);\n}\n", "preset": "gradientFlow", "width": 0.3, "height": 0.5}},
+  "6": {"class_type": "C2V_Transform", "inputs": {"target": ["5", 0], "x": 0.75, "y": 0.4}},
+  "10": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 960, "height": 540, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["4", 0], "layers.layer2": ["6", 0], "params": ["form", 0]}},
+  "11": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["10", 0], "filename_prefix": "code2video/shader", "quality": "final"}}
+}

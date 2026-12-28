@@ -1,0 +1,31 @@
+[project]
+name = "comfyui-code2video"
+version = "1.0.0"
+description = "Motion graphics and short videos built from ComfyUI nodes: text, shapes, charts, captions, particles, 3D scenes, Lottie, effects, transitions and audio, rendered to MP4 or IMAGE."
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.10"
+dependencies = [
+    "av>=14", "aiohttp", "numpy", "pillow", "psutil", "scipy",
+    "fonttools", "brotli", "wasmtime>=51", "pygments>=2.14", "ziamath>=0.13", "latex2mathml",
+    "skia-python==144.1; python_version >= '3.11'", "uharfbuzz==0.57.0; python_version >= '3.11'",
+    "regex; python_version >= '3.11'", "uniseg==0.10.1; python_version >= '3.11'",
+    "babel; python_version >= '3.11'", "shapely; python_version >= '3.11'",
+    "moderngl==5.12.0; sys_platform == 'win32' and python_version >= '3.11' and python_version < '3.14'",
+    "moderngl==5.13.0; sys_platform == 'win32' and python_version >= '3.14'",
+    "pygfx==0.18.0; python_version >= '3.11'", "wgpu==0.33.0; python_version >= '3.11'",
+    "rendercanvas==3.1.2; python_version >= '3.11'", "pylinalg==0.6.8; python_version >= '3.11'",
+    "gltflib==1.0.13; python_version >= '3.11'", "imageio; python_version >= '3.11'",
+    "trimesh; python_version >= '3.11'", "thorvg-python==1.1.4; python_version >= '3.11'",
+]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[project.urls]
+Repository = "https://github.com/jtydhr88/ComfyUI-Code2Video"
+
+[tool.comfy]
+PublisherId = "jtydhr88"
+DisplayName = "ComfyUI-Code2Video"

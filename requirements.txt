@@ -1,0 +1,42 @@
+# Packages beyond ComfyUI's own requirements.txt (av, aiohttp, numpy, Pillow, psutil, scipy, torch, comfy-angle and
+# PyOpenGL come with ComfyUI).
+# 3D text with characters outside the shipped glyph sets (fontTools reads the bundled WOFF2 fonts with brotli):
+fonttools
+brotli
+# 3D Script Model (Sculta) and the Code Layer (QuickJS) run their bundled engines (WebAssembly) in wasmtime (Apache-2.0)
+wasmtime>=51
+# Code Layer's syntax colours (BSD-2-Clause)
+pygments>=2.14
+# Math layers: LaTeX typeset to outlines with the STIX Two Math font it ships (MIT; latex2mathml MIT, STIX Two OFL)
+ziamath>=0.13
+latex2mathml
+
+# The native renderer. uharfbuzz, pygfx and wgpu have no Python 3.10 wheels, so on 3.10 none of these are installed and
+# Chrome draws instead. Versions are the ones tested (docs/native.md).
+skia-python==144.1 ; python_version >= "3.11"
+uharfbuzz==0.57.0 ; python_version >= "3.11"
+regex ; python_version >= "3.11"
+# text: Unicode line breaking (UAX #14) and word segments; bidi is code2video's own (python-bidi is LGPL-3.0)
+uniseg==0.10.1 ; python_version >= "3.11"
+# chart / counter number formats with a locale (CLDR data, BSD-3-Clause); without it they fall back to en
+babel ; python_version >= "3.11"
+# 3D text caps
+shapely ; python_version >= "3.11"
+# Skia GPU raster on Windows (a hidden-window OpenGL context); 5.12.0 has no Python 3.14 wheel
+moderngl==5.12.0 ; sys_platform == "win32" and python_version >= "3.11" and python_version < "3.14"
+moderngl==5.13.0 ; sys_platform == "win32" and python_version >= "3.14"
+# 3D (pygfx, in a worker process)
+pygfx==0.18.0 ; python_version >= "3.11"
+wgpu==0.33.0 ; python_version >= "3.11"
+rendercanvas==3.1.2 ; python_version >= "3.11"
+pylinalg==0.6.8 ; python_version >= "3.11"
+gltflib==1.0.13 ; python_version >= "3.11"
+imageio ; python_version >= "3.11"
+# OBJ / STL / PLY models in 3D layers (MIT)
+trimesh ; python_version >= "3.11"
+# Lottie layers: ThorVG's Lottie player (ThorVG is MIT; the thorvg-python binding is LGPL-2.1, used as a library)
+thorvg-python==1.1.4 ; python_version >= "3.11"
+
+# Optional, not installed by default:
+# librosa         Beat Grid method "librosa" (the built-in beat tracker works without it)
+# openai-whisper  Transcribe (Whisper), with a checkpoint already on disk

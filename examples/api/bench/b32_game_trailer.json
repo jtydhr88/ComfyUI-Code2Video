@@ -1,0 +1,882 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"title\": {\n  \"type\": \"string\",\n  \"default\": \"烬火王座\",\n  \"label\": \"Game title\",\n  \"labels\": {\n   \"zh\": \"游戏名\"\n  }\n },\n \"sub\": {\n  \"type\": \"string\",\n  \"default\": \"THRONE  OF  EMBERS\",\n  \"label\": \"Line under the title\",\n  \"labels\": {\n   \"zh\": \"游戏名下方的文字\"\n  }\n },\n \"gold\": {\n  \"type\": \"color\",\n  \"default\": \"#e8c27c\",\n  \"label\": \"Title, colour\",\n  \"labels\": {\n   \"zh\": \"游戏名颜色\"\n  }\n },\n \"flash\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(255,244,224,0.85)\",\n  \"label\": \"Flash on the beat\",\n  \"labels\": {\n   \"zh\": \"踩点闪光\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#050403\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadAudio",
+  "_meta": {
+   "title": "Music"
+  },
+  "inputs": {
+   "audio": "c2v_game_music.flac"
+  }
+ },
+ "2": {
+  "class_type": "C2V_AudioTrack",
+  "_meta": {
+   "title": "Music track"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "trim_start": 0.19,
+   "fade_out": 1.2
+  }
+ },
+ "3": {
+  "class_type": "C2V_BeatGrid",
+  "_meta": {
+   "title": "Beats of the music"
+  },
+  "inputs": {
+   "audio": [
+    "2",
+    0
+   ],
+   "every": 4,
+   "bpm_hint": 120.0,
+   "method": "builtin"
+  }
+ },
+ "4": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 1"
+  },
+  "inputs": {
+   "file": "c2v_game_sorceress.mp4"
+  }
+ },
+ "5": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 1 on screen"
+  },
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "6": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0 easeOutQuad\n0.35: 0.7\n2.0: 1.6",
+   "easing": "linear"
+  }
+ },
+ "7": {
+  "class_type": "C2V_TimeRemap",
+  "inputs": {
+   "layer": [
+    "5",
+    0
+   ],
+   "curve": [
+    "6",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "7",
+    0
+   ],
+   "duration": 2.0
+  }
+ },
+ "9": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.08,
+   "preset_easing": "easeOutCubic",
+   "shake": 0.0,
+   "shake_anim": [
+    "10",
+    0
+   ],
+   "shake_frequency": 14.0,
+   "seed": 11
+  }
+ },
+ "10": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.0200 easeOutQuad\n0.5: 0.0000",
+   "easing": "linear"
+  }
+ },
+ "19": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 2"
+  },
+  "inputs": {
+   "file": "c2v_game_knight.mp4"
+  }
+ },
+ "20": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 2 on screen"
+  },
+  "inputs": {
+   "video": [
+    "19",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "21": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0 easeOutQuad\n0.35: 0.7\n2.0: 1.6",
+   "easing": "linear"
+  }
+ },
+ "22": {
+  "class_type": "C2V_TimeRemap",
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "curve": [
+    "21",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "22",
+    0
+   ],
+   "duration": 2.0
+  }
+ },
+ "24": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.08,
+   "preset_easing": "easeOutCubic",
+   "shake": 0.0,
+   "shake_anim": [
+    "25",
+    0
+   ],
+   "shake_frequency": 14.0,
+   "seed": 26
+  }
+ },
+ "25": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.0200 easeOutQuad\n0.5: 0.0000",
+   "easing": "linear"
+  }
+ },
+ "34": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 3"
+  },
+  "inputs": {
+   "file": "c2v_game_ice.mp4"
+  }
+ },
+ "35": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 3 on screen"
+  },
+  "inputs": {
+   "video": [
+    "34",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "36": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0 easeOutQuad\n0.35: 0.7\n2.0: 1.6",
+   "easing": "linear"
+  }
+ },
+ "37": {
+  "class_type": "C2V_TimeRemap",
+  "inputs": {
+   "layer": [
+    "35",
+    0
+   ],
+   "curve": [
+    "36",
+    0
+   ]
+  }
+ },
+ "38": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 3"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "37",
+    0
+   ],
+   "duration": 2.0
+  }
+ },
+ "39": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "38",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.08,
+   "preset_easing": "easeOutCubic",
+   "shake": 0.0,
+   "shake_anim": [
+    "40",
+    0
+   ],
+   "shake_frequency": 14.0,
+   "seed": 41
+  }
+ },
+ "40": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.0200 easeOutQuad\n0.5: 0.0000",
+   "easing": "linear"
+  }
+ },
+ "49": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 4"
+  },
+  "inputs": {
+   "file": "c2v_game_dragon.mp4"
+  }
+ },
+ "50": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 4 on screen"
+  },
+  "inputs": {
+   "video": [
+    "49",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "51": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0 easeOutQuad\n0.35: 0.7\n2.0: 1.6",
+   "easing": "linear"
+  }
+ },
+ "52": {
+  "class_type": "C2V_TimeRemap",
+  "inputs": {
+   "layer": [
+    "50",
+    0
+   ],
+   "curve": [
+    "51",
+    0
+   ]
+  }
+ },
+ "53": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 4"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "52",
+    0
+   ],
+   "duration": 2.0
+  }
+ },
+ "54": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "53",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.08,
+   "preset_easing": "easeOutCubic",
+   "shake": 0.0,
+   "shake_anim": [
+    "55",
+    0
+   ],
+   "shake_frequency": 14.0,
+   "seed": 56
+  }
+ },
+ "55": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.0200 easeOutQuad\n0.5: 0.0000",
+   "easing": "linear"
+  }
+ },
+ "64": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip 5"
+  },
+  "inputs": {
+   "file": "c2v_game_mage.mp4"
+  }
+ },
+ "65": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip 5 on screen"
+  },
+  "inputs": {
+   "video": [
+    "64",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "66": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0 easeOutQuad\n0.35: 0.7\n2.0: 1.6",
+   "easing": "linear"
+  }
+ },
+ "67": {
+  "class_type": "C2V_TimeRemap",
+  "inputs": {
+   "layer": [
+    "65",
+    0
+   ],
+   "curve": [
+    "66",
+    0
+   ]
+  }
+ },
+ "68": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 5"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "67",
+    0
+   ],
+   "duration": 2.0
+  }
+ },
+ "69": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "68",
+    0
+   ],
+   "preset": "pushIn",
+   "amount": 0.08,
+   "preset_easing": "easeOutCubic",
+   "shake": 0.0,
+   "shake_anim": [
+    "70",
+    0
+   ],
+   "shake_frequency": 14.0,
+   "seed": 71
+  }
+ },
+ "70": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.0200 easeOutQuad\n0.5: 0.0000",
+   "easing": "linear"
+  }
+ },
+ "79": {
+  "class_type": "C2V_ParticlesLayer",
+  "_meta": {
+   "title": "Embers"
+  },
+  "inputs": {
+   "preset": "embers",
+   "seed": 9
+  }
+ },
+ "80": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Game title"
+  },
+  "inputs": {
+   "text": "{{title}}",
+   "size": 0.13,
+   "color": "{{gold}}",
+   "font": "Noto Sans SC",
+   "weight": 900,
+   "letter_spacing": 0.18,
+   "shadow_color": "rgba(255,140,40,0.35)",
+   "shadow_blur": 0.02
+  }
+ },
+ "81": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.4: 0\n1.6: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "82": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "80",
+    0
+   ],
+   "effect": "lightSweep",
+   "params": "{\"progress\": 0.0, \"angle\": 25, \"width\": 0.12, \"intensity\": 0.9, \"color\": \"#fff1c8\"}",
+   "values.value0": [
+    "81",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "83": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "82",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.46
+  }
+ },
+ "84": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "83",
+    0
+   ],
+   "preset": "blurIn",
+   "duration": 0.9,
+   "easing": "easeOutCubic"
+  }
+ },
+ "85": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line under the title"
+  },
+  "inputs": {
+   "text": "{{sub}}",
+   "size": 0.022,
+   "color": "rgba(232,194,124,0.85)",
+   "font": "Inter",
+   "weight": 500,
+   "letter_spacing": 0.6,
+   "start": 0.6
+  }
+ },
+ "86": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "85",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.58
+  }
+ },
+ "87": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "86",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.8
+  }
+ },
+ "88": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background of the title"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "89": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 6, title"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "88",
+    0
+   ],
+   "layers.layer1": [
+    "79",
+    0
+   ],
+   "layers.layer2": [
+    "84",
+    0
+   ],
+   "layers.layer3": [
+    "87",
+    0
+   ]
+  }
+ },
+ "90": {
+  "class_type": "C2V_Stagger",
+  "inputs": {
+   "layers.layer0": [
+    "9",
+    0
+   ],
+   "layers.layer1": [
+    "24",
+    0
+   ],
+   "layers.layer2": [
+    "39",
+    0
+   ],
+   "layers.layer3": [
+    "54",
+    0
+   ],
+   "layers.layer4": [
+    "69",
+    0
+   ],
+   "layers.layer5": [
+    "89",
+    0
+   ],
+   "times": [
+    "3",
+    0
+   ],
+   "interval": 2.0
+  }
+ },
+ "91": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash 1"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "duration": 0.28
+  }
+ },
+ "92": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "91",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.28,
+   "easing": "easeOutQuad"
+  }
+ },
+ "93": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash 2"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "duration": 0.28
+  }
+ },
+ "94": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "93",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.28,
+   "easing": "easeOutQuad"
+  }
+ },
+ "95": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash 3"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "duration": 0.28
+  }
+ },
+ "96": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "95",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.28,
+   "easing": "easeOutQuad"
+  }
+ },
+ "97": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash 4"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "duration": 0.28
+  }
+ },
+ "98": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "97",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.28,
+   "easing": "easeOutQuad"
+  }
+ },
+ "99": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash 5"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "duration": 0.28
+  }
+ },
+ "100": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "99",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.28,
+   "easing": "easeOutQuad"
+  }
+ },
+ "101": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Flash 6"
+  },
+  "inputs": {
+   "fill": "{{flash}}",
+   "duration": 0.28
+  }
+ },
+ "102": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "101",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.28,
+   "easing": "easeOutQuad"
+  }
+ },
+ "103": {
+  "class_type": "C2V_Stagger",
+  "inputs": {
+   "layers.layer0": [
+    "92",
+    0
+   ],
+   "layers.layer1": [
+    "94",
+    0
+   ],
+   "layers.layer2": [
+    "96",
+    0
+   ],
+   "layers.layer3": [
+    "98",
+    0
+   ],
+   "layers.layer4": [
+    "100",
+    0
+   ],
+   "layers.layer5": [
+    "102",
+    0
+   ],
+   "times": [
+    "3",
+    0
+   ],
+   "interval": 2.0
+  }
+ },
+ "104": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "105": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "104",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.5, \"radius\": 0.8, \"softness\": 0.5}"
+  }
+ },
+ "106": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "105",
+    0
+   ],
+   "effect": "filmGrain",
+   "params": "{\"amount\": 0.08}"
+  }
+ },
+ "107": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "duration": 13.0,
+   "background": "#000000",
+   "layers.layer0": [
+    "90",
+    0
+   ],
+   "layers.layer1": [
+    "106",
+    0
+   ],
+   "layers.layer2": [
+    "103",
+    0
+   ],
+   "audio.track0": [
+    "2",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "108": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "107",
+    0
+   ]
+  }
+ },
+ "109": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "107",
+    0
+   ],
+   "filename_prefix": "code2video/game_trailer",
+   "quality": "final"
+  }
+ }
+}

@@ -1,0 +1,381 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"HAND-OFF\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#ff00ff\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip"
+  },
+  "inputs": {
+   "file": "c2v_test_video.mp4"
+  }
+ },
+ "2": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "1",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "ImageToMask",
+  "inputs": {
+   "image": [
+    "2",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "4": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Clip with a cut-out"
+  },
+  "inputs": {
+   "video": [
+    "1",
+    0
+   ],
+   "mask": [
+    "3",
+    0
+   ],
+   "width": 0.5,
+   "height": 0.5,
+   "fit": "cover"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "x": 0.27,
+   "y": 0.3
+  }
+ },
+ "6": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Picture"
+  },
+  "inputs": {
+   "image": "c2v_test_image.png"
+  }
+ },
+ "7": {
+  "class_type": "ImageInvert",
+  "inputs": {
+   "image": [
+    "6",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "ImageBatch",
+  "inputs": {
+   "image1": [
+    "6",
+    0
+   ],
+   "image2": [
+    "7",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "C2V_BatchToLayers",
+  "_meta": {
+   "title": "Two pictures in turn"
+  },
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "mode": "sequence",
+   "image_duration": 1.6,
+   "transition": "crossfade",
+   "transition_duration": 0.4,
+   "width": 0.4,
+   "height": 0.4,
+   "fit": "cover"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.75,
+   "y": 0.3
+  }
+ },
+ "11": {
+  "class_type": "C2V_DepthSplit",
+  "_meta": {
+   "title": "Picture cut by depth"
+  },
+  "inputs": {
+   "image": [
+    "6",
+    0
+   ],
+   "depth": [
+    "6",
+    0
+   ],
+   "layers": 3,
+   "near": "bright",
+   "split": "quantile",
+   "softness": 0.03,
+   "max_depth": 3
+  }
+ },
+ "12": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "11",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5,
+   "zoom": 1,
+   "rotation": 0,
+   "preset": "panRight",
+   "amount": 0.2,
+   "parallax": true
+  }
+ },
+ "13": {
+  "class_type": "C2V_Precomp",
+  "_meta": {
+   "title": "Small film in the corner"
+  },
+  "inputs": {
+   "composition": [
+    "14",
+    0
+   ],
+   "fit": "contain"
+  }
+ },
+ "14": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Small film"
+  },
+  "inputs": {
+   "width": 400,
+   "height": 300,
+   "fps": 30,
+   "duration": 3,
+   "background": "#000000",
+   "layers.layer0": [
+    "12",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.27,
+   "y": 0.78,
+   "scale_x": 0.45,
+   "scale_y": 0.45
+  }
+ },
+ "16": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Text"
+  },
+  "inputs": {
+   "text": "{{word}}",
+   "size": 0.12,
+   "color": "{{text}}",
+   "weight": 800
+  }
+ },
+ "17": {
+  "class_type": "C2V_EffectStack",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "stack": "glitchTitle",
+   "time_offset": 0.3
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "26",
+    0
+   ],
+   "x": 0.75,
+   "y": 0.78
+  }
+ },
+ "19": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background seen through"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "20": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 960,
+   "height": 540,
+   "fps": 30,
+   "duration": 3,
+   "background": "#000000",
+   "layers.layer0": [
+    "19",
+    0
+   ],
+   "layers.layer1": [
+    "5",
+    0
+   ],
+   "layers.layer2": [
+    "10",
+    0
+   ],
+   "layers.layer3": [
+    "15",
+    0
+   ],
+   "layers.layer4": [
+    "18",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "20",
+    0
+   ],
+   "filename_prefix": "code2video/handoff",
+   "quality": "final"
+  }
+ },
+ "22": {
+  "class_type": "C2V_RenderLayer",
+  "inputs": {
+   "source": [
+    "still_film",
+    0
+   ],
+   "width": 320,
+   "height": 180,
+   "fps": 10,
+   "start": 0,
+   "end": 0.3,
+   "alpha": "premultiplied"
+  }
+ },
+ "23": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "22",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "11",
+    1
+   ]
+  }
+ },
+ "25": {
+  "class_type": "C2V_CustomEffect",
+  "_meta": {
+   "title": "Ripple by brightness"
+  },
+  "inputs": {
+   "glsl": "vec4 effect(sampler2D tex, vec2 uv, vec2 res) {\n  float h = dot(texture2D(u_image, uv).rgb, vec3(0.333));\n  return texture2D(tex, uv + vec2(0.0, (h - 0.5) * u_amount));\n}",
+   "params": "{\"image\": {\"type\": \"image\"}, \"amount\": {\"type\": \"number\", \"default\": 0.08}}",
+   "pad": "{\"h\": 0.05}"
+  }
+ },
+ "26": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "17",
+    0
+   ],
+   "effect": "glow",
+   "custom_effect": [
+    "25",
+    0
+   ],
+   "image": [
+    "6",
+    0
+   ]
+  }
+ },
+ "still_film": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film of this layer alone"
+  },
+  "inputs": {
+   "width": 320,
+   "height": 180,
+   "fps": 10,
+   "duration": 3.0,
+   "background": "#000000",
+   "layers.layer0": [
+    "16",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ }
+}

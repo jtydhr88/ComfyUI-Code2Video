@@ -1,0 +1,7 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"stop1\": {\n  \"type\": \"string\",\n  \"default\": \"Lisbon\",\n  \"label\": \"Stop 1\",\n  \"labels\": {\n   \"zh\": \"站点 1\"\n  }\n },\n \"stop2\": {\n  \"type\": \"string\",\n  \"default\": \"Paris\",\n  \"label\": \"Stop 2\",\n  \"labels\": {\n   \"zh\": \"站点 2\"\n  }\n },\n \"stop3\": {\n  \"type\": \"string\",\n  \"default\": \"Berlin\",\n  \"label\": \"Stop 3\",\n  \"labels\": {\n   \"zh\": \"站点 3\"\n  }\n },\n \"line\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Route\",\n  \"labels\": {\n   \"zh\": \"航线颜色\"\n  }\n }\n}"}},
+  "1": {"class_type": "LoadImage", "_meta": {"title": "Map"}, "inputs": {"image": "c2v_test_map.png"}},
+  "2": {"class_type": "C2V_RouteLayer", "_meta": {"title": "Route on the map"}, "inputs": {"points": "-9.14, 38.72\n-3.70, 40.42\n2.35, 48.86\n4.35, 50.85\n13.40, 52.52", "bounds": "-12, 35, 20, 56", "projection": "mercator", "map": ["1", 0], "stops": "-9.14, 38.72, {{stop1}}\n2.35, 48.86, {{stop2}}\n13.40, 52.52, {{stop3}}", "marker": "plane", "glow": 0.006, "ghost_color": "rgba(255,255,255,0.25)", "draw_duration": 2.2, "line_color": "{{line}}"}},
+  "10": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 960, "height": 540, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["2", 0], "params": ["form", 0]}},
+  "11": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["10", 0], "filename_prefix": "code2video/route_map", "quality": "final"}}
+}

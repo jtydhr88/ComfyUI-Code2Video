@@ -1,0 +1,355 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"before\": {\n  \"type\": \"string\",\n  \"default\": \"Before\",\n  \"label\": \"Scene 1, word\",\n  \"labels\": {\n   \"zh\": \"第一幕文字\"\n  }\n },\n \"after\": {\n  \"type\": \"string\",\n  \"default\": \"After\",\n  \"label\": \"Scene 2, word\",\n  \"labels\": {\n   \"zh\": \"第二幕文字\"\n  }\n },\n \"small\": {\n  \"type\": \"string\",\n  \"default\": \"DEMO SCENE\",\n  \"label\": \"Small line in both scenes\",\n  \"labels\": {\n   \"zh\": \"两幕的小字\"\n  }\n },\n \"bg1\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Scene 1, background\",\n  \"labels\": {\n   \"zh\": \"第一幕背景\"\n  }\n },\n \"bg2\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Scene 2, background\",\n  \"labels\": {\n   \"zh\": \"第二幕背景\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Scene 1, background"
+  },
+  "inputs": {
+   "fill": "{{bg1}}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1, word"
+  },
+  "inputs": {
+   "text": "{{before}}",
+   "size": 0.16,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.36
+  }
+ },
+ "5": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.5,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1, small line"
+  },
+  "inputs": {
+   "text": "{{small}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.2
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.48
+  }
+ },
+ "8": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "5",
+    0
+   ],
+   "layers.layer2": [
+    "7",
+    0
+   ],
+   "duration": 2.2
+  }
+ },
+ "9": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Scene 2, background"
+  },
+  "inputs": {
+   "fill": "{{bg2}}"
+  }
+ },
+ "10": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, word"
+  },
+  "inputs": {
+   "text": "{{after}}",
+   "size": 0.16,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03
+  }
+ },
+ "11": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.7,
+   "y": 0.62
+  }
+ },
+ "12": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "11",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.5,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, small line"
+  },
+  "inputs": {
+   "text": "{{small}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.2
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.7,
+   "y": 0.74
+  }
+ },
+ "15": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "9",
+    0
+   ],
+   "layers.layer1": [
+    "12",
+    0
+   ],
+   "layers.layer2": [
+    "14",
+    0
+   ],
+   "duration": 2.2
+  }
+ },
+ "16": {
+  "class_type": "C2V_Sequence",
+  "_meta": {
+   "title": "Scenes in order"
+  },
+  "inputs": {
+   "scenes.scene0": [
+    "8",
+    0
+   ],
+   "scenes.scene1": [
+    "15",
+    0
+   ],
+   "transition": "circleOpen",
+   "transition_duration": 0.8,
+   "easing": "easeInOutCubic"
+  }
+ },
+ "17": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Ring"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,0)",
+   "width": 1.29375,
+   "height": 2.3,
+   "stroke_width": 0.012,
+   "stroke_color": "{{accent}}"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5,
+   "scale_x": 0.0,
+   "scale_y": 0.0
+  }
+ },
+ "19": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0\n0.8: 1",
+   "easing": "easeInOutCubic",
+   "times": "[1.4]"
+  }
+ },
+ "20": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "19",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "-0.01: 0\n0: 1\n0.55: 1\n0.8: 0",
+   "easing": "linear",
+   "times": "[1.4]"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "21",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Ring, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "22",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.01, \"threshold\": 0.2}"
+  }
+ },
+ "25": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scenes and ring"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "16",
+    0
+   ],
+   "layers.layer1": [
+    "24",
+    0
+   ],
+   "start": 0.0
+  }
+ },
+ "26": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 3.6,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "25",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "27": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "26",
+    0
+   ],
+   "filename_prefix": "code2video/trans-iris-ring"
+  }
+ }
+}

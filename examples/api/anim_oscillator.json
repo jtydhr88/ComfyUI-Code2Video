@@ -1,0 +1,21 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#ff6b6b\",\n  \"label\": \"Ball\",\n  \"labels\": {\n   \"zh\": \"圆球\"\n  }\n },\n \"star\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Star\",\n  \"labels\": {\n   \"zh\": \"星形\"\n  }\n },\n \"square\": {\n  \"type\": \"color\",\n  \"default\": \"#06d6a0\",\n  \"label\": \"Square\",\n  \"labels\": {\n   \"zh\": \"方块\"\n  }\n },\n \"bg_top\": {\n  \"type\": \"color\",\n  \"default\": \"#14213d\",\n  \"label\": \"Background, top\",\n  \"labels\": {\n   \"zh\": \"背景上方\"\n  }\n },\n \"bg_bottom\": {\n  \"type\": \"color\",\n  \"default\": \"#2a1a4a\",\n  \"label\": \"Background, bottom\",\n  \"labels\": {\n   \"zh\": \"背景下方\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{bg_top}}\"], [1, \"{{bg_bottom}}\"]]}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Ball"}, "inputs": {"shape": "ellipse", "fill": "{{ball}}", "width": 0.08, "height": 0.14}},
+  "3": {"class_type": "C2V_Oscillator", "inputs": {"wave": "sine", "frequency": 1.0, "amplitude": 0.3, "offset": 0.5}},
+  "4": {"class_type": "C2V_Animate", "inputs": {"target": ["2", 0], "property": "y", "value": ["3", 0]}},
+  "5": {"class_type": "C2V_Transform", "inputs": {"target": ["4", 0], "x": 0.2}},
+  "6": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Star"}, "inputs": {"shape": "star", "fill": "{{star}}", "width": 0.1, "height": 0.18}},
+  "7": {"class_type": "C2V_Oscillator", "inputs": {"wave": "wiggle", "frequency": 2.0, "amplitude": 0.12, "offset": 0.5, "seed": 7, "octaves": 3}},
+  "8": {"class_type": "C2V_Animate", "inputs": {"target": ["6", 0], "property": "x", "value": ["7", 0]}},
+  "9": {"class_type": "C2V_Oscillator", "inputs": {"wave": "noise", "frequency": 1.5, "amplitude": 25, "offset": 0, "seed": 3}},
+  "10": {"class_type": "C2V_Animate", "inputs": {"target": ["8", 0], "property": "rotation", "value": ["9", 0]}},
+  "11": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Square"}, "inputs": {"shape": "rect", "fill": "{{square}}", "width": 0.1, "height": 0.18, "radius": 0.02}},
+  "12": {"class_type": "C2V_Oscillator", "inputs": {"wave": "square", "frequency": 2.0, "amplitude": 0.4, "offset": 0.6}},
+  "13": {"class_type": "C2V_Animate", "inputs": {"target": ["11", 0], "property": "opacity", "value": ["12", 0]}},
+  "14": {"class_type": "C2V_Oscillator", "inputs": {"wave": "triangle", "frequency": 0.5, "amplitude": 0.25, "offset": 1.0}},
+  "15": {"class_type": "C2V_Animate", "inputs": {"target": ["13", 0], "property": "scale", "value": ["14", 0]}},
+  "16": {"class_type": "C2V_Transform", "inputs": {"target": ["15", 0], "x": 0.8}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["5", 0], "layers.layer2": ["10", 0], "layers.layer3": ["16", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/anim_oscillator", "quality": "final"}}
+}

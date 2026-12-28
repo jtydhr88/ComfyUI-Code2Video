@@ -1,0 +1,566 @@
+{
+ "3d_assembly": {
+  "name": "3D Assembly with a Label",
+  "shows": "Parts of a model move apart (explode), copies appear one by one, and 2D labels stay on 3D objects through Anchors that also hide them when covered"
+ },
+ "3d_camera": {
+  "name": "3D Camera Move",
+  "shows": "The 3D camera moves between two camera positions made by core camera nodes, with depth of field"
+ },
+ "3d_camera_cuts": {
+  "name": "3D Camera Cuts",
+  "shows": "One 3D scene cut between cameras: hold keyframes on its params.camera choose the camera of each shot; the last shot has a short depth of field"
+ },
+ "3d_cards": {
+  "name": "3D Photo Cards",
+  "shows": "Pictures as planes in depth, each on its own position track, with a camera moving among them"
+ },
+ "3d_embers": {
+  "name": "3D Embers",
+  "shows": "3D emitters: particles that drift, flicker and cool in colour, hidden by the objects before them, with a camera moving through"
+ },
+ "3d_fisheye": {
+  "name": "3D Fisheye Lens",
+  "shows": "A fisheye camera projection inside a room: the lens covers 150 degrees and moves close to its subject"
+ },
+ "3d_lights": {
+  "name": "3D Lights and Shadows",
+  "shows": "A spot light whose intensity is keyframed, shadow casting, and reflections from an environment picture"
+ },
+ "3d_materials": {
+  "name": "3D Materials",
+  "shows": "Surfaces of 3D objects: metal with a scratch map, concrete, clear glass over a picture, a shadow-only floor, a visible light beam"
+ },
+ "3d_model": {
+  "name": "3D Model",
+  "shows": "A glTF model with its own animation, lit and seen through a core camera"
+ },
+ "3d_passes": {
+  "name": "3D Passes for Image Models",
+  "shows": "One 3D scene written out as depth, normal, mask and similar passes for image models"
+ },
+ "3d_primitive": {
+  "name": "3D Shapes and Text",
+  "shows": "Every source of a 3D object in one scene: plane with a picture, box with a video, extruded text, torus, extruded SVG path"
+ },
+ "3d_robots": {
+  "name": "3D Toy Robots",
+  "shows": "Two skinned models with different animation clips, one of them walking across by an x track in step with its clip"
+ },
+ "3d_skinned_shadow": {
+  "name": "3D Character Shadow",
+  "shows": "A bending skinned model casts the shadow of its present pose"
+ },
+ "3d_toon": {
+  "name": "3D Toon Shading",
+  "shows": "Toon shading with shade colour, rim light and outline on models, and an outline that a model brings with it"
+ },
+ "3d_turntable": {
+  "name": "3D Product Turntable",
+  "shows": "A model turns on the spot while the camera moves between two orbit positions; 2D text lies over the 3D scene"
+ },
+ "adjustment_grade": {
+  "name": "Effects on an Adjustment Layer",
+  "shows": "An Adjustment Layer changes everything below it for its own time span; a layer above it keeps its colours"
+ },
+ "anim_camera": {
+  "name": "Camera Move in 2D",
+  "shows": "A 2D camera pans across a group that is wider than the frame"
+ },
+ "anim_kinetic_typography": {
+  "name": "Kinetic Type with a Camera",
+  "shows": "Each text has its own per-letter animation (drop, turn, wave, scramble), staggered, inside a group a camera moves into"
+ },
+ "anim_logo_path_spring": {
+  "name": "Logo on a Path with Spring",
+  "shows": "A spring drives the progress along a motion path, so the arrival overshoots and settles"
+ },
+ "anim_motion_path": {
+  "name": "Motion Path",
+  "shows": "Layers follow a path; one of them turns with the direction of travel"
+ },
+ "anim_oscillator": {
+  "name": "Oscillator",
+  "shows": "Endless motion without keys: sine, noise and other waves on position, rotation, scale and opacity"
+ },
+ "anim_spring": {
+  "name": "Spring",
+  "shows": "Spring as the value of a property: overshoot from stiffness and damping instead of an easing"
+ },
+ "anim_stagger": {
+  "name": "Stagger",
+  "shows": "Several layers start one after another from the centre outwards; one keyframe track repeats at a list of seconds"
+ },
+ "anim_text_animator": {
+  "name": "Text Animator",
+  "shows": "One text split into letters, words or lines, with order, direction and separate way in and out"
+ },
+ "anim_time_remap": {
+  "name": "Time Remap",
+  "shows": "A clip's own time under keyframes: speed up, slow down, hold; the same for a group of layers"
+ },
+ "anim_value_math": {
+  "name": "Value Math",
+  "shows": "Values made from other values: remapped to an angle, two tracks added, a track looped, a track multiplied"
+ },
+ "audio_duck": {
+  "name": "Audio Ducking",
+  "shows": "Music that gets quieter by itself while a voice sounds"
+ },
+ "audio_feature": {
+  "name": "Audio Driven Shape",
+  "shows": "The loudness of one frequency band drives a shape's scale"
+ },
+ "audio_track": {
+  "name": "Audio Track",
+  "shows": "Sound placed in time: one file as two tracks, trimmed, looped, panned and faded, with pictures cut to the same seconds"
+ },
+ "beat_grid": {
+  "name": "Beat Grid",
+  "shows": "Beats found in the music become start times of layers and repeats of a keyframe track"
+ },
+ "beat_path": {
+  "name": "Motion on the Beat",
+  "shows": "One keyframe track in beats, not seconds: a move whose every contact falls on a beat, also when the tempo drifts"
+ },
+ "bench/b01_logo_sting": {
+  "name": "Logo Sting",
+  "shows": "A line draws itself with a dot at its head (Anchor on the head), then morphs into a filled shape and shrinks to a place beside a text"
+ },
+ "bench/b02_kinetic_type": {
+  "name": "Kinetic Type",
+  "shows": "Outlined letters that fill, a column of repeated lines, text that scrolls without a seam (looped track) and letters flying through 3D space"
+ },
+ "bench/b03_lower_third_callout": {
+  "name": "Lower Third and Callout",
+  "shows": "A plate's width is the measured width of a text times a growing track; the same composition is placed twice with other values"
+ },
+ "bench/b04_data_card": {
+  "name": "Data Story Cards",
+  "shows": "Rows built as small compositions, laid out by a Group column, each with numbers and cells that rise together"
+ },
+ "bench/b05_data_charts": {
+  "name": "Chart Race",
+  "shows": "Bars that change rank as values run through the years, from data kept in one param; bars and a line on one shared axis"
+ },
+ "bench/b06_product_ui": {
+  "name": "Product UI Walkthrough",
+  "shows": "A pointer moves over a screen built from layers, clicks, and the layers under it answer at the click's second"
+ },
+ "bench/b07_transitions": {
+  "name": "Scene Transitions",
+  "shows": "Four scenes joined by a different transition each, every one with its own params, and one progress line running through all"
+ },
+ "bench/b08_particles_glow_title": {
+  "name": "Title with Glowing Particles",
+  "shows": "Sparks follow the point where letters appear; drifting glow particles fill the depth; a light runs over the text"
+ },
+ "bench/b09_glitch_title": {
+  "name": "Title Glitch",
+  "shows": "Digital breakup in steps: slices, blocks and mirroring on hold keys, a written GLSL effect with keyframed params"
+ },
+ "bench/b10_lines": {
+  "name": "Animated Lines",
+  "shows": "Lines as the subject: outlines drawn part by part, a phrase running along a curved band, a word written as an outline"
+ },
+ "bench/b11_audio_visualizer": {
+  "name": "Music Visualizer",
+  "shows": "Bars from the music's frequency bands, a pulse on beats, dust, and a picture inside a round mask"
+ },
+ "bench/b12_3d": {
+  "name": "3D Product Launch",
+  "shows": "Separate 3D letters that tumble one after another, and photo planes at different depths a camera passes"
+ },
+ "bench/b13_product_promo": {
+  "name": "Product Promo",
+  "shows": "One film's frame is written out as an image, and a later film goes on from exactly that frame with a video"
+ },
+ "bench/b14_narrated_explainer": {
+  "name": "Narrated Survey Explainer",
+  "shows": "Layers start at the second a word is spoken: speech to word times, word times to layer starts and the film's length"
+ },
+ "bench/b15_depth_parallax": {
+  "name": "Photo Parallax from Depth",
+  "shows": "A still photo split into layers by its depth map, moved at different speeds, with mist placed between the layers"
+ },
+ "bench/b16_text_behind": {
+  "name": "Text Behind a Person",
+  "shows": "Text between a person and the background: the clip, the text, and the clip again through its matte"
+ },
+ "bench/b17_split_flap_board": {
+  "name": "Split Flap Departure Board",
+  "shows": "Characters that flip through an alphabet to their target, many of them with staggered delays"
+ },
+ "bench/b18_morph_text": {
+  "name": "Text Morph",
+  "shows": "One sentence melts into the next: morph on the way out and in, pulled together by a gooey effect on the group"
+ },
+ "bench/b19_promo_cuts_cards": {
+  "name": "Promo with Cards and Charts",
+  "shows": "Cards arrive on a pile: each new one pushes the earlier ones back by steps on their position and scale tracks"
+ },
+ "bench/b20_notification_cascade": {
+  "name": "Notification Cascade",
+  "shows": "A list whose rows move up as new ones come in, a blurred copy of the picture showing through each row's shape (layer matte)"
+ },
+ "bench/b21_flight_route": {
+  "name": "Flight Route Map",
+  "shows": "A route drawn over a map with a marker at its head; a mark stays beside a text of any length through an Anchor"
+ },
+ "bench/b22_pencil_logo": {
+  "name": "Logo in Pencil",
+  "shows": "A drawing by hand: outlines trace themselves, the fill comes in through noise, displacement and grain roughen the edges, on paper"
+ },
+ "bench/b23_liquid_fx": {
+  "name": "Liquid Splash",
+  "shows": "Hand-drawn style liquid from shapes: blobs whose paths morph, drops on arcs, and a liquid transition"
+ },
+ "bench/b24_end_screen": {
+  "name": "End Screen",
+  "shows": "Panels wipe in from different sides over a clip that slides aside, with videos playing inside the panels, and all leave again"
+ },
+ "bench/b25_dolly_zoom": {
+  "name": "Dolly Zoom",
+  "shows": "Dolly zoom in 2D: the camera goes back while the lens goes in, so the ground changes size and the subject does not"
+ },
+ "bench/b26_lyric_video": {
+  "name": "Lyric Video",
+  "shows": "Clips change at the second a sung line begins; words light up one after another as they are sung"
+ },
+ "bench/b27_tiktok_captions": {
+  "name": "Captions for Vertical Video",
+  "shows": "The speech of a clip becomes one word at a time on screen, in time with the voice; neon lines flicker by noise"
+ },
+ "bench/b28_app_promo": {
+  "name": "App Promo",
+  "shows": "Screens built from layers inside phone frames: typed text, a touch, a button that gives way, a picture that appears after it"
+ },
+ "bench/b29_photo_gallery": {
+  "name": "Photo Gallery",
+  "shows": "A photo cut into tiles that arrive in random order, then a slow zoom; scenes joined by a zoom through"
+ },
+ "bench/b30_particle_visualizer": {
+  "name": "Music Visualizer with Particles",
+  "shows": "A ring whose outline is the music's spectrum; a bass level remapped drives particles and scale"
+ },
+ "bench/b31_year_review": {
+  "name": "Year in Review",
+  "shows": "Dozens of glowing lines race to one point, each with a dot at its head on the same path; a list spins inside a soft mask and stops"
+ },
+ "bench/b32_game_trailer": {
+  "name": "Game Trailer",
+  "shows": "Speed ramps: clips start fast and slow down (Time Remap curves), and every scene starts on a beat found in the music"
+ },
+ "bench/b33_logo_reveal_3d": {
+  "name": "3D Logo Reveal",
+  "shows": "Thick 3D pieces seen from the side flatten into a flat drawing as the camera comes to the front; short strokes burst outwards"
+ },
+ "bench/b34_box_heading_3d": {
+  "name": "3D Box Title",
+  "shows": "2D layers rendered to images and put on the faces of a turning 3D box, over a video"
+ },
+ "bench/b35_metal_type_3d": {
+  "name": "3D Metal Type",
+  "shows": "Extruded text in worn metal, lit from behind by a coloured light, with a glow that flares at each cut"
+ },
+ "bench/b36_film_type_3d": {
+  "name": "3D Film Title",
+  "shows": "Heavy 3D letters fall and hit a reflecting floor one by one; small balls fly off at each hit"
+ },
+ "bench/b37_photo_tiles_3d": {
+  "name": "3D Photo Tiles",
+  "shows": "A photo in 3D tiles that hang in depth and line up only from one camera position; the lens opens and closes between stops"
+ },
+ "bench/b38_turntable_3d": {
+  "name": "3D Glasses Showcase",
+  "shows": "A model turns through several poses and changes its material colour on the way, behind it a floor that only takes the shadow"
+ },
+ "bench/b39_phone_3d": {
+  "name": "3D Phone",
+  "shows": "A video on the screen of a 3D phone that swings in, turns and leaves; the turn is a decaying swing written as keys"
+ },
+ "bench/b40_focus_pull_3d": {
+  "name": "3D Focus Pull",
+  "shows": "The focus distance of the 3D camera moves from a far object to a near one; frames around them follow"
+ },
+ "bench/b41_teardown_3d": {
+  "name": "3D Hard Drive Teardown",
+  "shows": "Callouts that follow named points on the parts of a model as it comes apart, and fade while a part is hidden"
+ },
+ "bench/b42_robot_hierarchy_3d": {
+  "name": "3D Robot Joint Breakdown",
+  "shows": "Joints from nested 3D groups: turning a parent carries its children; parts slide off along their own axis"
+ },
+ "captions_karaoke": {
+  "name": "Captions Karaoke",
+  "shows": "Captions from SRT text and from word times: words filled as they are spoken, or popping one by one on a box"
+ },
+ "chart_bars": {
+  "name": "Chart Bars",
+  "shows": "Two series of bars whose labels count up with them, beside a line that draws from left to right"
+ },
+ "chart_steps": {
+  "name": "Chart Step by Step",
+  "shows": "One chart goes through several states of the data; a text above it changes at the same seconds"
+ },
+ "code_layer": {
+  "name": "Code Layer with three.js",
+  "shows": "A layer drawn by a three.js script from the current time, with a picture given to it as input"
+ },
+ "code_layer_2d": {
+  "name": "Code Layer on a 2D Canvas",
+  "shows": "A layer drawn on a 2D canvas by a short script from the current time, with a value of the form handed to it"
+ },
+ "counter": {
+  "name": "Counter",
+  "shows": "Numbers that count, with currency, decimals and separators in two styles"
+ },
+ "counter_chart_extras": {
+  "name": "Counter and Chart Styles",
+  "shows": "Rolling and flapping digits, bars with one highlighted and a tooltip, rows of cells, a gauge, a radar chart"
+ },
+ "cursor_callout": {
+  "name": "Cursor and Callout",
+  "shows": "A pointer follows a timed path and clicks; at the click a label comes out, then everything but one region is dimmed"
+ },
+ "custom_effect": {
+  "name": "Custom GLSL Effect",
+  "shows": "An effect written in GLSL with its own params, followed by a built-in effect"
+ },
+ "data_explainer": {
+  "name": "Data Explainer",
+  "shows": ""
+ },
+ "device_mockup": {
+  "name": "Device Mockup",
+  "shows": "A group of layers as the content of a browser window turned in perspective, and a picture in a phone frame"
+ },
+ "effects_stack": {
+  "name": "Effect Stack",
+  "shows": "Effects in a chain on one layer, and how their order and params act: glow, colour split, hue, shadow, wave, blur"
+ },
+ "film_sections": {
+  "name": "Long Film in Sections",
+  "shows": "Several compositions joined into one long film, sharing one layer whose time continues from section to section, with sound over all"
+ },
+ "handoff": {
+  "name": "Hand Layers to Other Nodes",
+  "shows": "Layers and core ComfyUI nodes hand pictures and masks to each other: batches, depth layers, video mattes, one layer rendered to images"
+ },
+ "integration_3d_audio": {
+  "name": "3D Driven by Audio",
+  "shows": "Audio on 3D: a frequency band scales a 3D ring while beats pop layers and the spectrum runs below"
+ },
+ "integration_all": {
+  "name": "Layers of Every Kind",
+  "shows": ""
+ },
+ "layers_import": {
+  "name": "Layers from ComfyUI",
+  "shows": "Layers placed with ComfyUI's own layer nodes come in with their position, rotation and opacity"
+ },
+ "lottie": {
+  "name": "Lottie Animation",
+  "shows": "Lottie files as layers, one at another speed and size"
+ },
+ "map_regions": {
+  "name": "Map Regions over Time",
+  "shows": "Map regions that change their fill over the years, a route on the same projection, and the year as a changing text"
+ },
+ "masks": {
+  "name": "Masks and Mattes",
+  "shows": "Three masks: a soft ellipse whose width moves, a layer that shows only where a text is (matte), and a picture's brightness as the mask"
+ },
+ "media_mix": {
+  "name": "Video and Images",
+  "shows": "A video takes the film's size, length and sound from its file; pictures with rounded corners and a time of their own lie over it"
+ },
+ "motion_blur": {
+  "name": "Motion Blur",
+  "shows": "Motion blur on fast moves and turns, from several moments per frame"
+ },
+ "music_video": {
+  "name": "Music Video on the Beat",
+  "shows": ""
+ },
+ "narrated_explainer": {
+  "name": "Narrated Explainer",
+  "shows": ""
+ },
+ "particles": {
+  "name": "Particles",
+  "shows": "Particle presets next to each other: soft discs, snow, a burst at one moment, sparks"
+ },
+ "precomp_reuse": {
+  "name": "Precomp Used Twice",
+  "shows": "One composition used twice with another text and colour, each with its own place in time"
+ },
+ "route_map": {
+  "name": "Route Map",
+  "shows": "A route drawn along coordinates over a map picture, with stops and names"
+ },
+ "sequence_transitions": {
+  "name": "Sequence with Transitions",
+  "shows": "Scenes follow each other in a Sequence; the film's length comes from the scenes and their transitions"
+ },
+ "shader": {
+  "name": "Shader Background",
+  "shows": "Backgrounds drawn by shaders: a flowing gradient, a grid in perspective, and own GLSL that reads a picture"
+ },
+ "shapes_anchor": {
+  "name": "Shapes Anchored to Text",
+  "shows": "Shapes that hold on to what they belong to: a line as wide as a text, a dot at its last letter, a label on a point of a chart"
+ },
+ "shapes_layout": {
+  "name": "Group Layouts",
+  "shows": "Groups that place their children: a grid and a column with one gap, no positions by hand"
+ },
+ "shapes_morph_gooey": {
+  "name": "Shape Morph and Gooey",
+  "shows": "A path that morphs into another path; two discs that melt together through blur and a colour matrix"
+ },
+ "shapes_repeater_echo": {
+  "name": "Repeater and Echo",
+  "shows": "Copies in a ring and in a grid from one shape, delayed one after another; a trail of earlier positions"
+ },
+ "shapes_text_path_3d": {
+  "name": "Text on a Path",
+  "shows": "Text running along a curved band; letters that turn in from random directions in 3D"
+ },
+ "shapes_text_style": {
+  "name": "Text Styles",
+  "shows": "Text fills and features: gradient, a variable font weight under keys, a typed line with a caret, figures of equal width"
+ },
+ "shapes_trim_draw": {
+  "name": "Line Drawing",
+  "shows": "Outlines that draw themselves: a path, a dashed frame whose dashes run, the outline of a text"
+ },
+ "spectrum": {
+  "name": "Spectrum",
+  "shows": "The frequency bands of a sound as bars with peaks, and its waveform with a playhead"
+ },
+ "three_scenes_grade": {
+  "name": "Three Scenes with a Grade",
+  "shows": "One Adjustment Layer over a Sequence gives three different scenes the same colour grade"
+ },
+ "title_intro": {
+  "name": "Title Intro",
+  "shows": ""
+ },
+ "transcribe": {
+  "name": "Captions from Speech",
+  "shows": "Speech to words to captions on the same machine, and a shape that appears at a spoken word"
+ },
+ "word_timings": {
+  "name": "Word Timings",
+  "shows": "A layer starts when a certain word is spoken; the same word times feed the captions"
+ },
+ "bg_bokeh_particles": {
+  "name": "Background Bokeh Particles",
+  "shows": "A quiet moving ground: large soft particles added to the picture, dust before them, a slow drift by oscillators"
+ },
+ "bg_glow_grain": {
+  "name": "Background Glow and Grain",
+  "shows": "A quiet moving ground: two soft lights wander by oscillators, with grain and darker corners over all"
+ },
+ "bg_shader_flow": {
+  "name": "Background Shader Flow",
+  "shows": "A quiet moving ground: a flowing shader with a soft light moving over it"
+ },
+ "callout_box_frame": {
+  "name": "Callout Box Frame",
+  "shows": "A frame draws itself around a region, its label sized by its own text, and both move with the picture under the camera"
+ },
+ "callout_line_pin": {
+  "name": "Callout Line and Pin",
+  "shows": "A label with a leader and a pulsing dot stays on its point while the camera moves into the picture"
+ },
+ "callout_spotlight_bubble": {
+  "name": "Callout Spotlight",
+  "shows": "All but one region is dimmed, and a box with a tail points at it"
+ },
+ "cap_bold_pop": {
+  "name": "Captions Bold Pop",
+  "shows": "Captions in which the word being spoken grows and changes colour, a few words at a time"
+ },
+ "cap_pill": {
+  "name": "Captions Pill",
+  "shows": ""
+ },
+ "cap_scrim_karaoke": {
+  "name": "Captions Karaoke on a Scrim",
+  "shows": "Text over a bright moving picture: a gradient under the lower part keeps it readable"
+ },
+ "chart_column_trend": {
+  "name": "Chart Column Trend",
+  "shows": "Bars grow, then one of them is singled out by colour while a number counts up"
+ },
+ "chart_donut_share": {
+  "name": "Chart Donut Share",
+  "shows": "A ring of shares fills while the number in its middle counts to the same value; the legend comes row by row"
+ },
+ "chart_hbar_rank": {
+  "name": "Chart Ranking",
+  "shows": ""
+ },
+ "device_browser_hero": {
+  "name": "Device Browser",
+  "shows": ""
+ },
+ "device_phone_float": {
+  "name": "Device Phone",
+  "shows": "An entrance and an endless float on the same layer: a keyframed way in, then an oscillator added to a rest position"
+ },
+ "lt_bar_plate": {
+  "name": "Lower Third Bar and Plate",
+  "shows": "A plate measured from its text (Anchor on the width), so it fits whatever is typed; placed by numbers added in Value Math"
+ },
+ "lt_dual_box": {
+  "name": "Lower Third Two Boxes",
+  "shows": "Each text brings its own box, and the box is wiped on together with its words"
+ },
+ "lt_line_scrim": {
+  "name": "Lower Third Line",
+  "shows": "Text that rises out of a line: each text moves inside a group cut off by a rectangular mask"
+ },
+ "lt_pill": {
+  "name": "Lower Third Pill",
+  "shows": ""
+ },
+ "num_hero_counter": {
+  "name": "Number Counter",
+  "shows": ""
+ },
+ "num_stat_trio": {
+  "name": "Number Trio",
+  "shows": ""
+ },
+ "title_card": {
+  "name": "Title Card",
+  "shows": ""
+ },
+ "title_gradient": {
+  "name": "Title Gradient",
+  "shows": "A small text stays above a large one through an Anchor on its top, while the large one's letter spacing opens"
+ },
+ "title_slam": {
+  "name": "Title Slam",
+  "shows": "Words that land from a larger size, by own per-word channels (scale, blur, opacity); a box behind one word grows with a track"
+ },
+ "title_stack": {
+  "name": "Title Stack",
+  "shows": ""
+ },
+ "trans_accent_wipe": {
+  "name": "Transition Accent Wipe",
+  "shows": "A transition built from layers: two bars cross the frame and cover it at the moment of the cut"
+ },
+ "trans_iris_ring": {
+  "name": "Transition Iris Ring",
+  "shows": "A transition with a layer over its seam: a circle opens the next scene and a glowing ring runs along its edge"
+ },
+ "trans_whip_push": {
+  "name": "Transition Whip Push",
+  "shows": "A fast push from scene to scene with directional blur, and streaks that cross in the same direction"
+ }
+}

@@ -1,0 +1,3655 @@
+{
+ "v": 1,
+ "doc": "Effects for the 'effect' chain kind. One entry per effect: doc, group, origin, params, and how it renders: 'css' (a CSS filter template, {param} replaced) or 'svg' (an SVG filter built by kinds/effects.js) for tier 1, 'file' (a WebGL shader in fx/, passes separated by '// @pass', '// @pass original' reads the effect's input as u_originalTexture) for tier 2 and as the WebGL version of tier-1 effects. Param types: number, int, bool, enum, color, vec2, vec3, curve (2-8 [x, y] points), matrix (20 numbers). unit 'h': fraction of the canvas height (pixels in the shader); 'deg' / 'rad' angles; flip_y: a fraction from the top of the layer box. pad: {param: k, h: k, px: k} grows the drawn area around the layer box by k x value. Shader uniforms: u_<param>, u_texture, u_originalTexture, u_mask, u_resolution (px), u_time (seconds), u_frame; uv is 0-1 with v up.",
+ "effects": {
+  "blur": {
+   "doc": "Gaussian blur as a CSS filter (exact and cheap).",
+   "group": "blur",
+   "origin": "Code2Video",
+   "params": {
+    "radius": {
+     "type": "number",
+     "default": 0.01,
+     "min": 0,
+     "max": 0.5,
+     "unit": "h",
+     "doc": "Standard deviation. Fraction of the canvas height."
+    }
+   },
+   "css": "blur({radius}px)",
+   "pad": {
+    "radius": 3
+   },
+   "file": "effects/blur.glsl"
+  },
+  "brightness": {
+   "doc": "Multiplies the colours (CSS brightness): 0 black, 1 unchanged, 2 twice as bright.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 1.2,
+     "min": 0,
+     "max": 10,
+     "doc": "Factor: 0 black, 1 unchanged, 2 twice as bright."
+    }
+   },
+   "css": "brightness({amount})",
+   "file": "effects/brightness.glsl"
+  },
+  "contrast": {
+   "doc": "Contrast round mid grey (CSS contrast): 0 grey, 1 unchanged.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 1.2,
+     "min": 0,
+     "max": 10,
+     "doc": "Factor round mid grey: 0 grey, 1 unchanged, above 1 more contrast."
+    }
+   },
+   "css": "contrast({amount})",
+   "file": "effects/contrast.glsl"
+  },
+  "saturate": {
+   "doc": "Colour saturation (CSS saturate): 0 grey, 1 unchanged, above 1 more colourful.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 1.5,
+     "min": 0,
+     "max": 10,
+     "doc": "Factor: 0 grey, 1 unchanged, above 1 more colourful."
+    }
+   },
+   "css": "saturate({amount})",
+   "file": "effects/saturate.glsl"
+  },
+  "hueRotate": {
+   "doc": "Turns the hue (CSS hue-rotate).",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "angle": {
+     "type": "number",
+     "default": 90,
+     "min": -3600,
+     "max": 3600,
+     "unit": "deg",
+     "doc": "Degrees."
+    }
+   },
+   "css": "hue-rotate({angle}deg)",
+   "file": "effects/hueRotate.glsl"
+  },
+  "grayscale": {
+   "doc": "Removes colour (CSS grayscale); amount 0-1.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 unchanged, 1 no colour left."
+    }
+   },
+   "css": "grayscale({amount})",
+   "file": "effects/grayscale.glsl"
+  },
+  "sepia": {
+   "doc": "Sepia tone (CSS sepia); amount 0-1.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 unchanged, 1 all sepia."
+    }
+   },
+   "css": "sepia({amount})",
+   "file": "effects/sepia.glsl"
+  },
+  "dropShadow": {
+   "doc": "A soft shadow of the layer's shape (CSS drop-shadow).",
+   "group": "light",
+   "origin": "Code2Video",
+   "params": {
+    "x": {
+     "type": "number",
+     "default": 0.01,
+     "min": -1,
+     "max": 1,
+     "unit": "h",
+     "doc": "Offset x. Fraction of the canvas height."
+    },
+    "y": {
+     "type": "number",
+     "default": 0.01,
+     "min": -1,
+     "max": 1,
+     "unit": "h",
+     "doc": "Offset y, down. Fraction of the canvas height."
+    },
+    "blur": {
+     "type": "number",
+     "default": 0.01,
+     "min": 0,
+     "max": 0.5,
+     "unit": "h",
+     "doc": "Standard deviation of the blur, as in CSS drop-shadow. Fraction of the canvas height."
+    },
+    "color": {
+     "type": "color",
+     "default": "#000000b3",
+     "doc": "Colour of the shadow; its alpha is how strong it is."
+    }
+   },
+   "css": "drop-shadow({x}px {y}px {blur}px {color})",
+   "pad": {
+    "x": 1,
+    "y": 1,
+    "blur": 3
+   },
+   "file": "effects/dropShadow.glsl"
+  },
+  "colorMatrix": {
+   "doc": "A 4x5 colour matrix (SVG feColorMatrix): 20 numbers, rows R G B A, columns R G B A and offset.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "matrix": {
+     "type": "matrix",
+     "default": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "doc": "20 numbers, row by row."
+    }
+   },
+   "svg": "colorMatrix",
+   "file": "effects/colorMatrix.glsl"
+  },
+  "turbulentDisplace": {
+   "doc": "Moves pixels by turbulent noise (SVG feTurbulence + feDisplacementMap).",
+   "group": "distort",
+   "origin": "Code2Video",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0,
+     "max": 1,
+     "unit": "h",
+     "doc": "How far pixels move. Fraction of the canvas height."
+    },
+    "frequency": {
+     "type": "number",
+     "default": 4,
+     "min": 0,
+     "max": 1000,
+     "doc": "Noise cells per canvas height."
+    },
+    "octaves": {
+     "type": "int",
+     "default": 2,
+     "min": 1,
+     "max": 8,
+     "doc": "Layers of finer noise added on top of each other."
+    },
+    "seed": {
+     "type": "int",
+     "default": 1,
+     "min": 0,
+     "max": 100000,
+     "doc": "Another value gives other noise."
+    },
+    "noise": {
+     "type": "enum",
+     "options": [
+      "turbulence",
+      "fractalNoise"
+     ],
+     "default": "turbulence",
+     "doc": "turbulence has creases, fractalNoise is smooth."
+    }
+   },
+   "svg": "turbulentDisplace",
+   "pad": {
+    "amount": 0.5
+   },
+   "file": "effects/turbulentDisplace.glsl"
+  },
+  "invert": {
+   "doc": "Inverts the colours (CSS invert); amount 0-1.",
+   "group": "color",
+   "origin": "Code2Video (CSS); WebGL version from VideoFlow 'invert' (Apache-2.0)",
+   "file": "effects/invert.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 unchanged, 1 the negative."
+    }
+   },
+   "css": "invert({amount})"
+  },
+  "directionalBlur": {
+   "doc": "Directional Motion Blur: sample along an angle, with center bias.",
+   "group": "blur",
+   "origin": "VideoFlow 'motionBlur' (Apache-2.0)",
+   "file": "effects/directionalBlur.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.022222,
+     "min": 0.0,
+     "max": 0.177778,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "center_bias": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 weighs the whole length alike, 1 weighs the middle most."
+    },
+    "edge_mode": {
+     "type": "enum",
+     "options": [
+      "clamp",
+      "transparent",
+      "mirror"
+     ],
+     "default": "clamp",
+     "doc": "Beyond the picture's edge: clamp repeats the edge pixels, transparent shows nothing, mirror reflects the picture."
+    }
+   },
+   "pad": {
+    "amount": 1.1
+   }
+  },
+  "zoomBlur": {
+   "doc": "Radial Zoom Blur: samples between current UV and a center.",
+   "group": "blur",
+   "origin": "VideoFlow 'zoomBlur' (Apache-2.0)",
+   "file": "effects/zoomBlur.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0,
+     "max": 2.0,
+     "doc": "Length of the streaks as a share of each pixel's distance from the centre."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "falloff": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "How fast a streak fades along its length; 0 keeps it even."
+    },
+    "mode": {
+     "type": "enum",
+     "options": [
+      "in",
+      "out"
+     ],
+     "default": "out",
+     "doc": "Where a pixel takes its streak from: out from farther out, in from nearer the centre."
+    }
+   }
+  },
+  "chromaticAberration": {
+   "doc": "Chromatic Aberration: directional or radial RGB channel offset.",
+   "group": "glitch",
+   "origin": "VideoFlow 'chromaticAberration' (Apache-2.0)",
+   "file": "effects/chromaticAberration.glsl",
+   "params": {
+    "intensity": {
+     "type": "number",
+     "default": 0.005,
+     "min": 0.0,
+     "max": 0.1,
+     "doc": "Fraction of the layer box by which red and blue are moved, each its own way."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "edge_falloff": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 splits the whole picture alike, 1 leaves the centre whole and splits the edges."
+    },
+    "radial": {
+     "type": "bool",
+     "default": false,
+     "doc": "Split away from the centre instead of along angle."
+    }
+   }
+  },
+  "rgbSplit": {
+   "doc": "RGB Split Glitch: banded directional channel offsets.",
+   "group": "glitch",
+   "origin": "VideoFlow 'rgbSplit' (Apache-2.0)",
+   "file": "effects/rgbSplit.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.005,
+     "min": 0.0,
+     "max": 0.1,
+     "doc": "Fraction of the layer box by which red and blue are moved, each its own way."
+    },
+    "band_size": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.001,
+     "max": 1.0,
+     "doc": "Height of a band, fraction of the layer box."
+    },
+    "band_offset": {
+     "type": "number",
+     "default": 0.005,
+     "min": 0.0,
+     "max": 0.1,
+     "doc": "Extra shift that changes from band to band, fraction of the layer box."
+    },
+    "randomness": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 leaves band_offset out, 1 uses it in full, with new values 60 times a second."
+    },
+    "axis": {
+     "type": "enum",
+     "options": [
+      "horizontal",
+      "vertical",
+      "both"
+     ],
+     "default": "horizontal",
+     "doc": "The way the colours are moved."
+    },
+    "preserve_luminance": {
+     "type": "bool",
+     "default": false,
+     "doc": "Keep each pixel as bright as it was."
+    }
+   }
+  },
+  "wipeMask": {
+   "doc": "Wipe Mask: linear reveal along an angle.",
+   "group": "reveal",
+   "origin": "VideoFlow 'wipeMask' (Apache-2.0)",
+   "file": "effects/wipeMask.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 hidden, 1 shown; animate it."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees; 0 runs left to right, 90 bottom to top."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Width of the soft edge, fraction of the layer box."
+    },
+    "edge_width": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "Width of the coloured line at the edge, fraction of the layer box; 0 none."
+    },
+    "edge_color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of that line."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Run from the other side."
+    }
+   }
+  },
+  "noiseDissolve": {
+   "doc": "Noise Dissolve: fbm-thresholded reveal with edge band.",
+   "group": "reveal",
+   "origin": "VideoFlow 'noiseDissolve' (Apache-2.0)",
+   "file": "effects/noiseDissolve.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 hidden, 1 shown; animate it."
+    },
+    "noise_scale": {
+     "type": "number",
+     "default": 8.0,
+     "min": 0.5,
+     "max": 64.0,
+     "doc": "Noise cells across the box: higher gives smaller patches."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Softness of the patches' edges, in units of progress."
+    },
+    "edge_width": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "Width of the coloured rim, in units of progress; 0 none."
+    },
+    "edge_color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of the rim."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Show the patches in the opposite order."
+    }
+   }
+  },
+  "displacement": {
+   "doc": "Displacement: noise / waves / swirl UV displacement.",
+   "group": "distort",
+   "origin": "VideoFlow 'displacement' (Apache-2.0)",
+   "file": "effects/displacement.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "How far pixels move, fraction of the layer box."
+    },
+    "scale": {
+     "type": "number",
+     "default": 4.0,
+     "min": 0.001,
+     "max": 64.0,
+     "doc": "noise: cells across the box; waves: waves across the box; swirl: radians of twist per box length from the centre."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "noise_strength": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "noise: factor on the shift."
+    },
+    "mode": {
+     "type": "enum",
+     "options": [
+      "noise",
+      "waves",
+      "swirl"
+     ],
+     "default": "noise",
+     "doc": "noise drifts by itself over time; waves and swirl stand still until a param is animated."
+    },
+    "axis": {
+     "type": "enum",
+     "options": [
+      "x",
+      "y",
+      "both"
+     ],
+     "default": "both",
+     "doc": "Let pixels move only along x, only along y, or both."
+    }
+   }
+  },
+  "lensDistortion": {
+   "doc": "Lens Distortion: radial barrel/pincushion based on distance.",
+   "group": "distort",
+   "origin": "VideoFlow 'lensDistortion' (Apache-2.0)",
+   "file": "effects/lensDistortion.glsl",
+   "params": {
+    "distortion": {
+     "type": "number",
+     "default": 0.3,
+     "min": -1.0,
+     "max": 1.0,
+     "doc": "Above 0 barrel, straight lines bow outwards; below 0 pincushion, they bow inwards; 0 none."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "zoom": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 4.0,
+     "doc": "Magnifies the result: above 1 pushes the bent edges out of the box."
+    },
+    "curve": {
+     "type": "number",
+     "default": 2.0,
+     "min": 0.5,
+     "max": 6.0,
+     "doc": "How late the bend sets in: higher keeps the middle straight longer."
+    },
+    "edge_mode": {
+     "type": "enum",
+     "options": [
+      "clamp",
+      "transparent",
+      "mirror"
+     ],
+     "default": "clamp",
+     "doc": "Beyond the picture's edge: clamp repeats the edge pixels, transparent shows nothing, mirror reflects the picture."
+    }
+   }
+  },
+  "fisheye": {
+   "doc": "Fisheye: strong radial remap; strength above 0 shrinks the middle, below 0 bulges it.",
+   "group": "distort",
+   "origin": "VideoFlow 'fisheye' (Apache-2.0)",
+   "file": "effects/fisheye.glsl",
+   "params": {
+    "strength": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1.5,
+     "max": 1.5,
+     "doc": "Above 0 shrinks the middle and stretches the edges, below 0 magnifies the middle (a bulge), 0 none."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.01,
+     "max": 2.0,
+     "doc": "Reach of the bend, fraction of the box height."
+    },
+    "zoom": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 4.0,
+     "doc": "Magnifies the result."
+    },
+    "edge_mode": {
+     "type": "enum",
+     "options": [
+      "clamp",
+      "transparent",
+      "mirror"
+     ],
+     "default": "clamp",
+     "doc": "Beyond the picture's edge: clamp repeats the edge pixels, transparent shows nothing, mirror reflects the picture."
+    }
+   }
+  },
+  "glow": {
+   "doc": "Glow: extract mask (alpha or brightness), blur, composite.",
+   "group": "light",
+   "origin": "VideoFlow 'glow' (Apache-2.0)",
+   "file": "effects/glow.glsl",
+   "params": {
+    "intensity": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Strength of the glow; 0 none."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.010667,
+     "min": 0.0,
+     "max": 0.177778,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "threshold": {
+     "type": "number",
+     "default": 0.6,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Brightness 0..1 from which a pixel glows; unused with source alpha and a color, where the whole shape glows."
+    },
+    "color": {
+     "type": "color",
+     "default": null,
+     "doc": "Left out: the layer's own colours above the threshold, as After Effects' Glow with original colours."
+    },
+    "source": {
+     "type": "enum",
+     "options": [
+      "alpha",
+      "brightness"
+     ],
+     "default": "alpha",
+     "doc": "With color set: alpha glows from the whole shape, brightness from its bright parts."
+    },
+    "blend_mode": {
+     "type": "enum",
+     "options": [
+      "add",
+      "screen",
+      "normal"
+     ],
+     "default": "screen",
+     "doc": "How it is laid over the layer."
+    }
+   },
+   "pad": {
+    "radius": 1.5
+   }
+  },
+  "bloom": {
+   "doc": "Bloom: knee-soft threshold extract, blur, composite.",
+   "group": "light",
+   "origin": "VideoFlow 'bloom' (Apache-2.0)",
+   "file": "effects/bloom.glsl",
+   "params": {
+    "threshold": {
+     "type": "number",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.5,
+     "doc": "Brightness 0..1 from which pixels bleed light."
+    },
+    "intensity": {
+     "type": "number",
+     "default": 0.8,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Strength of the light; 0 none."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.014222,
+     "min": 0.0,
+     "max": 0.177778,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "knee": {
+     "type": "number",
+     "default": 0.1,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Width of the soft passage round threshold, in brightness."
+    },
+    "blend_mode": {
+     "type": "enum",
+     "options": [
+      "add",
+      "screen"
+     ],
+     "default": "add",
+     "doc": "How it is laid over the layer."
+    }
+   },
+   "pad": {
+    "radius": 1.5
+   }
+  },
+  "colorCorrection": {
+   "doc": "Color Correction: exposure / contrast / saturation / temperature / tint / gamma.",
+   "group": "color",
+   "origin": "VideoFlow 'colorCorrection' (Apache-2.0)",
+   "file": "effects/colorCorrection.glsl",
+   "params": {
+    "exposure": {
+     "type": "number",
+     "default": 0.0,
+     "min": -4.0,
+     "max": 4.0,
+     "doc": "Stops: 1 doubles the light, -1 halves it."
+    },
+    "contrast": {
+     "type": "number",
+     "default": 0.0,
+     "min": -1.0,
+     "max": 2.0,
+     "doc": "0 unchanged, -1 grey, 1 doubled."
+    },
+    "saturation": {
+     "type": "number",
+     "default": 0.0,
+     "min": -1.0,
+     "max": 2.0,
+     "doc": "0 unchanged, -1 grey, 1 doubled."
+    },
+    "temperature": {
+     "type": "number",
+     "default": 0.0,
+     "min": -2.0,
+     "max": 2.0,
+     "doc": "Above 0 warmer (more red, less blue), below 0 cooler."
+    },
+    "tint": {
+     "type": "number",
+     "default": 0.0,
+     "min": -2.0,
+     "max": 2.0,
+     "doc": "Above 0 towards magenta, below 0 towards green."
+    },
+    "gamma": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 4.0,
+     "doc": "1 unchanged, above 1 lifts the mid tones, below 1 darkens them."
+    }
+   }
+  },
+  "vignette": {
+   "doc": "Vignette: circle / ellipse / rectangle falloff.",
+   "group": "color",
+   "origin": "VideoFlow 'vignette' (Apache-2.0)",
+   "file": "effects/vignette.glsl",
+   "params": {
+    "intensity": {
+     "type": "number",
+     "default": 0.6,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Strength at the edges: 0 none, 1 the full color."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.8,
+     "min": 0.0,
+     "max": 2.0,
+     "doc": "Distance from the centre where the passage is half done; 1 is the edge of the box (circle: half the box height)."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0001,
+     "max": 2.0,
+     "doc": "Half the width of the passage, in the measure of radius."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "color": {
+     "type": "color",
+     "default": "#000000",
+     "doc": "Colour of the edges."
+    },
+    "shape": {
+     "type": "enum",
+     "options": [
+      "circle",
+      "ellipse",
+      "rectangle"
+     ],
+     "default": "circle",
+     "doc": "circle stays round in a wide box, ellipse and rectangle follow the box."
+    }
+   }
+  },
+  "lightSweep": {
+   "doc": "Light Sweep: gloss band that travels across.",
+   "group": "light",
+   "origin": "VideoFlow 'lightSweep' (Apache-2.0)",
+   "file": "effects/lightSweep.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 before the layer, 1 past it; animate it for the sweep."
+    },
+    "angle": {
+     "type": "number",
+     "default": 30.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees; 0 runs left to right, 90 bottom to top."
+    },
+    "width": {
+     "type": "number",
+     "default": 0.15,
+     "min": 0.001,
+     "max": 1.0,
+     "doc": "Width of the band, fraction of the layer box."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.06,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Softness of the band's edges, fraction of the layer box."
+    },
+    "intensity": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Strength of the light."
+    },
+    "color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of the light."
+    },
+    "blend_mode": {
+     "type": "enum",
+     "options": [
+      "add",
+      "screen",
+      "normal"
+     ],
+     "default": "add",
+     "doc": "How it is laid over the layer."
+    }
+   }
+  },
+  "scanReveal": {
+   "doc": "Scan Reveal: directional scanner with edge glow + distortion.",
+   "group": "reveal",
+   "origin": "VideoFlow 'scanReveal' (Apache-2.0)",
+   "file": "effects/scanReveal.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 hidden, 1 shown; animate it."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees; 0 runs left to right, 90 bottom to top."
+    },
+    "band_width": {
+     "type": "number",
+     "default": 0.04,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "Width of the scan line, fraction of the layer box."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.01,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Softness of the edge, fraction of the layer box."
+    },
+    "edge_glow": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Brightness of the scan line; 0 none."
+    },
+    "edge_distortion": {
+     "type": "number",
+     "default": 0.005,
+     "min": 0.0,
+     "max": 0.1,
+     "doc": "How far pixels jitter in the line, fraction of the layer box."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Then progress 0 is shown, 1 hidden: the line takes the layer away."
+    }
+   }
+  },
+  "radialReveal": {
+   "doc": "Radial Reveal: circular point reveal.",
+   "group": "reveal",
+   "origin": "VideoFlow 'radialReveal' (Apache-2.0)",
+   "file": "effects/radialReveal.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 hidden, 1 shown to the farthest corner; animate it."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Softness of the edge, fraction of the box height."
+    },
+    "edge_glow": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Brightness of the edge; 0 none."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Then progress 0 is shown, 1 hidden: the layer goes from the centre outwards."
+    }
+   }
+  },
+  "streakBlur": {
+   "doc": "Linear Blur / Streak: bidirectional with highlight bias.",
+   "group": "blur",
+   "origin": "VideoFlow 'streakBlur' (Apache-2.0)",
+   "file": "effects/streakBlur.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.044444,
+     "min": 0.0,
+     "max": 0.355556,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "samples": {
+     "type": "number",
+     "default": 24.0,
+     "min": 2.0,
+     "max": 64.0,
+     "doc": "Pictures averaged: more is smoother and slower."
+    },
+    "highlight_bias": {
+     "type": "number",
+     "default": 2.0,
+     "min": 0.0,
+     "max": 10.0,
+     "doc": "How much bright pixels outweigh dark ones; 0 alike."
+    },
+    "falloff": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "How fast a streak fades to its ends; 0 keeps it even."
+    },
+    "edge_mode": {
+     "type": "enum",
+     "options": [
+      "clamp",
+      "transparent",
+      "mirror"
+     ],
+     "default": "transparent",
+     "doc": "Beyond the picture's edge: clamp repeats the edge pixels, transparent shows nothing, mirror reflects the picture."
+    }
+   },
+   "pad": {
+    "amount": 1.1
+   }
+  },
+  "spinBlur": {
+   "doc": "Spin Blur: rotational sample averaging.",
+   "group": "blur",
+   "origin": "VideoFlow 'spinBlur' (Apache-2.0)",
+   "file": "effects/spinBlur.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 12.0,
+     "min": 0.0,
+     "max": 180.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "samples": {
+     "type": "number",
+     "default": 24.0,
+     "min": 2.0,
+     "max": 64.0,
+     "doc": "Pictures averaged: more is smoother and slower."
+    },
+    "radius_falloff": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "0 turns everything by amount, higher keeps the centre sharper."
+    },
+    "direction": {
+     "type": "enum",
+     "options": [
+      "clockwise",
+      "counterClockwise"
+     ],
+     "default": "clockwise",
+     "doc": "The blur reaches as far both ways, so either looks the same."
+    }
+   }
+  },
+  "waveWarp": {
+   "doc": "Wave Warp: sine-wave UV offsets with axis filter and edge falloff.",
+   "group": "distort",
+   "origin": "VideoFlow 'waveWarp' (Apache-2.0)",
+   "file": "effects/waveWarp.glsl",
+   "params": {
+    "amplitude": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "Height of the waves, fraction of the layer box."
+    },
+    "frequency": {
+     "type": "number",
+     "default": 4.0,
+     "min": 0.1,
+     "max": 64.0,
+     "doc": "Waves across the box."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "phase": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 6.2832,
+     "unit": "rad",
+     "doc": "Radians."
+    },
+    "falloff": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 waves everywhere, 1 calms them towards the edges."
+    },
+    "axis": {
+     "type": "enum",
+     "options": [
+      "x",
+      "y",
+      "both"
+     ],
+     "default": "both",
+     "doc": "x moves pixels along angle, y across it."
+    }
+   }
+  },
+  "liquidRipple": {
+   "doc": "Liquid Ripple: radial sine wave from a point with decay.",
+   "group": "distort",
+   "origin": "VideoFlow 'liquidRipple' (Apache-2.0)",
+   "file": "effects/liquidRipple.glsl",
+   "params": {
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "amplitude": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "How far pixels move at the centre, fraction of the layer box."
+    },
+    "frequency": {
+     "type": "number",
+     "default": 8.0,
+     "min": 0.1,
+     "max": 64.0,
+     "doc": "Rings per box height."
+    },
+    "decay": {
+     "type": "number",
+     "default": 4.0,
+     "min": 0.0,
+     "max": 32.0,
+     "doc": "How fast the rings weaken outwards."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.001,
+     "max": 2.0,
+     "doc": "Reach, fraction of the box height."
+    },
+    "phase": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 6.2832,
+     "unit": "rad",
+     "doc": "Radians."
+    }
+   }
+  },
+  "shockwave": {
+   "doc": "Shockwave: narrow distortion band radiating from a center.",
+   "group": "distort",
+   "origin": "VideoFlow 'shockwave' (Apache-2.0)",
+   "file": "effects/shockwave.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 2.0,
+     "doc": "Radius of the ring, fraction of the box height; animate it from 0."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "strength": {
+     "type": "number",
+     "default": 0.06,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "How far pixels are pushed, fraction of the layer box."
+    },
+    "width": {
+     "type": "number",
+     "default": 0.08,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Width of the ring, fraction of the box height."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Changes nothing; width sets how soft the ring is."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Pull inwards instead of pushing out."
+    }
+   }
+  },
+  "heatHaze": {
+   "doc": "Heat Haze: layered waves + noise, stronger near bottom.",
+   "group": "distort",
+   "origin": "VideoFlow 'heatHaze' (Apache-2.0)",
+   "file": "effects/heatHaze.glsl",
+   "params": {
+    "intensity": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 8.0,
+     "doc": "Strength; 1 moves pixels by about a hundredth of the box. The air moves by itself."
+    },
+    "wave_scale": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.001,
+     "max": 16.0,
+     "doc": "Higher gives finer waves."
+    },
+    "wave_angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "noise_amount": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Share of irregular flicker beside the waves."
+    },
+    "vertical_falloff": {
+     "type": "number",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 even, 1 strong at the bottom and none at the top."
+    }
+   }
+  },
+  "frostedGlass": {
+   "doc": "Frosted Glass: separable blur + distortion + tint + highlight.",
+   "group": "blur",
+   "origin": "VideoFlow 'frostedGlass' (Apache-2.0)",
+   "file": "effects/frostedGlass.glsl",
+   "params": {
+    "blur_radius": {
+     "type": "number",
+     "default": 0.010667,
+     "min": 0.0,
+     "max": 0.177778,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "distortion": {
+     "type": "number",
+     "default": 1.2,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Unevenness of the glass; 0 smooth."
+    },
+    "frost_amount": {
+     "type": "number",
+     "default": 0.2,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Fine flickering grain; 0 none."
+    },
+    "tint_amount": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 clear, 1 all tint_color."
+    },
+    "highlight_amount": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Bright patches on the glass; 0 none."
+    },
+    "tint_color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of the glass."
+    }
+   },
+   "pad": {
+    "blur_radius": 1.2
+   }
+  },
+  "glassRefraction": {
+   "doc": "Glass Refraction: procedural normal-driven UV warp + highlights.",
+   "group": "distort",
+   "origin": "VideoFlow 'glassRefraction' (Apache-2.0)",
+   "file": "effects/glassRefraction.glsl",
+   "params": {
+    "refraction_amount": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 8.0,
+     "doc": "How far the glass bends the picture; 0 not at all."
+    },
+    "roughness": {
+     "type": "number",
+     "default": 0.2,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Fine bumps in the surface; 0 smooth."
+    },
+    "highlight_amount": {
+     "type": "number",
+     "default": 0.6,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Strength of the glints."
+    },
+    "edge_strength": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Brightness of the steep ridges."
+    },
+    "ior": {
+     "type": "number",
+     "default": 1.45,
+     "min": 0.5,
+     "max": 3.0,
+     "doc": "Refractive index: 1.33 water, 1.5 glass; higher bends more."
+    }
+   }
+  },
+  "prismSplit": {
+   "doc": "Prism Split: angled spectral channel separation.",
+   "group": "glitch",
+   "origin": "VideoFlow 'prismSplit' (Apache-2.0)",
+   "file": "effects/prismSplit.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.01,
+     "min": 0.0,
+     "max": 0.2,
+     "doc": "Fraction of the layer box by which red and blue are moved, each its own way."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "spectrum_width": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Strength of the rainbow tint; 0 none."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "falloff": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "0 splits everywhere, higher leaves the centre whole and splits the edges."
+    }
+   }
+  },
+  "sliceGlitch": {
+   "doc": "Slice Glitch: banded slice offsets along axis with optional gaps.",
+   "group": "glitch",
+   "origin": "VideoFlow 'sliceGlitch' (Apache-2.0)",
+   "file": "effects/sliceGlitch.glsl",
+   "params": {
+    "slice_count": {
+     "type": "number",
+     "default": 30.0,
+     "min": 2.0,
+     "max": 256.0,
+     "doc": "Slices across the layer."
+    },
+    "offset_amount": {
+     "type": "number",
+     "default": 0.04,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "How far a slice moves, fraction of the layer box."
+    },
+    "gap": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Share of each slice that is left empty."
+    },
+    "randomness": {
+     "type": "number",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 moves all slices alike, 1 each at random, anew 60 times a second."
+    },
+    "axis": {
+     "type": "enum",
+     "options": [
+      "horizontal",
+      "vertical"
+     ],
+     "default": "horizontal",
+     "doc": "horizontal: lying slices that move sideways; vertical: upright ones that move up and down."
+    },
+    "edge_mode": {
+     "type": "enum",
+     "options": [
+      "clamp",
+      "transparent",
+      "mirror"
+     ],
+     "default": "transparent",
+     "doc": "Beyond the picture's edge: clamp repeats the edge pixels, transparent shows nothing, mirror reflects the picture."
+    }
+   }
+  },
+  "digitalBlocks": {
+   "doc": "Digital Blocks: random per-block offset / hide / color shift.",
+   "group": "glitch",
+   "origin": "VideoFlow 'digitalBlocks' (Apache-2.0)",
+   "file": "effects/digitalBlocks.glsl",
+   "params": {
+    "block_size": {
+     "type": "number",
+     "default": 0.022222,
+     "min": 0.000889,
+     "max": 0.284444,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "block_amount": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Share of blocks that are hit, others 60 times a second."
+    },
+    "offset_amount": {
+     "type": "number",
+     "default": 0.03,
+     "min": 0.0,
+     "max": 0.5,
+     "doc": "How far a block moves, fraction of the layer box."
+    },
+    "color_shift": {
+     "type": "number",
+     "default": 0.005,
+     "min": 0.0,
+     "max": 0.1,
+     "doc": "Red and blue split inside a block, fraction of the layer box."
+    },
+    "randomness": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Factor on offset_amount; 0 leaves the blocks in place."
+    },
+    "hide_blocks": {
+     "type": "bool",
+     "default": false,
+     "doc": "Leave about a third of the hit blocks empty."
+    }
+   }
+  },
+  "datamoshSmear": {
+   "doc": "Datamosh Smear: UV smearing in soft / blocky / streak modes.",
+   "group": "glitch",
+   "origin": "VideoFlow 'datamoshSmear' (Apache-2.0)",
+   "file": "effects/datamoshSmear.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.074667,
+     "min": 0.0,
+     "max": 0.444444,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "block_size": {
+     "type": "number",
+     "default": 0.022222,
+     "min": 0.000889,
+     "max": 0.284444,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "smear_length": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Factor on amount."
+    },
+    "randomness": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "How much the length differs from block to block, anew 60 times a second; in mode soft also how strong the smear is, 0 none."
+    },
+    "mode": {
+     "type": "enum",
+     "options": [
+      "soft",
+      "blocky",
+      "streak"
+     ],
+     "default": "streak",
+     "doc": "soft a faint double, blocky whole blocks moved, streak a trail."
+    }
+   },
+   "pad": {
+    "amount": 1.0
+   }
+  },
+  "vhsDistortion": {
+   "doc": "VHS Distortion: per-row jitter, tear bands, color bleed, scanlines, noise.",
+   "group": "glitch",
+   "origin": "VideoFlow 'vhsDistortion' (Apache-2.0)",
+   "file": "effects/vhsDistortion.glsl",
+   "params": {
+    "tracking_amount": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 8.0,
+     "doc": "Jitter of the lines; 1 is up to 2 % of the box width."
+    },
+    "tear_amount": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Share of torn bands and how far they jump."
+    },
+    "tear_size": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.001,
+     "max": 1.0,
+     "doc": "Height of a torn band, fraction of the box height."
+    },
+    "color_bleed": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 8.0,
+     "doc": "Red and blue split; 1 is 0.4 % of the box width."
+    },
+    "noise_amount": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Strength of the snow; 0 none."
+    },
+    "scanline_intensity": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Darkness between the lines; 0 none."
+    }
+   }
+  },
+  "pixelate": {
+   "doc": "Pixelate: snap UV to a coarse grid, with mix back to original.",
+   "group": "stylize",
+   "origin": "VideoFlow 'pixelate' (Apache-2.0)",
+   "file": "effects/pixelate.glsl",
+   "params": {
+    "pixel_size": {
+     "type": "number",
+     "default": 0.014222,
+     "min": 0.000889,
+     "max": 0.284444,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "pixel_aspect": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 8.0,
+     "doc": "Width of a block over its height; 1 square."
+    },
+    "mix": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 the original, 1 the blocks."
+    },
+    "snap_to_integer_pixels": {
+     "type": "bool",
+     "default": false,
+     "doc": "Take the colour from a block's corner instead of its middle."
+    }
+   }
+  },
+  "mosaicReveal": {
+   "doc": "Mosaic Reveal: per-cell reveal driven by direction/random.",
+   "group": "reveal",
+   "origin": "VideoFlow 'mosaicReveal' (Apache-2.0)",
+   "file": "effects/mosaicReveal.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 hidden, 1 shown; animate it."
+    },
+    "cell_size": {
+     "type": "number",
+     "default": 0.028444,
+     "min": 0.000889,
+     "max": 0.284444,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "randomness": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 cell by cell along direction, 1 in random order."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "How gradually a cell appears, in units of progress."
+    },
+    "direction": {
+     "type": "enum",
+     "options": [
+      "left",
+      "right",
+      "top",
+      "bottom",
+      "random"
+     ],
+     "default": "left",
+     "doc": "left starts at the left edge, right at the right edge, top at the top edge, bottom at the bottom edge, random anywhere."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Then progress 0 is shown, 1 hidden: the cells go in that order."
+    }
+   }
+  },
+  "burnDissolve": {
+   "doc": "Burn Dissolve: noise dissolve with hot edges and ash residue.",
+   "group": "reveal",
+   "origin": "VideoFlow 'burnDissolve' (Apache-2.0)",
+   "file": "effects/burnDissolve.glsl",
+   "params": {
+    "progress": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 burnt away, 1 whole: animate it from 1 to 0 to burn the layer, from 0 to 1 to bring it in."
+    },
+    "noise_scale": {
+     "type": "number",
+     "default": 6.0,
+     "min": 0.5,
+     "max": 64.0,
+     "doc": "Noise cells across the box: higher gives smaller patches."
+    },
+    "edge_width": {
+     "type": "number",
+     "default": 0.05,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Width of the burning edge, in units of progress."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.02,
+     "min": 0.0001,
+     "max": 1.0,
+     "doc": "Softness of the edge, in units of progress."
+    },
+    "ash_amount": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Dark residue left where it burnt; 0 none."
+    },
+    "burn_color": {
+     "type": "color",
+     "default": "#3a0a00",
+     "doc": "Charred colour beside the edge."
+    },
+    "hot_color": {
+     "type": "color",
+     "default": "#ffb347",
+     "doc": "Colour of the ember at the edge."
+    }
+   }
+  },
+  "filmGrain": {
+   "doc": "Film Grain: additive / overlay / soft-light noise tied to luminance.",
+   "group": "stylize",
+   "origin": "VideoFlow 'filmGrain' (Apache-2.0)",
+   "file": "effects/filmGrain.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.2,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Strength; 0 none. The grain changes with every frame."
+    },
+    "grain_size": {
+     "type": "number",
+     "default": 0.001422,
+     "min": 0.000356,
+     "max": 0.017778,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "luminance_response": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 the same everywhere, 1 strongest in the mid tones and none in black and white."
+    },
+    "blend_mode": {
+     "type": "enum",
+     "options": [
+      "overlay",
+      "softLight",
+      "add"
+     ],
+     "default": "overlay",
+     "doc": "How it is laid over the layer."
+    },
+    "monochrome": {
+     "type": "bool",
+     "default": true,
+     "doc": "Grey grain; false: coloured."
+    }
+   }
+  },
+  "crtScanlines": {
+   "doc": "CRT Scanlines: scanlines + RGB mask + curvature + brightness rolloff.",
+   "group": "stylize",
+   "origin": "VideoFlow 'crtScanlines' (Apache-2.0)",
+   "file": "effects/crtScanlines.glsl",
+   "params": {
+    "scanline_count": {
+     "type": "number",
+     "default": 240.0,
+     "min": 10.0,
+     "max": 1080.0,
+     "doc": "Lines over the box height."
+    },
+    "scanline_intensity": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Darkness between the lines; 0 none."
+    },
+    "rgb_mask_amount": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Strength of the red, green and blue stripes; 0 none."
+    },
+    "curvature": {
+     "type": "number",
+     "default": 0.1,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Bulge of the glass; 0 flat."
+    },
+    "brightness_roll_off": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "How dark the corners get."
+    },
+    "flicker": {
+     "type": "bool",
+     "default": false,
+     "doc": "Uneven brightness from line to line; it stands still."
+    }
+   }
+  },
+  "duotone": {
+   "doc": "Duotone: luminance mapped to two colors.",
+   "group": "color",
+   "origin": "VideoFlow 'duotone' (Apache-2.0)",
+   "file": "effects/duotone.glsl",
+   "params": {
+    "shadow_color": {
+     "type": "color",
+     "default": "#1a1a3a",
+     "doc": "Colour of black."
+    },
+    "highlight_color": {
+     "type": "color",
+     "default": "#ffd966",
+     "doc": "Colour of white."
+    },
+    "contrast": {
+     "type": "number",
+     "default": 0.0,
+     "min": -1.0,
+     "max": 2.0,
+     "doc": "Before the mapping: 0 unchanged, 1 doubled."
+    },
+    "brightness": {
+     "type": "number",
+     "default": 0.0,
+     "min": -1.0,
+     "max": 1.0,
+     "doc": "Added before the mapping, -1..1."
+    },
+    "midtone_bias": {
+     "type": "number",
+     "default": 0.0,
+     "min": -1.0,
+     "max": 1.0,
+     "doc": "Above 0 gives the mid tones more of highlight_color, below 0 more of shadow_color."
+    },
+    "mix": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 the original, 1 the two colours."
+    }
+   }
+  },
+  "halftone": {
+   "doc": "Halftone: luminance-driven dot grid at an angle.",
+   "group": "stylize",
+   "origin": "VideoFlow 'halftone' (Apache-2.0)",
+   "file": "effects/halftone.glsl",
+   "params": {
+    "dot_size": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 2.0,
+     "doc": "Factor on the dots; at 1 a black dot spans its cell."
+    },
+    "spacing": {
+     "type": "number",
+     "default": 0.007111,
+     "min": 0.001778,
+     "max": 0.071111,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "angle": {
+     "type": "number",
+     "default": 30.0,
+     "min": 0.0,
+     "max": 180.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "threshold": {
+     "type": "number",
+     "default": 0.0,
+     "min": -0.5,
+     "max": 0.5,
+     "doc": "Added to the darkness: above 0 larger dots, below 0 smaller."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.001,
+     "max": 4.0,
+     "doc": "Softness of a dot's edge, in pixels."
+    },
+    "color_mode": {
+     "type": "enum",
+     "options": [
+      "blackWhite",
+      "duotone",
+      "original"
+     ],
+     "default": "blackWhite",
+     "doc": "blackWhite black dots on white, duotone dark blue on cream, original dots in the picture's colours on nothing."
+    }
+   }
+  },
+  "lightRays": {
+   "doc": "Light Rays: directional bright-pixel streaks toward a center.",
+   "group": "light",
+   "origin": "VideoFlow 'lightRays' (Apache-2.0)",
+   "file": "effects/lightRays.glsl",
+   "params": {
+    "intensity": {
+     "type": "number",
+     "default": 1.5,
+     "min": 0.0,
+     "max": 8.0,
+     "doc": "Strength of the rays; 0 none."
+    },
+    "length": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Length as a share of the way to the centre."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "threshold": {
+     "type": "number",
+     "default": 0.7,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "Brightness 0..1 from which pixels send rays."
+    },
+    "samples": {
+     "type": "number",
+     "default": 32.0,
+     "min": 4.0,
+     "max": 64.0,
+     "doc": "Steps along a ray: more is smoother and slower."
+    },
+    "color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour the rays are multiplied by."
+    }
+   }
+  },
+  "volumetricLight": {
+   "doc": "Volumetric Light: Crytek-style radial accumulation toward a light center.",
+   "group": "light",
+   "origin": "VideoFlow 'volumetricLight' (Apache-2.0)",
+   "file": "effects/volumetricLight.glsl",
+   "params": {
+    "intensity": {
+     "type": "number",
+     "default": 1.5,
+     "min": 0.0,
+     "max": 8.0,
+     "doc": "Strength of the light; 0 none."
+    },
+    "decay": {
+     "type": "number",
+     "default": 0.95,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "What is left of the light after each step; 1 loses nothing."
+    },
+    "density": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Length of the rays: 1 reaches the centre."
+    },
+    "weight": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Another factor on the strength."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 1.0,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "samples": {
+     "type": "number",
+     "default": 48.0,
+     "min": 4.0,
+     "max": 100.0,
+     "doc": "Steps along a ray: more is smoother and slower."
+    }
+   }
+  },
+  "edgeGlow": {
+   "doc": "Edge Glow: Sobel edge mask, blurred and composited.",
+   "group": "light",
+   "origin": "VideoFlow 'edgeGlow' (Apache-2.0)",
+   "file": "effects/edgeGlow.glsl",
+   "params": {
+    "strength": {
+     "type": "number",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 4.0,
+     "doc": "Strength of the glow; 0 none."
+    },
+    "threshold": {
+     "type": "number",
+     "default": 0.15,
+     "min": 0.0,
+     "max": 2.0,
+     "doc": "How strong an edge must be to glow; higher leaves faint ones out."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.007111,
+     "min": 0.0,
+     "max": 0.088889,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "sample_distance": {
+     "type": "number",
+     "default": 0.000889,
+     "min": 0.000356,
+     "max": 0.008889,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of the glow."
+    },
+    "blend_mode": {
+     "type": "enum",
+     "options": [
+      "add",
+      "screen",
+      "normal"
+     ],
+     "default": "screen",
+     "doc": "How it is laid over the layer."
+    }
+   },
+   "pad": {
+    "radius": 1.5
+   }
+  },
+  "lightLeak": {
+   "doc": "Light Leak: soft colored gradient blob blended over the layer.",
+   "group": "light",
+   "origin": "VideoFlow 'lightLeak' (Apache-2.0)",
+   "file": "effects/lightLeak.glsl",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.6,
+     "min": 0.0,
+     "max": 2.0,
+     "doc": "Strength; 0 none."
+    },
+    "scale": {
+     "type": "number",
+     "default": 0.6,
+     "min": 0.01,
+     "max": 4.0,
+     "doc": "Size of the leak, fraction of the layer box."
+    },
+    "softness": {
+     "type": "number",
+     "default": 0.3,
+     "min": 0.0001,
+     "max": 2.0,
+     "doc": "Softness of its edge, fraction of the layer box."
+    },
+    "angle": {
+     "type": "number",
+     "default": 30.0,
+     "min": 0.0,
+     "max": 360.0,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "position_x": {
+     "type": "number",
+     "default": 0.2,
+     "min": -0.5,
+     "max": 1.5,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "position_y": {
+     "type": "number",
+     "default": 0.2,
+     "min": -0.5,
+     "max": 1.5,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "color_a": {
+     "type": "color",
+     "default": "#ff8a3d",
+     "doc": "Colour towards its edge."
+    },
+    "color_b": {
+     "type": "color",
+     "default": "#ffd96b",
+     "doc": "Colour at its middle."
+    },
+    "blend_mode": {
+     "type": "enum",
+     "options": [
+      "screen",
+      "add",
+      "softLight"
+     ],
+     "default": "screen",
+     "doc": "How it is laid over the layer."
+    },
+    "shape": {
+     "type": "enum",
+     "options": [
+      "linear",
+      "radial",
+      "organic"
+     ],
+     "default": "organic",
+     "doc": "linear a band across angle, radial a round spot, organic a spot broken up by noise."
+    }
+   }
+  },
+  "channelBlur": {
+   "doc": "Blurs red, green and blue on their own.",
+   "group": "blur",
+   "origin": "OpenKatana 'local_channel_blur' (Apache-2.0): parameters and ranges ported, shader written here; repeat_edge_pixels and region left out",
+   "params": {
+    "red": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "green": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "blue": {
+     "type": "number",
+     "default": 0.01,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "dimensions": {
+     "type": "enum",
+     "options": [
+      "both",
+      "horizontal",
+      "vertical"
+     ],
+     "default": "both",
+     "doc": "Blur both ways, only sideways or only up and down."
+    }
+   },
+   "pad": {
+    "red": 1.5,
+    "green": 1.5,
+    "blue": 1.5
+   },
+   "file": "effects/channelBlur.glsl"
+  },
+  "unsharpMask": {
+   "doc": "Sharpens: adds amount % of the difference to a blurred copy where it exceeds threshold.",
+   "group": "blur",
+   "origin": "OpenKatana 'local_unsharp_mask' (Apache-2.0): parameters and ranges ported, shader written here; region left out",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 50,
+     "min": 0,
+     "max": 500,
+     "doc": "Percent."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.001852,
+     "min": 0,
+     "max": 0.231481,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "threshold": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 255,
+     "doc": "0-255."
+    }
+   },
+   "file": "effects/unsharpMask.glsl"
+  },
+  "tiltShift": {
+   "doc": "The miniature look: a sharp band through center, blur growing beyond it.",
+   "group": "blur",
+   "origin": "OpenKatana 'local_tilt_shift' (Apache-2.0): parameters and ranges ported, shader written here; center is a y fraction (the [x, y] form left out)",
+   "params": {
+    "center": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "angle": {
+     "type": "number",
+     "default": 0,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "band": {
+     "type": "number",
+     "default": 0.25,
+     "min": 0,
+     "max": 1,
+     "doc": "Sharp band, fraction of the box height."
+    },
+    "feather": {
+     "type": "number",
+     "default": 0.25,
+     "min": 0,
+     "max": 1,
+     "doc": "Ramp to full blur, fraction of the box height."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.018519,
+     "min": 0,
+     "max": 0.462963,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "saturation": {
+     "type": "number",
+     "default": 1.3,
+     "min": 0,
+     "max": 4,
+     "doc": "Factor: 1 unchanged, above 1 more colourful, 0 grey."
+    }
+   },
+   "file": "effects/tiltShift.glsl"
+  },
+  "cameraLensBlur": {
+   "doc": "Lens (bokeh) blur: a disc kernel that makes bright points into discs, brightened by highlight gain above the threshold.",
+   "group": "blur",
+   "origin": "OpenKatana 'local_camera_lens_blur' (Apache-2.0): parameters and ranges ported, shader written here; iris shape, blur map, clip and focal distance left out",
+   "params": {
+    "radius": {
+     "type": "number",
+     "default": 0.009259,
+     "min": 0,
+     "max": 0.462963,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "highlight_gain": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 100,
+     "doc": "How much brighter the discs of bright points become; 0 not at all."
+    },
+    "highlight_threshold": {
+     "type": "number",
+     "default": 255,
+     "min": 0,
+     "max": 255,
+     "doc": "0-255."
+    }
+   },
+   "pad": {
+    "radius": 1
+   },
+   "file": "effects/cameraLensBlur.glsl"
+  },
+  "twirl": {
+   "doc": "Rotates the picture round center by angle, easing to none at radius.",
+   "group": "distort",
+   "origin": "OpenKatana 'local_twirl' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "angle": {
+     "type": "number",
+     "default": 90,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees, positive clockwise."
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.001,
+     "max": 4,
+     "doc": "Fraction of the smaller side of the box."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    }
+   },
+   "file": "effects/twirl.glsl"
+  },
+  "bulge": {
+   "doc": "Magnifies (height > 0) or pinches (height < 0) an ellipse round center.",
+   "group": "distort",
+   "origin": "OpenKatana 'local_bulge' (Apache-2.0): parameters and ranges ported, shader written here; pin and quality left out; the pinch inverse is solved iteratively",
+   "params": {
+    "height": {
+     "type": "number",
+     "default": 1,
+     "min": -4,
+     "max": 4,
+     "doc": "1 doubles the middle; negative pinches."
+    },
+    "horizontal_radius": {
+     "type": "number",
+     "default": 0.277778,
+     "min": 0.000925925925925926,
+     "max": 18.518519,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "vertical_radius": {
+     "type": "number",
+     "default": 0.277778,
+     "min": 0.000925925925925926,
+     "max": 18.518519,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "taper": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "doc": "0 a round dome, 1 a narrow peak."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    }
+   },
+   "file": "effects/bulge.glsl"
+  },
+  "polarCoordinates": {
+   "doc": "Wraps the picture round the centre (rectToPolar) or unrolls a circle into rows (polarToRect); interpolation mixes from the original.",
+   "group": "distort",
+   "origin": "OpenKatana 'local_polar' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "interpolation": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 the original, 1 fully bent; animate it to bend the picture."
+    },
+    "conversion": {
+     "type": "enum",
+     "options": [
+      "rectToPolar",
+      "polarToRect"
+     ],
+     "default": "rectToPolar",
+     "doc": "rectToPolar bends the picture into a disc, polarToRect unrolls a disc into rows."
+    }
+   },
+   "file": "effects/polarCoordinates.glsl"
+  },
+  "kaleidoscope": {
+   "doc": "Folds the picture round center into segments wedges and rings of size.",
+   "group": "distort",
+   "origin": "OpenKatana 'local_kaleidoscope' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "segments": {
+     "type": "int",
+     "default": 6,
+     "min": 2,
+     "max": 32,
+     "doc": "Number of wedges."
+    },
+    "rotation": {
+     "type": "number",
+     "default": 0,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "size": {
+     "type": "number",
+     "default": 0.333333,
+     "min": 0.000925925925925926,
+     "max": 18.518519,
+     "unit": "h",
+     "doc": "Ring size. Fraction of the canvas height."
+    },
+    "mirroring": {
+     "type": "bool",
+     "default": true,
+     "doc": "Flip every other wedge, so they meet without a seam."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    }
+   },
+   "file": "effects/kaleidoscope.glsl"
+  },
+  "mirror": {
+   "doc": "Reflects the picture across the line through the reflection center at angle: 0 mirrors the left half onto the right.",
+   "group": "distort",
+   "origin": "OpenKatana 'local_mirror' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "angle": {
+     "type": "number",
+     "default": 0,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees, clockwise."
+    },
+    "center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    }
+   },
+   "file": "effects/mirror.glsl"
+  },
+  "fractalNoise": {
+   "doc": "Fractal noise that fills the layer box: octaves of value noise, basic or turbulent, evolving over time.",
+   "group": "generate",
+   "origin": "OpenKatana 'local_fractal_noise' (Apache-2.0): parameters and ranges ported, shader written here; cycle, tint and sub_rotation left out",
+   "params": {
+    "fractal_type": {
+     "type": "enum",
+     "options": [
+      "basic",
+      "turbulentSharp",
+      "turbulentSmooth"
+     ],
+     "default": "basic",
+     "doc": "basic is cloudy, turbulentSharp has creases, turbulentSmooth rounded ones."
+    },
+    "noise_type": {
+     "type": "enum",
+     "options": [
+      "block",
+      "linear",
+      "softLinear",
+      "spline"
+     ],
+     "default": "softLinear",
+     "doc": "How the cells pass into each other, from hard blocks to a smooth spline."
+    },
+    "scale": {
+     "type": "number",
+     "default": 100,
+     "min": 1,
+     "max": 100000,
+     "doc": "Percent; 100 = features 100 px at 1080."
+    },
+    "rotation": {
+     "type": "number",
+     "default": 0,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "complexity": {
+     "type": "number",
+     "default": 6,
+     "min": 1,
+     "max": 20,
+     "doc": "Layers of finer detail; a fraction fades the last one in."
+    },
+    "sub_influence": {
+     "type": "number",
+     "default": 70,
+     "min": 0,
+     "max": 100,
+     "doc": "Percent."
+    },
+    "sub_scaling": {
+     "type": "number",
+     "default": 56,
+     "min": 10,
+     "max": 100,
+     "doc": "Percent."
+    },
+    "evolution": {
+     "type": "number",
+     "default": 0,
+     "min": -100000.0,
+     "max": 100000.0,
+     "doc": "Revolutions."
+    },
+    "speed": {
+     "type": "number",
+     "default": 0.2,
+     "min": -100,
+     "max": 100,
+     "doc": "Revolutions a second."
+    },
+    "offset_x": {
+     "type": "number",
+     "default": 0,
+     "min": -100,
+     "max": 100,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "offset_y": {
+     "type": "number",
+     "default": 0,
+     "min": -100,
+     "max": 100,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Swap black and white."
+    },
+    "contrast": {
+     "type": "number",
+     "default": 100,
+     "min": 0,
+     "max": 10000,
+     "doc": "Percent."
+    },
+    "brightness": {
+     "type": "number",
+     "default": 0,
+     "min": -1000,
+     "max": 1000,
+     "doc": "Percent."
+    },
+    "overflow": {
+     "type": "enum",
+     "options": [
+      "clip",
+      "softClamp",
+      "wrap"
+     ],
+     "default": "clip",
+     "doc": "Values outside black to white: clip cuts them, softClamp bends them in, wrap starts again from black."
+    },
+    "keep_alpha": {
+     "type": "bool",
+     "default": false,
+     "doc": "Keep the layer's own alpha (else the noise fills the box)."
+    }
+   },
+   "file": "effects/fractalNoise.glsl"
+  },
+  "cellPattern": {
+   "doc": "Cells (Voronoi) that fill the layer box: bubbles, crystals, plates or tubular, evolving over time.",
+   "group": "generate",
+   "origin": "OpenKatana 'local_cell_pattern' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "pattern": {
+     "type": "enum",
+     "options": [
+      "bubbles",
+      "crystals",
+      "plates",
+      "tubular"
+     ],
+     "default": "bubbles",
+     "doc": "bubbles round light cells, crystals cells with dark borders, plates flat greys, tubular light borders on dark."
+    },
+    "size": {
+     "type": "number",
+     "default": 0.055556,
+     "min": 0.000925925925925926,
+     "max": 1.851852,
+     "unit": "h",
+     "doc": "Cell size. Fraction of the canvas height."
+    },
+    "disperse": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 a regular grid, 1 irregular."
+    },
+    "evolution": {
+     "type": "number",
+     "default": 0,
+     "min": -100000.0,
+     "max": 100000.0,
+     "doc": "Revolutions."
+    },
+    "speed": {
+     "type": "number",
+     "default": 0.2,
+     "min": -100,
+     "max": 100,
+     "doc": "Revolutions a second."
+    },
+    "seed": {
+     "type": "int",
+     "default": 1,
+     "min": 0,
+     "max": 100000,
+     "doc": "Another value gives other cells."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Swap black and white."
+    },
+    "contrast": {
+     "type": "number",
+     "default": 100,
+     "min": 0,
+     "max": 10000,
+     "doc": "Percent."
+    },
+    "brightness": {
+     "type": "number",
+     "default": 0,
+     "min": -1000,
+     "max": 1000,
+     "doc": "Percent."
+    },
+    "overflow": {
+     "type": "enum",
+     "options": [
+      "clip",
+      "softClamp",
+      "wrap"
+     ],
+     "default": "clip",
+     "doc": "Values outside black to white: clip cuts them, softClamp bends them in, wrap starts again from black."
+    },
+    "keep_alpha": {
+     "type": "bool",
+     "default": false,
+     "doc": "Keep the layer's own alpha (else the noise fills the box)."
+    }
+   },
+   "file": "effects/cellPattern.glsl"
+  },
+  "gradientRamp": {
+   "doc": "A linear or radial gradient from start to end that fills the box.",
+   "group": "generate",
+   "origin": "OpenKatana 'local_gradient_ramp' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "start_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "start_y": {
+     "type": "number",
+     "default": 0,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "end_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "end_y": {
+     "type": "number",
+     "default": 1,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "start_color": {
+     "type": "color",
+     "default": "#000000",
+     "doc": "Colour at the start point."
+    },
+    "end_color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour at the end point."
+    },
+    "shape": {
+     "type": "enum",
+     "options": [
+      "linear",
+      "radial"
+     ],
+     "default": "linear",
+     "doc": "linear from start to end; radial round start with end on the rim."
+    },
+    "scatter": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "doc": "Fine grain that hides steps in the gradient; 0 none."
+    },
+    "keep_alpha": {
+     "type": "bool",
+     "default": false,
+     "doc": "Keep the layer's own alpha."
+    }
+   },
+   "file": "effects/gradientRamp.glsl"
+  },
+  "fourColorGradient": {
+   "doc": "Four colours at four points mixed by inverse distance.",
+   "group": "generate",
+   "origin": "OpenKatana 'local_four_color_gradient' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "point1_x": {
+     "type": "number",
+     "default": 0.1,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "point2_x": {
+     "type": "number",
+     "default": 0.9,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "point3_x": {
+     "type": "number",
+     "default": 0.1,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "point4_x": {
+     "type": "number",
+     "default": 0.9,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "point1_y": {
+     "type": "number",
+     "default": 0.1,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "point2_y": {
+     "type": "number",
+     "default": 0.1,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "point3_y": {
+     "type": "number",
+     "default": 0.9,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "point4_y": {
+     "type": "number",
+     "default": 0.9,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "color1": {
+     "type": "color",
+     "default": "#ffd400",
+     "doc": "Colour at point 1."
+    },
+    "color2": {
+     "type": "color",
+     "default": "#00d46a",
+     "doc": "Colour at point 2."
+    },
+    "color3": {
+     "type": "color",
+     "default": "#ff00a0",
+     "doc": "Colour at point 3."
+    },
+    "color4": {
+     "type": "color",
+     "default": "#0040ff",
+     "doc": "Colour at point 4."
+    },
+    "blend": {
+     "type": "number",
+     "default": 100,
+     "min": 1,
+     "max": 10000,
+     "doc": "Falloff; lower holds each colour's region."
+    },
+    "jitter": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "doc": "Fine grain that hides steps in the gradient; 0 none."
+    },
+    "keep_alpha": {
+     "type": "bool",
+     "default": false,
+     "doc": "Keep the layer's own alpha."
+    }
+   },
+   "file": "effects/fourColorGradient.glsl"
+  },
+  "grid": {
+   "doc": "Grid lines over the layer (or the cells with invert).",
+   "group": "generate",
+   "origin": "OpenKatana 'local_grid' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "anchor_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "anchor_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "width": {
+     "type": "number",
+     "default": 0.092593,
+     "min": 0.000925925925925926,
+     "max": 18.518519,
+     "unit": "h",
+     "doc": "Cell width. Fraction of the canvas height."
+    },
+    "height": {
+     "type": "number",
+     "default": 0.092593,
+     "min": 0.000925925925925926,
+     "max": 18.518519,
+     "unit": "h",
+     "doc": "Cell height. Fraction of the canvas height."
+    },
+    "border": {
+     "type": "number",
+     "default": 0.001852,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Line width. Fraction of the canvas height."
+    },
+    "feather": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Fill the cells and leave the lines clear."
+    },
+    "color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of the lines (of the cells with invert)."
+    }
+   },
+   "file": "effects/grid.glsl"
+  },
+  "radioWaves": {
+   "doc": "Rings born at the producer frequency times a second that grow and fade, drawn over the layer.",
+   "group": "generate",
+   "origin": "OpenKatana 'local_radio_waves' (Apache-2.0): parameters and ranges ported, shader written here; waves are timed from the composition start; at is left out",
+   "params": {
+    "producer_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "producer_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "frequency": {
+     "type": "number",
+     "default": 1,
+     "min": 0.01,
+     "max": 60,
+     "doc": "Waves a second."
+    },
+    "expansion": {
+     "type": "number",
+     "default": 0.277778,
+     "min": 0,
+     "max": 18.518519,
+     "unit": "h",
+     "doc": "Growth a second. Fraction of the canvas height."
+    },
+    "lifespan": {
+     "type": "number",
+     "default": 2,
+     "min": 0.01,
+     "max": 60,
+     "doc": "Seconds."
+    },
+    "shape": {
+     "type": "enum",
+     "options": [
+      "circle",
+      "square",
+      "polygon"
+     ],
+     "default": "circle",
+     "doc": "Form of a wave."
+    },
+    "sides": {
+     "type": "int",
+     "default": 6,
+     "min": 3,
+     "max": 64,
+     "doc": "Corners of a polygon."
+    },
+    "color": {
+     "type": "color",
+     "default": "#ffffff",
+     "doc": "Colour of the waves."
+    },
+    "start_width": {
+     "type": "number",
+     "default": 0.009259,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "end_width": {
+     "type": "number",
+     "default": 0.001852,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "fade_in": {
+     "type": "number",
+     "default": 0.1,
+     "min": 0,
+     "max": 60,
+     "doc": "Seconds from birth to full strength."
+    },
+    "fade_out": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0,
+     "max": 60,
+     "doc": "Seconds of fading at the end of lifespan."
+    }
+   },
+   "file": "effects/radioWaves.glsl"
+  },
+  "lensFlare": {
+   "doc": "A lens flare: a bright core with a halo and ghosts along the line through the centre of the box.",
+   "group": "light",
+   "origin": "OpenKatana 'local_lens_flare' (Apache-2.0): parameters and ranges ported, shader written here; lens types, flicker and seed left out",
+   "params": {
+    "position_x": {
+     "type": "number",
+     "default": 0.25,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "position_y": {
+     "type": "number",
+     "default": 0.25,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "brightness": {
+     "type": "number",
+     "default": 100,
+     "min": 0,
+     "max": 300,
+     "doc": "Percent."
+    },
+    "tint": {
+     "type": "color",
+     "default": "#ffe2b0",
+     "doc": "Colour of the light."
+    },
+    "streak": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0,
+     "max": 2,
+     "doc": "Strength of the flat horizontal streak; 0 none."
+    },
+    "ghosts": {
+     "type": "int",
+     "default": 4,
+     "min": 0,
+     "max": 8,
+     "doc": "Number of discs on the line through the centre of the box."
+    }
+   },
+   "file": "effects/lensFlare.glsl"
+  },
+  "motionTile": {
+   "doc": "Repeats the picture as tiles; mirror edges flips every other tile.",
+   "group": "stylize",
+   "origin": "OpenKatana 'local_motion_tile' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "tile_center_x": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "doc": "0 = left, 1 = right of the layer box."
+    },
+    "tile_center_y": {
+     "type": "number",
+     "default": 0.5,
+     "min": -1,
+     "max": 2,
+     "flip_y": true,
+     "doc": "0 = top, 1 = bottom of the layer box."
+    },
+    "tile_width": {
+     "type": "number",
+     "default": 50,
+     "min": 1,
+     "max": 1000,
+     "doc": "Percent of the box."
+    },
+    "tile_height": {
+     "type": "number",
+     "default": 50,
+     "min": 1,
+     "max": 1000,
+     "doc": "Percent of the box."
+    },
+    "output_width": {
+     "type": "number",
+     "default": 100,
+     "min": 0,
+     "max": 1000,
+     "doc": "Percent."
+    },
+    "output_height": {
+     "type": "number",
+     "default": 100,
+     "min": 0,
+     "max": 1000,
+     "doc": "Percent."
+    },
+    "mirror_edges": {
+     "type": "bool",
+     "default": false,
+     "doc": "Flip every other tile, so the edges meet."
+    },
+    "phase": {
+     "type": "number",
+     "default": 0,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees."
+    },
+    "horizontal_phase_shift": {
+     "type": "bool",
+     "default": false,
+     "doc": "phase shifts every other row sideways instead of every other column up and down."
+    }
+   },
+   "file": "effects/motionTile.glsl"
+  },
+  "findEdges": {
+   "doc": "Sobel edges drawn dark on white (invert: bright on black); blend mixes the original back.",
+   "group": "stylize",
+   "origin": "OpenKatana 'local_find_edges' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "invert": {
+     "type": "bool",
+     "default": false,
+     "doc": "Bright edges on black instead of dark ones on white."
+    },
+    "blend": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "doc": "0 edges only, 1 the original."
+    }
+   },
+   "file": "effects/findEdges.glsl"
+  },
+  "emboss": {
+   "doc": "Lights the picture's luma as a height map from direction.",
+   "group": "stylize",
+   "origin": "OpenKatana 'local_emboss' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "direction": {
+     "type": "number",
+     "default": 45,
+     "min": -36000,
+     "max": 36000,
+     "unit": "deg",
+     "doc": "Degrees clockwise from up."
+    },
+    "relief": {
+     "type": "number",
+     "default": 0.001852,
+     "min": 0,
+     "max": 0.092593,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "contrast": {
+     "type": "number",
+     "default": 100,
+     "min": 0,
+     "max": 1000,
+     "doc": "Percent."
+    },
+    "blend": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "doc": "0 the relief only, 1 the original."
+    }
+   },
+   "file": "effects/emboss.glsl"
+  },
+  "scatter": {
+   "doc": "Each pixel shows a random pixel up to amount away.",
+   "group": "stylize",
+   "origin": "OpenKatana 'local_scatter' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "amount": {
+     "type": "number",
+     "default": 0.009259,
+     "min": 0,
+     "max": 0.925926,
+     "unit": "h",
+     "doc": "Fraction of the canvas height."
+    },
+    "grain": {
+     "type": "enum",
+     "options": [
+      "both",
+      "horizontal",
+      "vertical"
+     ],
+     "default": "both",
+     "doc": "Let pixels jump both ways, only sideways or only up and down."
+    },
+    "seed": {
+     "type": "int",
+     "default": 1,
+     "min": 0,
+     "max": 1000000,
+     "doc": "Another value gives other jumps."
+    },
+    "randomize_every_frame": {
+     "type": "bool",
+     "default": false,
+     "doc": "New jumps in every frame; false stands still."
+    }
+   },
+   "file": "effects/scatter.glsl"
+  },
+  "liftGammaGain": {
+   "doc": "Colour grade: lift raises the blacks, gain scales the whites, gamma bends the mids, then saturation.",
+   "group": "color",
+   "origin": "OpenKatana 'local_lift_gamma_gain' (Apache-2.0): parameters and ranges ported, shader written here",
+   "params": {
+    "lift": {
+     "type": "vec3",
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "doc": "[r, g, b], -1 to 1."
+    },
+    "gamma": {
+     "type": "vec3",
+     "default": [
+      1,
+      1,
+      1
+     ],
+     "doc": "[r, g, b], above 0."
+    },
+    "gain": {
+     "type": "vec3",
+     "default": [
+      1,
+      1,
+      1
+     ],
+     "doc": "[r, g, b], 0 to 4."
+    },
+    "saturation": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 4,
+     "doc": "Factor after the grade: 0 grey, 1 unchanged."
+    },
+    "mix": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 the original, 1 the grade."
+    }
+   },
+   "file": "effects/liftGammaGain.glsl"
+  },
+  "curves": {
+   "doc": "Tone curves: master and per channel, 2-8 points [x, y] (0-1) each, joined by straight segments.",
+   "group": "color",
+   "origin": "OpenKatana 'local_curves' (Apache-2.0): parameters and ranges ported, shader written here; smooth (spline) segments left out: points are joined linearly",
+   "params": {
+    "master": {
+     "type": "curve",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "doc": "[[in, out], ...], 0..1, in rising order; applied to all three channels first."
+    },
+    "red": {
+     "type": "curve",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "doc": "The same for red, after master."
+    },
+    "green": {
+     "type": "curve",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "doc": "The same for green, after master."
+    },
+    "blue": {
+     "type": "curve",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "doc": "The same for blue, after master."
+    },
+    "mix": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 the original, 1 the curves."
+    }
+   },
+   "file": "effects/curves.glsl"
+  },
+  "lut": {
+   "doc": "3D colour lookup table: a LUT picture (or a .cube file) maps every colour, trilinear between its entries.",
+   "group": "color",
+   "origin": "Code2Video",
+   "params": {
+    "image": {
+     "type": "image",
+     "default": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAADwyuo0AAAAGUlEQVR42mNgYGD4z8DAwPD/P8N/FggTAgBP/gUAT7vK1AAAAABJRU5ErkJggg==",
+     "doc": "The LUT: a strip of N slices N x N (N*N x N, e.g. 1024 x 32, or N x N*N), a square grid of k x k slices (k^3 x k^3, e.g. 512 x 512 = 64 slices of 64), or a .cube file. Red across a slice, green down, one slice per blue step, left to right then top to bottom. Default: the identity."
+    },
+    "intensity": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1,
+     "doc": "0 the input, 1 the LUT's colours."
+    },
+    "space": {
+     "type": "enum",
+     "options": [
+      "srgb",
+      "logc"
+     ],
+     "default": "srgb",
+     "doc": "What the LUT takes: srgb, the layer's display (sRGB-encoded) values; logc, those values decoded to linear and encoded as ARRI LogC (EI 800), the lookup of Unity URP / HDRP grading LUTs."
+    },
+    "exposure": {
+     "type": "number",
+     "default": 0,
+     "min": -10,
+     "max": 10,
+     "doc": "Stops, applied in linear light before the lookup (as a game's post exposure before its grading LUT)."
+    }
+   },
+   "file": "effects/lut.glsl"
+  }
+ }
+}

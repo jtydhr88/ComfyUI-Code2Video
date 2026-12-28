@@ -1,0 +1,561 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"headline\": {\n  \"type\": \"string\",\n  \"default\": \"Most renders now run on the GPU\",\n  \"label\": \"Headline\",\n  \"doc\": \"takeaway headline (<= 7 words)\",\n  \"docs\": {\n   \"zh\": \"说出结论的大标题（英文不超过 7 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"大标题\"\n  }\n },\n \"stat_suffix\": {\n  \"type\": \"string\",\n  \"default\": \"%\",\n  \"label\": \"Stat suffix\",\n  \"doc\": \"suffix of the number\",\n  \"docs\": {\n   \"zh\": \"大数字后面的符号或单位\"\n  },\n  \"labels\": {\n   \"zh\": \"大数字后缀\"\n  }\n },\n \"legend1\": {\n  \"type\": \"string\",\n  \"default\": \"GPU workers  64%\",\n  \"label\": \"Legend 1\",\n  \"doc\": \"legend row 1 (label and value as text)\",\n  \"docs\": {\n   \"zh\": \"图例第 1 行（名称和数值，按文字填写）\"\n  },\n  \"labels\": {\n   \"zh\": \"图例 1\"\n  }\n },\n \"legend2\": {\n  \"type\": \"string\",\n  \"default\": \"CPU workers  23%\",\n  \"label\": \"Legend 2\",\n  \"doc\": \"legend row 2 (label and value as text)\",\n  \"docs\": {\n   \"zh\": \"图例第 2 行（名称和数值，按文字填写）\"\n  },\n  \"labels\": {\n   \"zh\": \"图例 2\"\n  }\n },\n \"legend3\": {\n  \"type\": \"string\",\n  \"default\": \"Cloud burst  13%\",\n  \"label\": \"Legend 3\",\n  \"doc\": \"legend row 3 (label and value as text)\",\n  \"docs\": {\n   \"zh\": \"图例第 3 行（名称和数值，按文字填写）\"\n  },\n  \"labels\": {\n   \"zh\": \"图例 3\"\n  }\n },\n \"source\": {\n  \"type\": \"string\",\n  \"default\": \"Source: render farm logs, 2026\",\n  \"label\": \"Source\",\n  \"doc\": \"source line at the foot\",\n  \"docs\": {\n   \"zh\": \"画面底部的数据来源\"\n  },\n  \"labels\": {\n   \"zh\": \"数据来源\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"accent2\": {\n  \"type\": \"color\",\n  \"default\": \"#38bdf9\",\n  \"label\": \"Second colour\",\n  \"labels\": {\n   \"zh\": \"第二种颜色\"\n  }\n },\n \"stat\": {\n  \"type\": \"number\",\n  \"default\": 64,\n  \"label\": \"Large number\",\n  \"labels\": {\n   \"zh\": \"大数字\"\n  }\n },\n \"data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\nGPU,64\\nCPU,23\\nCloud,13\",\n  \"label\": \"Chart, data\",\n  \"labels\": {\n   \"zh\": \"图表数据\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n },\n \"third\": {\n  \"type\": \"color\",\n  \"default\": \"#97a1b5\",\n  \"label\": \"Third colour\",\n  \"labels\": {\n   \"zh\": \"第三种颜色\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Ring chart"
+  },
+  "inputs": {
+   "data": [
+    "form_data",
+    0
+   ],
+   "chart": "donut",
+   "width": 0.42,
+   "height": 0.74,
+   "entrance": "grow",
+   "font_size": 0.03,
+   "axis": false,
+   "labels": false,
+   "values": false,
+   "legend": false,
+   "entrance_duration": 1.4,
+   "inner_radius": 0.72,
+   "colors": "[\"{{accent}}\", \"{{accent2}}\", \"{{third}}\"]",
+   "easing": "easeOutQuart",
+   "start": 0.2,
+   "font": "Inter",
+   "text_color": "#ffffff",
+   "axis_color": "#ffffff26",
+   "grid_color": "#ffffff1a",
+   "track_color": "#ffffff1a",
+   "cell_color": "#ffffff1a",
+   "tooltip_fill": "#1c273b",
+   "tooltip_color": "#ffffff"
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.52
+  }
+ },
+ "5": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Large number"
+  },
+  "inputs": {
+   "from": 0,
+   "to": [
+    "form_stat",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "{{stat_suffix}}",
+   "font": "Inter",
+   "count_duration": 1.5,
+   "size": 0.13,
+   "weight": 800,
+   "color": "#ffffff",
+   "easing": "easeOutExpo",
+   "letter_spacing": -0.03,
+   "start": 0.4
+  }
+ },
+ "6": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "5",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.52
+  }
+ },
+ "7": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "6",
+    0
+   ],
+   "preset": "scale",
+   "duration": 0.6,
+   "easing": "easeOutQuart",
+   "delay": 0.0
+  }
+ },
+ "8": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline"
+  },
+  "inputs": {
+   "text": "{{headline}}",
+   "size": 0.07,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "align": "left",
+   "max_width": 0.38,
+   "line_height": 1.05
+  }
+ },
+ "9": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "8",
+    0
+   ],
+   "x": 0.56,
+   "y": 0.22,
+   "anchor_x": 0.0,
+   "anchor_y": 0.0
+  }
+ },
+ "10": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.5,
+   "stagger": 0.1,
+   "delay": 0.2,
+   "easing": "easeOutQuart"
+  }
+ },
+ "11": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Legend 1, dot"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{{accent}}",
+   "width": 0.0125,
+   "height": 0.0222
+  }
+ },
+ "12": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "x": 0.5665,
+   "y": 0.56
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Legend 1"
+  },
+  "inputs": {
+   "text": "{{legend1}}",
+   "size": 0.034,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.56,
+   "anchor_x": 0.0
+  }
+ },
+ "15": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Legend 1 with its dot"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "12",
+    0
+   ],
+   "layers.layer1": [
+    "14",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "15",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.45,
+   "easing": "easeOutQuart",
+   "delay": 1.0
+  }
+ },
+ "17": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Legend 2, dot"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{{accent2}}",
+   "width": 0.0125,
+   "height": 0.0222
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.5665,
+   "y": 0.645
+  }
+ },
+ "19": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Legend 2"
+  },
+  "inputs": {
+   "text": "{{legend2}}",
+   "size": 0.034,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "20": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "19",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.645,
+   "anchor_x": 0.0
+  }
+ },
+ "21": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Legend 2 with its dot"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "18",
+    0
+   ],
+   "layers.layer1": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "21",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.45,
+   "easing": "easeOutQuart",
+   "delay": 1.09
+  }
+ },
+ "23": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Legend 3, dot"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{{third}}",
+   "width": 0.0125,
+   "height": 0.0222
+  }
+ },
+ "24": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "23",
+    0
+   ],
+   "x": 0.5665,
+   "y": 0.7300000000000001
+  }
+ },
+ "25": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Legend 3"
+  },
+  "inputs": {
+   "text": "{{legend3}}",
+   "size": 0.034,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left"
+  }
+ },
+ "26": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "25",
+    0
+   ],
+   "x": 0.585,
+   "y": 0.7300000000000001,
+   "anchor_x": 0.0
+  }
+ },
+ "27": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Legend 3 with its dot"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "24",
+    0
+   ],
+   "layers.layer1": [
+    "26",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "27",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.45,
+   "easing": "easeOutQuart",
+   "delay": 1.18
+  }
+ },
+ "29": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Source"
+  },
+  "inputs": {
+   "text": "{{source}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left",
+   "letter_spacing": 0.0
+  }
+ },
+ "30": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "29",
+    0
+   ],
+   "x": 0.56,
+   "y": 0.86,
+   "anchor_x": 0.0
+  }
+ },
+ "31": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "30",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "easing": "linear",
+   "delay": 1.5
+  }
+ },
+ "32": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole chart page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "4",
+    0
+   ],
+   "layers.layer1": [
+    "7",
+    0
+   ],
+   "layers.layer2": [
+    "10",
+    0
+   ],
+   "layers.layer3": [
+    "16",
+    0
+   ],
+   "layers.layer4": [
+    "22",
+    0
+   ],
+   "layers.layer5": [
+    "28",
+    0
+   ],
+   "layers.layer6": [
+    "31",
+    0
+   ],
+   "start": 0.0,
+   "duration": 6.0
+  }
+ },
+ "33": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1\n6.0: 1.025",
+   "easing": "easeInOutSine"
+  }
+ },
+ "34": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "32",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "33",
+    0
+   ]
+  }
+ },
+ "35": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "34",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "easeInCubic"
+  }
+ },
+ "36": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "35",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "37": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "36",
+    0
+   ],
+   "filename_prefix": "code2video/chart-donut-share"
+  }
+ },
+ "form_stat": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Large number (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "stat"
+  }
+ },
+ "form_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Chart, data (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "data"
+  }
+ }
+}

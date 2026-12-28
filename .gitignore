@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+/out/
+.worktrees/
+/research/
+node_modules/

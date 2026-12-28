@@ -1,0 +1,15 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"settled.\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"bg_start\": {\n  \"type\": \"color\",\n  \"default\": \"#0f2027\",\n  \"label\": \"Background, top left\",\n  \"labels\": {\n   \"zh\": \"背景左上\"\n  }\n },\n \"bg_end\": {\n  \"type\": \"color\",\n  \"default\": \"#2c5364\",\n  \"label\": \"Background, bottom right\",\n  \"labels\": {\n   \"zh\": \"背景右下\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 135, \"stops\": [[0, \"{{bg_start}}\"], [1, \"{{bg_end}}\"]]}"}},
+  "2": {"class_type": "LoadImage", "_meta": {"title": "Logo"}, "inputs": {"image": "c2v_test_image.png"}},
+  "3": {"class_type": "C2V_ImageLayer", "_meta": {"title": "Logo on screen"}, "inputs": {"image": ["2", 0], "mask": ["2", 1], "width": 0.2, "height": 0.27, "radius": 0.02}},
+  "4": {"class_type": "C2V_Spring", "inputs": {"from": 0.0, "to": 1.0, "start": 0.2, "stiffness": 60, "damping": 7}},
+  "5": {"class_type": "C2V_MotionPath", "inputs": {"layer": ["3", 0], "path": "M -0.15 0.85 Q 0.2 0.1, 0.5 0.45", "progress": ["4", 0]}},
+  "6": {"class_type": "C2V_Spring", "inputs": {"from": 0.3, "to": 1.0, "start": 0.2, "stiffness": 90, "damping": 6}},
+  "7": {"class_type": "C2V_Animate", "inputs": {"target": ["5", 0], "property": "scale", "value": ["6", 0]}},
+  "8": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text"}, "inputs": {"text": "{{word}}", "size": 0.08, "color": "{{text}}", "weight": 700}},
+  "9": {"class_type": "C2V_Transform", "inputs": {"target": ["8", 0], "y": 0.8}},
+  "10": {"class_type": "C2V_TextAnimator", "inputs": {"layer": ["9", 0], "split": "char", "preset": "blur", "duration": 0.4, "stagger": 0.05, "delay": 1.8}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 960, "height": 540, "fps": 30, "duration": 4, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["7", 0], "layers.layer2": ["10", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/anim_logo_path_spring", "quality": "final"}}
+}

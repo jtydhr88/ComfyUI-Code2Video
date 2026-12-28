@@ -1,0 +1,419 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"words\": {\n  \"type\": \"string\",\n  \"default\": \"Here is a trick nobody told me. Put your captions on screen one word at a time, big and bold, right in the middle. Your viewers keep watching.\",\n  \"label\": \"What is said, a hint for the transcription\",\n  \"labels\": {\n   \"zh\": \"说话内容，给语音识别作提示\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Captions, colour\",\n  \"labels\": {\n   \"zh\": \"字幕颜色\"\n  }\n },\n \"neon1\": {\n  \"type\": \"color\",\n  \"default\": \"#3ff0ff\",\n  \"label\": \"Neon rings\",\n  \"labels\": {\n   \"zh\": \"霓虹圆环\"\n  }\n },\n \"neon2\": {\n  \"type\": \"color\",\n  \"default\": \"#ff4fd8\",\n  \"label\": \"Neon triangle\",\n  \"labels\": {\n   \"zh\": \"霓虹三角\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Clip of the speaker"
+  },
+  "inputs": {
+   "file": "c2v_talk.mp4"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Transcribe",
+  "_meta": {
+   "title": "Words of the voice"
+  },
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "model": "small",
+   "language": "en",
+   "prompt": [
+    "form_words",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "C2V_WordTimings",
+  "_meta": {
+   "title": "End of the speech"
+  },
+  "inputs": {
+   "timings": [
+    "3",
+    0
+   ],
+   "index": -1,
+   "edge": "end",
+   "offset": 0.6
+  }
+ },
+ "5": {
+  "class_type": "C2V_VideoLayer",
+  "_meta": {
+   "title": "Speaker on screen"
+  },
+  "inputs": {
+   "video": [
+    "1",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover",
+   "audio": true
+  }
+ },
+ "6": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "7": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "6",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.45, \"radius\": 0.85, \"softness\": 0.5}"
+  }
+ },
+ "8": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Neon ring, large"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.5 0.06 A 0.44 0.44 0 1 1 0.4999 0.06 Z",
+   "fill": "rgba(0,0,0,0)",
+   "width": 0.3,
+   "height": 0.16874999999999998,
+   "stroke_width": 0.0042,
+   "stroke_color": "{{neon1}}",
+   "line_cap": "round",
+   "line_join": "round"
+  }
+ },
+ "9": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 2.2, \"radius\": 0.012, \"threshold\": 0.0, \"color\": \"{{neon1}}\", \"source\": \"alpha\", \"blend_mode\": \"screen\"}"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.085
+  }
+ },
+ "11": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "10",
+    0
+   ],
+   "preset": "draw",
+   "duration": 0.9,
+   "delay": 0.1,
+   "easing": "easeInOutCubic"
+  }
+ },
+ "12": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "noise",
+   "frequency": 7.0,
+   "amplitude": 0.12,
+   "offset": 0.88,
+   "seed": 4
+  }
+ },
+ "13": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Neon ring, small"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.5 0.06 A 0.44 0.44 0 1 1 0.4999 0.06 Z",
+   "fill": "rgba(0,0,0,0)",
+   "width": 0.22,
+   "height": 0.12375,
+   "stroke_width": 0.0042,
+   "stroke_color": "{{neon1}}",
+   "line_cap": "round",
+   "line_join": "round"
+  }
+ },
+ "15": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 2.2, \"radius\": 0.012, \"threshold\": 0.0, \"color\": \"{{neon1}}\", \"source\": \"alpha\", \"blend_mode\": \"screen\"}"
+  }
+ },
+ "16": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.085
+  }
+ },
+ "17": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "16",
+    0
+   ],
+   "preset": "draw",
+   "duration": 0.9,
+   "delay": 0.3,
+   "easing": "easeInOutCubic"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "noise",
+   "frequency": 7.0,
+   "amplitude": 0.12,
+   "offset": 0.88,
+   "seed": 4
+  }
+ },
+ "19": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "18",
+    0
+   ]
+  }
+ },
+ "20": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Neon triangle"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.4 0.3 L 0.72 0.5 L 0.4 0.7 Z",
+   "fill": "rgba(0,0,0,0)",
+   "width": 0.22,
+   "height": 0.12375,
+   "stroke_width": 0.0042,
+   "stroke_color": "{{neon2}}",
+   "line_cap": "round",
+   "line_join": "round"
+  }
+ },
+ "21": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "20",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 2.2, \"radius\": 0.012, \"threshold\": 0.0, \"color\": \"{{neon2}}\", \"source\": \"alpha\", \"blend_mode\": \"screen\"}"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.085
+  }
+ },
+ "23": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "draw",
+   "duration": 0.9,
+   "delay": 0.5,
+   "easing": "easeInOutCubic"
+  }
+ },
+ "24": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "noise",
+   "frequency": 7.0,
+   "amplitude": 0.12,
+   "offset": 0.88,
+   "seed": 4
+  }
+ },
+ "25": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "23",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "24",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "C2V_CaptionsLayer",
+  "_meta": {
+   "title": "Captions"
+  },
+  "inputs": {
+   "captions": [
+    "3",
+    0
+   ],
+   "size": 0.061,
+   "color": "{{text}}",
+   "highlight": "pop",
+   "highlight_color": "{{text}}",
+   "position": "bottom",
+   "font": "Montserrat",
+   "weight": 900,
+   "uppercase": true,
+   "max_chars": 1,
+   "max_lines": 1,
+   "max_width": 0.9,
+   "margin": 0.24,
+   "pop_scale": 1.0,
+   "letter_spacing": 0.02,
+   "page_gap": 0.3,
+   "linger": 0.25,
+   "stroke_width": 0.007,
+   "stroke_color": "#000000",
+   "shadow_color": "rgba(0,0,0,0.85)",
+   "shadow_blur": 0.01,
+   "pop_from": 0.7
+  }
+ },
+ "27": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30,
+   "duration": [
+    "4",
+    1
+   ],
+   "background": "#000000",
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "7",
+    0
+   ],
+   "layers.layer2": [
+    "13",
+    0
+   ],
+   "layers.layer3": [
+    "19",
+    0
+   ],
+   "layers.layer4": [
+    "25",
+    0
+   ],
+   "layers.layer5": [
+    "26",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "27",
+    0
+   ]
+  }
+ },
+ "29": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "27",
+    0
+   ],
+   "filename_prefix": "code2video/tiktok_captions",
+   "quality": "final"
+  }
+ },
+ "form_words": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "What is said, a hint for the transcription (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "words"
+  }
+ }
+}

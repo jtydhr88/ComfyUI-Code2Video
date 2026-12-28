@@ -1,0 +1,11 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"bg_top\": {\n  \"type\": \"color\",\n  \"default\": \"#1b2735\",\n  \"label\": \"Background, top\",\n  \"labels\": {\n   \"zh\": \"背景上方\"\n  }\n },\n \"bg_bottom\": {\n  \"type\": \"color\",\n  \"default\": \"#090a0f\",\n  \"label\": \"Background, bottom\",\n  \"labels\": {\n   \"zh\": \"背景下方\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_3DModel", "_meta": {"title": "Robot arm"}, "inputs": {"src": "c2v_test_arm.glb", "animation": "spin", "fit": 2.4}},
+  "2": {"class_type": "CreateCameraInfo", "_meta": {"title": "Camera at the start"}, "inputs": {"mode": "orbit", "mode.yaw": 20, "mode.pitch": 25, "mode.distance": 4.5, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 40, "zoom": 1.0, "camera_type": "perspective"}},
+  "3": {"class_type": "C2V_3DCamera", "inputs": {"cameras.camera0": ["2", 0]}},
+  "4": {"class_type": "C2V_3DLights", "_meta": {"title": "Lights"}, "inputs": {"light": "directional", "intensity": 3.0, "position_x": 3.0, "position_y": 5.0, "position_z": 4.0}},
+  "5": {"class_type": "C2V_3DScene", "_meta": {"title": "3D scene"}, "inputs": {"objects.object0": ["1", 0], "objects.object1": ["3", 0], "objects.object2": ["4", 0]}},
+  "6": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 180, \"stops\": [[0, \"{{bg_top}}\"], [1, \"{{bg_bottom}}\"]]}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 2.0, "background": "#000000", "layers.layer0": ["6", 0], "layers.layer1": ["5", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/3d_model", "quality": "final"}}
+}

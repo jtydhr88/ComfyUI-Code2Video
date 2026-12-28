@@ -1,0 +1,17 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"Dashboard\",\n  \"label\": \"Text on the screen\",\n  \"labels\": {\n   \"zh\": \"屏幕上的文字\"\n  }\n },\n \"tab\": {\n  \"type\": \"string\",\n  \"default\": \"Dashboard\",\n  \"label\": \"Browser tab\",\n  \"labels\": {\n   \"zh\": \"浏览器标签页标题\"\n  }\n },\n \"url\": {\n  \"type\": \"string\",\n  \"default\": \"app.example.com\",\n  \"label\": \"Browser address\",\n  \"labels\": {\n   \"zh\": \"浏览器地址\"\n  }\n },\n \"start\": {\n  \"type\": \"color\",\n  \"default\": \"#3a86ff\",\n  \"label\": \"Screen, top\",\n  \"labels\": {\n   \"zh\": \"屏幕上方颜色\"\n  }\n },\n \"end\": {\n  \"type\": \"color\",\n  \"default\": \"#8338ec\",\n  \"label\": \"Screen, bottom\",\n  \"labels\": {\n   \"zh\": \"屏幕下方颜色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#e4e7ee\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{{bg}}"}},
+  "2": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Screen background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{start}}\"], [1, \"{{end}}\"]]}"}},
+  "3": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text on the screen"}, "inputs": {"text": "{{word}}", "size": 0.1, "color": "#ffffff", "weight": 800}},
+  "4": {"class_type": "C2V_Transform", "inputs": {"target": ["3", 0], "y": 0.2}},
+  "5": {"class_type": "C2V_Group", "_meta": {"title": "Browser screen"}, "inputs": {"layers.layer0": ["2", 0], "layers.layer1": ["4", 0]}},
+  "6": {"class_type": "C2V_DeviceMockup", "_meta": {"title": "Browser window"}, "inputs": {"device": "browser", "screen": ["5", 0], "width": 0.55, "title": "{{tab}}", "url": "{{url}}", "reflection": 0.25}},
+  "7": {"class_type": "C2V_Transform", "inputs": {"target": ["6", 0], "x": 0.4, "perspective": 2.0}},
+  "8": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 18\n1.5: 0", "easing": "easeOutCubic"}},
+  "9": {"class_type": "C2V_Animate", "inputs": {"target": ["7", 0], "property": "rotation_y", "value": ["8", 0]}},
+  "12": {"class_type": "LoadImage", "_meta": {"title": "Picture on the phone"}, "inputs": {"image": "c2v_test_image.png"}},
+  "13": {"class_type": "C2V_DeviceMockup", "_meta": {"title": "Phone"}, "inputs": {"device": "phone", "screen": ["12", 0], "screen_fit": "cover", "width": 0.14}},
+  "14": {"class_type": "C2V_Transform", "inputs": {"target": ["13", 0], "x": 0.82, "y": 0.5}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 960, "height": 540, "fps": 30, "duration": 2, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["9", 0], "layers.layer2": ["14", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/device_mockup", "quality": "final"}}
+}

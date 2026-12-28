@@ -1,0 +1,3213 @@
+{
+ "refs": {
+  "3d_camera": {
+   "times": [
+    0.0,
+    1.5,
+    2.9
+   ],
+   "commit": "7688634",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_camera.json"
+  },
+  "3d_cards": {
+   "times": [
+    0.2,
+    1.0,
+    2.0,
+    3.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_cards.json"
+  },
+  "3d_lights": {
+   "times": [
+    0.0,
+    1.0,
+    2.0,
+    2.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_lights.json"
+  },
+  "3d_model": {
+   "times": [
+    0.0,
+    0.5,
+    1.2
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_model.json"
+  },
+  "3d_primitive": {
+   "times": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_primitive.json"
+  },
+  "3d_skinned_shadow": {
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "commit": "30c782b",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_skinned_shadow.json"
+  },
+  "3d_turntable": {
+   "times": [
+    0.2,
+    2.0,
+    3.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "examples/api/3d_turntable.json"
+  },
+  "adjust_css": {
+   "times": [
+    0.1,
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "adjust_gl": {
+   "times": [
+    0.2,
+    0.7
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "adjust_masked": {
+   "times": [
+    0.0,
+    0.6
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "adjustment_grade": {
+   "times": [
+    0.5,
+    1.5
+   ],
+   "commit": "f74ece5",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "examples/api/adjustment_grade.json"
+  },
+  "anim_camera": {
+   "times": [
+    0.5,
+    1.0,
+    2.0,
+    2.95
+   ],
+   "commit": "4d40eab",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/anim_camera.json"
+  },
+  "anim_motion_path": {
+   "times": [
+    0.0,
+    0.9,
+    1.6,
+    2.95
+   ],
+   "commit": "4d40eab",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/anim_motion_path.json"
+  },
+  "anim_stagger": {
+   "times": [
+    0.3,
+    0.9,
+    1.7,
+    2.5
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/anim_stagger.json"
+  },
+  "anim_text_animator": {
+   "times": [
+    0.3,
+    1.0,
+    2.0,
+    2.9
+   ],
+   "commit": "4fbc6a1",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/anim_text_animator.json"
+  },
+  "anim_time_remap": {
+   "times": [
+    0.0,
+    0.8,
+    1.5,
+    2.2,
+    2.95
+   ],
+   "commit": "4d40eab",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/anim_time_remap.json"
+  },
+  "b01_shapes": {
+   "times": [
+    0.3,
+    1.5,
+    2.8,
+    3.6,
+    4.15
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "bench/b09_glitch_title": {
+   "times": [
+    0.5,
+    1.5,
+    2.5,
+    4.62
+   ],
+   "commit": "b35bf26",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "examples/api/bench/b09_glitch_title.json"
+  },
+  "blends_css": {
+   "times": [
+    0.0
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "blends_extra": {
+   "times": [
+    0.0
+   ],
+   "commit": "8af91e7",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_camera": {
+   "times": [
+    0.0,
+    0.7,
+    1.4,
+    1.95
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_dolly_zoom": {
+   "times": [
+    0.0,
+    0.7,
+    1.4,
+    1.95
+   ],
+   "commit": "f7907dc",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_media.py"
+  },
+  "c_layer_motion_blur": {
+   "times": [
+    0.0,
+    0.3,
+    0.5,
+    0.6,
+    0.9
+   ],
+   "commit": "025ef10",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_media.py"
+  },
+  "c_mask_effect_order": {
+   "times": [
+    0.0
+   ],
+   "commit": "5f157a6",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_media.py"
+  },
+  "c_masks": {
+   "times": [
+    0.0,
+    0.6,
+    1.4
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_motion_blur": {
+   "times": [
+    0.3,
+    0.6
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_motion_path": {
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_posterize": {
+   "times": [
+    0.0,
+    0.1,
+    0.2,
+    0.55,
+    1.37,
+    1.9
+   ],
+   "commit": "bb00164",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_media.py"
+  },
+  "c_stagger": {
+   "times": [
+    0.1,
+    0.45,
+    0.8,
+    1.2,
+    1.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_time_remap": {
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    1.95
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_track_matte": {
+   "times": [
+    0.0,
+    0.7,
+    1.4
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "c_video_matte": {
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "captions_karaoke": {
+   "times": [
+    0.5,
+    1.0,
+    2.0,
+    2.8
+   ],
+   "commit": "250c968",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/captions_karaoke.json"
+  },
+  "captions_leave": {
+   "times": [
+    0.62,
+    1.0,
+    1.15,
+    1.33,
+    1.38
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "captions_marker": {
+   "times": [
+    0.2,
+    0.5,
+    1.12,
+    1.95
+   ],
+   "commit": "446f676",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "captions_modes": {
+   "times": [
+    0.3,
+    0.9,
+    1.6,
+    2.6
+   ],
+   "commit": "8ed8b61",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "chart_bars": {
+   "times": [
+    0.3,
+    0.8,
+    1.6,
+    2.9
+   ],
+   "commit": "0b26756",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/chart_bars.json"
+  },
+  "counter": {
+   "times": [
+    0.3,
+    1.0,
+    2.9
+   ],
+   "commit": "0b26756",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/counter.json"
+  },
+  "counter_chart_extras": {
+   "times": [
+    0.4,
+    1.0,
+    1.6,
+    2.9
+   ],
+   "commit": "0b26756",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/counter_chart_extras.json"
+  },
+  "cursor_callout": {
+   "times": [
+    1.8,
+    2.6
+   ],
+   "commit": "8afe9bb",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/cursor_callout.json"
+  },
+  "custom_effect": {
+   "times": [
+    0.0,
+    0.7,
+    1.4
+   ],
+   "commit": "bd190ba",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "examples/api/custom_effect.json"
+  },
+  "device_mockup": {
+   "times": [
+    0.3,
+    1.0,
+    1.9
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/device_mockup.json"
+  },
+  "e_callout": {
+   "times": [
+    0.25,
+    0.6,
+    1.0,
+    1.9
+   ],
+   "commit": "899916b",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_chart_bars": {
+   "times": [
+    0.3,
+    0.8,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_chart_highlight": {
+   "times": [
+    0.3,
+    0.55,
+    1.4
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_chart_kinds": {
+   "times": [
+    0.4,
+    1.4
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_chart_more": {
+   "times": [
+    0.5,
+    1.0,
+    1.9
+   ],
+   "commit": "1107c62",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_counter": {
+   "times": [
+    0.0,
+    0.5,
+    0.95,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_counter_board": {
+   "times": [
+    0.0,
+    0.3,
+    0.62,
+    0.87,
+    1.9
+   ],
+   "commit": "f7907dc",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_counter_flap_fill": {
+   "times": [
+    0.3,
+    0.62,
+    1.1,
+    1.9
+   ],
+   "commit": "4443529",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_cursor": {
+   "times": [
+    0.0,
+    0.4,
+    0.75,
+    1.25,
+    1.9
+   ],
+   "commit": "8afe9bb",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_device": {
+   "times": [
+    0.5
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_device_tilt": {
+   "times": [
+    0.2,
+    0.8
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_route": {
+   "times": [
+    0.4,
+    0.9,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "e_spotlight": {
+   "times": [
+    0.2,
+    0.6,
+    1.4
+   ],
+   "commit": "899916b",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "effects_basic": {
+   "times": [
+    0.0,
+    0.5
+   ],
+   "commit": "f74ece5",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes.py"
+  },
+  "effects_stack": {
+   "times": [
+    0.0,
+    1.0,
+    2.0,
+    2.95
+   ],
+   "commit": "bd190ba",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "examples/api/effects_stack.json"
+  },
+  "fix_anim_axes": {
+   "times": [
+    0.0,
+    0.35,
+    0.7,
+    1.2
+   ],
+   "commit": "6b12c0c",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_fixes.py"
+  },
+  "fix_counter_reached": {
+   "times": [
+    0.0,
+    4.5,
+    9.5,
+    9.99
+   ],
+   "commit": "e5c1f42",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_fixes.py"
+  },
+  "fix_group_wipe": {
+   "times": [
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.3
+   ],
+   "commit": "01326b8",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_fixes.py"
+  },
+  "fix_radial_fade": {
+   "times": [
+    0.0
+   ],
+   "commit": "41d983f",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_fixes.py"
+  },
+  "fx_bloom": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_blur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_brightness": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_bulge": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_burnDissolve": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_cameraLensBlur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_cellPattern": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_channelBlur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_chromaticAberration": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_colorCorrection": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_colorMatrix": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_contrast": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_crtScanlines": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_curves": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_custom": {
+   "times": [
+    0.0,
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_datamoshSmear": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_digitalBlocks": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_directionalBlur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_displacement": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_dropShadow": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_duotone": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_edgeGlow": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_emboss": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_filmGrain": {
+   "times": [
+    0.5
+   ],
+   "commit": "c4c1a80",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_findEdges": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_fisheye": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_fourColorGradient": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_fractalNoise": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_frostedGlass": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_glassRefraction": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_glow": {
+   "times": [
+    0.5
+   ],
+   "commit": "c4c1a80",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_gradientRamp": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_grayscale": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_grid": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_halftone": {
+   "times": [
+    0.5
+   ],
+   "commit": "c4c1a80",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_heatHaze": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_hold": {
+   "times": [
+    0.1,
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_hueRotate": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_invert": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_kaleidoscope": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_lensDistortion": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_lensFlare": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_liftGammaGain": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_lightLeak": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_lightRays": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_lightSweep": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_liquidRipple": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_lut": {
+   "times": [
+    0.5
+   ],
+   "commit": "494f4f0",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_mirror": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_mosaicReveal": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_motionTile": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_noiseDissolve": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_order": {
+   "times": [
+    0.0,
+    0.6
+   ],
+   "commit": "f74ece5",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_pixelate": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_polarCoordinates": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_prismSplit": {
+   "times": [
+    0.5
+   ],
+   "commit": "c4c1a80",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_radialReveal": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_radioWaves": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_rgbSplit": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_saturate": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_scanReveal": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_scatter": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_sepia": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_shockwave": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_sliceGlitch": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_spinBlur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_streakBlur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_svg": {
+   "times": [
+    0.0
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_tiltShift": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_turbulentDisplace": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_twirl": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_unsharpMask": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_vhsDistortion": {
+   "times": [
+    0.5
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects-noise",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_vignette": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_volumetricLight": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_waveWarp": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_wipeMask": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "fx_zoomBlur": {
+   "times": [
+    0.5
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "gooey_shapes": {
+   "times": [
+    0.0,
+    0.9,
+    2.0
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "groups": {
+   "times": [
+    0.2,
+    1.0,
+    1.9
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "h_anchors": {
+   "times": [
+    0.0,
+    0.7,
+    1.4,
+    1.95
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "h_camera_shake": {
+   "times": [
+    0.2,
+    0.55,
+    0.8,
+    1.9
+   ],
+   "commit": "4443529",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_structure.py"
+  },
+  "h_echo": {
+   "times": [
+    0.1,
+    0.7,
+    1.3,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "h_layout_grid": {
+   "times": [
+    0.1,
+    0.3,
+    1.5
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "h_layout_stack": {
+   "times": [
+    0.2,
+    0.9,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "h_particle_emitters": {
+   "times": [
+    0.3,
+    0.9,
+    1.6
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "h_particles": {
+   "times": [
+    0.3,
+    0.6,
+    1.2,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "h_particles_twinkle": {
+   "times": [
+    0.25,
+    0.45,
+    0.9,
+    1.6
+   ],
+   "commit": "4443529",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_structure.py"
+  },
+  "h_repeater": {
+   "times": [
+    0.05,
+    0.4,
+    1.0,
+    1.9
+   ],
+   "commit": "899916b",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_structure.py"
+  },
+  "hold": {
+   "times": [
+    0.0,
+    1.0,
+    1.5
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "i1_camera": {
+   "times": [
+    0.0,
+    0.6,
+    1.2,
+    1.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_dof": {
+   "times": [
+    0.0
+   ],
+   "commit": "7688634",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_environment": {
+   "times": [
+    0.0
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_layered": {
+   "times": [
+    0.3,
+    0.5,
+    0.75,
+    1.7
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_lights": {
+   "times": [
+    0.0,
+    1.0,
+    1.9
+   ],
+   "commit": "e45bb03",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_model": {
+   "times": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_primitives": {
+   "times": [
+    0.0,
+    1.0,
+    1.9
+   ],
+   "commit": "d35b77b",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_region_pivot": {
+   "times": [
+    0.0,
+    0.5,
+    0.9
+   ],
+   "commit": "b3f50e3",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_skinned": {
+   "times": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i1_textures": {
+   "times": [
+    0.0,
+    0.5,
+    0.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d.py"
+  },
+  "i2_morph_shadow": {
+   "times": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "commit": "30c782b",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_raycast.py"
+  },
+  "i2_rc_alpha": {
+   "times": [
+    0.0
+   ],
+   "commit": "30c782b",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_raycast.py"
+  },
+  "i2_skinned_shadow": {
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "commit": "30c782b",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_raycast.py"
+  },
+  "i3_blend": {
+   "times": [
+    0.0
+   ],
+   "commit": "3b05d94",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "i3_blend_glow": {
+   "times": [
+    0.0
+   ],
+   "commit": "3b05d94",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "i3_ember_dof": {
+   "times": [
+    0.0,
+    1.5
+   ],
+   "commit": "7688634",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_glow.py"
+  },
+  "i3_ember_field": {
+   "times": [
+    0.0,
+    1.0,
+    1.9
+   ],
+   "commit": "eb98f13",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_glow.py"
+  },
+  "i3_ember_glow": {
+   "times": [
+    0.0,
+    0.7
+   ],
+   "commit": "eb98f13",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_glow.py"
+  },
+  "i3_labels": {
+   "times": [
+    0.0,
+    1.0,
+    1.9
+   ],
+   "commit": "f1a5e36",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "i3_materials": {
+   "times": [
+    0.0,
+    0.9
+   ],
+   "commit": "d35b77b",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "i3_sharp_dof": {
+   "times": [
+    0.0
+   ],
+   "commit": "7688634",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "i3_stone": {
+   "times": [
+    0.0
+   ],
+   "commit": "ebe3245",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "i3_structure": {
+   "times": [
+    0.0,
+    1.0,
+    1.9
+   ],
+   "commit": "f1a5e36",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_gaps.py"
+  },
+  "j_spectrum_loop": {
+   "times": [
+    0.1,
+    0.5,
+    1.2
+   ],
+   "commit": "4c77f5f",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_audio.py"
+  },
+  "j_spectrum_styles": {
+   "times": [
+    0.1,
+    0.5,
+    1.2
+   ],
+   "commit": "424174a",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_audio.py"
+  },
+  "j_spectrum_waveform": {
+   "times": [
+    0.3,
+    1.0,
+    1.7
+   ],
+   "commit": "424174a",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_audio.py"
+  },
+  "layers_import": {
+   "times": [
+    0.1,
+    0.4,
+    1.9
+   ],
+   "commit": "4d40eab",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/layers_import.json"
+  },
+  "lf_chart_steps": {
+   "times": [
+    0.2,
+    0.7,
+    1.1,
+    1.5,
+    1.9
+   ],
+   "commit": "5cbbc7e",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "lf_regions": {
+   "times": [
+    0.2,
+    0.55,
+    1.1,
+    1.6
+   ],
+   "commit": "5cbbc7e",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_data.py"
+  },
+  "lf_regions_world": {
+   "times": [
+    0.0,
+    0.9,
+    1.9
+   ],
+   "commit": "3d84110",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_data.py"
+  },
+  "lottie": {
+   "times": [
+    0.0,
+    1.0,
+    2.0,
+    2.9
+   ],
+   "commit": "955c957",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "examples/api/lottie.json"
+  },
+  "masks": {
+   "times": [
+    0.0,
+    0.7,
+    1.4,
+    1.95
+   ],
+   "commit": "bd190ba",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/masks.json"
+  },
+  "media": {
+   "times": [
+    0.0,
+    0.5,
+    1.2
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "media_mix": {
+   "times": [
+    0.0,
+    1.0,
+    2.0,
+    2.95
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/media_mix.json"
+  },
+  "motion_blur": {
+   "times": [
+    0.5,
+    1.0
+   ],
+   "commit": "bd190ba",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "examples/api/motion_blur.json"
+  },
+  "particles": {
+   "times": [
+    0.5,
+    1.2,
+    2.0,
+    2.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/particles.json"
+  },
+  "precomp_reuse": {
+   "times": [
+    0.0,
+    0.9,
+    1.75,
+    2.6,
+    3.45
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/precomp_reuse.json"
+  },
+  "presets": {
+   "times": [
+    0.3,
+    0.6,
+    1.0,
+    1.7
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "route_map": {
+   "times": [
+    0.5,
+    1.2,
+    2.9
+   ],
+   "commit": "0b26756",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/route_map.json"
+  },
+  "sequence_gl": {
+   "times": [
+    0.5,
+    0.8,
+    1.0
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes.py"
+  },
+  "sequence_mixed": {
+   "times": [
+    0.5,
+    0.8,
+    1.3,
+    1.5,
+    1.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "sequence_presets": {
+   "times": [
+    0.5,
+    0.75,
+    1.5,
+    2.2
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "sequence_transitions": {
+   "times": [
+    1.0,
+    1.33,
+    1.5,
+    2.33
+   ],
+   "commit": "bd190ba",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "examples/api/sequence_transitions.json"
+  },
+  "shader": {
+   "times": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "examples/api/shader.json"
+  },
+  "shader_layers": {
+   "times": [
+    0.0,
+    0.6
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "shapes": {
+   "times": [
+    0.0
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "shapes_gradients": {
+   "times": [
+    0.0,
+    1.0
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_layout": {
+   "times": [
+    0.1,
+    0.4,
+    1.0,
+    2.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/shapes_layout.json"
+  },
+  "shapes_math": {
+   "times": [
+    0.4,
+    1.0,
+    1.9
+   ],
+   "commit": "e197eb9",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_morph": {
+   "times": [
+    0.0,
+    0.5,
+    0.9,
+    1.25,
+    1.8
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_repeater_echo": {
+   "times": [
+    0.1,
+    0.8,
+    1.5,
+    2.9
+   ],
+   "commit": "1f2ace6",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "examples/api/shapes_repeater_echo.json"
+  },
+  "shapes_sketch": {
+   "times": [
+    0.6,
+    1.0,
+    1.9
+   ],
+   "commit": "daeb200",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_taper": {
+   "times": [
+    0.0,
+    0.7,
+    1.6
+   ],
+   "commit": "1bf0686",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_text": {
+   "times": [
+    0.5,
+    1.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_text_style": {
+   "times": [
+    0.2,
+    0.8,
+    1.5,
+    2.9
+   ],
+   "commit": "eb316e2",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/shapes_text_style.json"
+  },
+  "shapes_trim": {
+   "times": [
+    0.0
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_trim_anim": {
+   "times": [
+    0.3,
+    0.8,
+    1.5,
+    1.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes_shape.py"
+  },
+  "shapes_trim_draw": {
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.9
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/shapes_trim_draw.json"
+  },
+  "t1_hair_cards": {
+   "times": [
+    0.0
+   ],
+   "commit": "45d332d",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_toon.py"
+  },
+  "t1_hair_over_primitive": {
+   "times": [
+    0.0
+   ],
+   "commit": "6e398b4",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_3d_toon.py"
+  },
+  "t1_toon_model": {
+   "times": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "commit": "7688634",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_toon.py"
+  },
+  "t1_toon_primitives": {
+   "times": [
+    0.0,
+    1.0
+   ],
+   "commit": "d35b77b",
+   "chrome": "Application",
+   "cls": "3d-soft",
+   "source": "tests/native/scenes_3d_toon.py"
+  },
+  "text_animator": {
+   "times": [
+    0.15,
+    0.5,
+    1.5
+   ],
+   "commit": "eb316e2",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "text_animator_3d": {
+   "times": [
+    0.3,
+    0.7,
+    1.9
+   ],
+   "commit": "eb316e2",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "text_animator_units": {
+   "times": [
+    0.3,
+    0.8,
+    1.9
+   ],
+   "commit": "8ed8b61",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "text_basic": {
+   "times": [
+    0.3,
+    1.5
+   ],
+   "commit": "8ed8b61",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "text_faces": {
+   "times": [
+    0.0
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "text_markup": {
+   "times": [
+    0.3,
+    0.9,
+    1.9
+   ],
+   "commit": "5c81e28",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "text_morph": {
+   "times": [
+    0.5,
+    0.74,
+    0.83,
+    0.9,
+    1.2
+   ],
+   "commit": "6a4b444",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "text_path": {
+   "times": [
+    0.0,
+    1.0
+   ],
+   "commit": "8ed8b61",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "text_perspective": {
+   "times": [
+    0.0,
+    0.6,
+    1.0,
+    1.7
+   ],
+   "commit": "5f157a6",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "text_rtl": {
+   "times": [
+    0.0
+   ],
+   "commit": "8ed8b61",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "text_scripts": {
+   "times": [
+    0.0
+   ],
+   "commit": "8ed8b61",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes.py"
+  },
+  "text_style": {
+   "times": [
+    0.0,
+    0.7,
+    1.6
+   ],
+   "commit": "9d9f7aa",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "tests/native/scenes_text.py"
+  },
+  "three_scenes_grade": {
+   "times": [
+    0.5,
+    1.7,
+    2.2,
+    3.0,
+    4.0
+   ],
+   "commit": "b35bf26",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "examples/api/three_scenes_grade.json"
+  },
+  "title_intro": {
+   "times": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    3.95
+   ],
+   "commit": "895c237",
+   "chrome": "Application",
+   "cls": "text",
+   "source": "examples/api/title_intro.json"
+  },
+  "tr_blurResolve": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_bookFlip": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_bounce": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_bowTieHorizontal": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_burnDissolve": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_burnThrough": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_butterflyWaveScrawler": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_cardSwipe": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_circleIris": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_circleOpen": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_clockWipe": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_colorPhase": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_crazyParametricFun": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_crossWarp": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_crossZoom": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_crosshatch": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_cube": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_diamondWipe": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_directional": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_directionalWarp": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_doorway": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_dreamy": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_dreamyZoom": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_fadeColor": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_fadeGrayscale": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_filmBurn": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_flyEye": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_glitchDisplace": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_glitchMemories": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_glitchResolve": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "effects",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_gridFlip": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_gridTiles": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_heartWipe": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_hexagonalize": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_inkBleed": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_kaleidoscope": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_leftRight": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_lightSweepReveal": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_liquidBlob": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "a496e71",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_morph": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_mosaic": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_noiseDissolve": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_overexposure": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_paperFold": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_perlinDissolve": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_pinwheel": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_pixelize": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_polkaDotsCurtain": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_randomSquares": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_rectangleIris": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_rgbSplitSnap": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_ripple": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_scanReveal": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_shatter": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_simpleZoom": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_spiralWipe": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_squeeze": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_starWipe": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_swap": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_swirl": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_tangentMotionBlur": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_topBottom": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_undulatingBurnOut": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_waterDrop": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_whipPan": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_wind": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "096724b",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_windowBlinds": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_wipeReveal": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_zoomInCircles": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "b553f96",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "tr_zoomInOut": {
+   "times": [
+    0.55,
+    0.85
+   ],
+   "commit": "0e03ffa",
+   "chrome": "Application",
+   "cls": "transition",
+   "source": "tests/native/scenes_effects.py"
+  },
+  "transform": {
+   "times": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "commit": "962da00",
+   "chrome": "Application",
+   "cls": "geometry",
+   "source": "tests/native/scenes.py"
+  },
+  "z_3d_cutout_shadows": {
+   "times": [
+    0.0
+   ],
+   "commit": "6ee0072",
+   "chrome": "Application",
+   "cls": "3d",
+   "source": "tests/native/scenes_integration.py"
+  },
+  "z_lottie_la_heart": {
+   "times": [
+    1.0,
+    3.5,
+    6.0,
+    8.5
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_la_laugh4": {
+   "times": [
+    0.247,
+    0.863,
+    1.48,
+    2.097
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_la_radial_gradient": {
+   "times": [
+    0.54,
+    1.89,
+    3.24,
+    4.59
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_lw_adrock": {
+   "times": [
+    1.0,
+    3.5,
+    6.0,
+    8.5
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_lw_dalek": {
+   "times": [
+    0.967,
+    3.383,
+    5.8,
+    8.217
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_lw_gatin": {
+   "times": [
+    0.32,
+    1.12,
+    1.92,
+    2.72
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_lw_lights": {
+   "times": [
+    0.5,
+    1.75,
+    3.0,
+    4.25
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_lw_starfish": {
+   "times": [
+    0.502,
+    1.756,
+    3.01,
+    4.264
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_params": {
+   "times": [
+    0.0,
+    0.7,
+    1.5,
+    2.6
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie",
+   "source": "tests/native/scenes_lottie.py"
+  },
+  "z_lottie_sk_text_tracking": {
+   "times": [
+    0.2,
+    0.7,
+    1.2,
+    1.7
+   ],
+   "commit": "de56833",
+   "chrome": "Application",
+   "cls": "lottie-text",
+   "source": "tests/native/scenes_lottie.py"
+  }
+ }
+}

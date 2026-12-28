@@ -1,0 +1,8 @@
+{
+  "kit": "fe417d7",
+  "files": {
+    "command_relay.py": "e02e1b43f0e097a2371e19f131a71d74ee449cb790ddb6297bd82a38f0a2abc6",
+    "mcp_server.py": "d7bdc9e12309dfd6fc76f45a499e4a5b1976591437351e1977936de18674cdcb",
+    "shared_tools.py": "19732059e066a87835dc15ab8a512b94fe8a7e13b519f1e112b9af584583394f"
+  }
+}

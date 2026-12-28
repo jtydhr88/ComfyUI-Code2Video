@@ -1,0 +1,6668 @@
+{
+ "id": "40eb449a-b81d-5317-8725-42a6c7dd296d",
+ "revision": 0,
+ "last_node_id": 22,
+ "last_link_id": 14,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    1960.0,
+    30.0
+   ],
+   "size": [
+    400,
+    1202
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "1"
+   },
+   "widgets_values": [
+    "cylinder",
+    3.2,
+    2.6,
+    "{{room}}",
+    3.2,
+    "standard",
+    0.0,
+    0.9,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "#000000",
+    1.0,
+    "double",
+    false,
+    false,
+    128,
+    0.15,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "room",
+    0,
+    1.3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    false,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "showAdvanced": true,
+   "title": "Room"
+  },
+  {
+   "id": 2,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    1470.0,
+    30.0
+   ],
+   "size": [
+    400,
+    1194
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "2"
+   },
+   "widgets_values": [
+    "torus",
+    3.2,
+    3.2,
+    "#ffffff",
+    3.2,
+    "standard",
+    0.0,
+    0.5,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "{{lamp}}",
+    1.0,
+    "front",
+    false,
+    false,
+    48,
+    0.02,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "",
+    0,
+    2.55,
+    0,
+    90.0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    false,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "showAdvanced": true,
+   "title": "Ring lamp"
+  },
+  {
+   "id": 3,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    980.0,
+    30.0
+   ],
+   "size": [
+    400,
+    1202
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "3"
+   },
+   "widgets_values": [
+    "cylinder",
+    0.9,
+    0.12,
+    "#ffffff",
+    0.9,
+    "standard",
+    0.0,
+    0.4,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "#000000",
+    1.0,
+    "front",
+    false,
+    false,
+    96,
+    0.15,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "",
+    0,
+    0.07,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    true,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "showAdvanced": true,
+   "title": "Pedestal"
+  },
+  {
+   "id": 4,
+   "type": "C2V_3DModel",
+   "pos": [
+    980.0,
+    1292.0
+   ],
+   "size": [
+    360,
+    552
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model_3d",
+     "type": "FILE_3D,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_PLY",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "model_info",
+     "type": "LOAD3D_MODEL_INFO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "model_index",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "model_index"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fit",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fit"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "animation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "animation_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation_offset",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "animation_offset"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "animation_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation_time",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "animation_time"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tint",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "tint"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "parts_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "parts_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "explode",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "explode"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation2",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "animation2"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation2_offset",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "animation2_offset"
+     },
+     "shape": 7
+    },
+    {
+     "name": "animation_mix",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "animation_mix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "markers_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "markers_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shading",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DModel",
+    "c2v_id": "4"
+   },
+   "widgets_values": [
+    "c2v_toy_robot.glb",
+    0,
+    0,
+    0.86,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    true,
+    true,
+    1.0,
+    1.5,
+    "",
+    1.0,
+    0.0,
+    true,
+    -1.0,
+    "",
+    1.0,
+    1.0,
+    false,
+    "robot",
+    "",
+    0.0,
+    "",
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    "",
+    "file",
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "title": "Robot"
+  },
+  {
+   "id": 6,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    490.0,
+    30.0
+   ],
+   "size": [
+    400,
+    618
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "6"
+   },
+   "widgets_values": [
+    "sphere",
+    0.35,
+    0.35,
+    "{{ball1}}",
+    0.35,
+    "standard",
+    0.0,
+    0.35,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "#000000",
+    1.0,
+    "front",
+    false,
+    false,
+    48,
+    0.15,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "",
+    -1.1,
+    0.19,
+    0.35,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    true,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "title": "Ball 1"
+  },
+  {
+   "id": 7,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    490.0,
+    736.0
+   ],
+   "size": [
+    400,
+    618
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "7"
+   },
+   "widgets_values": [
+    "sphere",
+    0.35,
+    0.35,
+    "{{ball2}}",
+    0.35,
+    "standard",
+    0.0,
+    0.35,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "#000000",
+    1.0,
+    "front",
+    false,
+    false,
+    48,
+    0.15,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "",
+    1.1,
+    0.19,
+    0.35,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    true,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "title": "Ball 2"
+  },
+  {
+   "id": 8,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    490.0,
+    1442.0
+   ],
+   "size": [
+    400,
+    618
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "8"
+   },
+   "widgets_values": [
+    "sphere",
+    0.35,
+    0.35,
+    "{{ball3}}",
+    0.35,
+    "standard",
+    0.0,
+    0.35,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "#000000",
+    1.0,
+    "front",
+    false,
+    false,
+    48,
+    0.15,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "",
+    -0.95,
+    0.19,
+    -0.8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    true,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "title": "Ball 3"
+  },
+  {
+   "id": 9,
+   "type": "C2V_3DPrimitive",
+   "pos": [
+    0.0,
+    30.0
+   ],
+   "size": [
+    400,
+    618
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "shape",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shape"
+     }
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     }
+    },
+    {
+     "name": "depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "material",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "material"
+     },
+     "shape": 7
+    },
+    {
+     "name": "metalness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "metalness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roughness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "weight",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "weight"
+     },
+     "shape": 7
+    },
+    {
+     "name": "text_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "text_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "extrude_depth",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "extrude_depth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bevel",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bevel"
+     },
+     "shape": 7
+    },
+    {
+     "name": "path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "path"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_mask",
+     "type": "MASK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "texture_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "size_from_texture",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "size_from_texture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_region",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_region"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_speed",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_speed"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_trim_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "video_trim_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "video_loop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "video_loop"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "emissive"
+     },
+     "shape": 7
+    },
+    {
+     "name": "emissive_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "emissive_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "side",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "side"
+     },
+     "shape": 7
+    },
+    {
+     "name": "wireframe",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "wireframe"
+     },
+     "shape": 7
+    },
+    {
+     "name": "flat_shading",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "flat_shading"
+     },
+     "shape": 7
+    },
+    {
+     "name": "segments",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "segments"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tube",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tube"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transmission",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "transmission"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "surface"
+     },
+     "shape": 7
+    },
+    {
+     "name": "surface_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "surface_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roughness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "metalness_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_map",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "normal_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "normal_scale"
+     },
+     "shape": 7
+    },
+    {
+     "name": "texture_tiling",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "texture_tiling"
+     },
+     "shape": 7
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "name"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rotation_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rotation_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "pivot_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "pivot_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "receive_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "receive_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "opacity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "opacity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ior",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ior"
+     },
+     "shape": 7
+    },
+    {
+     "name": "thickness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "thickness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "shade_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shade_softness",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "shade_softness"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "rim_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rim_alpha",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rim_alpha"
+     },
+     "shape": 7
+    },
+    {
+     "name": "matcap",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "matcap_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "matcap_strength"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outline_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outline_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "outline_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     },
+     "shape": 7
+    },
+    {
+     "name": "alpha_cutoff",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "alpha_cutoff"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DPrimitive",
+    "c2v_id": "9"
+   },
+   "widgets_values": [
+    "sphere",
+    0.35,
+    0.35,
+    "{{ball4}}",
+    0.35,
+    "standard",
+    0.0,
+    0.35,
+    "",
+    "Inter",
+    400,
+    0.5,
+    0.1,
+    0.0,
+    "",
+    "",
+    false,
+    "",
+    1.0,
+    0.0,
+    true,
+    "#000000",
+    1.0,
+    "front",
+    false,
+    false,
+    48,
+    0.15,
+    0.0,
+    0.0,
+    "none",
+    1.0,
+    1.0,
+    "",
+    "",
+    0.95,
+    0.19,
+    -0.8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    true,
+    true,
+    1.0,
+    1.5,
+    0.0,
+    "#999999",
+    0.0,
+    0.05,
+    "#ffffff",
+    0.3,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    "#1a1a1a",
+    "auto",
+    0.5
+   ],
+   "title": "Ball 4"
+  },
+  {
+   "id": 10,
+   "type": "C2V_3DCamera",
+   "pos": [
+    0.0,
+    736.0
+   ],
+   "size": [
+    360,
+    724
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "cameras",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "cameras.camera0",
+     "type": "LOAD3D_CAMERA",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "move_duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "move_duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "target_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "target_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "target_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "target_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "target_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "target_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fov",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fov"
+     },
+     "shape": 7
+    },
+    {
+     "name": "roll",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "roll"
+     },
+     "shape": 7
+    },
+    {
+     "name": "near",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "near"
+     },
+     "shape": 7
+    },
+    {
+     "name": "far",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "far"
+     },
+     "shape": 7
+    },
+    {
+     "name": "projection",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "projection"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ortho_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ortho_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "keys_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "keys_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "dof",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "dof"
+     },
+     "shape": 7
+    },
+    {
+     "name": "focus",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "focus"
+     },
+     "shape": 7
+    },
+    {
+     "name": "aperture",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "aperture"
+     },
+     "shape": 7
+    },
+    {
+     "name": "max_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "image_circle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "image_circle"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DCamera",
+    "c2v_id": "10"
+   },
+   "widgets_values": [
+    "",
+    3.0,
+    "easeInOutCubic",
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    150.0,
+    0.0,
+    0.02,
+    1000.0,
+    "fisheye",
+    0.0,
+    "[{\"t\": 0, \"position\": [0, 1.75, 0.95], \"target\": [0, 1.15, 0], \"easing\": \"easeInOutCubic\"}, {\"t\": 2.6, \"position\": [0.1, 1.5, 0.5], \"target\": [0, 1.25, 0]}]",
+    false,
+    0.0,
+    0.02,
+    0.01,
+    0.0
+   ],
+   "showAdvanced": true
+  },
+  {
+   "id": 11,
+   "type": "C2V_3DLights",
+   "pos": [
+    0.0,
+    1520.0
+   ],
+   "size": [
+    360,
+    338
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "light",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "light"
+     }
+    },
+    {
+     "name": "color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "position_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "position_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "target_x",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "target_x"
+     },
+     "shape": 7
+    },
+    {
+     "name": "target_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "target_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "target_z",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "target_z"
+     },
+     "shape": 7
+    },
+    {
+     "name": "range",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "range"
+     },
+     "shape": 7
+    },
+    {
+     "name": "outer_cone_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "outer_cone_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "inner_cone_angle",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "inner_cone_angle"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rect_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rect_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "rect_height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "rect_height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "volume",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "volume"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ground_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "ground_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "cast_shadow",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cast_shadow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fill",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fill"
+     },
+     "shape": 7
+    },
+    {
+     "name": "sky_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "sky_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fill_ground_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "fill_ground_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "lights_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "lights_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "environment_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "environment_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_intensity",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "env_intensity"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_rotation",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "env_rotation"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_background",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "env_background"
+     },
+     "shape": 7
+    },
+    {
+     "name": "radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "env_preset"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "object3d",
+     "type": "C2V_OBJECT3D",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DLights",
+    "c2v_id": "11"
+   },
+   "widgets_values": [
+    "directional",
+    "#ffffff",
+    2.2,
+    1.2,
+    4.0,
+    2.0,
+    0,
+    0,
+    0,
+    0.0,
+    30.0,
+    20.0,
+    2.0,
+    1.0,
+    0.0,
+    "#444444",
+    true,
+    2.2,
+    "#ffffff",
+    "#606060",
+    "",
+    "",
+    1.0,
+    0.0,
+    false,
+    0.0,
+    "none"
+   ],
+   "title": "Lights"
+  },
+  {
+   "id": 12,
+   "type": "C2V_3DScene",
+   "pos": [
+    2450.0,
+    30.0
+   ],
+   "size": [
+    330,
+    790
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "objects",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "objects.object0",
+     "type": "C2V_OBJECT3D",
+     "link": 1
+    },
+    {
+     "name": "objects.object1",
+     "type": "C2V_OBJECT3D",
+     "link": 2,
+     "shape": 7
+    },
+    {
+     "name": "objects.object2",
+     "type": "C2V_OBJECT3D",
+     "link": 3,
+     "shape": 7
+    },
+    {
+     "name": "objects.object3",
+     "type": "C2V_OBJECT3D",
+     "link": 4,
+     "shape": 7
+    },
+    {
+     "name": "objects.object4",
+     "type": "C2V_OBJECT3D",
+     "link": 5,
+     "shape": 7
+    },
+    {
+     "name": "objects.object5",
+     "type": "C2V_OBJECT3D",
+     "link": 6,
+     "shape": 7
+    },
+    {
+     "name": "objects.object6",
+     "type": "C2V_OBJECT3D",
+     "link": 7,
+     "shape": 7
+    },
+    {
+     "name": "objects.object7",
+     "type": "C2V_OBJECT3D",
+     "link": 8,
+     "shape": 7
+    },
+    {
+     "name": "objects.object8",
+     "type": "C2V_OBJECT3D",
+     "link": 9,
+     "shape": 7
+    },
+    {
+     "name": "objects.object9",
+     "type": "C2V_OBJECT3D",
+     "link": 10,
+     "shape": 7
+    },
+    {
+     "name": "objects.object10",
+     "type": "C2V_OBJECT3D",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     },
+     "shape": 7
+    },
+    {
+     "name": "camera",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "camera"
+     },
+     "shape": 7
+    },
+    {
+     "name": "tone_mapping",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "tone_mapping"
+     },
+     "shape": 7
+    },
+    {
+     "name": "exposure",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "exposure"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadows",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "shadows"
+     },
+     "shape": 7
+    },
+    {
+     "name": "shadow_map_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "shadow_map_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "antialias",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "antialias"
+     },
+     "shape": 7
+    },
+    {
+     "name": "supersample",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "supersample"
+     },
+     "shape": 7
+    },
+    {
+     "name": "engine",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "engine"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reflection",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reflection"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reflection_y",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reflection_y"
+     },
+     "shape": 7
+    },
+    {
+     "name": "reflection_blur",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "reflection_blur"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fog",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "fog"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fog_near",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fog_near"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fog_far",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fog_far"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ambient_occlusion",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ambient_occlusion"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ao_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ao_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bloom",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bloom"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bloom_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bloom_threshold"
+     },
+     "shape": 7
+    },
+    {
+     "name": "bloom_radius",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "bloom_radius"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ray_traced_shadows",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "ray_traced_shadows"
+     },
+     "shape": 7
+    },
+    {
+     "name": "samples",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "samples"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_3DScene",
+    "c2v_id": "12"
+   },
+   "widgets_values": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    "",
+    0,
+    "neutral",
+    1.0,
+    "pcf",
+    2048,
+    true,
+    1.0,
+    "pygfx",
+    0.0,
+    0.0,
+    0.004,
+    "",
+    5.0,
+    30.0,
+    0.6,
+    0.25,
+    0.0,
+    1.0,
+    0.04,
+    "auto",
+    128
+   ],
+   "title": "3D scene"
+  },
+  {
+   "id": 13,
+   "type": "C2V_LayerId",
+   "pos": [
+    2870.0,
+    30.0
+   ],
+   "size": [
+    270,
+    70
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "link": 11
+    },
+    {
+     "name": "id",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "id"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_LayerId",
+    "c2v_id": "13"
+   },
+   "widgets_values": [
+    "room"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "C2V_Composition",
+   "pos": [
+    3340.0,
+    30.0
+   ],
+   "size": [
+    270,
+    238
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     }
+    },
+    {
+     "name": "layers",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "layers.layer0",
+     "type": "C2V_LAYER",
+     "link": 12
+    },
+    {
+     "name": "layers.layer1",
+     "type": "C2V_LAYER",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 13,
+     "shape": 7
+    },
+    {
+     "name": "audio",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "audio.track0",
+     "type": "C2V_AUDIO_TRACK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "editor",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "editor"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Composition",
+    "c2v_id": "20"
+   },
+   "widgets_values": [
+    720,
+    720,
+    30,
+    "#000000",
+    3.0
+   ],
+   "title": "Film"
+  },
+  {
+   "id": 21,
+   "type": "C2V_RenderComposition",
+   "pos": [
+    4070.0,
+    30.0
+   ],
+   "size": [
+    380,
+    122
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "link": 14
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "quality",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quality"
+     },
+     "shape": 7
+    },
+    {
+     "name": "determinism_check",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "determinism_check"
+     },
+     "shape": 7
+    },
+    {
+     "name": "param_values",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "param_values"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transparent",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "transparent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "engine_3d",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "engine_3d"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_RenderComposition",
+    "c2v_id": "21"
+   },
+   "widgets_values": [
+    "code2video/3d_fisheye",
+    "final",
+    true,
+    "",
+    false,
+    "per_scene"
+   ]
+  },
+  {
+   "id": 22,
+   "type": "C2V_CompositionParams",
+   "pos": [
+    2870.0,
+    160.0
+   ],
+   "size": [
+    380,
+    256
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CompositionParams",
+    "c2v_id": "form"
+   },
+   "widgets_values": [
+    "{\n \"room\": {\n  \"type\": \"color\",\n  \"default\": \"#dfe3ea\",\n  \"label\": \"Room\",\n  \"labels\": {\n   \"zh\": \"房间\"\n  }\n },\n \"ball1\": {\n  \"type\": \"color\",\n  \"default\": \"#ffca3a\",\n  \"label\": \"Ball 1\",\n  \"labels\": {\n   \"zh\": \"圆球 1\"\n  }\n },\n \"ball2\": {\n  \"type\": \"color\",\n  \"default\": \"#8ac926\",\n  \"label\": \"Ball 2\",\n  \"labels\": {\n   \"zh\": \"圆球 2\"\n  }\n },\n \"ball3\": {\n  \"type\": \"color\",\n  \"default\": \"#1982c4\",\n  \"label\": \"Ball 3\",\n  \"labels\": {\n   \"zh\": \"圆球 3\"\n  }\n },\n \"ball4\": {\n  \"type\": \"color\",\n  \"default\": \"#6a4c93\",\n  \"label\": \"Ball 4\",\n  \"labels\": {\n   \"zh\": \"圆球 4\"\n  }\n },\n \"lamp\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Ring lamp\",\n  \"labels\": {\n   \"zh\": \"环形灯\"\n  }\n }\n}"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   12,
+   1,
+   "C2V_OBJECT3D"
+  ],
+  [
+   2,
+   2,
+   0,
+   12,
+   2,
+   "C2V_OBJECT3D"
+  ],
+  [
+   3,
+   3,
+   0,
+   12,
+   3,
+   "C2V_OBJECT3D"
+  ],
+  [
+   4,
+   4,
+   0,
+   12,
+   4,
+   "C2V_OBJECT3D"
+  ],
+  [
+   5,
+   6,
+   0,
+   12,
+   5,
+   "C2V_OBJECT3D"
+  ],
+  [
+   6,
+   7,
+   0,
+   12,
+   6,
+   "C2V_OBJECT3D"
+  ],
+  [
+   7,
+   8,
+   0,
+   12,
+   7,
+   "C2V_OBJECT3D"
+  ],
+  [
+   8,
+   9,
+   0,
+   12,
+   8,
+   "C2V_OBJECT3D"
+  ],
+  [
+   9,
+   10,
+   0,
+   12,
+   9,
+   "C2V_OBJECT3D"
+  ],
+  [
+   10,
+   11,
+   0,
+   12,
+   10,
+   "C2V_OBJECT3D"
+  ],
+  [
+   11,
+   12,
+   0,
+   13,
+   0,
+   "C2V_LAYER"
+  ],
+  [
+   12,
+   13,
+   0,
+   20,
+   5,
+   "C2V_LAYER"
+  ],
+  [
+   13,
+   22,
+   0,
+   20,
+   8,
+   "C2V_PARAMS"
+  ],
+  [
+   14,
+   20,
+   0,
+   21,
+   0,
+   "C2V_COMPOSITION"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.341,
+   "offset": [
+    322.5806451612903,
+    322.5806451612903
+   ]
+  }
+ },
+ "version": 0.4
+}

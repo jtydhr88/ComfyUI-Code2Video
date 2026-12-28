@@ -1,0 +1,415 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"line1\": {\n  \"type\": \"string\",\n  \"default\": \"MAKE IT\",\n  \"label\": \"Line 1\",\n  \"doc\": \"first line, slams in word by word (<= 3 words, caps)\",\n  \"docs\": {\n   \"zh\": \"第一行，逐词砸入画面（英文用大写，不超过 3 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"第一行\"\n  }\n },\n \"line2\": {\n  \"type\": \"string\",\n  \"default\": \"MOVE.\",\n  \"label\": \"Line 2\",\n  \"doc\": \"second line on the accent block (<= 2 words, caps)\",\n  \"docs\": {\n   \"zh\": \"第二行，压在强调色色块上（英文用大写，不超过 2 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"第二行\"\n  }\n },\n \"tag_left\": {\n  \"type\": \"string\",\n  \"default\": \"VOL. 03\",\n  \"label\": \"Tag left\",\n  \"doc\": \"small tag top left (corner frame)\",\n  \"docs\": {\n   \"zh\": \"左上角边框处的小标签\"\n  },\n  \"labels\": {\n   \"zh\": \"左侧标签\"\n  }\n },\n \"tag_right\": {\n  \"type\": \"string\",\n  \"default\": \"2026 / SEASON OPENER\",\n  \"label\": \"Tag right\",\n  \"doc\": \"small tag bottom right (corner frame)\",\n  \"docs\": {\n   \"zh\": \"右下角边框处的小标签\"\n  },\n  \"labels\": {\n   \"zh\": \"右侧标签\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Line 1, colour\",\n  \"labels\": {\n   \"zh\": \"第一行颜色\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 1"
+  },
+  "inputs": {
+   "text": "{{line1}}",
+   "size": 0.19,
+   "color": "{{text}}",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "line_height": 1.0
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "y": 0.39
+  }
+ },
+ "5": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "split": "word",
+   "preset": "none",
+   "duration": 0.4,
+   "stagger": 0.16,
+   "delay": 0.05,
+   "easing": "easeOutExpo",
+   "properties": "{\"scale\": [1.7, 1], \"opacity\": [0, 1], \"blur\": [0.15, 0]}"
+  }
+ },
+ "6": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line 2"
+  },
+  "inputs": {
+   "text": "{{line2}}",
+   "size": 0.19,
+   "color": "#0c101c",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "line_height": 1.0
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "y": 0.6
+  }
+ },
+ "8": {
+  "class_type": "C2V_LayerId",
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "id": "ts_l2"
+  }
+ },
+ "9": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.5,
+   "easing": "easeOutExpo",
+   "delay": 0.55
+  }
+ },
+ "10": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "width",
+   "layer_id": "ts_l2",
+   "scale": 1.0,
+   "offset": 0.05
+  }
+ },
+ "11": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.45: 0\n0.95: 1",
+   "easing": "easeOutExpo"
+  }
+ },
+ "12": {
+  "class_type": "C2V_ValueMath",
+  "inputs": {
+   "op": "multiply",
+   "a": [
+    "10",
+    0
+   ],
+   "b": [
+    "11",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "left",
+   "layer_id": "ts_l2",
+   "scale": 1.0,
+   "offset": -0.025
+  }
+ },
+ "14": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Block behind line 2"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.3,
+   "height": 0.2,
+   "radius": 0.02
+  }
+ },
+ "15": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "y": 0.6,
+   "anchor_x": 0.0
+  }
+ },
+ "16": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "property": "params.width",
+   "value": [
+    "12",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "16",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "13",
+    0
+   ]
+  }
+ },
+ "18": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Tag left"
+  },
+  "inputs": {
+   "text": "{{tag_left}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.2,
+   "align": "left"
+  }
+ },
+ "19": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "x": 0.065,
+   "y": 0.09,
+   "anchor_x": 0.0
+  }
+ },
+ "20": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "19",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.4,
+   "easing": "easeOutQuart",
+   "delay": 0.9
+  }
+ },
+ "21": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Tag right"
+  },
+  "inputs": {
+   "text": "{{tag_right}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "letter_spacing": 0.2,
+   "align": "right"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "x": 0.935,
+   "y": 0.91,
+   "anchor_x": 1.0
+  }
+ },
+ "23": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "wipeLeft",
+   "duration": 0.4,
+   "easing": "easeOutQuart",
+   "delay": 1.0
+  }
+ },
+ "24": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Small square"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.012,
+   "height": 0.02
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "x": 0.935,
+   "y": 0.09
+  }
+ },
+ "26": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "25",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.3,
+   "easing": "easeOutBack",
+   "delay": 1.1
+  }
+ },
+ "27": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "17",
+    0
+   ],
+   "layers.layer1": [
+    "5",
+    0
+   ],
+   "layers.layer2": [
+    "9",
+    0
+   ],
+   "layers.layer3": [
+    "20",
+    0
+   ],
+   "layers.layer4": [
+    "23",
+    0
+   ],
+   "layers.layer5": [
+    "26",
+    0
+   ],
+   "start": 0.0,
+   "duration": 3.5
+  }
+ },
+ "28": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.0\n3.5: 1.035",
+   "easing": "easeOutSine"
+  }
+ },
+ "29": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "28",
+    0
+   ]
+  }
+ },
+ "30": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "29",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.35,
+   "easing": "easeInCubic"
+  }
+ },
+ "31": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 3.5,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "30",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "31",
+    0
+   ],
+   "filename_prefix": "code2video/title-slam"
+  }
+ }
+}

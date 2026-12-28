@@ -1,0 +1,956 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"over\": {\n  \"type\": \"string\",\n  \"default\": \"Seven-hour Atlantic hop\",\n  \"label\": \"Line above the cities\",\n  \"labels\": {\n   \"zh\": \"城市上方的小字\"\n  }\n },\n \"to\": {\n  \"type\": \"string\",\n  \"default\": \"PARIS\",\n  \"label\": \"First city\",\n  \"labels\": {\n   \"zh\": \"第一个城市\"\n  }\n },\n \"mid\": {\n  \"type\": \"string\",\n  \"default\": \"TO\",\n  \"label\": \"Word between the cities\",\n  \"labels\": {\n   \"zh\": \"城市之间的文字\"\n  }\n },\n \"from\": {\n  \"type\": \"string\",\n  \"default\": \"BOSTON\",\n  \"label\": \"Second city\",\n  \"labels\": {\n   \"zh\": \"第二个城市\"\n  }\n },\n \"km\": {\n  \"type\": \"int\",\n  \"default\": 5540,\n  \"label\": \"Distance\",\n  \"labels\": {\n   \"zh\": \"距离\"\n  }\n },\n \"km_unit\": {\n  \"type\": \"string\",\n  \"default\": \" km great-circle\",\n  \"label\": \"Unit after the distance\",\n  \"labels\": {\n   \"zh\": \"距离单位\"\n  }\n },\n \"stamp\": {\n  \"type\": \"string\",\n  \"default\": \"ARRIVED\",\n  \"label\": \"Stamp\",\n  \"labels\": {\n   \"zh\": \"印章文字\"\n  }\n },\n \"pin1\": {\n  \"type\": \"string\",\n  \"default\": \"Boston\",\n  \"label\": \"Map label 1, city\",\n  \"labels\": {\n   \"zh\": \"地图标签 1 城市\"\n  }\n },\n \"pin1_time\": {\n  \"type\": \"string\",\n  \"default\": \"local 09:40\",\n  \"label\": \"Map label 1, time\",\n  \"labels\": {\n   \"zh\": \"地图标签 1 时间\"\n  }\n },\n \"pin2\": {\n  \"type\": \"string\",\n  \"default\": \"Paris\",\n  \"label\": \"Map label 2, city\",\n  \"labels\": {\n   \"zh\": \"地图标签 2 城市\"\n  }\n },\n \"pin2_time\": {\n  \"type\": \"string\",\n  \"default\": \"local 22:10\",\n  \"label\": \"Map label 2, time\",\n  \"labels\": {\n   \"zh\": \"地图标签 2 时间\"\n  }\n },\n \"route\": {\n  \"type\": \"color\",\n  \"default\": \"#1f74e8\",\n  \"label\": \"Route and accent\",\n  \"labels\": {\n   \"zh\": \"航线和强调色\"\n  }\n },\n \"red\": {\n  \"type\": \"color\",\n  \"default\": \"#e3241b\",\n  \"label\": \"Circle and stamp\",\n  \"labels\": {\n   \"zh\": \"圆圈和印章颜色\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#12151a\",\n  \"label\": \"City names\",\n  \"labels\": {\n   \"zh\": \"城市名颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Map"
+  },
+  "inputs": {
+   "image": "c2v_flight_map.jpg"
+  }
+ },
+ "2": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Map on screen"
+  },
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "fill"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "2",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "4": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1.05\n1.4: 1.0",
+   "easing": "easeOutCubic"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Light on the map"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.42, \"cy\": 0.5, \"stops\": [[0, \"rgba(120,170,230,0.28)\"], [0.6, \"rgba(120,170,230,0)\"]]}"
+  }
+ },
+ "7": {
+  "class_type": "C2V_RouteLayer",
+  "_meta": {
+   "title": "Flight route"
+  },
+  "inputs": {
+   "points": "-54.920, 49.000\n-51.606, 50.339\n-48.273, 50.976\n-44.920, 50.911\n-41.547, 50.144\n-38.155, 48.675\n-34.743, 46.504\n-31.312, 43.631\n-27.861, 40.056\n-24.390, 35.779\n-20.900, 30.800",
+   "bounds": "-100.0, 10.0, 40.0, 75.0",
+   "projection": "equirectangular",
+   "draw_start": 1.5,
+   "draw_duration": 3.0,
+   "line_color": "{{route}}",
+   "line_width": 0.0045,
+   "glow": 0.01,
+   "marker": "plane",
+   "marker_size": 0.042,
+   "marker_color": "{{route}}",
+   "smooth": true,
+   "easing": "easeInOutSine",
+   "ghost_color": ""
+  }
+ },
+ "8": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "7",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ "9": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Title card"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(250,251,253,0.94)",
+   "width": 0.235,
+   "height": 0.2,
+   "radius": 0.012
+  }
+ },
+ "10": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.006, \"blur\": 0.02, \"color\": \"#00000026\"}"
+  }
+ },
+ "11": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Line above the cities"
+  },
+  "inputs": {
+   "text": "{{over}}",
+   "size": 0.0145,
+   "color": "#5d636d",
+   "font": "Inter",
+   "weight": 600,
+   "align": "left"
+  }
+ },
+ "12": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "First city"
+  },
+  "inputs": {
+   "text": "{{to}}",
+   "size": 0.058,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 900,
+   "align": "left",
+   "letter_spacing": -0.02
+  }
+ },
+ "13": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Word between the cities"
+  },
+  "inputs": {
+   "text": "{{mid}}",
+   "size": 0.058,
+   "color": "{{route}}",
+   "font": "Inter",
+   "weight": 900,
+   "align": "left",
+   "letter_spacing": -0.02
+  }
+ },
+ "14": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dash"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{route}}",
+   "width": 0.022,
+   "height": 0.004,
+   "radius": 0.002
+  }
+ },
+ "15": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Distance"
+  },
+  "inputs": {
+   "from": 0,
+   "to": [
+    "form_km",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "{{km_unit}}",
+   "font": "Inter",
+   "size": 0.0145,
+   "weight": 600,
+   "color": "#5d636d",
+   "count_duration": 1.2,
+   "delay": 0.4,
+   "tabular": true
+  }
+ },
+ "16": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "x": 0.1625,
+   "y": 0.145
+  }
+ },
+ "17": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "x": 0.063,
+   "y": 0.077,
+   "anchor_x": 0.0
+  }
+ },
+ "18": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second city"
+  },
+  "inputs": {
+   "text": "{{from}}",
+   "size": 0.058,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 900,
+   "align": "left",
+   "letter_spacing": -0.02
+  }
+ },
+ "19": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "x": 0.061,
+   "y": 0.122,
+   "anchor_x": 0.0
+  }
+ },
+ "20": {
+  "class_type": "C2V_LayerId",
+  "inputs": {
+   "layer": [
+    "19",
+    0
+   ],
+   "id": "bos"
+  }
+ },
+ "21": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.122,
+   "anchor_x": 0.0
+  }
+ },
+ "22": {
+  "class_type": "C2V_Anchor",
+  "inputs": {
+   "measure": "right",
+   "layer_id": "bos",
+   "offset": 0.011
+  }
+ },
+ "23": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "21",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "22",
+    0
+   ]
+  }
+ },
+ "24": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "12",
+    0
+   ],
+   "x": 0.061,
+   "y": 0.18,
+   "anchor_x": 0.0
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "x": 0.075,
+   "y": 0.226
+  }
+ },
+ "26": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "x": 0.093,
+   "y": 0.226,
+   "anchor_x": 0.0
+  }
+ },
+ "27": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Title card with the words"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "16",
+    0
+   ],
+   "layers.layer1": [
+    "17",
+    0
+   ],
+   "layers.layer2": [
+    "20",
+    0
+   ],
+   "layers.layer3": [
+    "23",
+    0
+   ],
+   "layers.layer4": [
+    "24",
+    0
+   ],
+   "layers.layer5": [
+    "25",
+    0
+   ],
+   "layers.layer6": [
+    "26",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "27",
+    0
+   ],
+   "x": 0.045,
+   "y": 0.045,
+   "anchor_x": 0.045,
+   "anchor_y": 0.045,
+   "scale_x": 1.32,
+   "scale_y": 1.32
+  }
+ },
+ "29": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "preset": "slideDown",
+   "duration": 0.6,
+   "delay": 0.35,
+   "easing": "easeOutCubic"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "29",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "delay": 0.35
+  }
+ },
+ "31": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Hand-drawn circle"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "#00000000",
+   "stroke_color": "{{red}}",
+   "stroke_width": 0.0055,
+   "line_cap": "round",
+   "width": 0.085,
+   "height": 0.15,
+   "start": 4.55,
+   "path": "M 0.62 0.06 C 0.3 0.0 0.02 0.22 0.04 0.52 C 0.06 0.84 0.4 0.98 0.66 0.92 C 0.92 0.86 1.0 0.58 0.96 0.36 C 0.92 0.14 0.7 0.02 0.46 0.05 C 0.36 0.06 0.3 0.1 0.26 0.14",
+   "trim_end": 0.0
+  }
+ },
+ "32": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "x": 0.568,
+   "y": 0.676,
+   "rotation": -8
+  }
+ },
+ "33": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0\n0.5: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "34": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "32",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "33",
+    0
+   ]
+  }
+ },
+ "35": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Stamp plate"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.062,
+   "height": 0.028,
+   "radius": 0.006
+  }
+ },
+ "36": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Stamp"
+  },
+  "inputs": {
+   "text": "{{stamp}}",
+   "size": 0.0165,
+   "color": "{{red}}",
+   "font": "Inter",
+   "weight": 900,
+   "letter_spacing": 0.06
+  }
+ },
+ "37": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "35",
+    0
+   ],
+   "x": 0.595,
+   "y": 0.795
+  }
+ },
+ "38": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "36",
+    0
+   ],
+   "x": 0.595,
+   "y": 0.795
+  }
+ },
+ "39": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Stamp on the map"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "37",
+    0
+   ],
+   "layers.layer1": [
+    "38",
+    0
+   ],
+   "start": 5.1
+  }
+ },
+ "40": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "39",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.35
+  }
+ },
+ "41": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "42": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "41",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.25, \"radius\": 0.95, \"softness\": 0.7}"
+  }
+ },
+ "43": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot of map label 1"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#ffffff",
+   "width": 0.011,
+   "height": 0.0196,
+   "stroke_width": 0.0028,
+   "stroke_color": "{{route}}"
+  }
+ },
+ "44": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "43",
+    0
+   ],
+   "x": 0.322,
+   "y": 0.4
+  }
+ },
+ "45": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "44",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.4,
+   "delay": 0.9
+  }
+ },
+ "46": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Plate of map label 1"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.072,
+   "height": 0.056,
+   "radius": 0.009
+  }
+ },
+ "47": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "46",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.003, \"blur\": 0.008, \"color\": \"#0000003a\"}"
+  }
+ },
+ "48": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Map label 1, city"
+  },
+  "inputs": {
+   "text": "{{pin1}}",
+   "size": 0.0195,
+   "color": "#15181d",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "49": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Map label 1, time"
+  },
+  "inputs": {
+   "text": "{{pin1_time}}",
+   "size": 0.0125,
+   "color": "#7b818b",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "50": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "47",
+    0
+   ],
+   "x": 0.37,
+   "y": 0.45
+  }
+ },
+ "51": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "48",
+    0
+   ],
+   "x": 0.37,
+   "y": 0.441
+  }
+ },
+ "52": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "49",
+    0
+   ],
+   "x": 0.37,
+   "y": 0.463
+  }
+ },
+ "53": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Map label 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "50",
+    0
+   ],
+   "layers.layer1": [
+    "51",
+    0
+   ],
+   "layers.layer2": [
+    "52",
+    0
+   ]
+  }
+ },
+ "54": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "53",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.4,
+   "delay": 1.0
+  }
+ },
+ "55": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Dot of map label 2"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "#ffffff",
+   "width": 0.011,
+   "height": 0.0196,
+   "stroke_width": 0.0028,
+   "stroke_color": "{{route}}"
+  }
+ },
+ "56": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "55",
+    0
+   ],
+   "x": 0.565,
+   "y": 0.68
+  }
+ },
+ "57": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "56",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.4,
+   "delay": 1.15
+  }
+ },
+ "58": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Plate of map label 2"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.072,
+   "height": 0.056,
+   "radius": 0.009
+  }
+ },
+ "59": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "58",
+    0
+   ],
+   "effect": "dropShadow",
+   "params": "{\"x\": 0, \"y\": 0.003, \"blur\": 0.008, \"color\": \"#0000003a\"}"
+  }
+ },
+ "60": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Map label 2, city"
+  },
+  "inputs": {
+   "text": "{{pin2}}",
+   "size": 0.0195,
+   "color": "#15181d",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "61": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Map label 2, time"
+  },
+  "inputs": {
+   "text": "{{pin2_time}}",
+   "size": 0.0125,
+   "color": "#7b818b",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "62": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "59",
+    0
+   ],
+   "x": 0.5169999999999999,
+   "y": 0.7300000000000001
+  }
+ },
+ "63": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "60",
+    0
+   ],
+   "x": 0.5169999999999999,
+   "y": 0.7210000000000001
+  }
+ },
+ "64": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "61",
+    0
+   ],
+   "x": 0.5169999999999999,
+   "y": 0.7430000000000001
+  }
+ },
+ "65": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Map label 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "62",
+    0
+   ],
+   "layers.layer1": [
+    "63",
+    0
+   ],
+   "layers.layer2": [
+    "64",
+    0
+   ]
+  }
+ },
+ "66": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "65",
+    0
+   ],
+   "preset": "pop",
+   "duration": 0.4,
+   "delay": 1.25
+  }
+ },
+ "67": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 8.0,
+   "background": "#b7c4c8",
+   "layers.layer0": [
+    "5",
+    0
+   ],
+   "layers.layer1": [
+    "6",
+    0
+   ],
+   "layers.layer2": [
+    "8",
+    0
+   ],
+   "layers.layer3": [
+    "45",
+    0
+   ],
+   "layers.layer4": [
+    "54",
+    0
+   ],
+   "layers.layer5": [
+    "57",
+    0
+   ],
+   "layers.layer6": [
+    "66",
+    0
+   ],
+   "layers.layer7": [
+    "30",
+    0
+   ],
+   "layers.layer8": [
+    "34",
+    0
+   ],
+   "layers.layer9": [
+    "40",
+    0
+   ],
+   "layers.layer10": [
+    "42",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "68": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "67",
+    0
+   ]
+  }
+ },
+ "69": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "67",
+    0
+   ],
+   "filename_prefix": "code2video/flight_route",
+   "quality": "final"
+  }
+ },
+ "form_km": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Distance (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "km"
+  }
+ }
+}

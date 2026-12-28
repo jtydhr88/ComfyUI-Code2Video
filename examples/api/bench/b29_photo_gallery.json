@@ -1,0 +1,1153 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"photo1\": {\n  \"type\": \"string\",\n  \"default\": \"WILD FIELDS\",\n  \"label\": \"Photo 1, headline\",\n  \"labels\": {\n   \"zh\": \"照片 1 标题\"\n  }\n },\n \"photo2\": {\n  \"type\": \"string\",\n  \"default\": \"CITY NOON\",\n  \"label\": \"Photo 2, headline\",\n  \"labels\": {\n   \"zh\": \"照片 2 标题\"\n  }\n },\n \"photo3\": {\n  \"type\": \"string\",\n  \"default\": \"OLD HARBOUR\",\n  \"label\": \"Photo 3, headline\",\n  \"labels\": {\n   \"zh\": \"照片 3 标题\"\n  }\n },\n \"text\": {\n  \"type\": \"string\",\n  \"default\": \"Light falls through the late afternoon and stays a little longer than it should. We keep the frames that feel like that: small, warm, unplanned.\",\n  \"label\": \"Small text at the sides\",\n  \"labels\": {\n   \"zh\": \"两侧小字\"\n  }\n },\n \"from\": {\n  \"type\": \"int\",\n  \"default\": 140,\n  \"label\": \"Number, start\",\n  \"labels\": {\n   \"zh\": \"数字起始值\"\n  }\n },\n \"to1\": {\n  \"type\": \"int\",\n  \"default\": 155,\n  \"label\": \"Photo 1, number at the end\",\n  \"labels\": {\n   \"zh\": \"照片 1 最终数字\"\n  }\n },\n \"to2\": {\n  \"type\": \"int\",\n  \"default\": 156,\n  \"label\": \"Photo 2, number at the end\",\n  \"labels\": {\n   \"zh\": \"照片 2 最终数字\"\n  }\n },\n \"to3\": {\n  \"type\": \"int\",\n  \"default\": 148,\n  \"label\": \"Photo 3, number at the end\",\n  \"labels\": {\n   \"zh\": \"照片 3 最终数字\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Headlines, colour\",\n  \"labels\": {\n   \"zh\": \"标题颜色\"\n  }\n },\n \"plate\": {\n  \"type\": \"color\",\n  \"default\": \"rgba(80,72,68,0.62)\",\n  \"label\": \"Headline plate\",\n  \"labels\": {\n   \"zh\": \"标题底板\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#efebe7\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background of photo 1"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Small text, left 1"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.0105,
+   "color": "rgba(70,60,55,0.55)",
+   "font": "Inter",
+   "max_width": 0.16,
+   "align": "left",
+   "line_height": 1.5
+  }
+ },
+ "3": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "2",
+    0
+   ],
+   "x": 0.86,
+   "y": 0.2,
+   "depth": 1.5
+  }
+ },
+ "4": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Small text, right 1"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.0105,
+   "color": "rgba(70,60,55,0.45)",
+   "font": "Inter",
+   "max_width": 0.14,
+   "align": "left",
+   "line_height": 1.5
+  }
+ },
+ "5": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "x": 0.12,
+   "y": 0.8,
+   "depth": 2.0
+  }
+ },
+ "6": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Number 1"
+  },
+  "inputs": {
+   "from": [
+    "form_from",
+    1
+   ],
+   "to": [
+    "form_to1",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "digits": 6,
+   "size": 0.022,
+   "weight": 400,
+   "font": "JetBrains Mono",
+   "color": "rgba(70,60,55,0.7)",
+   "count_duration": 4.4
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.27,
+   "y": 0.84,
+   "depth": 0.6
+  }
+ },
+ "8": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Shadow under photo 1"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(40,30,25,0.22)",
+   "width": 0.6,
+   "height": 0.6
+  }
+ },
+ "9": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.02}"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.51,
+   "y": 0.5,
+   "depth": 0.3
+  }
+ },
+ "11": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.000: 0.0000\n1.300: 0.0000 easeOutQuad\n1.700: 1.0000\n3.200: 1.0000 easeInQuad\n3.600: 0.0000"
+  }
+ },
+ "12": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "10",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "11",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 1"
+  },
+  "inputs": {
+   "image": "c2v_photo_flower_field.jpg"
+  }
+ },
+ "14": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Photo 1 on screen"
+  },
+  "inputs": {
+   "image": [
+    "13",
+    0
+   ],
+   "width": 0.6,
+   "height": 0.6,
+   "fit": "cover"
+  }
+ },
+ "278": {
+  "class_type": "C2V_TileSplit",
+  "_meta": {
+   "title": "Photo 1 in tiles"
+  },
+  "inputs": {
+   "layer": [
+    "14",
+    0
+   ],
+   "columns": 6,
+   "rows": 4,
+   "width": 0.0,
+   "height": 0.0,
+   "duration": 0.58,
+   "delay": 0.04,
+   "order": "random",
+   "seed": 1,
+   "easing": "easeOutCubic",
+   "vary": "[{\"property\": \"dx\", \"from\": -0.3, \"to\": 0.3, \"mode\": \"random\", \"seed\": 1}, {\"property\": \"dy\", \"from\": -0.22, \"to\": 0.22, \"mode\": \"random\", \"seed\": 2}, {\"property\": \"scale\", \"from\": 0.35, \"to\": 1.25, \"mode\": \"random\", \"seed\": 3}, {\"property\": \"opacity\", \"from\": 0, \"to\": 0}]",
+   "gap": 0.0,
+   "delay_start": 0.2,
+   "exit_at": 3.6,
+   "exit_vary": "[{\"property\": \"dx\", \"from\": -0.3, \"to\": 0.3, \"mode\": \"random\", \"seed\": 4}, {\"property\": \"dy\", \"from\": -0.22, \"to\": 0.22, \"mode\": \"random\", \"seed\": 5}, {\"property\": \"scale\", \"from\": 0.6, \"to\": 1.25, \"mode\": \"random\", \"seed\": 6}, {\"property\": \"opacity\", \"from\": 0, \"to\": 0}]",
+   "exit_easing": "easeInCubic"
+  }
+ },
+ "279": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "278",
+    0
+   ],
+   "y": 0.48,
+   "depth": 0.25
+  }
+ },
+ "280": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline 1"
+  },
+  "inputs": {
+   "text": "{{photo1}}",
+   "size": 0.06,
+   "color": "{{ink}}",
+   "font": "Bebas Neue",
+   "background": "{{plate}}",
+   "padding": 0.016,
+   "letter_spacing": 0.02
+  }
+ },
+ "863": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Headline 1, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "280",
+    0
+   ],
+   "start": 1.5,
+   "duration": 2.0
+  }
+ },
+ "281": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "863",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "282": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "281",
+    0
+   ],
+   "preset": "wipeLeft",
+   "duration": 0.35
+  }
+ },
+ "283": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "282",
+    0
+   ],
+   "x": 0.38,
+   "y": 0.73,
+   "depth": 0.0
+  }
+ },
+ "284": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Photo 1 with its texts"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "3",
+    0
+   ],
+   "layers.layer1": [
+    "5",
+    0
+   ],
+   "layers.layer2": [
+    "7",
+    0
+   ],
+   "layers.layer3": [
+    "12",
+    0
+   ],
+   "layers.layer4": [
+    "279",
+    0
+   ],
+   "layers.layer5": [
+    "283",
+    0
+   ]
+  }
+ },
+ "285": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "284",
+    0
+   ],
+   "parallax": true,
+   "preset": "kenBurns",
+   "amount": 0.12,
+   "preset_easing": "linear"
+  }
+ },
+ "286": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "1",
+    0
+   ],
+   "layers.layer1": [
+    "285",
+    0
+   ],
+   "duration": 4.4
+  }
+ },
+ "287": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background of photo 2"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "288": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Small text, left 2"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.0105,
+   "color": "rgba(70,60,55,0.55)",
+   "font": "Inter",
+   "max_width": 0.16,
+   "align": "left",
+   "line_height": 1.5
+  }
+ },
+ "289": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "288",
+    0
+   ],
+   "x": 0.86,
+   "y": 0.2,
+   "depth": 1.5
+  }
+ },
+ "290": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Small text, right 2"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.0105,
+   "color": "rgba(70,60,55,0.45)",
+   "font": "Inter",
+   "max_width": 0.14,
+   "align": "left",
+   "line_height": 1.5
+  }
+ },
+ "291": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "290",
+    0
+   ],
+   "x": 0.12,
+   "y": 0.8,
+   "depth": 2.0
+  }
+ },
+ "292": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Number 2"
+  },
+  "inputs": {
+   "from": [
+    "form_from",
+    1
+   ],
+   "to": [
+    "form_to2",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "digits": 6,
+   "size": 0.022,
+   "weight": 400,
+   "font": "JetBrains Mono",
+   "color": "rgba(70,60,55,0.7)",
+   "count_duration": 4.4
+  }
+ },
+ "293": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "292",
+    0
+   ],
+   "x": 0.27,
+   "y": 0.84,
+   "depth": 0.6
+  }
+ },
+ "294": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Shadow under photo 2"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(40,30,25,0.22)",
+   "width": 0.6,
+   "height": 0.6
+  }
+ },
+ "295": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "294",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.02}"
+  }
+ },
+ "296": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "295",
+    0
+   ],
+   "x": 0.51,
+   "y": 0.5,
+   "depth": 0.3
+  }
+ },
+ "297": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.000: 0.0000\n1.300: 0.0000 easeOutQuad\n1.700: 1.0000\n3.200: 1.0000 easeInQuad\n3.600: 0.0000"
+  }
+ },
+ "298": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "296",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "297",
+    0
+   ]
+  }
+ },
+ "299": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 2"
+  },
+  "inputs": {
+   "image": "c2v_photo_man_in_hat.jpg"
+  }
+ },
+ "300": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Photo 2 on screen"
+  },
+  "inputs": {
+   "image": [
+    "299",
+    0
+   ],
+   "width": 0.6,
+   "height": 0.6,
+   "fit": "cover"
+  }
+ },
+ "564": {
+  "class_type": "C2V_TileSplit",
+  "_meta": {
+   "title": "Photo 2 in tiles"
+  },
+  "inputs": {
+   "layer": [
+    "300",
+    0
+   ],
+   "columns": 6,
+   "rows": 4,
+   "width": 0.0,
+   "height": 0.0,
+   "duration": 0.58,
+   "delay": 0.04,
+   "order": "random",
+   "seed": 2,
+   "easing": "easeOutCubic",
+   "vary": "[{\"property\": \"dx\", \"from\": -0.3, \"to\": 0.3, \"mode\": \"random\", \"seed\": 1}, {\"property\": \"dy\", \"from\": -0.22, \"to\": 0.22, \"mode\": \"random\", \"seed\": 2}, {\"property\": \"scale\", \"from\": 0.35, \"to\": 1.25, \"mode\": \"random\", \"seed\": 3}, {\"property\": \"opacity\", \"from\": 0, \"to\": 0}]",
+   "gap": 0.0,
+   "delay_start": 0.2,
+   "exit_at": 3.6,
+   "exit_vary": "[{\"property\": \"dx\", \"from\": -0.3, \"to\": 0.3, \"mode\": \"random\", \"seed\": 4}, {\"property\": \"dy\", \"from\": -0.22, \"to\": 0.22, \"mode\": \"random\", \"seed\": 5}, {\"property\": \"scale\", \"from\": 0.6, \"to\": 1.25, \"mode\": \"random\", \"seed\": 6}, {\"property\": \"opacity\", \"from\": 0, \"to\": 0}]",
+   "exit_easing": "easeInCubic"
+  }
+ },
+ "565": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "564",
+    0
+   ],
+   "y": 0.48,
+   "depth": 0.25
+  }
+ },
+ "566": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline 2"
+  },
+  "inputs": {
+   "text": "{{photo2}}",
+   "size": 0.06,
+   "color": "{{ink}}",
+   "font": "Bebas Neue",
+   "background": "{{plate}}",
+   "padding": 0.016,
+   "letter_spacing": 0.02
+  }
+ },
+ "864": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Headline 2, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "566",
+    0
+   ],
+   "start": 1.5,
+   "duration": 2.0
+  }
+ },
+ "567": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "864",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "568": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "567",
+    0
+   ],
+   "preset": "wipeLeft",
+   "duration": 0.35
+  }
+ },
+ "569": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "568",
+    0
+   ],
+   "x": 0.68,
+   "y": 0.72,
+   "depth": 0.0
+  }
+ },
+ "570": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Photo 2 with its texts"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "289",
+    0
+   ],
+   "layers.layer1": [
+    "291",
+    0
+   ],
+   "layers.layer2": [
+    "293",
+    0
+   ],
+   "layers.layer3": [
+    "298",
+    0
+   ],
+   "layers.layer4": [
+    "565",
+    0
+   ],
+   "layers.layer5": [
+    "569",
+    0
+   ]
+  }
+ },
+ "571": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "570",
+    0
+   ],
+   "parallax": true,
+   "preset": "kenBurns",
+   "amount": 0.12,
+   "preset_easing": "linear"
+  }
+ },
+ "572": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "287",
+    0
+   ],
+   "layers.layer1": [
+    "571",
+    0
+   ],
+   "duration": 4.4
+  }
+ },
+ "573": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background of photo 3"
+  },
+  "inputs": {
+   "fill": "{{bg}}"
+  }
+ },
+ "574": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Small text, left 3"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.0105,
+   "color": "rgba(70,60,55,0.55)",
+   "font": "Inter",
+   "max_width": 0.16,
+   "align": "left",
+   "line_height": 1.5
+  }
+ },
+ "575": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "574",
+    0
+   ],
+   "x": 0.86,
+   "y": 0.2,
+   "depth": 1.5
+  }
+ },
+ "576": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Small text, right 3"
+  },
+  "inputs": {
+   "text": "{{text}}",
+   "size": 0.0105,
+   "color": "rgba(70,60,55,0.45)",
+   "font": "Inter",
+   "max_width": 0.14,
+   "align": "left",
+   "line_height": 1.5
+  }
+ },
+ "577": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "576",
+    0
+   ],
+   "x": 0.12,
+   "y": 0.8,
+   "depth": 2.0
+  }
+ },
+ "578": {
+  "class_type": "C2V_CounterLayer",
+  "_meta": {
+   "title": "Number 3"
+  },
+  "inputs": {
+   "from": [
+    "form_from",
+    1
+   ],
+   "to": [
+    "form_to3",
+    1
+   ],
+   "decimals": 0,
+   "prefix": "",
+   "suffix": "",
+   "digits": 6,
+   "size": 0.022,
+   "weight": 400,
+   "font": "JetBrains Mono",
+   "color": "rgba(70,60,55,0.7)",
+   "count_duration": 4.4
+  }
+ },
+ "579": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "578",
+    0
+   ],
+   "x": 0.27,
+   "y": 0.84,
+   "depth": 0.6
+  }
+ },
+ "580": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Shadow under photo 3"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "rgba(40,30,25,0.22)",
+   "width": 0.6,
+   "height": 0.6
+  }
+ },
+ "581": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "580",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.02}"
+  }
+ },
+ "582": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "581",
+    0
+   ],
+   "x": 0.51,
+   "y": 0.5,
+   "depth": 0.3
+  }
+ },
+ "583": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0.000: 0.0000\n1.300: 0.0000 easeOutQuad\n1.700: 1.0000\n3.200: 1.0000 easeInQuad\n3.600: 0.0000"
+  }
+ },
+ "584": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "582",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "583",
+    0
+   ]
+  }
+ },
+ "585": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Photo 3"
+  },
+  "inputs": {
+   "image": "c2v_photo_fisherman.jpg"
+  }
+ },
+ "586": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Photo 3 on screen"
+  },
+  "inputs": {
+   "image": [
+    "585",
+    0
+   ],
+   "width": 0.6,
+   "height": 0.6,
+   "fit": "cover"
+  }
+ },
+ "850": {
+  "class_type": "C2V_TileSplit",
+  "_meta": {
+   "title": "Photo 3 in tiles"
+  },
+  "inputs": {
+   "layer": [
+    "586",
+    0
+   ],
+   "columns": 6,
+   "rows": 4,
+   "width": 0.0,
+   "height": 0.0,
+   "duration": 0.58,
+   "delay": 0.04,
+   "order": "random",
+   "seed": 3,
+   "easing": "easeOutCubic",
+   "vary": "[{\"property\": \"dx\", \"from\": -0.3, \"to\": 0.3, \"mode\": \"random\", \"seed\": 1}, {\"property\": \"dy\", \"from\": -0.22, \"to\": 0.22, \"mode\": \"random\", \"seed\": 2}, {\"property\": \"scale\", \"from\": 0.35, \"to\": 1.25, \"mode\": \"random\", \"seed\": 3}, {\"property\": \"opacity\", \"from\": 0, \"to\": 0}]",
+   "gap": 0.0,
+   "delay_start": 0.2,
+   "exit_at": 3.6,
+   "exit_vary": "[{\"property\": \"dx\", \"from\": -0.3, \"to\": 0.3, \"mode\": \"random\", \"seed\": 4}, {\"property\": \"dy\", \"from\": -0.22, \"to\": 0.22, \"mode\": \"random\", \"seed\": 5}, {\"property\": \"scale\", \"from\": 0.6, \"to\": 1.25, \"mode\": \"random\", \"seed\": 6}, {\"property\": \"opacity\", \"from\": 0, \"to\": 0}]",
+   "exit_easing": "easeInCubic"
+  }
+ },
+ "851": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "850",
+    0
+   ],
+   "y": 0.48,
+   "depth": 0.25
+  }
+ },
+ "852": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline 3"
+  },
+  "inputs": {
+   "text": "{{photo3}}",
+   "size": 0.06,
+   "color": "{{ink}}",
+   "font": "Bebas Neue",
+   "background": "{{plate}}",
+   "padding": 0.016,
+   "letter_spacing": 0.02
+  }
+ },
+ "865": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Headline 3, on screen"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "852",
+    0
+   ],
+   "start": 1.5,
+   "duration": 2.0
+  }
+ },
+ "853": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "865",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.45,
+   "easing": "easeOutCubic"
+  }
+ },
+ "854": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "853",
+    0
+   ],
+   "preset": "wipeLeft",
+   "duration": 0.35
+  }
+ },
+ "855": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "854",
+    0
+   ],
+   "x": 0.4,
+   "y": 0.74,
+   "depth": 0.0
+  }
+ },
+ "856": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Photo 3 with its texts"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "575",
+    0
+   ],
+   "layers.layer1": [
+    "577",
+    0
+   ],
+   "layers.layer2": [
+    "579",
+    0
+   ],
+   "layers.layer3": [
+    "584",
+    0
+   ],
+   "layers.layer4": [
+    "851",
+    0
+   ],
+   "layers.layer5": [
+    "855",
+    0
+   ]
+  }
+ },
+ "857": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "856",
+    0
+   ],
+   "parallax": true,
+   "preset": "kenBurns",
+   "amount": 0.12,
+   "preset_easing": "linear"
+  }
+ },
+ "858": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 3"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "573",
+    0
+   ],
+   "layers.layer1": [
+    "857",
+    0
+   ],
+   "duration": 4.4
+  }
+ },
+ "859": {
+  "class_type": "C2V_Sequence",
+  "_meta": {
+   "title": "Scenes in order"
+  },
+  "inputs": {
+   "scenes.scene0": [
+    "286",
+    0
+   ],
+   "scenes.scene1": [
+    "572",
+    0
+   ],
+   "scenes.scene2": [
+    "858",
+    0
+   ],
+   "transition": "crossZoom",
+   "transition_duration": 0.8,
+   "easing": "easeInOutCubic"
+  }
+ },
+ "860": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 11.6,
+   "background": "{{bg}}",
+   "layers.layer0": [
+    "859",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "861": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "860",
+    0
+   ]
+  }
+ },
+ "862": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "860",
+    0
+   ],
+   "filename_prefix": "code2video/photo_gallery",
+   "quality": "final"
+  }
+ },
+ "form_from": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Number, start (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "from"
+  }
+ },
+ "form_to1": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Photo 1, number at the end (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "to1"
+  }
+ },
+ "form_to2": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Photo 2, number at the end (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "to2"
+  }
+ },
+ "form_to3": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Photo 3, number at the end (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "form",
+    0
+   ],
+   "name": "to3"
+  }
+ }
+}

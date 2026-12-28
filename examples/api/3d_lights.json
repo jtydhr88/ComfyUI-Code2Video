@@ -1,0 +1,16 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"ball\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Ball\",\n  \"labels\": {\n   \"zh\": \"圆球\"\n  }\n },\n \"box\": {\n  \"type\": \"color\",\n  \"default\": \"#ff7b00\",\n  \"label\": \"Box\",\n  \"labels\": {\n   \"zh\": \"方块\"\n  }\n },\n \"floor\": {\n  \"type\": \"color\",\n  \"default\": \"#d0d0d0\",\n  \"label\": \"Floor\",\n  \"labels\": {\n   \"zh\": \"地面\"\n  }\n },\n \"light\": {\n  \"type\": \"color\",\n  \"default\": \"#fff1d0\",\n  \"label\": \"Spotlight\",\n  \"labels\": {\n   \"zh\": \"聚光灯\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#05070a\",\n  \"label\": \"Background\",\n  \"labels\": {\n   \"zh\": \"背景\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_3DPrimitive", "_meta": {"title": "Floor"}, "inputs": {"width": 10.0, "height": 10.0, "color": "{{floor}}", "shape": "plane", "roughness": 0.9, "rotation_x": -90.0, "position_y": -0.5}},
+  "2": {"class_type": "C2V_3DPrimitive", "_meta": {"title": "Ball"}, "inputs": {"width": 1.0, "height": 1.0, "color": "{{ball}}", "shape": "sphere", "metalness": 1.0, "roughness": 0.15, "position_x": -0.8}},
+  "3": {"class_type": "C2V_3DPrimitive", "_meta": {"title": "Box"}, "inputs": {"width": 0.9, "height": 0.9, "color": "{{box}}", "shape": "box", "depth": 0.9, "roughness": 0.5, "position_x": 0.9, "position_y": -0.05, "rotation_y": 30.0}},
+  "4": {"class_type": "LoadImage", "_meta": {"title": "Sky picture for reflections"}, "inputs": {"image": "c2v_test_sky.png"}},
+  "5": {"class_type": "C2V_3DLights", "_meta": {"title": "Spotlight"}, "inputs": {"light": "spot", "intensity": 60.0, "color": "{{light}}", "position_x": 2.5, "position_y": 4.0, "position_z": 2.0, "outer_cone_angle": 35.0, "inner_cone_angle": 20.0, "fill": 0.15, "environment": ["4", 0], "env_intensity": 0.6}},
+  "6": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n2: 120", "easing": "easeInOutSine"}},
+  "7": {"class_type": "C2V_Animate", "inputs": {"target": ["5", 0], "property": "params.lights.0.intensity", "value": ["6", 0]}},
+  "8": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n3: 90", "easing": "linear"}},
+  "9": {"class_type": "C2V_Animate", "inputs": {"target": ["7", 0], "property": "rotation_y", "value": ["8", 0]}},
+  "10": {"class_type": "C2V_3DCamera", "inputs": {"position_x": 0.0, "position_y": 2.2, "position_z": 4.5, "target_y": -0.2, "fov": 45.0}},
+  "11": {"class_type": "C2V_3DScene", "_meta": {"title": "3D scene"}, "inputs": {"objects.object0": ["1", 0], "objects.object1": ["2", 0], "objects.object2": ["3", 0], "objects.object3": ["9", 0], "objects.object4": ["10", 0], "shadows": "pcf", "background": "{{bg}}", "tone_mapping": "aces"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3.0, "background": "#000000", "layers.layer0": ["11", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/3d_lights", "quality": "final"}}
+}

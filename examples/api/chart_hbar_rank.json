@@ -1,0 +1,390 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"headline\": {\n  \"type\": \"string\",\n  \"default\": \"Streaming subscribers by service\",\n  \"label\": \"Headline\",\n  \"doc\": \"takeaway headline (<= 7 words)\",\n  \"docs\": {\n   \"zh\": \"说出结论的大标题（英文不超过 7 个词）\"\n  },\n  \"labels\": {\n   \"zh\": \"大标题\"\n  }\n },\n \"dek\": {\n  \"type\": \"string\",\n  \"default\": \"Paid accounts, millions, Q4 2026\",\n  \"label\": \"Subline\",\n  \"doc\": \"one-line subtitle: unit and period\",\n  \"docs\": {\n   \"zh\": \"一行副标题，写单位和时间范围\"\n  },\n  \"labels\": {\n   \"zh\": \"副标题\"\n  }\n },\n \"period\": {\n  \"type\": \"string\",\n  \"default\": \"2026\",\n  \"label\": \"Period\",\n  \"doc\": \"big label top right (year, quarter); empty for none\",\n  \"docs\": {\n   \"zh\": \"右上角的大字（年份、季度），留空则不显示\"\n  },\n  \"labels\": {\n   \"zh\": \"时间范围\"\n  }\n },\n \"source\": {\n  \"type\": \"string\",\n  \"default\": \"Source: company filings\",\n  \"label\": \"Source\",\n  \"doc\": \"source line at the foot\",\n  \"docs\": {\n   \"zh\": \"画面底部的数据来源\"\n  },\n  \"labels\": {\n   \"zh\": \"数据来源\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#67fc69\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"data\": {\n  \"type\": \"string\",\n  \"default\": \"label,value\\nNorthwind,168\\nCobalt,131\\nMarlow,104\\nPell,90\\nFerry,79\\nAster,72\",\n  \"label\": \"Chart, data\",\n  \"labels\": {\n   \"zh\": \"图表数据\"\n  }\n },\n \"suffix\": {\n  \"type\": \"string\",\n  \"default\": \"M\",\n  \"label\": \"Chart, unit\",\n  \"labels\": {\n   \"zh\": \"图表单位\"\n  }\n },\n \"bars\": {\n  \"type\": \"color\",\n  \"default\": \"#97a1b5\",\n  \"label\": \"Bars, colour\",\n  \"labels\": {\n   \"zh\": \"条形颜色\"\n  }\n },\n \"bg_centre\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, centre\",\n  \"labels\": {\n   \"zh\": \"背景中间\"\n  }\n },\n \"bg_edge\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, edge\",\n  \"labels\": {\n   \"zh\": \"背景边缘\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Background"
+  },
+  "inputs": {
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.45, \"stops\": [[0, \"{{bg_centre}}\"], [0.75, \"{{bg_edge}}\"], [1, \"{{bg_edge}}\"]]}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Headline"
+  },
+  "inputs": {
+   "text": "{{headline}}",
+   "size": 0.072,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "align": "left",
+   "max_width": 0.72,
+   "line_height": 1.05
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.075,
+   "anchor_x": 0.0,
+   "anchor_y": 0.0
+  }
+ },
+ "5": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "split": "word",
+   "preset": "rise",
+   "duration": 0.5,
+   "stagger": 0.1,
+   "delay": 0.0,
+   "easing": "easeOutQuart"
+  }
+ },
+ "6": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Subline"
+  },
+  "inputs": {
+   "text": "{{dek}}",
+   "size": 0.032,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left",
+   "letter_spacing": 0.0
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.205,
+   "anchor_x": 0.0
+  }
+ },
+ "8": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "7",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "easing": "linear",
+   "delay": 0.35
+  }
+ },
+ "9": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Period"
+  },
+  "inputs": {
+   "text": "{{period}}",
+   "size": 0.12,
+   "color": "#ffffff",
+   "font": "Inter",
+   "weight": 800,
+   "letter_spacing": -0.03,
+   "align": "right"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.94,
+   "y": 0.135,
+   "anchor_x": 1.0
+  }
+ },
+ "11": {
+  "class_type": "C2V_TextAnimator",
+  "inputs": {
+   "layer": [
+    "10",
+    0
+   ],
+   "split": "char",
+   "preset": "rise",
+   "duration": 0.5,
+   "stagger": 0.06,
+   "delay": 0.25,
+   "easing": "easeOutQuart"
+  }
+ },
+ "12": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Line under the title"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 0.88,
+   "height": 0.0025
+  }
+ },
+ "13": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "12",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.255,
+   "anchor_x": 0.0,
+   "opacity": 0.25
+  }
+ },
+ "14": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "13",
+    0
+   ],
+   "preset": "wipeRight",
+   "duration": 0.7,
+   "easing": "easeOutQuart",
+   "delay": 0.2
+  }
+ },
+ "15": {
+  "class_type": "C2V_ChartLayer",
+  "_meta": {
+   "title": "Ranking"
+  },
+  "inputs": {
+   "data": [
+    "form_data",
+    0
+   ],
+   "chart": "hbar",
+   "width": 0.88,
+   "height": 0.56,
+   "entrance": "grow",
+   "font_size": 0.03,
+   "axis": false,
+   "labels": true,
+   "values": true,
+   "legend": false,
+   "prefix": "",
+   "suffix": "{{suffix}}",
+   "entrance_duration": 1.0,
+   "highlight": 0,
+   "highlight_at": 1.6,
+   "highlight_color": "{{accent}}",
+   "tooltip": "",
+   "colors": "[\"{{bars}}\"]",
+   "bar_radius": 0.002,
+   "bar_gap": 0.32,
+   "dim_others": 0.85,
+   "easing": "easeOutQuart",
+   "start": 0.45,
+   "font": "Inter",
+   "text_color": "#ffffff",
+   "axis_color": "#ffffff26",
+   "grid_color": "#ffffff1a",
+   "track_color": "#ffffff1a",
+   "cell_color": "#ffffff1a",
+   "tooltip_fill": "#1c273b",
+   "tooltip_color": "#ffffff"
+  }
+ },
+ "16": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.58
+  }
+ },
+ "17": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Source"
+  },
+  "inputs": {
+   "text": "{{source}}",
+   "size": 0.028,
+   "color": "#97a1b5",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left",
+   "letter_spacing": 0.0
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.06,
+   "y": 0.915,
+   "anchor_x": 0.0
+  }
+ },
+ "19": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "18",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4,
+   "easing": "linear",
+   "delay": 1.2
+  }
+ },
+ "20": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole chart page"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "14",
+    0
+   ],
+   "layers.layer1": [
+    "5",
+    0
+   ],
+   "layers.layer2": [
+    "8",
+    0
+   ],
+   "layers.layer3": [
+    "11",
+    0
+   ],
+   "layers.layer4": [
+    "16",
+    0
+   ],
+   "layers.layer5": [
+    "19",
+    0
+   ],
+   "start": 0.0,
+   "duration": 6.0
+  }
+ },
+ "21": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 1\n6.0: 1.025",
+   "easing": "easeInOutSine"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "21",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_Exit",
+  "inputs": {
+   "layer": [
+    "22",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.3,
+   "easing": "easeInCubic"
+  }
+ },
+ "24": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "23",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "25": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "24",
+    0
+   ],
+   "filename_prefix": "code2video/chart-hbar-rank"
+  }
+ },
+ "form_data": {
+  "class_type": "C2V_FormValue",
+  "_meta": {
+   "title": "Chart, data (from the form)"
+  },
+  "inputs": {
+   "params": [
+    "1",
+    0
+   ],
+   "name": "data"
+  }
+ }
+}

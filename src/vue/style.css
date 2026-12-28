@@ -1,0 +1,42 @@
+@layer theme, utilities;
+
+@import 'tailwindcss/theme' layer(theme) prefix(cv);
+@import 'tailwindcss/utilities' layer(utilities) source(none);
+
+@source './';
+
+[data-c2v-fault] {
+  outline: 2px solid var(--color-destructive, var(--error-text, #ff5c5c));
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+[data-c2v-fault='warning'] {
+  outline-color: var(--color-warning, var(--warning, #e5a50a));
+}
+
+@theme inline {
+  --color-warning: var(--warning-background, var(--warning, #e5a50a));
+  --color-foreground: var(--foreground, var(--input-text, #e0e0e0));
+  --color-muted-foreground: var(--muted-foreground, var(--descrip-text, #9a9ca3));
+  --color-node-foreground: var(--node-foreground, var(--muted-foreground, #b4b4b4));
+  --color-input: var(--input, var(--comfy-input-bg, #2a2b2f));
+  --color-accent: var(--accent, var(--content-hover-bg, #3a3b40));
+  --color-primary: var(--primary, var(--p-primary-color, #3b8cff));
+  --color-primary-foreground: var(--primary-foreground, #ffffff);
+  --color-border: var(--border, var(--border-color, #3d3f45));
+  --color-node-border: var(--node-border, var(--border-color, #3d3f45));
+  --color-ring: var(--ring, var(--muted-foreground, #9a9ca3));
+  --color-popover: var(--popover, var(--comfy-menu-bg, #202124));
+  --color-destructive: var(--destructive, var(--error-text, #ff5c5c));
+  --color-background: var(--background, #111214);
+  --color-stage: var(--background, #111214);
+  --color-playhead: var(--destructive, #ff4d4f);
+  --color-chart-1: var(--chart-1, oklch(0.64 0.09 255));
+  --color-chart-2: var(--chart-2, oklch(0.64 0.09 100));
+  --color-chart-3: var(--chart-3, oklch(0.64 0.08 155));
+  --color-chart-4: var(--chart-4, oklch(0.64 0.1 330));
+  --color-chart-5: var(--chart-5, oklch(0.64 0.08 205));
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: calc(1 / 0.625);
+}

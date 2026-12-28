@@ -1,0 +1,706 @@
+{
+ "id": "51cca08a-557f-556a-8a2f-6cdd2deffe1b",
+ "revision": 0,
+ "last_node_id": 12,
+ "last_link_id": 4,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    0.0,
+    884.0
+   ],
+   "size": [
+    270,
+    322
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "c2v_id": "1"
+   },
+   "widgets_values": [
+    "c2v_test_map.png",
+    "image"
+   ],
+   "title": "Map"
+  },
+  {
+   "id": 2,
+   "type": "C2V_RouteLayer",
+   "pos": [
+    360.0,
+    884.0
+   ],
+   "size": [
+    360,
+    1230
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "points",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "points"
+     }
+    },
+    {
+     "name": "bounds",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "bounds"
+     }
+    },
+    {
+     "name": "projection",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "projection"
+     }
+    },
+    {
+     "name": "map",
+     "type": "IMAGE",
+     "link": 1,
+     "shape": 7
+    },
+    {
+     "name": "map_src",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "map_src"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stops",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "stops"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "font"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_css",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "font_css"
+     },
+     "shape": 7
+    },
+    {
+     "name": "width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "height",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     },
+     "shape": 7
+    },
+    {
+     "name": "fit",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit"
+     },
+     "shape": 7
+    },
+    {
+     "name": "smooth",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "smooth"
+     },
+     "shape": 7
+    },
+    {
+     "name": "draw_start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "draw_start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "draw_duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "draw_duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "easing",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "easing"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "line_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "line_width",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "line_width"
+     },
+     "shape": 7
+    },
+    {
+     "name": "glow",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "glow"
+     },
+     "shape": 7
+    },
+    {
+     "name": "dash",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "dash"
+     },
+     "shape": 7
+    },
+    {
+     "name": "ghost_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "ghost_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "marker",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "marker"
+     },
+     "shape": 7
+    },
+    {
+     "name": "marker_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "marker_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "marker_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "marker_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "orient",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "orient"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stop_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "stop_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "stop_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "stop_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "font_size",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "font_size"
+     },
+     "shape": 7
+    },
+    {
+     "name": "label_color",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "label_color"
+     },
+     "shape": 7
+    },
+    {
+     "name": "start",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "start"
+     },
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_RouteLayer",
+    "c2v_id": "2"
+   },
+   "widgets_values": [
+    "-9.14, 38.72\n-3.70, 40.42\n2.35, 48.86\n4.35, 50.85\n13.40, 52.52",
+    "-12, 35, 20, 56",
+    "mercator",
+    "",
+    "-9.14, 38.72, {{stop1}}\n2.35, 48.86, {{stop2}}\n13.40, 52.52, {{stop3}}",
+    "Inter",
+    "",
+    1.0,
+    1.0,
+    "fill",
+    true,
+    0.0,
+    2.2,
+    "easeInOutCubic",
+    "{{line}}",
+    0.006,
+    0.006,
+    0.0,
+    "rgba(255,255,255,0.25)",
+    "plane",
+    0.035,
+    "#ffffff",
+    true,
+    "#ef476f",
+    0.018,
+    0.028,
+    "#ffffff",
+    0.0,
+    0.0
+   ],
+   "showAdvanced": true,
+   "title": "Route on the map"
+  },
+  {
+   "id": 10,
+   "type": "C2V_Composition",
+   "pos": [
+    470.0,
+    30.0
+   ],
+   "size": [
+    270,
+    238
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "background",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "background"
+     }
+    },
+    {
+     "name": "layers",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "layers.layer0",
+     "type": "C2V_LAYER",
+     "link": 2
+    },
+    {
+     "name": "layers.layer1",
+     "type": "C2V_LAYER",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "duration"
+     },
+     "shape": 7
+    },
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "link": 3,
+     "shape": 7
+    },
+    {
+     "name": "audio",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "audio.track0",
+     "type": "C2V_AUDIO_TRACK",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "editor",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "editor"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_Composition",
+    "c2v_id": "10"
+   },
+   "widgets_values": [
+    960,
+    540,
+    30,
+    "#000000",
+    3
+   ],
+   "title": "Film"
+  },
+  {
+   "id": 11,
+   "type": "C2V_RenderComposition",
+   "pos": [
+    1200.0,
+    30.0
+   ],
+   "size": [
+    380,
+    122
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "composition",
+     "type": "C2V_COMPOSITION",
+     "link": 4
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "shape": 7
+    },
+    {
+     "name": "quality",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quality"
+     },
+     "shape": 7
+    },
+    {
+     "name": "determinism_check",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "determinism_check"
+     },
+     "shape": 7
+    },
+    {
+     "name": "param_values",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "param_values"
+     },
+     "shape": 7
+    },
+    {
+     "name": "transparent",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "transparent"
+     },
+     "shape": 7
+    },
+    {
+     "name": "engine_3d",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "engine_3d"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null,
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_RenderComposition",
+    "c2v_id": "11"
+   },
+   "widgets_values": [
+    "code2video/route_map",
+    "final",
+    true,
+    "",
+    false,
+    "per_scene"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "C2V_CompositionParams",
+   "pos": [
+    0.0,
+    30.0
+   ],
+   "size": [
+    380,
+    196
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "params",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "params"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "params",
+     "type": "C2V_PARAMS",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "C2V_CompositionParams",
+    "c2v_id": "form"
+   },
+   "widgets_values": [
+    "{\n \"stop1\": {\n  \"type\": \"string\",\n  \"default\": \"Lisbon\",\n  \"label\": \"Stop 1\",\n  \"labels\": {\n   \"zh\": \"站点 1\"\n  }\n },\n \"stop2\": {\n  \"type\": \"string\",\n  \"default\": \"Paris\",\n  \"label\": \"Stop 2\",\n  \"labels\": {\n   \"zh\": \"站点 2\"\n  }\n },\n \"stop3\": {\n  \"type\": \"string\",\n  \"default\": \"Berlin\",\n  \"label\": \"Stop 3\",\n  \"labels\": {\n   \"zh\": \"站点 3\"\n  }\n },\n \"line\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Route\",\n  \"labels\": {\n   \"zh\": \"航线颜色\"\n  }\n }\n}"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   3,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   10,
+   5,
+   "C2V_LAYER"
+  ],
+  [
+   3,
+   12,
+   0,
+   10,
+   8,
+   "C2V_PARAMS"
+  ],
+  [
+   4,
+   10,
+   0,
+   11,
+   0,
+   "C2V_COMPOSITION"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Route on the map",
+   "bounding": [
+    -20.0,
+    808.0,
+    760.0,
+    1326
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.407,
+   "offset": [
+    290.2702702702703,
+    270.2702702702703
+   ]
+  }
+ },
+ "version": 0.4
+}

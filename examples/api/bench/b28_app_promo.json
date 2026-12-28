@@ -1,0 +1,2313 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"app\": {\n  \"type\": \"string\",\n  \"default\": \"Halo\",\n  \"label\": \"App name\",\n  \"labels\": {\n   \"zh\": \"应用名称\"\n  }\n },\n \"greeting\": {\n  \"type\": \"string\",\n  \"default\": \"Good evening\",\n  \"label\": \"Greeting\",\n  \"labels\": {\n   \"zh\": \"问候语\"\n  }\n },\n \"hint1\": {\n  \"type\": \"string\",\n  \"default\": \"Describe a picture\",\n  \"label\": \"Home screen, field, line 1\",\n  \"labels\": {\n   \"zh\": \"首页输入框第一行\"\n  }\n },\n \"hint2\": {\n  \"type\": \"string\",\n  \"default\": \"and Halo paints it\",\n  \"label\": \"Home screen, field, line 2\",\n  \"labels\": {\n   \"zh\": \"首页输入框第二行\"\n  }\n },\n \"screen\": {\n  \"type\": \"string\",\n  \"default\": \"New image\",\n  \"label\": \"Second screen, title\",\n  \"labels\": {\n   \"zh\": \"第二屏标题\"\n  }\n },\n \"tab1\": {\n  \"type\": \"string\",\n  \"default\": \"For you\",\n  \"label\": \"Second screen, tab 1\",\n  \"labels\": {\n   \"zh\": \"第二屏标签 1\"\n  }\n },\n \"tab2\": {\n  \"type\": \"string\",\n  \"default\": \"Gradient\",\n  \"label\": \"Second screen, tab 2\",\n  \"labels\": {\n   \"zh\": \"第二屏标签 2\"\n  }\n },\n \"tab3\": {\n  \"type\": \"string\",\n  \"default\": \"Glass\",\n  \"label\": \"Second screen, tab 3\",\n  \"labels\": {\n   \"zh\": \"第二屏标签 3\"\n  }\n },\n \"tab4\": {\n  \"type\": \"string\",\n  \"default\": \"Night\",\n  \"label\": \"Second screen, tab 4\",\n  \"labels\": {\n   \"zh\": \"第二屏标签 4\"\n  }\n },\n \"status\": {\n  \"type\": \"string\",\n  \"default\": \"★ Prompting…\",\n  \"label\": \"Second screen, status\",\n  \"labels\": {\n   \"zh\": \"第二屏状态文字\"\n  }\n },\n \"prompt\": {\n  \"type\": \"string\",\n  \"default\": \"A glass city floating over a calm sea at blue hour, soft chrome reflections\",\n  \"label\": \"Second screen, typed text\",\n  \"labels\": {\n   \"zh\": \"第二屏输入的文字\"\n  }\n },\n \"button\": {\n  \"type\": \"string\",\n  \"default\": \"Generate\",\n  \"label\": \"Second screen, button\",\n  \"labels\": {\n   \"zh\": \"第二屏按钮\"\n  }\n },\n \"s1a\": {\n  \"type\": \"string\",\n  \"default\": \"Made for\",\n  \"label\": \"Scene 1, words, line 1\",\n  \"labels\": {\n   \"zh\": \"第一幕文字第一行\"\n  }\n },\n \"s1b\": {\n  \"type\": \"string\",\n  \"default\": \"your next idea\",\n  \"label\": \"Scene 1, words, line 2\",\n  \"labels\": {\n   \"zh\": \"第一幕文字第二行\"\n  }\n },\n \"s2a\": {\n  \"type\": \"string\",\n  \"default\": \"Smart\",\n  \"label\": \"Scene 2, words, part 1\",\n  \"labels\": {\n   \"zh\": \"第二幕文字第 1 段\"\n  }\n },\n \"s2b\": {\n  \"type\": \"string\",\n  \"default\": \"features,\",\n  \"label\": \"Scene 2, words, part 2\",\n  \"labels\": {\n   \"zh\": \"第二幕文字第 2 段\"\n  }\n },\n \"s2c\": {\n  \"type\": \"string\",\n  \"default\": \"all in\",\n  \"label\": \"Scene 2, words, part 3\",\n  \"labels\": {\n   \"zh\": \"第二幕文字第 3 段\"\n  }\n },\n \"s2d\": {\n  \"type\": \"string\",\n  \"default\": \"one place\",\n  \"label\": \"Scene 2, words, part 4\",\n  \"labels\": {\n   \"zh\": \"第二幕文字第 4 段\"\n  }\n },\n \"accent\": {\n  \"type\": \"color\",\n  \"default\": \"#3d5cff\",\n  \"label\": \"Buttons\",\n  \"labels\": {\n   \"zh\": \"按钮颜色\"\n  }\n },\n \"glow\": {\n  \"type\": \"color\",\n  \"default\": \"#2a45ff\",\n  \"label\": \"Glow behind\",\n  \"labels\": {\n   \"zh\": \"背后的光晕\"\n  }\n },\n \"swoosh\": {\n  \"type\": \"color\",\n  \"default\": \"#4d7bff\",\n  \"label\": \"Light swoosh\",\n  \"labels\": {\n   \"zh\": \"光弧\"\n  }\n },\n \"ink\": {\n  \"type\": \"color\",\n  \"default\": \"#f2f4ff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"screen_bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0a0d1c\",\n  \"label\": \"Phone screen\",\n  \"labels\": {\n   \"zh\": \"手机屏幕底色\"\n  }\n },\n \"panel\": {\n  \"type\": \"color\",\n  \"default\": \"#141a33\",\n  \"label\": \"Panels in the app\",\n  \"labels\": {\n   \"zh\": \"应用内面板\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Glow behind"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{{glow}}",
+   "width": 0.7,
+   "height": 0.8
+  }
+ },
+ "2": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "1",
+    0
+   ],
+   "effect": "blur",
+   "params": "{\"radius\": 0.09}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "2",
+    0
+   ],
+   "x": 0.05,
+   "y": 1.02,
+   "opacity": 0.55
+  }
+ },
+ "4": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Light swoosh"
+  },
+  "inputs": {
+   "shape": "path",
+   "path": "M 0.02 0.85 C 0.15 0.1 0.85 0.05 0.98 0.6",
+   "fill": "rgba(0,0,0,0)",
+   "stroke_width": 0.003,
+   "stroke_color": "{{swoosh}}",
+   "width": 0.8,
+   "height": 0.7,
+   "line_cap": "round"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "4",
+    0
+   ],
+   "effect": "glow",
+   "params": "{\"intensity\": 1.6, \"radius\": 0.01, \"threshold\": 0.0, \"color\": \"{{swoosh}}\", \"source\": \"alpha\"}"
+  }
+ },
+ "6": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "5",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.48
+  }
+ },
+ "7": {
+  "class_type": "C2V_Enter",
+  "inputs": {
+   "layer": [
+    "6",
+    0
+   ],
+   "preset": "draw",
+   "duration": 1.8,
+   "easing": "easeInOutCubic"
+  }
+ },
+ "8": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Screen background",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "fill": "{{screen_bg}}"
+  }
+ },
+ "9": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Clock",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "text": "9:41",
+   "size": 0.022,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "10": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "9",
+    0
+   ],
+   "x": 0.16,
+   "y": 0.035
+  }
+ },
+ "11": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Notch",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#000000",
+   "width": 0.28,
+   "height": 0.022,
+   "radius": 0.011
+  }
+ },
+ "12": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.035
+  }
+ },
+ "13": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Battery",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{ink}}",
+   "width": 0.08,
+   "height": 0.014,
+   "radius": 0.004
+  }
+ },
+ "14": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "13",
+    0
+   ],
+   "x": 0.84,
+   "y": 0.035
+  }
+ },
+ "15": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "App name",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "text": "{{app}}",
+   "size": 0.05,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "16": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "15",
+    0
+   ],
+   "x": 0.2,
+   "y": 0.11
+  }
+ },
+ "17": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Greeting",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "text": "{{greeting}}",
+   "size": 0.022,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.26,
+   "y": 0.15
+  }
+ },
+ "19": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Generated picture",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "image": "c2v_glossy_ribbon.jpg"
+  }
+ },
+ "20": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Generated picture on screen",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "image": [
+    "19",
+    0
+   ],
+   "width": 0.86,
+   "height": 0.5,
+   "fit": "cover",
+   "radius": 0.03
+  }
+ },
+ "21": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ "22": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Text field",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.86,
+   "height": 0.13,
+   "radius": 0.02
+  }
+ },
+ "23": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "22",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.8
+  }
+ },
+ "24": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Home screen, field, line 1",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "text": "{{hint1}}",
+   "size": 0.026,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "25": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "24",
+    0
+   ],
+   "x": 0.36,
+   "y": 0.78
+  }
+ },
+ "26": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Home screen, field, line 2",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "text": "{{hint2}}",
+   "size": 0.022,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "27": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "target": [
+    "26",
+    0
+   ],
+   "x": 0.33,
+   "y": 0.82
+  }
+ },
+ "28": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Home screen",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "8",
+    0
+   ],
+   "layers.layer1": [
+    "10",
+    0
+   ],
+   "layers.layer2": [
+    "12",
+    0
+   ],
+   "layers.layer3": [
+    "14",
+    0
+   ],
+   "layers.layer4": [
+    "16",
+    0
+   ],
+   "layers.layer5": [
+    "18",
+    0
+   ],
+   "layers.layer6": [
+    "21",
+    0
+   ],
+   "layers.layer7": [
+    "23",
+    0
+   ],
+   "layers.layer8": [
+    "25",
+    0
+   ],
+   "layers.layer9": [
+    "27",
+    0
+   ]
+  }
+ },
+ "29": {
+  "class_type": "C2V_DeviceMockup",
+  "_meta": {
+   "title": "Phone",
+   "part": "1 Made for Your Next Idea/Phone Result"
+  },
+  "inputs": {
+   "device": "phone",
+   "screen": [
+    "28",
+    0
+   ],
+   "width": 0.19,
+   "theme": "dark",
+   "shadow": 0.6,
+   "reflection": 0.25,
+   "color": "#1b1d24"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "target": [
+    "29",
+    0
+   ],
+   "x": 0.44,
+   "y": 0.47,
+   "rotation_y": -28,
+   "rotation_x": 10,
+   "rotation": -14,
+   "perspective": 1.6
+  }
+ },
+ "31": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "keys": "0: -32\n4: -24",
+   "easing": "easeInOutSine"
+  }
+ },
+ "32": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "target": [
+    "30",
+    0
+   ],
+   "property": "rotation_y",
+   "value": [
+    "31",
+    0
+   ]
+  }
+ },
+ "33": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Screen background",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "fill": "{{screen_bg}}"
+  }
+ },
+ "34": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Back arrow",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "‹",
+   "size": 0.05,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "35": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "34",
+    0
+   ],
+   "x": 0.08,
+   "y": 0.095
+  }
+ },
+ "36": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, title",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{screen}}",
+   "size": 0.028,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "37": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "36",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.095
+  }
+ },
+ "38": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Tab highlight",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.2,
+   "height": 0.034,
+   "radius": 0.017
+  }
+ },
+ "39": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "38",
+    0
+   ],
+   "x": 0.17,
+   "y": 0.16
+  }
+ },
+ "40": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 1",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab1}}",
+   "size": 0.018,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "41": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "40",
+    0
+   ],
+   "x": 0.17,
+   "y": 0.16
+  }
+ },
+ "42": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 2",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab2}}",
+   "size": 0.018,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "43": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "42",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.16
+  }
+ },
+ "44": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 3",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab3}}",
+   "size": 0.018,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "45": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "44",
+    0
+   ],
+   "x": 0.62,
+   "y": 0.16
+  }
+ },
+ "46": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 4",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab4}}",
+   "size": 0.018,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "47": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.16
+  }
+ },
+ "48": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Prompt box",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.88,
+   "height": 0.26,
+   "radius": 0.03,
+   "stroke_width": 0.002,
+   "stroke_color": "rgba(61,92,255,0.6)"
+  }
+ },
+ "49": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "48",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.33
+  }
+ },
+ "50": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, status",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{status}}",
+   "size": 0.02,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "51": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "50",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.235
+  }
+ },
+ "52": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, typed text",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{prompt}}",
+   "size": 0.026,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left",
+   "max_width": 0.76,
+   "line_height": 1.35,
+   "start": 1.2
+  }
+ },
+ "53": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "layer": [
+    "52",
+    0
+   ],
+   "split": "char",
+   "preset": "typewriter",
+   "duration": 0.01,
+   "stagger": 0.035
+  }
+ },
+ "54": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "53",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.34
+  }
+ },
+ "55": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Button plate",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.88,
+   "height": 0.065,
+   "radius": 0.03
+  }
+ },
+ "56": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "55",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.52
+  }
+ },
+ "57": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, button",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "{{button}}",
+   "size": 0.024,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "58": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "57",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.52
+  }
+ },
+ "59": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Generate button",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "56",
+    0
+   ],
+   "layers.layer1": [
+    "58",
+    0
+   ]
+  }
+ },
+ "60": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "keys": "8.92: 1\n9.0: 0.94\n9.18: 1",
+   "easing": "easeOutCubic"
+  }
+ },
+ "61": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "59",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "60",
+    0
+   ]
+  }
+ },
+ "62": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Generated picture",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "image": "c2v_glossy_ribbon.jpg"
+  }
+ },
+ "63": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Generated picture on screen",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "image": [
+    "62",
+    0
+   ],
+   "width": 0.88,
+   "height": 0.36,
+   "fit": "cover",
+   "radius": 0.03
+  }
+ },
+ "64": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "63",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.78
+  }
+ },
+ "65": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Picture appears",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "64",
+    0
+   ],
+   "start": 9.35
+  }
+ },
+ "66": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "layer": [
+    "65",
+    0
+   ],
+   "preset": "wipeDown",
+   "duration": 0.7,
+   "easing": "easeOutCubic"
+  }
+ },
+ "67": {
+  "class_type": "C2V_CursorLayer",
+  "_meta": {
+   "title": "Finger",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "style": "touch",
+   "path": "0: 0.7, 0.66\n0.4: 0.5, 0.52\n1.3: 0.5, 0.52",
+   "clicks": "0.7",
+   "size": 0.07,
+   "color": "rgba(255,255,255,0.85)",
+   "start": 8.3,
+   "duration": 1.3
+  }
+ },
+ "68": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Clock",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "text": "9:41",
+   "size": 0.022,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "69": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "68",
+    0
+   ],
+   "x": 0.16,
+   "y": 0.035
+  }
+ },
+ "70": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Notch",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#000000",
+   "width": 0.28,
+   "height": 0.022,
+   "radius": 0.011
+  }
+ },
+ "71": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "70",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.035
+  }
+ },
+ "72": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Battery",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{ink}}",
+   "width": 0.08,
+   "height": 0.014,
+   "radius": 0.004
+  }
+ },
+ "73": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "72",
+    0
+   ],
+   "x": 0.84,
+   "y": 0.035
+  }
+ },
+ "74": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Create screen",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "33",
+    0
+   ],
+   "layers.layer1": [
+    "69",
+    0
+   ],
+   "layers.layer2": [
+    "71",
+    0
+   ],
+   "layers.layer3": [
+    "73",
+    0
+   ],
+   "layers.layer4": [
+    "35",
+    0
+   ],
+   "layers.layer5": [
+    "37",
+    0
+   ],
+   "layers.layer6": [
+    "39",
+    0
+   ],
+   "layers.layer7": [
+    "41",
+    0
+   ],
+   "layers.layer8": [
+    "43",
+    0
+   ],
+   "layers.layer9": [
+    "45",
+    0
+   ],
+   "layers.layer10": [
+    "47",
+    0
+   ],
+   "layers.layer11": [
+    "49",
+    0
+   ],
+   "layers.layer12": [
+    "51",
+    0
+   ],
+   "layers.layer13": [
+    "54",
+    0
+   ],
+   "layers.layer14": [
+    "61",
+    0
+   ],
+   "layers.layer15": [
+    "66",
+    0
+   ],
+   "layers.layer16": [
+    "67",
+    0
+   ]
+  }
+ },
+ "75": {
+  "class_type": "C2V_DeviceMockup",
+  "_meta": {
+   "title": "Phone",
+   "part": "1 Made for Your Next Idea/Phone Create"
+  },
+  "inputs": {
+   "device": "phone",
+   "screen": [
+    "74",
+    0
+   ],
+   "width": 0.19,
+   "theme": "dark",
+   "shadow": 0.6,
+   "reflection": 0.25,
+   "color": "#1b1d24"
+  }
+ },
+ "76": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "target": [
+    "75",
+    0
+   ],
+   "x": 0.57,
+   "y": 0.56,
+   "rotation_y": 24,
+   "rotation_x": -8,
+   "rotation": 12,
+   "perspective": 1.6
+  }
+ },
+ "77": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "keys": "0: 28\n4: 20",
+   "easing": "easeInOutSine"
+  }
+ },
+ "78": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "target": [
+    "76",
+    0
+   ],
+   "property": "rotation_y",
+   "value": [
+    "77",
+    0
+   ]
+  }
+ },
+ "79": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Both phones",
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "78",
+    0
+   ],
+   "layers.layer1": [
+    "32",
+    0
+   ],
+   "duration": 4.0
+  }
+ },
+ "80": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layer": [
+    "79",
+    0
+   ],
+   "preset": "scale",
+   "duration": 0.9,
+   "easing": "easeOutCubic"
+  }
+ },
+ "81": {
+  "class_type": "C2V_Exit",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layer": [
+    "80",
+    0
+   ],
+   "preset": "slideUp",
+   "duration": 0.6,
+   "easing": "easeInCubic"
+  }
+ },
+ "82": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1, words, line 1",
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "text": "{{s1a}}",
+   "size": 0.04,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600,
+   "start": 0.6,
+   "duration": 3.3
+  }
+ },
+ "83": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "target": [
+    "82",
+    0
+   ],
+   "x": 0.19,
+   "y": 0.47
+  }
+ },
+ "84": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layer": [
+    "83",
+    0
+   ],
+   "preset": "slideLeft",
+   "duration": 0.6
+  }
+ },
+ "85": {
+  "class_type": "C2V_Exit",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layer": [
+    "84",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4
+  }
+ },
+ "86": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 1, words, line 2",
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "text": "{{s1b}}",
+   "size": 0.04,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600,
+   "start": 1.0,
+   "duration": 2.9
+  }
+ },
+ "87": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "target": [
+    "86",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.47
+  }
+ },
+ "88": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layer": [
+    "87",
+    0
+   ],
+   "preset": "slideRight",
+   "duration": 0.6
+  }
+ },
+ "89": {
+  "class_type": "C2V_Exit",
+  "_meta": {
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layer": [
+    "88",
+    0
+   ],
+   "preset": "fade",
+   "duration": 0.4
+  }
+ },
+ "90": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 1",
+   "part": "1 Made for Your Next Idea"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "81",
+    0
+   ],
+   "layers.layer1": [
+    "85",
+    0
+   ],
+   "layers.layer2": [
+    "89",
+    0
+   ],
+   "duration": 4.0
+  }
+ },
+ "91": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, words, part 1",
+   "part": "2 Smart Features/Headline"
+  },
+  "inputs": {
+   "text": "{{s2a}}",
+   "size": 0.04,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700,
+   "italic": false
+  }
+ },
+ "92": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, words, part 2",
+   "part": "2 Smart Features/Headline"
+  },
+  "inputs": {
+   "text": "{{s2b}}",
+   "size": 0.04,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 300,
+   "italic": true
+  }
+ },
+ "93": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, words, part 3",
+   "part": "2 Smart Features/Headline"
+  },
+  "inputs": {
+   "text": "{{s2c}}",
+   "size": 0.04,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700,
+   "italic": false
+  }
+ },
+ "94": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Scene 2, words, part 4",
+   "part": "2 Smart Features/Headline"
+  },
+  "inputs": {
+   "text": "{{s2d}}",
+   "size": 0.04,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 300,
+   "italic": true
+  }
+ },
+ "95": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2, words",
+   "part": "2 Smart Features/Headline"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "91",
+    0
+   ],
+   "layers.layer1": [
+    "92",
+    0
+   ],
+   "layers.layer2": [
+    "93",
+    0
+   ],
+   "layers.layer3": [
+    "94",
+    0
+   ],
+   "layout": "row",
+   "gap": 0.008,
+   "area": "[0.2, 0.06, 0.6, 0.08]",
+   "justify": "center",
+   "start": 0.9
+  }
+ },
+ "96": {
+  "class_type": "C2V_Stagger",
+  "_meta": {
+   "part": "2 Smart Features/Headline"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "95",
+    0
+   ],
+   "preset": "blurIn",
+   "preset_duration": 0.7
+  }
+ },
+ "97": {
+  "class_type": "C2V_BackgroundLayer",
+  "_meta": {
+   "title": "Screen background",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "fill": "{{screen_bg}}"
+  }
+ },
+ "98": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Back arrow",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "‹",
+   "size": 0.05,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "99": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "98",
+    0
+   ],
+   "x": 0.08,
+   "y": 0.095
+  }
+ },
+ "100": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, title",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{screen}}",
+   "size": 0.028,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "101": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "100",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.095
+  }
+ },
+ "102": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Tab highlight",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.2,
+   "height": 0.034,
+   "radius": 0.017
+  }
+ },
+ "103": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "102",
+    0
+   ],
+   "x": 0.17,
+   "y": 0.16
+  }
+ },
+ "104": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 1",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab1}}",
+   "size": 0.018,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "105": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "104",
+    0
+   ],
+   "x": 0.17,
+   "y": 0.16
+  }
+ },
+ "106": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 2",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab2}}",
+   "size": 0.018,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "107": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "106",
+    0
+   ],
+   "x": 0.42,
+   "y": 0.16
+  }
+ },
+ "108": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 3",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab3}}",
+   "size": 0.018,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "109": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "108",
+    0
+   ],
+   "x": 0.62,
+   "y": 0.16
+  }
+ },
+ "110": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, tab 4",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{tab4}}",
+   "size": 0.018,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 500
+  }
+ },
+ "111": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "110",
+    0
+   ],
+   "x": 0.8,
+   "y": 0.16
+  }
+ },
+ "112": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Prompt box",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{panel}}",
+   "width": 0.88,
+   "height": 0.26,
+   "radius": 0.03,
+   "stroke_width": 0.002,
+   "stroke_color": "rgba(61,92,255,0.6)"
+  }
+ },
+ "113": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "112",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.33
+  }
+ },
+ "114": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, status",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{status}}",
+   "size": 0.02,
+   "color": "rgba(242,244,255,0.55)",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "115": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "114",
+    0
+   ],
+   "x": 0.24,
+   "y": 0.235
+  }
+ },
+ "116": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, typed text",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{prompt}}",
+   "size": 0.026,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 500,
+   "align": "left",
+   "max_width": 0.76,
+   "line_height": 1.35,
+   "start": 1.2
+  }
+ },
+ "117": {
+  "class_type": "C2V_TextAnimator",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "layer": [
+    "116",
+    0
+   ],
+   "split": "char",
+   "preset": "typewriter",
+   "duration": 0.01,
+   "stagger": 0.035
+  }
+ },
+ "118": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "117",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.34
+  }
+ },
+ "119": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Button plate",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{accent}}",
+   "width": 0.88,
+   "height": 0.065,
+   "radius": 0.03
+  }
+ },
+ "120": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "119",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.52
+  }
+ },
+ "121": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Second screen, button",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "{{button}}",
+   "size": 0.024,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 700
+  }
+ },
+ "122": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "121",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.52
+  }
+ },
+ "123": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Generate button",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "120",
+    0
+   ],
+   "layers.layer1": [
+    "122",
+    0
+   ]
+  }
+ },
+ "124": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "keys": "4.92: 1\n5.0: 0.94\n5.18: 1",
+   "easing": "easeOutCubic"
+  }
+ },
+ "125": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "123",
+    0
+   ],
+   "property": "scale",
+   "value": [
+    "124",
+    0
+   ]
+  }
+ },
+ "126": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Generated picture",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "image": "c2v_glossy_ribbon.jpg"
+  }
+ },
+ "127": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Generated picture on screen",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "image": [
+    "126",
+    0
+   ],
+   "width": 0.88,
+   "height": 0.36,
+   "fit": "cover",
+   "radius": 0.03
+  }
+ },
+ "128": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "127",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.78
+  }
+ },
+ "129": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Picture appears",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "128",
+    0
+   ],
+   "start": 5.35
+  }
+ },
+ "130": {
+  "class_type": "C2V_Enter",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "layer": [
+    "129",
+    0
+   ],
+   "preset": "wipeDown",
+   "duration": 0.7,
+   "easing": "easeOutCubic"
+  }
+ },
+ "131": {
+  "class_type": "C2V_CursorLayer",
+  "_meta": {
+   "title": "Finger",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "style": "touch",
+   "path": "0: 0.7, 0.66\n0.4: 0.5, 0.52\n1.3: 0.5, 0.52",
+   "clicks": "0.7",
+   "size": 0.07,
+   "color": "rgba(255,255,255,0.85)",
+   "start": 4.3,
+   "duration": 1.3
+  }
+ },
+ "132": {
+  "class_type": "C2V_TextLayer",
+  "_meta": {
+   "title": "Clock",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "text": "9:41",
+   "size": 0.022,
+   "color": "{{ink}}",
+   "font": "Inter",
+   "weight": 600
+  }
+ },
+ "133": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "132",
+    0
+   ],
+   "x": 0.16,
+   "y": 0.035
+  }
+ },
+ "134": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Notch",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#000000",
+   "width": 0.28,
+   "height": 0.022,
+   "radius": 0.011
+  }
+ },
+ "135": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "134",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.035
+  }
+ },
+ "136": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Battery",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "{{ink}}",
+   "width": 0.08,
+   "height": 0.014,
+   "radius": 0.004
+  }
+ },
+ "137": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "target": [
+    "136",
+    0
+   ],
+   "x": 0.84,
+   "y": 0.035
+  }
+ },
+ "138": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Create screen",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "97",
+    0
+   ],
+   "layers.layer1": [
+    "133",
+    0
+   ],
+   "layers.layer2": [
+    "135",
+    0
+   ],
+   "layers.layer3": [
+    "137",
+    0
+   ],
+   "layers.layer4": [
+    "99",
+    0
+   ],
+   "layers.layer5": [
+    "101",
+    0
+   ],
+   "layers.layer6": [
+    "103",
+    0
+   ],
+   "layers.layer7": [
+    "105",
+    0
+   ],
+   "layers.layer8": [
+    "107",
+    0
+   ],
+   "layers.layer9": [
+    "109",
+    0
+   ],
+   "layers.layer10": [
+    "111",
+    0
+   ],
+   "layers.layer11": [
+    "113",
+    0
+   ],
+   "layers.layer12": [
+    "115",
+    0
+   ],
+   "layers.layer13": [
+    "118",
+    0
+   ],
+   "layers.layer14": [
+    "125",
+    0
+   ],
+   "layers.layer15": [
+    "130",
+    0
+   ],
+   "layers.layer16": [
+    "131",
+    0
+   ]
+  }
+ },
+ "139": {
+  "class_type": "C2V_DeviceMockup",
+  "_meta": {
+   "title": "Phone",
+   "part": "2 Smart Features/Phone Create"
+  },
+  "inputs": {
+   "device": "phone",
+   "screen": [
+    "138",
+    0
+   ],
+   "width": 0.3,
+   "theme": "dark",
+   "shadow": 0.6,
+   "reflection": 0.25,
+   "color": "#1b1d24"
+  }
+ },
+ "140": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "2 Smart Features"
+  },
+  "inputs": {
+   "target": [
+    "139",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.74,
+   "perspective": 1.6
+  }
+ },
+ "141": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Smart Features"
+  },
+  "inputs": {
+   "keys": "0: 18\n1.1: 0\n6.9: 0\n7.6: 22",
+   "easing": "easeInOutCubic"
+  }
+ },
+ "142": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Smart Features"
+  },
+  "inputs": {
+   "target": [
+    "140",
+    0
+   ],
+   "property": "rotation_x",
+   "value": [
+    "141",
+    0
+   ]
+  }
+ },
+ "143": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "2 Smart Features"
+  },
+  "inputs": {
+   "keys": "0: 1.5\n1.1: 0.74\n6.9: 0.74\n7.7: -0.7",
+   "easing": "easeInOutCubic"
+  }
+ },
+ "144": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "2 Smart Features"
+  },
+  "inputs": {
+   "target": [
+    "142",
+    0
+   ],
+   "property": "y",
+   "value": [
+    "143",
+    0
+   ]
+  }
+ },
+ "145": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Scene 2",
+   "part": "2 Smart Features"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "96",
+    0
+   ],
+   "layers.layer1": [
+    "144",
+    0
+   ],
+   "start": 4.0,
+   "duration": 8.0
+  }
+ },
+ "146": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 12.0,
+   "background": "#020308",
+   "layers.layer0": [
+    "3",
+    0
+   ],
+   "layers.layer1": [
+    "7",
+    0
+   ],
+   "layers.layer2": [
+    "90",
+    0
+   ],
+   "layers.layer3": [
+    "145",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "147": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "146",
+    0
+   ]
+  }
+ },
+ "148": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "146",
+    0
+   ],
+   "filename_prefix": "code2video/app_promo",
+   "quality": "final"
+  }
+ }
+}

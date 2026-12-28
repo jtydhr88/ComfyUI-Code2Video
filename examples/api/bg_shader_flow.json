@@ -1,0 +1,156 @@
+{
+ "1": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"accent2\": {\n  \"type\": \"color\",\n  \"default\": \"#38bdf9\",\n  \"label\": \"Accent colour\",\n  \"labels\": {\n   \"zh\": \"强调色\"\n  }\n },\n \"bg\": {\n  \"type\": \"color\",\n  \"default\": \"#0c101c\",\n  \"label\": \"Background, first colour\",\n  \"labels\": {\n   \"zh\": \"背景第一种颜色\"\n  }\n },\n \"bg2\": {\n  \"type\": \"color\",\n  \"default\": \"#132650\",\n  \"label\": \"Background, second colour\",\n  \"labels\": {\n   \"zh\": \"背景第二种颜色\"\n  }\n }\n}"
+  }
+ },
+ "2": {
+  "class_type": "C2V_ShaderLayer",
+  "_meta": {
+   "title": "Flowing colours"
+  },
+  "inputs": {
+   "code": "uniform vec3 u_bg;\nuniform vec3 u_bg2;\nuniform vec3 u_acc;\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n    vec2 uv = fragCoord / iResolution.xy;\n    vec2 p = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;\n    float t = iTime * 0.12;\n    vec2 c0 = vec2(-0.2 + 0.25 * sin(t * 1.3), 0.05 + 0.12 * cos(t * 0.9));\n    float glow = exp(-1.6 * dot(p - c0, p - c0));\n    float w = p.y - 0.35 * p.x + 0.12 * sin(p.x * 2.2 + t * 4.0) + 0.06 * sin(p.x * 5.0 - t * 3.0);\n    float band = exp(-14.0 * w * w);\n    float lines = pow(0.5 + 0.5 * sin(w * 140.0 + t * 6.0), 6.0) * band;\n    vec3 c = mix(u_bg, u_bg2, smoothstep(0.0, 1.0, glow));\n    c = mix(c, u_acc, 0.22 * lines + 0.08 * band);\n    fragColor = vec4(c, 1.0);\n}\n",
+   "preset": "gradientFlow",
+   "uniforms": "{\"bg\": \"{{bg}}\", \"bg2\": \"{{bg2}}\", \"acc\": \"{{accent2}}\"}"
+  }
+ },
+ "3": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Glow in the accent colour"
+  },
+  "inputs": {
+   "shape": "ellipse",
+   "fill": "{\"type\": \"radial\", \"cx\": 0.5, \"cy\": 0.5, \"stops\": [[0, \"{{accent2}}\"], [0.55, \"{{accent2}}00\"]]}",
+   "width": 0.7,
+   "height": 1.2
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.3,
+   "y": 0.25,
+   "opacity": 0.35,
+   "blend": "screen"
+  }
+ },
+ "5": {
+  "class_type": "C2V_Oscillator",
+  "inputs": {
+   "wave": "sine",
+   "frequency": 0.06,
+   "amplitude": 0.08,
+   "offset": 0.3
+  }
+ },
+ "6": {
+  "class_type": "C2V_Animate",
+  "inputs": {
+   "target": [
+    "4",
+    0
+   ],
+   "property": "x",
+   "value": [
+    "5",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "opacity": 0.35
+  }
+ },
+ "8": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "9": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "8",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.85, \"softness\": 0.55}"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "9",
+    0
+   ],
+   "effect": "filmGrain",
+   "params": "{\"amount\": 0.05, \"grain_size\": 0.0012}"
+  }
+ },
+ "11": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole background"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "2",
+    0
+   ],
+   "layers.layer1": [
+    "7",
+    0
+   ],
+   "layers.layer2": [
+    "10",
+    0
+   ],
+   "start": 0.0,
+   "duration": 0.0
+  }
+ },
+ "12": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 6.0,
+   "background": "#0c101c",
+   "layers.layer0": [
+    "11",
+    0
+   ],
+   "params": [
+    "1",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "12",
+    0
+   ],
+   "filename_prefix": "code2video/bg-shader-flow"
+  }
+ }
+}

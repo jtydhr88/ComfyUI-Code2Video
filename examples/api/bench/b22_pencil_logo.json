@@ -1,0 +1,1370 @@
+{
+ "form": {
+  "class_type": "C2V_CompositionParams",
+  "inputs": {
+   "params": "{\n \"name\": {\n  \"type\": \"string\",\n  \"default\": \"fernwood\",\n  \"label\": \"Brand name\",\n  \"labels\": {\n   \"zh\": \"品牌名\"\n  }\n },\n \"url\": {\n  \"type\": \"string\",\n  \"default\": \"WWW.FERNWOOD.STUDIO\",\n  \"label\": \"Web address\",\n  \"labels\": {\n   \"zh\": \"网址\"\n  }\n },\n \"fill1\": {\n  \"type\": \"color\",\n  \"default\": \"#7cc43a\",\n  \"label\": \"First colour\",\n  \"labels\": {\n   \"zh\": \"第一种颜色\"\n  }\n },\n \"fill2\": {\n  \"type\": \"color\",\n  \"default\": \"#9b4fd0\",\n  \"label\": \"Second colour\",\n  \"labels\": {\n   \"zh\": \"第二种颜色\"\n  }\n },\n \"fill3\": {\n  \"type\": \"color\",\n  \"default\": \"#5c8f2a\",\n  \"label\": \"Leaf, second colour\",\n  \"labels\": {\n   \"zh\": \"叶子的第二种颜色\"\n  }\n },\n \"fill4\": {\n  \"type\": \"color\",\n  \"default\": \"#5a3e8a\",\n  \"label\": \"Web address, colour\",\n  \"labels\": {\n   \"zh\": \"网址颜色\"\n  }\n },\n \"pencil\": {\n  \"type\": \"color\",\n  \"default\": \"#3b3530\",\n  \"label\": \"Pencil\",\n  \"labels\": {\n   \"zh\": \"铅笔颜色\"\n  }\n }\n}"
+  }
+ },
+ "1": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Paper"
+  },
+  "inputs": {
+   "image": "c2v_paper.jpg"
+  }
+ },
+ "2": {
+  "class_type": "C2V_ImageLayer",
+  "_meta": {
+   "title": "Paper on screen"
+  },
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "width": 1.0,
+   "height": 1.0,
+   "fit": "cover"
+  }
+ },
+ "3": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "2",
+    0
+   ],
+   "effect": "colorCorrection",
+   "params": "{\"temperature\": 0.25, \"saturation\": 0.25, \"exposure\": -0.05}"
+  }
+ },
+ "4": {
+  "class_type": "C2V_Transform",
+  "inputs": {
+   "target": [
+    "3",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5,
+   "scale_x": 1.6,
+   "scale_y": 1.6
+  }
+ },
+ "5": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Ruled line 1",
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "",
+   "path": "M 0 0.5 L 1 0.5",
+   "width": 0.87,
+   "height": 0.01,
+   "stroke_width": 0.0012,
+   "stroke_color": "{{pencil}}",
+   "trim_end": 0.0,
+   "line_cap": "round"
+  }
+ },
+ "6": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "5",
+    0
+   ],
+   "x": 0.515,
+   "y": 0.6,
+   "opacity": 0.35,
+   "rotation": 0.4
+  }
+ },
+ "7": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "keys": "0.2: 0\n0.7: 1",
+   "easing": "easeOutCubic"
+  }
+ },
+ "8": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "6",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "7",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "keys": "4: 0.35\n5: 0.0",
+   "easing": "linear"
+  }
+ },
+ "10": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "8",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "9",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Ruled line 2",
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "",
+   "path": "M 0 0.5 L 1 0.5",
+   "width": 0.8,
+   "height": 0.01,
+   "stroke_width": 0.0012,
+   "stroke_color": "{{pencil}}",
+   "trim_end": 0.0,
+   "line_cap": "round"
+  }
+ },
+ "12": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "11",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.36,
+   "opacity": 0.35,
+   "rotation": -0.3
+  }
+ },
+ "13": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "keys": "0.35: 0\n0.85: 1",
+   "easing": "easeOutCubic"
+  }
+ },
+ "14": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "12",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "13",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "keys": "4: 0.35\n5: 0.0",
+   "easing": "linear"
+  }
+ },
+ "16": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "14",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "15",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Ruled line 3",
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "",
+   "path": "M 0 0.5 L 1 0.5",
+   "width": 0.6599999999999999,
+   "height": 0.01,
+   "stroke_width": 0.0012,
+   "stroke_color": "{{pencil}}",
+   "trim_end": 0.0,
+   "line_cap": "round"
+  }
+ },
+ "18": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "17",
+    0
+   ],
+   "x": 0.53,
+   "y": 0.69,
+   "opacity": 0.35,
+   "rotation": 0.2
+  }
+ },
+ "19": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "keys": "0.5: 0\n1: 1",
+   "easing": "easeOutCubic"
+  }
+ },
+ "20": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "18",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "19",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "keys": "4: 0.35\n5: 0.0",
+   "easing": "linear"
+  }
+ },
+ "22": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Ruled Lines"
+  },
+  "inputs": {
+   "target": [
+    "20",
+    0
+   ],
+   "property": "opacity",
+   "value": [
+    "21",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Name, second colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "{{fill2}}",
+   "text": "{{name}}",
+   "font": "Inter",
+   "font_size": 0.2,
+   "weight": 800,
+   "width": 0.62,
+   "height": 0.26,
+   "letter_spacing": -0.01
+  }
+ },
+ "24": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "keys": "2.6: 0.0\n3.6: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "25": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "23",
+    0
+   ],
+   "effect": "noiseDissolve",
+   "params": "{\"progress\": 0, \"noise_scale\": 22, \"softness\": 0.12, \"edge_width\": 0.0, \"invert\": false}",
+   "values.value0": [
+    "24",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "26": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "25",
+    0
+   ],
+   "effect": "scatter",
+   "params": "{\"amount\": 0.0012, \"seed\": 7}"
+  }
+ },
+ "27": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "26",
+    0
+   ],
+   "x": 0.561,
+   "y": 0.481
+  }
+ },
+ "28": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Leaf, second colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "{{fill3}}",
+   "path": "M 0.5 0.02 C 0.86 0.12 1.0 0.46 0.9 0.74 C 0.82 0.94 0.6 1.0 0.42 0.96 C 0.18 0.9 0.02 0.7 0.04 0.46 C 0.06 0.24 0.26 0.06 0.5 0.02 Z M 0.42 0.96 C 0.5 0.7 0.56 0.42 0.62 0.2",
+   "width": 0.1,
+   "height": 0.2
+  }
+ },
+ "29": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "keys": "2.4: 0.0\n3.2: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "30": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "28",
+    0
+   ],
+   "effect": "noiseDissolve",
+   "params": "{\"progress\": 0, \"noise_scale\": 22, \"softness\": 0.12, \"edge_width\": 0.0, \"invert\": false}",
+   "values.value0": [
+    "29",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "31": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "30",
+    0
+   ],
+   "effect": "scatter",
+   "params": "{\"amount\": 0.0012, \"seed\": 8}"
+  }
+ },
+ "32": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "31",
+    0
+   ],
+   "x": 0.261,
+   "y": 0.481
+  }
+ },
+ "33": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Address, second colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "{{fill2}}",
+   "text": "{{url}}",
+   "font": "Bebas Neue",
+   "font_size": 0.07,
+   "weight": 400,
+   "width": 0.5,
+   "height": 0.08,
+   "letter_spacing": 0.06
+  }
+ },
+ "34": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "keys": "3.2: 0.0\n3.9: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "35": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "33",
+    0
+   ],
+   "effect": "noiseDissolve",
+   "params": "{\"progress\": 0, \"noise_scale\": 22, \"softness\": 0.12, \"edge_width\": 0.0, \"invert\": false}",
+   "values.value0": [
+    "34",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "36": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "35",
+    0
+   ],
+   "effect": "scatter",
+   "params": "{\"amount\": 0.0012, \"seed\": 9}"
+  }
+ },
+ "37": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "36",
+    0
+   ],
+   "x": 0.5586000000000001,
+   "y": 0.6666000000000001
+  }
+ },
+ "38": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Name, first colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "{{fill1}}",
+   "text": "{{name}}",
+   "font": "Inter",
+   "font_size": 0.2,
+   "weight": 800,
+   "width": 0.62,
+   "height": 0.26,
+   "letter_spacing": -0.01
+  }
+ },
+ "39": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "keys": "2.1: 0.0\n3.3: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "40": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "38",
+    0
+   ],
+   "effect": "noiseDissolve",
+   "params": "{\"progress\": 0, \"noise_scale\": 22, \"softness\": 0.12, \"edge_width\": 0.0, \"invert\": false}",
+   "values.value0": [
+    "39",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "41": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "40",
+    0
+   ],
+   "effect": "scatter",
+   "params": "{\"amount\": 0.0012, \"seed\": 3}"
+  }
+ },
+ "42": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "41",
+    0
+   ],
+   "x": 0.555,
+   "y": 0.47
+  }
+ },
+ "43": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Leaf, first colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "{{fill1}}",
+   "path": "M 0.5 0.02 C 0.86 0.12 1.0 0.46 0.9 0.74 C 0.82 0.94 0.6 1.0 0.42 0.96 C 0.18 0.9 0.02 0.7 0.04 0.46 C 0.06 0.24 0.26 0.06 0.5 0.02 Z M 0.42 0.96 C 0.5 0.7 0.56 0.42 0.62 0.2",
+   "width": 0.1,
+   "height": 0.2
+  }
+ },
+ "44": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "keys": "1.9: 0.0\n2.8: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "45": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "43",
+    0
+   ],
+   "effect": "noiseDissolve",
+   "params": "{\"progress\": 0, \"noise_scale\": 22, \"softness\": 0.12, \"edge_width\": 0.0, \"invert\": false}",
+   "values.value0": [
+    "44",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "46": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "45",
+    0
+   ],
+   "effect": "scatter",
+   "params": "{\"amount\": 0.0012, \"seed\": 4}"
+  }
+ },
+ "47": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "46",
+    0
+   ],
+   "x": 0.255,
+   "y": 0.47
+  }
+ },
+ "48": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Address, first colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "{{fill4}}",
+   "text": "{{url}}",
+   "font": "Bebas Neue",
+   "font_size": 0.07,
+   "weight": 400,
+   "width": 0.5,
+   "height": 0.08,
+   "letter_spacing": 0.06
+  }
+ },
+ "49": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "keys": "2.9: 0.0\n3.7: 1.0",
+   "easing": "easeInOutSine"
+  }
+ },
+ "50": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "48",
+    0
+   ],
+   "effect": "noiseDissolve",
+   "params": "{\"progress\": 0, \"noise_scale\": 22, \"softness\": 0.12, \"edge_width\": 0.0, \"invert\": false}",
+   "values.value0": [
+    "49",
+    0
+   ],
+   "value_params": "progress"
+  }
+ },
+ "51": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "50",
+    0
+   ],
+   "effect": "scatter",
+   "params": "{\"amount\": 0.0012, \"seed\": 5}"
+  }
+ },
+ "52": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "51",
+    0
+   ],
+   "x": 0.555,
+   "y": 0.66
+  }
+ },
+ "53": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Whole sheet in white",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "shape": "rect",
+   "fill": "#ffffff",
+   "width": 1.0,
+   "height": 1.0
+  }
+ },
+ "54": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "53",
+    0
+   ],
+   "effect": "fractalNoise",
+   "params": "{\"fractal_type\": \"turbulentSharp\", \"scale\": 18, \"complexity\": 3, \"contrast\": 160, \"brightness\": 10, \"speed\": 0}"
+  }
+ },
+ "55": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "target": [
+    "54",
+    0
+   ],
+   "x": 0.5,
+   "y": 0.5,
+   "blend": "multiply",
+   "opacity": 0.28
+  }
+ },
+ "56": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Colour with the white sheet",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "27",
+    0
+   ],
+   "layers.layer1": [
+    "32",
+    0
+   ],
+   "layers.layer2": [
+    "37",
+    0
+   ],
+   "layers.layer3": [
+    "42",
+    0
+   ],
+   "layers.layer4": [
+    "47",
+    0
+   ],
+   "layers.layer5": [
+    "52",
+    0
+   ],
+   "layers.layer6": [
+    "55",
+    0
+   ]
+  }
+ },
+ "57": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Colour",
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "27",
+    0
+   ],
+   "layers.layer1": [
+    "32",
+    0
+   ],
+   "layers.layer2": [
+    "37",
+    0
+   ],
+   "layers.layer3": [
+    "42",
+    0
+   ],
+   "layers.layer4": [
+    "47",
+    0
+   ],
+   "layers.layer5": [
+    "52",
+    0
+   ]
+  }
+ },
+ "58": {
+  "class_type": "C2V_Mask",
+  "_meta": {
+   "part": "Colour Fill"
+  },
+  "inputs": {
+   "layer": [
+    "56",
+    0
+   ],
+   "mode": "layer",
+   "source": [
+    "57",
+    0
+   ],
+   "matte": "alpha"
+  }
+ },
+ "59": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Name, pencil line 1",
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "",
+   "stroke_width": 0.0026,
+   "stroke_color": "{{pencil}}",
+   "line_cap": "round",
+   "line_join": "round",
+   "trim_end": 0.0,
+   "text": "{{name}}",
+   "font": "Inter",
+   "font_size": 0.2,
+   "weight": 800,
+   "width": 0.62,
+   "height": 0.26,
+   "letter_spacing": -0.01
+  }
+ },
+ "60": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "layer": [
+    "59",
+    0
+   ],
+   "effect": "turbulentDisplace",
+   "params": "{\"amount\": 0.0016, \"frequency\": 9, \"octaves\": 2, \"seed\": 1}"
+  }
+ },
+ "61": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "60",
+    0
+   ],
+   "x": 0.555,
+   "y": 0.47,
+   "opacity": 1.0
+  }
+ },
+ "62": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "keys": "0.4: 0\n2.6: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "63": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "61",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "62",
+    0
+   ]
+  }
+ },
+ "64": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Name, pencil line 2",
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "",
+   "stroke_width": 0.0014,
+   "stroke_color": "{{pencil}}",
+   "line_cap": "round",
+   "line_join": "round",
+   "trim_end": 0.0,
+   "text": "{{name}}",
+   "font": "Inter",
+   "font_size": 0.2,
+   "weight": 800,
+   "width": 0.62,
+   "height": 0.26,
+   "letter_spacing": -0.01
+  }
+ },
+ "65": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "layer": [
+    "64",
+    0
+   ],
+   "effect": "turbulentDisplace",
+   "params": "{\"amount\": 0.0016, \"frequency\": 9, \"octaves\": 2, \"seed\": 2}"
+  }
+ },
+ "66": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "65",
+    0
+   ],
+   "x": 0.557,
+   "y": 0.46799999999999997,
+   "opacity": 0.55
+  }
+ },
+ "67": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "keys": "0.6: 0\n2.9: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "68": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "66",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "67",
+    0
+   ]
+  }
+ },
+ "69": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Leaf, pencil line",
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "shape": "path",
+   "fill": "",
+   "stroke_width": 0.0026,
+   "stroke_color": "{{pencil}}",
+   "line_cap": "round",
+   "line_join": "round",
+   "trim_end": 0.0,
+   "path": "M 0.5 0.02 C 0.86 0.12 1.0 0.46 0.9 0.74 C 0.82 0.94 0.6 1.0 0.42 0.96 C 0.18 0.9 0.02 0.7 0.04 0.46 C 0.06 0.24 0.26 0.06 0.5 0.02 Z M 0.42 0.96 C 0.5 0.7 0.56 0.42 0.62 0.2",
+   "width": 0.1,
+   "height": 0.2
+  }
+ },
+ "70": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "layer": [
+    "69",
+    0
+   ],
+   "effect": "turbulentDisplace",
+   "params": "{\"amount\": 0.0016, \"frequency\": 9, \"octaves\": 2, \"seed\": 3}"
+  }
+ },
+ "71": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "70",
+    0
+   ],
+   "x": 0.255,
+   "y": 0.47,
+   "opacity": 1.0
+  }
+ },
+ "72": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "keys": "0.3: 0\n1.4: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "73": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "71",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "72",
+    0
+   ]
+  }
+ },
+ "74": {
+  "class_type": "C2V_ShapeLayer",
+  "_meta": {
+   "title": "Address, pencil line",
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "shape": "text",
+   "fill": "",
+   "stroke_width": 0.0018,
+   "stroke_color": "{{pencil}}",
+   "line_cap": "round",
+   "line_join": "round",
+   "trim_end": 0.0,
+   "text": "{{url}}",
+   "font": "Bebas Neue",
+   "font_size": 0.07,
+   "weight": 400,
+   "width": 0.5,
+   "height": 0.08,
+   "letter_spacing": 0.06
+  }
+ },
+ "75": {
+  "class_type": "C2V_Effect",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "layer": [
+    "74",
+    0
+   ],
+   "effect": "turbulentDisplace",
+   "params": "{\"amount\": 0.0016, \"frequency\": 9, \"octaves\": 2, \"seed\": 4}"
+  }
+ },
+ "76": {
+  "class_type": "C2V_Transform",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "75",
+    0
+   ],
+   "x": 0.555,
+   "y": 0.66,
+   "opacity": 1.0
+  }
+ },
+ "77": {
+  "class_type": "C2V_Keyframes",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "keys": "1.4: 0\n3: 1",
+   "easing": "easeInOutSine"
+  }
+ },
+ "78": {
+  "class_type": "C2V_Animate",
+  "_meta": {
+   "part": "Pencil Outlines"
+  },
+  "inputs": {
+   "target": [
+    "76",
+    0
+   ],
+   "property": "params.trim_end",
+   "value": [
+    "77",
+    0
+   ]
+  }
+ },
+ "79": {
+  "class_type": "C2V_Group",
+  "_meta": {
+   "title": "Whole logo"
+  },
+  "inputs": {
+   "layers.layer0": [
+    "4",
+    0
+   ],
+   "layers.layer1": [
+    "10",
+    0
+   ],
+   "layers.layer2": [
+    "16",
+    0
+   ],
+   "layers.layer3": [
+    "22",
+    0
+   ],
+   "layers.layer4": [
+    "58",
+    0
+   ],
+   "layers.layer5": [
+    "63",
+    0
+   ],
+   "layers.layer6": [
+    "68",
+    0
+   ],
+   "layers.layer7": [
+    "73",
+    0
+   ],
+   "layers.layer8": [
+    "78",
+    0
+   ]
+  }
+ },
+ "80": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.3\n1.4: 0.36\n2.8: 0.62\n3.6: 0.6\n5: 0.5",
+   "easing": "easeInOutSine"
+  }
+ },
+ "81": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 0.48\n2.8: 0.52\n5: 0.5",
+   "easing": "easeInOutSine"
+  }
+ },
+ "82": {
+  "class_type": "C2V_Keyframes",
+  "inputs": {
+   "keys": "0: 2.6\n2.8: 2.2\n3.6: 2.0\n5: 1.0",
+   "easing": "easeInOutCubic"
+  }
+ },
+ "83": {
+  "class_type": "C2V_Camera",
+  "inputs": {
+   "layer": [
+    "79",
+    0
+   ],
+   "x_anim": [
+    "80",
+    0
+   ],
+   "y_anim": [
+    "81",
+    0
+   ],
+   "zoom_anim": [
+    "82",
+    0
+   ]
+  }
+ },
+ "84": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "85": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "84",
+    0
+   ],
+   "effect": "tiltShift",
+   "params": "{\"center\": 0.5, \"angle\": 0, \"band\": 0.45, \"feather\": 0.3, \"radius\": 0.006, \"saturation\": 1.0}"
+  }
+ },
+ "86": {
+  "class_type": "C2V_AdjustmentLayer",
+  "inputs": {}
+ },
+ "87": {
+  "class_type": "C2V_Effect",
+  "inputs": {
+   "layer": [
+    "86",
+    0
+   ],
+   "effect": "vignette",
+   "params": "{\"intensity\": 0.35, \"radius\": 0.9, \"softness\": 0.6}"
+  }
+ },
+ "88": {
+  "class_type": "C2V_Composition",
+  "_meta": {
+   "title": "Film"
+  },
+  "inputs": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "duration": 10.0,
+   "background": "#e8dcc0",
+   "layers.layer0": [
+    "83",
+    0
+   ],
+   "layers.layer1": [
+    "85",
+    0
+   ],
+   "layers.layer2": [
+    "87",
+    0
+   ],
+   "params": [
+    "form",
+    0
+   ]
+  }
+ },
+ "89": {
+  "class_type": "C2V_CheckComposition",
+  "inputs": {
+   "composition": [
+    "88",
+    0
+   ]
+  }
+ },
+ "90": {
+  "class_type": "C2V_RenderComposition",
+  "inputs": {
+   "composition": [
+    "88",
+    0
+   ],
+   "filename_prefix": "code2video/pencil_logo",
+   "quality": "final"
+  }
+ }
+}

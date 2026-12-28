@@ -1,0 +1,20 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"word\": {\n  \"type\": \"string\",\n  \"default\": \"EFFECTS\",\n  \"label\": \"Text\",\n  \"labels\": {\n   \"zh\": \"文字\"\n  }\n },\n \"text\": {\n  \"type\": \"color\",\n  \"default\": \"#ffffff\",\n  \"label\": \"Text colour\",\n  \"labels\": {\n   \"zh\": \"文字颜色\"\n  }\n },\n \"glow\": {\n  \"type\": \"color\",\n  \"default\": \"#00e5ff\",\n  \"label\": \"Glow\",\n  \"labels\": {\n   \"zh\": \"辉光\"\n  }\n },\n \"star\": {\n  \"type\": \"color\",\n  \"default\": \"#ffd166\",\n  \"label\": \"Star\",\n  \"labels\": {\n   \"zh\": \"星形\"\n  }\n },\n \"box1\": {\n  \"type\": \"color\",\n  \"default\": \"#3a86ff\",\n  \"label\": \"Box, left\",\n  \"labels\": {\n   \"zh\": \"方块左侧颜色\"\n  }\n },\n \"box2\": {\n  \"type\": \"color\",\n  \"default\": \"#ff006e\",\n  \"label\": \"Box, right\",\n  \"labels\": {\n   \"zh\": \"方块右侧颜色\"\n  }\n },\n \"bg_start\": {\n  \"type\": \"color\",\n  \"default\": \"#0b1026\",\n  \"label\": \"Background, top left\",\n  \"labels\": {\n   \"zh\": \"背景左上\"\n  }\n },\n \"bg_end\": {\n  \"type\": \"color\",\n  \"default\": \"#2b1145\",\n  \"label\": \"Background, bottom right\",\n  \"labels\": {\n   \"zh\": \"背景右下\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 135, \"stops\": [[0, \"{{bg_start}}\"], [1, \"{{bg_end}}\"]]}"}},
+  "2": {"class_type": "C2V_TextLayer", "_meta": {"title": "Text"}, "inputs": {"text": "{{word}}", "size": 0.16, "color": "{{text}}", "weight": 900, "font": "Inter"}},
+  "3": {"class_type": "C2V_Transform", "inputs": {"target": ["2", 0], "y": 0.4}},
+  "4": {"class_type": "C2V_Effect", "inputs": {"layer": ["3", 0], "effect": "glow", "params": "{\"radius\": 0.025, \"intensity\": 1.6, \"color\": \"{{glow}}\"}"}},
+  "5": {"class_type": "C2V_Keyframes", "inputs": {"keys": "0: 0\n1.5: 0.012\n3: 0", "easing": "easeInOutSine"}},
+  "6": {"class_type": "C2V_Effect", "inputs": {"layer": ["4", 0], "effect": "chromaticAberration", "params": "{}", "values.value0": ["5", 0], "value_params": "intensity"}},
+  "7": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Star"}, "inputs": {"shape": "star", "fill": "{{star}}", "width": 0.12, "height": 0.21}},
+  "8": {"class_type": "C2V_Transform", "inputs": {"target": ["7", 0], "x": 0.3, "y": 0.75}},
+  "9": {"class_type": "C2V_Effect", "inputs": {"layer": ["8", 0], "effect": "hueRotate", "params": "{\"angle\": {\"v\": 1, \"kind\": \"keyframes\", \"params\": {\"keys\": [{\"t\": 0, \"value\": 0}, {\"t\": 3, \"value\": 180}]}}}"}},
+  "10": {"class_type": "C2V_Effect", "inputs": {"layer": ["9", 0], "effect": "dropShadow", "params": "{\"x\": 0.01, \"y\": 0.015, \"blur\": 0.01, \"color\": \"#000000cc\"}"}},
+  "11": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Box"}, "inputs": {"shape": "rect", "fill": "{\"type\": \"linear\", \"angle\": 90, \"stops\": [[0, \"{{box1}}\"], [1, \"{{box2}}\"]]}", "width": 0.3, "height": 0.3, "radius": 0.02}},
+  "12": {"class_type": "C2V_Transform", "inputs": {"target": ["11", 0], "x": 0.7, "y": 0.75}},
+  "13": {"class_type": "C2V_Effect", "inputs": {"layer": ["12", 0], "effect": "waveWarp", "params": "{}"}},
+  "14": {"class_type": "C2V_Effect", "inputs": {"layer": ["13", 0], "effect": "blur", "params": "{\"radius\": 0.003}"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["1", 0], "layers.layer1": ["6", 0], "layers.layer2": ["10", 0], "layers.layer3": ["14", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_CheckComposition", "inputs": {"composition": ["20", 0]}},
+  "22": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/effects_stack", "quality": "final"}}
+}

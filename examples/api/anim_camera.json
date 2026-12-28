@@ -1,0 +1,16 @@
+{
+  "form": {"class_type": "C2V_CompositionParams", "inputs": {"params": "{\n \"card\": {\n  \"type\": \"color\",\n  \"default\": \"#3a0ca3\",\n  \"label\": \"Large card\",\n  \"labels\": {\n   \"zh\": \"大卡片\"\n  }\n },\n \"dot1\": {\n  \"type\": \"color\",\n  \"default\": \"#f72585\",\n  \"label\": \"Pink dot\",\n  \"labels\": {\n   \"zh\": \"粉色圆点\"\n  }\n },\n \"dot2\": {\n  \"type\": \"color\",\n  \"default\": \"#4361ee\",\n  \"label\": \"Blue dot\",\n  \"labels\": {\n   \"zh\": \"蓝色圆点\"\n  }\n },\n \"dot3\": {\n  \"type\": \"color\",\n  \"default\": \"#4cc9f0\",\n  \"label\": \"Light blue dot\",\n  \"labels\": {\n   \"zh\": \"浅蓝圆点\"\n  }\n },\n \"bg_top\": {\n  \"type\": \"color\",\n  \"default\": \"#14213d\",\n  \"label\": \"Background, top\",\n  \"labels\": {\n   \"zh\": \"背景上方\"\n  }\n },\n \"bg_bottom\": {\n  \"type\": \"color\",\n  \"default\": \"#2a1a4a\",\n  \"label\": \"Background, bottom\",\n  \"labels\": {\n   \"zh\": \"背景下方\"\n  }\n }\n}"}},
+  "1": {"class_type": "C2V_BackgroundLayer", "_meta": {"title": "Background"}, "inputs": {"fill": "{\"type\": \"linear\", \"angle\": 160, \"stops\": [[0, \"{{bg_top}}\"], [1, \"{{bg_bottom}}\"]]}"}},
+  "2": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Large card"}, "inputs": {"shape": "rect", "fill": "{{card}}", "width": 0.54, "height": 0.8999999999999999}},
+  "3": {"class_type": "C2V_Transform", "inputs": {"target": ["2", 0], "x": 0.5, "y": 0.82, "depth": 3.0}},
+  "4": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Pink dot"}, "inputs": {"shape": "ellipse", "fill": "{{dot1}}", "width": 0.108, "height": 0.18}},
+  "5": {"class_type": "C2V_Transform", "inputs": {"target": ["4", 0], "x": 0.25, "y": 0.5, "depth": 0.0}},
+  "6": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Blue dot"}, "inputs": {"shape": "ellipse", "fill": "{{dot2}}", "width": 0.09, "height": 0.15}},
+  "7": {"class_type": "C2V_Transform", "inputs": {"target": ["6", 0], "x": 0.5, "y": 0.45, "depth": 1.0}},
+  "8": {"class_type": "C2V_ShapeLayer", "_meta": {"title": "Light blue dot"}, "inputs": {"shape": "ellipse", "fill": "{{dot3}}", "width": 0.09, "height": 0.15}},
+  "9": {"class_type": "C2V_Transform", "inputs": {"target": ["8", 0], "x": 0.78, "y": 0.55, "depth": 0.0}},
+  "10": {"class_type": "C2V_Group", "_meta": {"title": "Scene the camera moves over"}, "inputs": {"layers.layer0": ["1", 0], "layers.layer1": ["3", 0], "layers.layer2": ["5", 0], "layers.layer3": ["7", 0], "layers.layer4": ["9", 0]}},
+  "11": {"class_type": "C2V_Camera", "inputs": {"layer": ["10", 0], "preset": "panRight", "amount": 0.25, "parallax": true, "shake": 0.004, "shake_frequency": 4.0, "seed": 5, "preset_easing": "easeInOutSine"}},
+  "20": {"class_type": "C2V_Composition", "_meta": {"title": "Film"}, "inputs": {"width": 640, "height": 360, "fps": 30, "duration": 3, "background": "#000000", "layers.layer0": ["11", 0], "params": ["form", 0]}},
+  "21": {"class_type": "C2V_RenderComposition", "inputs": {"composition": ["20", 0], "filename_prefix": "code2video/anim_camera", "quality": "final"}}
+}
