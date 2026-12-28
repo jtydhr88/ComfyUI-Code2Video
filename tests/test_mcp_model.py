@@ -226,6 +226,18 @@ def test_a_long_script_is_joined_replaced_and_cancelled(paper, monkeypatch):
     assert call(name="stand", read=True)["state"] == "stopped" and call(part="Market/Street", read=True)["state"] == "running"
 
 
+def test_an_allowance_counts_scripts_and_a_refused_one_is_not_kept(paper):
+    films.save(films.open_film("stall"), {"leg": {"class_type": "C2V_3DPrimitive", "_meta": {"part": "Leg"}, "inputs": {}}}, 1)
+    editing.film({"op": "edit", "film": "stall", "part": "", "allowance": {"Leg": 60}})
+    assert 59 < call(part="Leg", name="leg", script="one")["left"] <= 60
+    editing.film({"op": "edit", "film": "stall", "part": "", "allowance": {"Leg": 0}})
+    for ask in ({"script": "two"}, {"replace": [{"old": "one", "new": "two"}]}, {"publish": "leg"}, {}):
+        with pytest.raises(ValueError, match="part 'Leg' of film stall has used up its allowance"):
+            call(part="Leg", name="leg", **ask)
+    kept = call(part="Leg", name="leg", read=True)
+    assert (kept["script"], kept["runs"], paper.ran) == ("one", 1, ["one"])
+
+
 def test_two_scripts_run_at_once(paper):
     for i in range(3):
         call(part=f"P{i}", name=f"m{i}", script="wait", wait=0)

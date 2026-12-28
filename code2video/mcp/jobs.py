@@ -108,6 +108,11 @@ def _spent(film: str, part: str) -> None:
             raise ValueError(f"part {path!r} of film {film} has used up its allowance of {x['seconds']:g} s: hand back what you have now")
 
 
+def afford(film: str, part: str) -> None:
+    with _lock:
+        _spent(film, part)
+
+
 def running(film: str, kind: str, ask: dict) -> bool:
     with _lock:
         return any(j.film == film and j.kind == kind and ask in j.asks and not j.done.done()

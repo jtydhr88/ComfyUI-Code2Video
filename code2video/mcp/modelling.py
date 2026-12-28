@@ -299,6 +299,7 @@ async def run(a: dict) -> dict:
     if job:
         out = await jobs.settle(film.name, "model", job.version, ask, a.get("wait"), lambda job: {}, job.scope, does, again)
     else:
+        await asyncio.to_thread(jobs.afford, film.name, m.part)
         m, app, texts = await asyncio.to_thread(_prepared, film, a)
         version = films.version(m.name, app.name, texts, models.texts_in(shared))
         out = await jobs.settle(film.name, "model", version, ask, a.get("wait"), lambda job: _work(film, m, app, texts, shared, job), m.part, does, again)
