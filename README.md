@@ -252,9 +252,12 @@ The requests, the versions tested and the result of every session: [docs/compari
    GPU raster. On Python 3.10 Chrome draws everything, so install it (next step).
 3. Optional: Google Chrome or Chromium for three.js code layers and the Chrome backend. The pack finds it in the usual
    install folders (Windows, macOS) and on PATH (Linux).
-4. Optional: `pip install openai-whisper` and a Whisper checkpoint (`base.pt`, `small.pt`) in `models/whisper` or
-   `~/.cache/whisper` for the Transcribe node. The templates Captions from Speech (base), Narrated Survey
-   Explainer, Lyric Video and Captions for Vertical Video (small) use it.
+4. Optional, for the Transcribe (Whisper) node: `pip install openai-whisper` in ComfyUI's Python, and a Whisper
+   checkpoint in `ComfyUI/models/whisper` or `~/.cache/whisper`. The node reads OpenAI Whisper's own `.pt` files
+   placed directly in that folder and lists each by its file name: `small.pt` is the choice `small`.
+   `python -c "import whisper; whisper.load_model('small')"` downloads one to `~/.cache/whisper`. The templates
+   Captions from Speech use `base.pt`; Narrated Survey Explainer, Lyric Video and Captions for Vertical Video use
+   `small.pt`. Restart ComfyUI after adding a file.
 5. Restart ComfyUI. The nodes are under **Code2Video**.
 6. In ComfyUI's **Settings > Comfy > Nodes 2.0**, turn on **Modern Node Design (Nodes 2.0)**. The forms, the preview and the
    editors on the pack's nodes are made for it.

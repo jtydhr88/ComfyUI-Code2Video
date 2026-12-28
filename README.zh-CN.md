@@ -226,9 +226,12 @@ https://github.com/user-attachments/assets/6b309860-5921-4047-94fd-41e9adf481ea
    moderngl。Python 3.10 上全部由 Chrome 渲染，所以要按下一步装好 Chrome。
 3. 可选：装 Google Chrome 或 Chromium，用于 three.js 代码图层和 Chrome 后端。插件会到
    常见的安装目录（Windows、macOS）和 PATH（Linux）里找它。
-4. 可选：要用语音转写（Transcribe）节点，执行 `pip install openai-whisper`，再把 Whisper 模型文件（`base.pt`、`small.pt`）放进
-   `models/whisper` 或 `~/.cache/whisper`。模板 Captions from Speech（base）、Narrated Survey Explainer、
-   Lyric Video 和 Captions for Vertical Video（small）用到它。
+4. 可选：要用语音转写（Transcribe (Whisper)）节点，先在 ComfyUI 用的 Python 里执行 `pip install openai-whisper`，
+   再把 Whisper 模型文件放进 `ComfyUI/models/whisper` 或 `~/.cache/whisper`。节点读的是 OpenAI Whisper 原版的
+   `.pt` 文件，直接放在这个文件夹里，文件名就是节点里的选项：`small.pt` 对应 `small`。
+   执行 `python -c "import whisper; whisper.load_model('small')"` 会把它下载到 `~/.cache/whisper`。
+   模板 Captions from Speech 用 `base.pt`；Narrated Survey Explainer、Lyric Video 和
+   Captions for Vertical Video 用 `small.pt`。放好文件后重启 ComfyUI。
 5. 重启 ComfyUI。节点在 **Code2Video** 分类下。
 6. 在 ComfyUI 的 **设置 > Comfy > Nodes 2.0** 里打开 **现代节点设计（Nodes 2.0）**。插件节点上的表单、预览和编辑器都是为它做的。
 
