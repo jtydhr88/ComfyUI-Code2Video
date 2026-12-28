@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import av
 import numpy as np
@@ -8,8 +9,8 @@ from scipy.ndimage import uniform_filter
 
 from ..render.backend import PER_SCENE, drawn_with
 from ..schema.effects import effect
-from ..schema.timing import spans
-from ..schema.values import resolve_composition
+from ..schema.timing import Clock, Span, spans
+from ..schema.values import looks_like_anim, resolve_composition
 
 COLUMNS = 160
 SECONDS, LEAST, MOST = 0.5, 13, 61
@@ -86,6 +87,7 @@ class Expected:
     def __init__(self) -> None:
         self.ranges: list[tuple[float, float]] = []
         self.traced: list[tuple[float, float]] = []
+        self.keyed: set[int] = set()
         self.end = 0.0
 
     @classmethod
@@ -100,7 +102,10 @@ class Expected:
         fps, shown = float(comp["canvas"]["fps"]), {s.path: s for s in spans(comp, mattes=True)}
         self._open(0.0, 0.0)
         for s in shown.values():
-            names = [e["params"].get("name") for e in s.layer.get("chain") or [] if e.get("kind") == "effect"]
+            chain = s.layer.get("chain") or []
+            self._keys({k: v for k, v in (s.layer.get("params") or {}).items() if k != "composition"}, s, s.inside, fps)
+            self._keys([{k: v for k, v in (e.get("params") or {}).items() if k != "source"} for e in chain], s, s.own, fps)
+            names = [e["params"].get("name") for e in chain if e.get("kind") == "effect"]
             frames = math.ceil(s.end * fps - 1e-6) - math.ceil(s.start * fps - 1e-6)
             if s.layer["kind"] == "video" or frames == 1 or any((effect(n) or {}).get("group") == "glitch" for n in names):
                 self._open(s.start, s.end)
@@ -114,8 +119,23 @@ class Expected:
     def _open(self, a: float, b: float) -> None:
         self.ranges.append((self.end + a, self.end + b))
 
+    def _keys(self, v: Any, s: Span, clock: Clock, fps: float) -> None:
+        for x in v.values() if isinstance(v, dict) else v if isinstance(v, list) else ():
+            self._keys(x, s, clock, fps)
+        if not looks_like_anim(v) or v["kind"] != "keyframes":
+            return
+        for k in v["params"]["keys"]:
+            if v["params"].get("clock") == "film":
+                at = [k["t"]]
+            elif clock.shown is None:
+                at = [clock.zero + k["t"] * clock.rate]
+            else:
+                at = [t for (_, a), (t, b) in zip(clock.shown, clock.shown[1:]) if min(a, b) < k["t"] <= max(a, b)]
+            self.keyed |= {math.ceil((self.end + t) * fps - 1e-6) for t in at if s.start <= t <= s.end}
+
     def covers(self, t: float, frame: float) -> bool:
-        return any(a - 1.5 * frame <= t <= b + 1.5 * frame for a, b in self.ranges)
+        n = round(t / frame)
+        return not self.keyed.isdisjoint((n, n + 1)) or any(a - 1.5 * frame <= t <= b + 1.5 * frame for a, b in self.ranges)
 
     def path_traced(self, t: float) -> bool:
         return any(a - 1e-3 <= t < b - 1e-3 for a, b in self.traced)

@@ -6,12 +6,14 @@ from scipy.ndimage import gaussian_filter
 
 from code2video.agent.steady import Expected
 from code2video.agent.video import decode, inspect
+from code2video.kinds import load_all
 from code2video.render import render_video
 from code2video.render.encode import VideoWriter
-from code2video.schema.build import composition, layer
+from code2video.schema.build import composition, keyframes, layer
 from tests import fixtures_3d as F3
 from tests.scene_3d import cam, obj
 
+load_all()
 pytestmark = pytest.mark.neutral
 W, H, FPS = 960, 540, 24
 
@@ -145,6 +147,43 @@ def test_the_single_frames_a_film_asks_for():
         seq = layer("sequence", {"transitions": [{"preset": preset, "duration": seconds}]}, start=0.2, children=[card(duration=0.8), card(duration=0.8)])
         joint = 1.0 - seconds
         assert covered(film(seq), joint, joint + 0.2, joint - 0.2) == there
+
+
+
+def flash(a, b, at=1.0, **p):
+    kf = keyframes((0, a, "hold"), (at, b, "hold"), (at + 0.04, a, "hold"))
+    return {**kf, "params": {**kf["params"], **p}}
+
+
+def test_a_frame_with_a_key_of_the_film_beside_it_is_no_jump():
+    def covered(comp, *frames):
+        ex = Expected.of([(film(card(), duration=1.02),), (comp,)])
+        return [ex.covers((24 + n) / FPS, 1 / FPS) for n in frames]
+    faded = lambda anim, **kw: card(chain=[{"v": 1, "kind": "transform", "params": {"opacity": anim}}], **kw)  # noqa: E731
+    assert covered(film(faded(flash(0, 1))), 22, 23, 24, 25, 26) == [False, True, True, True, False]
+    assert covered(film(faded(flash(0, 1, at=0.5), start=0.5)), 16, 24) == [False, True]
+    assert covered(film(faded(flash(0, 1, clock="film"), start=0.5)), 12, 24, 36) == [False, True, False]
+    assert covered(film(faded(flash(0, 1), duration=0.5)), 24) == [False]
+    inner = film(faded(flash(0, 1, at=0.5)), duration=1.0)
+    for speed, n in ((1.0, 12), (0.5, 24)):
+        remap = {"v": 1, "kind": "timeRemap", "params": {"curve": keyframes((0, 0), (2, 2 * speed))}}
+        for chain in ([{**remap, "params": {"speed": speed}}], [remap]):
+            assert covered(film(layer("precomp", {"composition": inner}, duration=2.0, chain=chain)), n, n + 6) == [True, False]
+
+
+@pytest.mark.native_only
+@pytest.mark.parametrize("where", ["opacity", "colour", "effect"])
+def test_a_flash_the_film_keys_itself_is_no_jump(tmp_path, where):
+    def shot(high):
+        fill = flash("#203040", "#f0f0f0") if high and where == "colour" else "#806040"
+        chain = {"opacity": [{"v": 1, "kind": "transform", "params": {"opacity": flash(1, 0) if high else 1}}],
+                 "effect": [{"v": 1, "kind": "effect", "params": {"name": "brightness", "amount": flash(1, 2) if high else 1}}]}.get(where)
+        full = layer("shape", {"shape": "rect", "width": 1.0, "height": 1.0, "fill": fill}, chain=chain)
+        return composition([layer("background", {"fill": "#ffffff"}), full], width=W // 3, height=H // 3, fps=FPS, duration=2)
+    render_video(shot(True), tmp_path / "f.mp4", backend="native", determinism=False)
+    assert told(tmp_path / "f.mp4", (shot(False),))["jumps_s"] == [1.0]
+    rep = told(tmp_path / "f.mp4", (shot(True),))
+    assert rep["jumps_s"] == rep["problems"] == []
 
 
 SAID = [{"text": w, "start": t, "end": t + 0.3, "new_page": t == 1.2} for t, w in (
