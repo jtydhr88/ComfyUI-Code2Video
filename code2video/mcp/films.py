@@ -378,7 +378,7 @@ def pick(wf: dict, nodes: list[str] | None, section: str | None, part: str | Non
     if part is not None:
         if section is not None:
             raise ValueError(scope.EITHER)
-        wf = scope.nodes(wf, part)
+        wf = {k: n for k, n in wf.items() if scope.inside(part_of(n), part)}
     if section is not None:
         from ..agent.work import target
         render = target(wf, None, section)[2]

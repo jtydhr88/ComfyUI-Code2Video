@@ -81,7 +81,7 @@ def _longer(folder: Path, was: Version, text: str) -> Version:
     return Version(was.rev + 1, was.base, was.size + len(data), was.length + len(text))
 
 
-def _parts(film: Film, wf: dict) -> set[str]:
+def parts_of(film: Film, wf: dict) -> set[str]:
     return {*scope.names(wf), *(path for part in _index(film).values() for path in levels(part))}
 
 
@@ -93,8 +93,13 @@ def exists(film: Film, wf: dict, part: str) -> bool:
     return scope.exists(wf, part) or any(name.startswith(part + "/") for name in _index(film))
 
 
+def check_part(film: Film, wf: dict, part: str | None) -> None:
+    if part is not None and not exists(film, wf, part):
+        raise ValueError(scope.unknown(sorted(parts_of(film, wf)), part))
+
+
 def listed(film: Film, wf: dict, part: str | None) -> Iterator[tuple[str, dict]]:
-    parts = _parts(film, wf) if part == "" else set()
+    parts = parts_of(film, wf) if part == "" else set()
     for name in sorted(_index(film)):
         if name.startswith(part + "/") if part else part is None or not _owner(name, parts):
             if (v := _version(_folder(film, name))).base:
@@ -118,7 +123,7 @@ def _held(name: str, part: str, parts: set[str]) -> None:
 def check(film: Film, wf: dict, given: dict, part: str | None) -> None:
     if not isinstance(given, dict):
         raise ValueError("papers: to write, give {\"<name>\": \"<text>\"}, or {\"<name>\": {\"append\": \"<lines>\"}} to add lines at its end; null takes a paper away")
-    known, parts = _index(film), set() if part is None else _parts(film, wf)
+    known, parts = _index(film), set() if part is None else parts_of(film, wf)
     for name, text in given.items():
         if not all(word and word == word.strip() for word in name.split("/")):
             raise ValueError("papers: a paper's name is a name, or names joined by / (\"contract\", \"Card 1/report\"); "

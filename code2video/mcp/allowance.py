@@ -19,7 +19,7 @@ def check(wf: dict, given: dict) -> None:
         if type(seconds) not in (int, float) or not seconds >= 0:
             raise ValueError(f"allowance {part!r}: seconds, 0 or more, or null for no limit; got {json.dumps(seconds, ensure_ascii=False)}")
         if not scope.exists(wf, part):
-            raise ValueError(scope.unknown(wf, part))
+            raise ValueError(scope.unknown(scope.names(wf), part))
 
 
 def put(film: Film, given: dict) -> None:

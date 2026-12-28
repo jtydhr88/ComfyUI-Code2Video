@@ -137,6 +137,22 @@ def test_a_part_that_has_papers_and_no_nodes_yet_writes_its_own(parted):  # noqa
     assert set(get(parted, part="", papers=[])["papers"]) == {"bible"}
 
 
+def test_a_part_that_has_papers_and_no_nodes_yet_is_taken_up(parted):  # noqa: F811
+    write(parted, papers={"S/brief": "x"})
+    write(parted, "S", papers={"S/run": "x", "S/A/scene": "x"})
+    write(parted, "S/A", papers={"S/A/run": "x"})
+    full = get(parted, part="One")
+    for part, below, own in (("S", {"S/A": 0}, {"S/A/run", "S/A/scene", "S/brief", "S/run"}), ("S/A", None, {"S/A/run", "S/A/scene"})):
+        r = get(parted, part=part)
+        assert r["part"] == {"name": part, "rev": 0} and r["workflow"] == {} and r.get("part_revs") == below and set(r["papers"]) == own
+        assert r.keys() - {"papers", "part_revs"} == full.keys() - {"part_revs"} and r["nodes"] == full["nodes"]
+    assert get(parted)["part_revs"] == {"": 1, "One": 1, "S": 0, "Two": 1} and get(parted, part="")["part_revs"] == {"One": 1, "S": 0, "Two": 1}
+    for part in ("T", "S/B"):
+        with pytest.raises(ValueError, match=f"no part '{part}'.*; the film's parts: One, One/Inner, S, S/A, Two"):
+            get(parted, part=part)
+    assert edit(parted, "S", 0, add={"s": text()})["part"] == {"name": "S", "rev": 1} and set(get(parted, part="S")["workflow"]) == {"s"}
+
+
 def test_a_long_list_of_papers_comes_in_pages(parted):  # noqa: F811
     write(parted, papers={f"S {k:04}/report": "x" for k in range(1500)})
     for more in ({"papers": []}, {}):

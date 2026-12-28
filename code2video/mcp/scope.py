@@ -26,8 +26,7 @@ def names(wf: dict) -> list[str]:
     return sorted({path for n in wf.values() for path in levels(part_of(n))})
 
 
-def unknown(wf: dict, part: str) -> str:
-    known = names(wf)
+def unknown(known: list[str], part: str) -> str:
     return f"no part {part!r}{_close(part, known)}; the film's parts: {', '.join(known) or 'none'}"
 
 
@@ -37,7 +36,7 @@ def exists(wf: dict, part: str) -> bool:
 
 def nodes(wf: dict, part: str) -> dict:
     if not exists(wf, part):
-        raise ValueError(unknown(wf, part))
+        raise ValueError(unknown(names(wf), part))
     return {k: n for k, n in wf.items() if inside(part_of(n), part)}
 
 

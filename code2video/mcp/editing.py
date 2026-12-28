@@ -225,7 +225,7 @@ def listed() -> list[dict]:
 
 
 def _around(film: Film, wf: dict, part: str | None) -> dict:
-    parts, given = [path for path in scope.names(wf) if path.rpartition("/")[0] == (part or "")], jobs.allowances(film.name, part)
+    parts, given = [path for path in sorted(papers.parts_of(film, wf)) if path.rpartition("/")[0] == (part or "")], jobs.allowances(film.name, part)
     return {**({"part_revs": {path: film.rev_of(path) for path in (*([""] if part is None else []), *parts)}} if parts else {}), **({"allowance": given} if given else {})}
 
 
@@ -233,8 +233,7 @@ def _papers(film: Film, a: dict) -> dict:
     wf, part = film.workflow(), a.get("part")
     if both := [k for k in ("nodes", "section") if k in a]:
         raise ValueError(f"op get gives papers or nodes, one of them: papers came with {' and '.join(both)}")
-    if part is not None and not papers.exists(film, wf, part):
-        raise ValueError(scope.unknown(wf, part))
+    papers.check_part(film, wf, part)
     if a["papers"]:
         shown, more = papers.read(film, a["papers"], a.get("offset", 0))
     else:
@@ -248,6 +247,7 @@ def _get(film: Film, a: dict) -> dict:
         return _papers(film, a)
     wf = film.workflow()
     part = a.get("part")
+    papers.check_part(film, wf, part)
     nodes, offset = list(films.pick(wf, a.get("nodes"), a.get("section"), part).items()), a.get("offset", 0)
     shown, more = films.page(chain(nodes, papers.listed(film, wf, part)), offset)
     laid = max(len(nodes) - offset, 0)
@@ -287,8 +287,7 @@ def _put_beside(film: Film, a: dict) -> dict:
 
 def _beside(film: Film, a: dict) -> dict:
     wf, part = film.workflow(), a.get("part")
-    if part is not None and not papers.exists(film, wf, part):
-        raise ValueError(scope.unknown(wf, part))
+    papers.check_part(film, wf, part)
     _check_beside(film, wf, a)
     return {**_head(film, part), **_put_beside(film, a)}
 
@@ -317,7 +316,7 @@ def _edit(now: Film, a: dict) -> dict:
             raise ValueError(f"{', '.join(given)}: of the whole film, send this in an edit without part")
         if a["rev"] != rev:
             if not scope.exists(wf := now.workflow(), part):
-                raise ValueError(f"{scope.unknown(wf, part)}. An edit with rev={rev} makes a new part of that name")
+                raise ValueError(f"{scope.unknown(sorted(papers.parts_of(now, wf)), part)}. An edit with rev={rev} makes a new part of that name")
             raise ValueError(f"{whose} is at rev {rev}, not {a['rev']}: read what changed with c2v_film op get and this part, then send "
                              f"your change with rev={rev}")
     wf = films.with_render(films.parsed(films.edited(now.workflow(), a), "workflow"), name)
