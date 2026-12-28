@@ -21,7 +21,7 @@ mechanism on some subject; their colours, sizes and times mean nothing for yours
 
 ## Topics
 
-`c2v_guide` with the topic returns the text; the same files are in `references/`.
+`c2v_guide` with the topic returns its text, also in `references/`.
 
 | Topic | Read it |
 |---|---|
@@ -40,15 +40,15 @@ mechanism on some subject; their colours, sizes and times mean nothing for yours
 | `speech-audio` | Words and their times, captions, text over footage, music, voice, sound and beats that move the picture |
 | `media` | Supplied pictures and video, alpha, frames round a layer, pointers, maps, particles, layers to and from other nodes |
 | `3d` | 3D scenes: shots and cuts between cameras, focus, light, engines, models, particles, placement, Blender, shaders |
-| `shot-design-beta` | A 3D film whose shots are left to you: each one's purpose, camera place, move and cut |
-| `lighting-beta` | A 3D scene whose light is left to you: order of work, hardness, direction, contrast |
+| `shot-design-beta` | Any film whose shots are left to you, also in a Shader Layer or Code Layer: each one's purpose, camera place, move and cut |
+| `lighting-beta` | Any lit scene whose light is left to you, also in a Shader Layer or Code Layer: order of work, hardness, direction, contrast |
 | `sculta` | Any `C2V_3DScriptModel`, before its first script: the language of its models |
 | `human-ranges` | The request is for one of eight measured kinds: what human pieces of it do |
 | `build` | A film too large to type, when you have a shell: the Python builder |
 
 ## Work loop
 
-Every sentence outside a tool call reaches the user, short notes between two calls too: write them all in the user's language and
+Every sentence outside a tool call reaches the user, short notes between two calls too: write them in the user's language and
 script (检查, not the Japanese 検).
 
 1. **Read the brief.** Note what is fixed: format, the exact words, the media, the data. `c2v_media` gives the size, length
@@ -81,12 +81,12 @@ If the user says stop: `c2v_cancel` first, before any edit. Tell them what its a
 finished before the stop reached it and the video is written.
 
 **The open page is the current version.** While a film is in front on the user's ComfyUI page, every tool works on what is there,
-the user's own changes included, and `edit` changes that tab in place; each `edit` is one undo step. `changed_on_the_page` in an answer lists
+the user's changes included, and `edit` changes that tab in place; each `edit` is one undo step. `changed_on_the_page` in an answer lists
 what the user did: keep it. "Continue with what is on my canvas" is op `canvas` without a film name (topic `workflow`).
 
 ## Hard rules
 
-These are errors any viewer sees, or departures from the brief; `c2v_check` looks for them.
+Errors any viewer sees, or departures from the brief; `c2v_check` looks for them.
 
 - Only nodes, options and preset names that `c2v_nodes` returns.
 - What the request dictates is exact: its words with their casing and punctuation, files it wants seen as they are, time windows, order, chart
@@ -101,14 +101,14 @@ These are errors any viewer sees, or departures from the brief; `c2v_check` look
 ## Keep it editable
 
 - User-facing text and colours live in `C2V_CompositionParams` (`{{name}}` in a text or colour input), each with a `label`:
-  the user sees a form with one field per parameter. The declaration is what the form shows: `bool` is a switch, `options` a list to choose
+  the user sees a form with one field per parameter, as declared: `bool` is a switch, `options` a list to choose
   from (`"options": ["A", "B"]`, the default one of them), `min`, `max` and `step` the range of a number: a number that only fits its place up to a point, or a share, has them. A
-  picture, clip or sound the user will exchange comes from a core `LoadImage`, `LoadVideo` or `LoadAudio` node linked to the layer: its
-  file picker is where the user changes it. A picture or clip that may be missing is an Image or Video Layer without one, named in
+  picture, clip or sound the user will exchange comes from a core `LoadImage`, `LoadVideo` or `LoadAudio` node linked to the layer: the
+  user changes it in its file picker. A picture or clip that may be missing is an Image or Video Layer without one, named in
   `_meta.title`: it draws nothing until the user uploads a file on its `src`. A Code Layer's colours, words and amounts are its `params`, fed from the same composition params.
 - One Group per scene, node ids named by scene (`s1_sky`, `s1_words`).
-- Name the part of the film each node belongs to in `_meta.part`: it is one subgraph on the canvas, and the user
-  sees a dozen named things instead of hundreds of nodes (topic `workflow`, Parts).
+- Name the part of the film each node belongs to in `_meta.part`: one subgraph on the canvas, so the user
+  sees a dozen named things, not hundreds of nodes (topic `workflow`, Parts).
 - Change a film with `edit`; write it again only when the user wants another film.
 
 Any other ComfyUI workflow, model download or ComfyUI setting is outside these tools; comfy-mcp (docs.comfy.org) does those.

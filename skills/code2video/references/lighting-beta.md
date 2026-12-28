@@ -1,24 +1,24 @@
-# Beta: lighting a 3D scene
+# Beta: lighting any scene, also one drawn in a Shader Layer or Code Layer
 
-Beta: craft from books on film and CG lighting, put into the terms of the 3D Lights and the 3D Scene. It is for a 3D scene whose light the request leaves to you; a 2D film and light the
-request dictates do without it. Topic `3d`, Light, says what the lamps and tools do; here are the questions that decide where lamps go. Where authors disagree their views
+Beta: craft from books on film and CG lighting, put into the terms of the 3D Lights and the 3D Scene. It is for a lit scene whose light the request leaves to you; light the
+request dictates does without it. Topic `3d`, Light, says what the lamps and tools do; here are the questions that decide where lamps go. Where authors disagree their views
 stand side by side: choose for this film and be able to say why.
+
+The node inputs and the `scene` `light` query named below apply to a 3D Scene only; the rest, hardness, direction and contrast as decisions, applies to any lit picture.
 
 ## An order of work
 
 1. **Say in one sentence how the subject should look** in this film, or in each shot where shots differ: hard or gentle, bright or dark, which side matters.
-2. **Start from black**: `fill` 0, `env_intensity` 0, every lamp's `intensity` 0. Even light from all sides lifts the darkest places first and takes the form away with them (Birn); what the
-   shadows need comes in step 4. One frame with only a medium `fill` first shows the surfaces themselves: what is too dark or too light there is a colour to change, not
-   something to light away (Katatikarn).
-3. **One lamp, the main one.** Its kind follows from how hard its shadow should be. It is right when the brightness changes across the form and nothing is at
-   white yet, for every later lamp adds to it (`c2v_check` `scene` `light` tells the share of pixels at white). To choose its angle draw one moment with the lamp at several places round the subject and compare.
-4. **The shadows**: a second, weaker lamp, a little `fill`, or nothing.
-5. **The subject against what is behind it** (below): the background gets light of its own, or darkness of its own.
-6. **Numbers, then pictures.** After a change `c2v_check` `scene` `light`, then `c2v_frames`; on the engine that draws the film.
-7. **A reason for every lamp**: it models the form, separates, or fills (Burum). Put each at `intensity` 0 once and look: one whose absence you cannot find goes.
+2. **One main lamp leads.** Its kind follows from how hard its shadow should be. It is right when the brightness changes across the form and nothing is at
+   white, for every other lamp adds to it.
+3. **The shadows**: a second, weaker lamp, a little `fill`, or nothing.
+4. **The subject against what is behind it** (below): the background gets light of its own, or darkness of its own.
+5. **A reason for every lamp**: it models the form, separates, or fills (Burum). One you cannot give a reason for goes.
+6. **Numbers, once, before the final render**: `c2v_check` with `{"film": "<the film's name>", "scene": "light"}`. Read the shares of
+   pixels at white and near black, and the subject's ratio of lit to shaded.
 
 Two other orders are taught: main lamp, fill, bounce, sky, rim, one at a time (Katatikarn); or the surroundings first, to an even balance that the main lamp then breaks (Uesato), which starts
-from `fill` and `env_preset` instead of black.
+from `fill` and `env_preset`.
 
 ## Hard and soft
 
@@ -76,6 +76,6 @@ contrast between neighbours, to the saturated colour, to the sharp detail: see w
 | the lit side at white, no gradation left | a main lamp that is too strong or too near | lower it or move it away; `exposure` darkens everything alike and keeps the fault |
 | the background an even grey | nothing lights it for itself | one of the five ways above |
 | hardly a shadow on the subject | `fill`, surroundings or a second lamp nearly as strong as the first | less of it |
-| lamps that do the same thing | one added for every idea | each to 0 in turn |
+| lamps that do the same thing | one added for every idea | keep those with a reason of their own |
 | a dark frame that is only murky | everything lowered together | one thing at normal brightness |
 | an outline round everything, from nowhere | a lamp behind out of habit | another of the five ways |
