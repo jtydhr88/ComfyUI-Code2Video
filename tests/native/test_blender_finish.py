@@ -113,6 +113,29 @@ def test_pygfx_draws_the_coats_on_primitives_and_parts(what, tmp_path):
     assert change(moving.frame(0, 240, 136), moving.frame(1, 240, 136)).mean() > 0.001
 
 
+PANEL = {"type": "rectArea", "intensity": 9, "width": 2, "height": 2, "position": {"x": -3, "y": 4, "z": 4}, "target": {"x": 0, "y": 0, "z": 0}}
+
+
+@needs_blender
+def test_pygfx_mirrors_a_rect_lamp_in_the_coat_as_blender_does():
+    lamp, coat = o("lights", lights=[PANEL]), dict(clearcoat=1.0, clearcoat_roughness=0.05)
+    spots = []
+    for engine in ("pygfx", "blender"):
+        a, b = (linear(drawn(engine, [ball(**kw), FRONT, lamp])).mean(-1) for kw in ({}, coat))
+        ys, xs = np.nonzero(b - a > 0.15)
+        assert 30 < len(xs) < 2000, engine
+        spots.append((xs.mean(), ys.mean(), np.sqrt(len(xs)), (b - a)[ys, xs].mean() * 20))
+    assert np.ptp(spots, axis=0).max() < 2, "the same lamp at the same place"
+
+
+def test_the_coat_of_a_coloured_metal_shines_white_on_pygfx():
+    metal = dict(color="#a01008", metalness=1.0, roughness=0.6)
+    a, b = (linear(drawn("pygfx", [ball(**metal, **kw), FRONT, o("lights", lights=[KEY])])) for kw in ({}, {"clearcoat": 1.0, "clearcoat_roughness": 0.2}))
+    gain = (b - a).reshape(-1, 3)
+    red, _, blue = gain[gain[:, 2].argmax()]
+    assert blue > 0.02 and blue > 0.6 * red
+
+
 def test_a_coated_surface_takes_an_outline():
     a, b = (drawn("pygfx", [ball(clearcoat=1.0, anisotropy=0.5, **kw), FRONT, ROOM]) for kw in ({}, {"outline_width": 0.02, "outline_color": "#ff0000"}))
     red = (b[..., 0] > 200) & (b[..., 1] < 40)
@@ -122,6 +145,9 @@ def test_a_coated_surface_takes_an_outline():
 def test_each_engine_says_which_finish_it_leaves_out():
     objects = [o("primitive", clearcoat=1.0, dust=0.5, subsurface=1.0), FRONT]
     assert layer("pygfx", objects).warnings == ["3D: subsurface, dust: drawn by engine blender only"]
+    lit = [o("primitive", sheen=1.0), FRONT, o("lights", lights=[PANEL])]
+    assert layer("pygfx", lit).warnings == ["3D: sheen under rectArea lamps: drawn by engine blender only"]
+    assert layer("pygfx", [*lit[:2], o("lights", lights=[KEY])]).warnings == []
     assert layer("raycast", objects).warnings[-2:] == ["3D: subsurface, dust: drawn by engine blender only", "3D: clearcoat: drawn by the pygfx and blender engines, not by raycast"]
 
 

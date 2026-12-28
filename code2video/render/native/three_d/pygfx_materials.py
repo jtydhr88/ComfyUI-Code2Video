@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import numpy as np
 import pygfx as gfx
@@ -8,6 +9,7 @@ from pygfx.renderers.wgpu import Binding, GfxSampler, GfxTextureView, load_wgsl,
 from pygfx.renderers.wgpu.shaders.meshshader import MeshPhongShader, MeshPhysicalShader, MeshStandardShader
 from pygfx.utils import array_from_shadertype
 
+from . import coat_wgsl as CW
 from . import lens as LN
 from .gpu import PINS
 from .mesh_wgsl import (DIRECT_CALL, ENV_IRRADIANCE, FACET_WGSL, FRAG_ANCHOR, HEMI_ANCHOR, LIGHT_INFO, MODE_OUT, OUT_ANCHOR,
@@ -22,6 +24,8 @@ env_uniforms = dict(c2v_er="4xf4", c2v_eg="4xf4", c2v_eb="4xf4")
 rect_uniforms = {f"c2v_r{i}": "4x4xf4" for i in range(RECT_MAX)}
 rect_call = "".join(f"\n        c2v_rect(u_material.c2v_r{i}, geometry, material, &reflected_light);"
                     for i in range(RECT_MAX))
+coat_call = "".join(f"\n        c2v_rect_coat(u_material.c2v_r{i}, geometry, material);" for i in range(RECT_MAX))
+rect_call += "\n        $$ if USE_CLEARCOAT is defined" + coat_call + "\n        $$ endif"
 
 
 def patch(code: str, rects: bool) -> str:
@@ -61,11 +65,12 @@ def patch(code: str, rects: bool) -> str:
     inc = "{$ include 'pygfx.light_pbr.wgsl' $}"
     pbr = load_wgsl("light_pbr.wgsl")
     old = "return srgb2physical(envMapColor_srgb.rgb) * u_material.env_map_intensity * PI;"
+    code, pbr = CW.swapped(code, CW.MESH) or "", CW.swapped(pbr, CW.PBR) or ""
     if inc not in code or old not in pbr:
-        raise RuntimeError(f"pygfx's light_pbr.wgsl changed: the image-based diffuse patch does not apply "
+        raise RuntimeError(f"pygfx's light_pbr.wgsl changed: the image-based diffuse, coat and sheen patches do not apply "
                            f"(pygfx {gfx.__version__}; the pack is pinned to {PINS['pygfx']}x)")
     code = code.replace(inc, pbr.replace(old, ENV_IRRADIANCE))
-    return code.replace(FRAG_ANCHOR, RECT_WGSL + FRAG_ANCHOR, 1)
+    return code.replace(FRAG_ANCHOR, RECT_WGSL + CW.COAT_WGSL + FRAG_ANCHOR, 1)
 
 
 class Rays:
@@ -123,19 +128,22 @@ class HemiStandardShader(RaysShader, MeshStandardShader):
 
     def get_bindings(self, wobject, shared, scene):
         out = super().get_bindings(wobject, shared, scene)
-        smp = GfxSampler("linear, linear, linear", "clamp")
         extra = []
         if self["c2v_mode"] == 3:
             extra += [("back", wobject.material.c2v_back)]
         if self["c2v_matcap"]:
             extra += [("matcap", wobject.material.c2v_matcap)]
+        self.sampled(out, extra)
+        return out
+
+    def sampled(self, out, extra):
+        smp = GfxSampler("linear, linear, linear", "clamp")
         for name, tex in extra:
             n = len(out[0])
             for j, b in enumerate((Binding(f"s_c2v_{name}", "sampler/filtering", smp, "FRAGMENT"),
                                    Binding(f"t_c2v_{name}", "texture/auto", GfxTextureView(tex), "FRAGMENT"))):
                 out[0][n + j] = b
                 self.define_binding(0, n + j, b)
-        return out
 
     def get_code(self):
         return patch(super().get_code(), True)
@@ -153,7 +161,14 @@ class HemiPhysicalShader(HemiStandardShader, MeshPhysicalShader):
         for k, name in (("clearcoat", "USE_CLEARCOAT"), ("sheen", "USE_SHEEN"), ("anisotropy", "USE_ANISOTROPY")):
             if k in wobject.material.c2v_coats:
                 self[name] = True
+        if "clearcoat" in wobject.material.c2v_coats or wobject.material.clearcoat:
+            self.sampled(out, [("ltc1", ltc()[0]), ("ltc2", ltc()[1])])
         return out
+
+
+@lru_cache(maxsize=1)
+def ltc() -> list[gfx.Texture]:
+    return [gfx.Texture(t.astype(np.float16), dim=2, colorspace="physical") for t in CW.tables()]
 
 
 def neutral() -> gfx.TextureMap:

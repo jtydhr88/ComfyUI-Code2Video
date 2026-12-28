@@ -248,6 +248,8 @@ class Scene3DLayer:
 
     def beyond(self) -> list[str]:
         used, coats = LP.used(self.flat, self.params) + FN.used(self.flat, FN.BEYOND), FN.used(self.flat, self.undrawn)
+        if any(x.get("type") == "rectArea" for x in LP.lamps(self.flat)) and FN.used(self.flat, ("sheen",)) and "sheen" not in coats:
+            used.append("sheen under rectArea lamps")
         return ([f"{self.label}: {', '.join(used)}: {BLENDER_ONLY}"] if used else []) + \
             ([f"{self.label}: {', '.join(coats)}: drawn by the pygfx and blender engines, not by raycast"] if coats else [])
 
