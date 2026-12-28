@@ -85,7 +85,7 @@ def test_a_client_connects_and_sees_ten_tools(mcp):
     assert all(t["title"] and len(t["description"]) < 1024 and t["inputSchema"]["type"] == "object" for t in tools)
     hints = {t["name"][4:]: t["annotations"] for t in tools}
     assert [t for t in TOOLS if hints[t]["readOnlyHint"]] == ["guide", "nodes", "media"]
-    assert [t for t in TOOLS if hints[t]["destructiveHint"]] == ["film"] and not any(h["openWorldHint"] for h in hints.values())
+    assert [t for t in TOOLS if hints[t]["destructiveHint"]] == ["film", "model"] and not any(h["openWorldHint"] for h in hints.values())
     for method in ("GET", "DELETE"):
         with pytest.raises(urllib.error.HTTPError) as e:
             urllib.request.urlopen(urllib.request.Request(mcp.url, method=method), timeout=30)

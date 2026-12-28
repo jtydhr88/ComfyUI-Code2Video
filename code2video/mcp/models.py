@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 from pathlib import Path
@@ -99,9 +100,29 @@ class Model:
         return {SCRIPT: script.read_text(encoding="utf-8"),
                 **{p.name.partition(".")[2]: p.read_text(encoding="utf-8") for p in (self.folder / "runs").glob(f"{n}.*.py")}}
 
-    def running(self) -> bool:
+    def job(self) -> jobs.Job | None:
         job = jobs.known(self.film.name, "model", lambda ask: "publish" not in ask and (ask["part"], ask["name"]) == (self.part, self.name))
-        return job is not None and not job.done.done()
+        return job if job and not job.done.done() else None
+
+    def running(self) -> bool:
+        return self.job() is not None
+
+    def _named_in(self, data) -> bool:
+        return f"code2video/{self.film.name}/models/{self.at}.".lower() in re.sub(r"\\+", "/", json.dumps(data, ensure_ascii=False)).lower()
+
+    def shown_by(self) -> list[str]:
+        return [f"node {k} ({n['class_type']})" + (f" in {scope.called(at)}" if (at := scope.part_of(n)) else "") for k, n in self.film.workflow().items() if self._named_in(n["inputs"])] + [
+            f"the delivered {p.name}" for p in sorted(films.deliveries(self.film.name).glob("*.json")) if self._named_in(json.loads(p.read_text(encoding="utf-8")))]
+
+    def remove(self) -> None:
+        self.keep_files(None)
+        for file in (*self.made.glob(f"{self.name}.*"), *self.folder.glob("runs/*.py"), *self.folder.glob("*.py"), self.folder / "result.json", self.folder / RUNS):
+            if file.is_file():
+                file.unlink()
+        for folder, top in ((self.made, films.produced(self.film.name).parent), (self.folder / "runs", self.film.folder), (self.folder, self.film.folder)):
+            while folder != top and folder.is_dir() and not any(folder.iterdir()):
+                folder.rmdir()
+                folder = folder.parent
 
     def told(self) -> list[dict]:
         live = self.running()

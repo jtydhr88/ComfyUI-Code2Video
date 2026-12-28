@@ -15,7 +15,7 @@ from ..agent.build import _close
 from ..agent.client import Stopped, film_sections, levels, root_composition
 from ..apps3d import results
 from ..render.reuse import pack
-from . import canvas, films, jobs, models, publishing, scope, server
+from . import canvas, films, jobs, models, papers, publishing, scope, server
 from .films import Film
 from .models import SCRIPT, Model
 
@@ -220,6 +220,8 @@ def _read(film: Film, a: dict) -> dict:
         items, head = [(f"module {k}", v) for k, v in models.texts_in(film.folder / "shared").items()], {"models": _listed(film, part), "pinned": film.meta.get("pinned") or {}}
     else:
         under = _listed(film, part)
+        if not under:
+            papers.check_part(film, film.workflow(), part)
         if "name" not in a and [m["part"] for m in under].count(part) != 1:
             return {"film": film.name, "part": part, "models": under}
         m = _named(film, a)
@@ -236,6 +238,28 @@ def _read(film: Film, a: dict) -> dict:
             **({"modules": mods} if (mods := {k.removeprefix("module "): v for k, v in own.items() if k.startswith("module ")}) else {}),
             **({"objects": objects} if (objects := [v for k, v in own.items() if k.startswith("object ")]) else {}),
             **({"next_offset": more} if more else {})}
+
+
+def _remove(film: Film, a: dict) -> dict:
+    part = a["part"]
+    if extra := a.keys() - {"film", "part", "remove", "wait"}:
+        raise ValueError(f"remove names the models itself: give it without {', '.join(sorted(extra))}")
+    known = {f"{m.part}/{m.name}".removeprefix(f"{part}/"): m for m in models.of_film(film, part)}
+    if gone := [name for name in a["remove"] if name not in known]:
+        raise ValueError(f"remove: no model {gone[0]!r}{_close(gone[0], known)} in {scope.called(part) if part else 'the film'}; it has: {', '.join(known) or 'none'}")
+    mine = {name: known[name] for name in a["remove"]}
+    if used := [f"{name} is shown by {', '.join(by)}" for name, m in mine.items() if (by := m.shown_by())]:
+        raise ValueError(f"remove: {'; '.join(used)}. Nothing was removed: take the node away or give it another src first")
+    out = []
+    for m in mine.values():
+        if job := m.job():
+            job.stop.set()
+            job.done.exception(60)
+        with OWN[film.name, m.at]:
+            m.remove()
+        out.append({"name": m.name, "part": m.part, **({"stopped": "its script was running"} if job else {}),
+                    **({"published_versions_stay": m.meta["published"]} if "published" in m.meta else {})})
+    return {"film": film.name, "part": part, "removed": out, "models": _listed(film, part)}
 
 
 def _share(film: Film, a: dict) -> dict:
@@ -285,6 +309,9 @@ async def run(a: dict) -> dict:
     film = await asyncio.to_thread(_open, a)
     if a.get("read"):
         return await asyncio.to_thread(_read, film, a)
+    if "remove" in a:
+        film, page = await canvas.current(film.name)
+        return {**await asyncio.to_thread(_remove, film, a), **page}
     if not a["part"]:
         return await asyncio.to_thread(_share, film, a)
     m = await asyncio.to_thread(_named, film, a)

@@ -89,7 +89,13 @@ folder cannot have gets a short hash.
 A run is a job of the kind `model` in the scope of its part (`jobs.py`): a call with `film`, `part` and `name` joins it, another script for the part stops
 it, and so does `c2v_cancel`. When a paper `contract`, `contract/<scene>` or `<path>/contract`, for the parts under that path, has a JSON block
 `{"<part>": {"box": [[x, y, z], [x, y, z]], "prefix": "<prefix>"}}` (the box in the film's axes, y up), the answer names the objects outside the box and those
-without the prefix. A film that is deleted takes its scripts and models along; the models of a delivered film stay, because its workflow shows them. The
+without the prefix.
+
+`remove` takes models away: `["<name>"]` of the part, `["<part inside>/<name>", ...]` of the parts inside it, and with `part` `""` any model of the film by `"<part>/<name>"`.
+Its script, runs, model file and `.files/` go, and folders left empty with them. A script that runs for the model is stopped first. A model that a node of the film or a workflow
+delivered from it names in `src` is refused with the node or file named, and then none of the call is removed. Published versions stay.
+
+A film that is deleted takes its scripts and models along; the models of a delivered film stay, because its workflow shows them. The
 setting `Code2Video.ModelScripts` turns the tool off.
 
 **Assets.** A thing that many scenes show is a part `assets/<kind>/<name>`; it is in no section, so its scripts get no length (`frames` is None).
