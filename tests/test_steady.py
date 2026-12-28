@@ -127,6 +127,8 @@ def test_a_wrong_frame_of_a_later_section_has_the_time_of_the_film(tmp_path):
     assert told(path, (one,), (two,))["jumps_s"] == [1.5]
     assert told(path, (film(card(), flash, duration=1.0),), (two,))["jumps_s"] == [1.5]
     assert told(path, (one,), (film(card(), flash, duration=1.5),))["jumps_s"] == []
+    ninth = Expected.of([(film(card(), duration=1.02),)] * 8 + [(film(card(), flash, duration=1.5),)])
+    assert ninth.covers(8.5, 1 / FPS) and not ninth.covers(8.66, 1 / FPS)
 
 
 def test_the_single_frames_a_film_asks_for():

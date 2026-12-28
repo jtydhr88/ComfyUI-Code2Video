@@ -109,7 +109,7 @@ class Expected:
                     self._open(shown[f"{s.path}/{i}"].start, shown[f"{s.path}/{i - 1}"].end)
             if s.layer["kind"] == "scene3d" and s.layer["params"].get("engine") == "blender":
                 self.traced.append((self.end + s.start, self.end + s.end))
-        self.end += float(comp["canvas"]["duration"])
+        self.end += round(comp["canvas"]["duration"] * fps) / fps
 
     def _open(self, a: float, b: float) -> None:
         self.ranges.append((self.end + a, self.end + b))
