@@ -11,6 +11,7 @@ import traceback
 import numpy as np
 
 _HDR = struct.Struct("<I")
+START = b"\0c2v-start-7f3a91d4e6\0"
 
 
 def _send(f, obj: dict) -> None:
@@ -107,6 +108,8 @@ def serve(pack: str, log_path: str, parent: int) -> None:
     sys.stdout = sys.stderr = log
     devnull = os.open(os.devnull, os.O_RDONLY)
     os.dup2(devnull, 0)
+    proto_out.write(START)
+    proto_out.flush()
     if sys.platform != "win32":
         threading.Thread(target=_watch_parent, args=(parent,), daemon=True).start()
     sys.path.insert(0, pack)

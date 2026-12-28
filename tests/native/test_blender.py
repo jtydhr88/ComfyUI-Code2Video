@@ -10,6 +10,7 @@ import pytest
 from code2video.render.backend import blender_available
 from code2video.render.blender import find
 from code2video.render.blender.pool import BLENDER, command
+from code2video.render.worker_host import START
 
 needs_blender = pytest.mark.skipif(not blender_available(), reason="no Blender 4.5 or newer on this machine")
 
@@ -149,12 +150,12 @@ def test_the_kept_worker_reports_version_and_device():
 
 
 @needs_blender
-def test_stdout_of_blender_carries_only_protocol_bytes(tmp_path):
+def test_stdout_of_blender_carries_only_protocol_bytes_after_the_start_marker(tmp_path):
     requests = [{"op": "hello", "handler": "blender.handler:Handler"}, {"op": "info"}, {"op": "nothing"}, {"op": "close"}]
     sent = b"".join(struct.pack("<I", len(d)) + d for d in (json.dumps(r).encode() for r in requests))
     log = tmp_path / "blender.log"
     p = subprocess.run([*command(), str(log), str(os.getpid())], input=sent, stdout=subprocess.PIPE, timeout=120)
-    replies, rest = [], p.stdout
+    replies, rest = [], p.stdout.partition(START)[2]
     while rest:
         n = struct.unpack("<I", rest[:4])[0]
         replies.append(json.loads(rest[4:4 + n]))

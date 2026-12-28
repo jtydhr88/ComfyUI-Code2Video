@@ -44,6 +44,14 @@ def test_errors_and_prints_stay_in_the_worker():
         assert "hello from the worker" in w.log_tail()
 
 
+def test_output_before_the_worker_starts_is_skipped():
+    def command():
+        *python, code, host, pack = workers.python_command()
+        return [*python, "print('Blender 5.3.1 (hash 0123456789ab)', flush=True); " + code, host, pack]
+    with Worker(H + "Fill", command=command) as w:
+        assert w.call("echo", {"a": 1})[0] == {"echo": {"a": 1}}
+
+
 def test_failed_allocation_leaves_the_worker_usable():
     with Worker(H + "Fill") as w:
         args = {"rgba": [10, 20, 30, 255], "n": 7}

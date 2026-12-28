@@ -989,7 +989,8 @@ kept.call("frame", {"t": 0.5}, 60, (1080, 1920))
 ```
 
 The handler class has `handle(op, args, ctx) -> dict` and optionally `close()`. Requests and replies are
-length-prefixed JSON on the worker's stdin and its original stdout; its own output goes to a log file (never a pipe),
+length-prefixed JSON on the worker's stdin and its original stdout, where they begin after a start marker (`START` in
+`worker_host.py`), so anything printed before `serve` is skipped; its own output goes to a log file (never a pipe),
 whose tail comes back with errors, in `code2video/workers` of ComfyUI's temp folder. Frames travel through one
 shared-memory block per worker, reserved in full before the call; a frame that shared memory cannot hold (Docker gives a
 container 64 MB in `/dev/shm`) follows its reply through the pipe instead. A `KeptWorker` closes after 30 s without a call;

@@ -17,7 +17,7 @@ from typing import Any, Callable
 import numpy as np
 import psutil
 
-from .worker_host import _recv, _send
+from .worker_host import START, _read_exact, _recv, _send
 
 PACK = Path(__file__).resolve().parents[2]
 LIVE: dict[int, "Worker"] = {}
@@ -125,8 +125,10 @@ class Worker:
         return self
 
     def _reader(self) -> None:
-        out = self.proc.stdout
+        out, seen = self.proc.stdout, b""
         try:
+            while seen != START:
+                seen = (seen + _read_exact(out, 1))[-len(START):]
             while True:
                 self._replies.put(_recv(out))
         except (EOFError, OSError, ValueError):
