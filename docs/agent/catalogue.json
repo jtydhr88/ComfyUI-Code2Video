@@ -8339,7 +8339,7 @@
      "required": false,
      "default": 0.12,
      "min": 0,
-     "max": 1,
+     "max": 1000000000000000.0,
      "advanced": true,
      "doc": "How far that glow reaches, fraction of the layer height."
     },
@@ -8349,7 +8349,7 @@
      "required": false,
      "default": 0.0,
      "min": 0,
-     "max": 0.05,
+     "max": 1000000000000000.0,
      "doc": "Radius of the fine blur of an old or wide open lens, fraction of the layer height; 0.001 is one pixel at 1080."
     },
     {
@@ -8358,7 +8358,7 @@
      "required": false,
      "default": 0.0,
      "min": 0,
-     "max": 0.05,
+     "max": 1000000000000000.0,
      "doc": "Distance between the red and the blue picture in the corners, fraction of the layer height; none in the middle."
     },
     {
@@ -8395,7 +8395,7 @@
      "required": false,
      "default": 0.02,
      "min": 0,
-     "max": 1,
+     "max": 1000000000000000.0,
      "advanced": true,
      "doc": "How far that glow reaches, fraction of the layer height."
     },
@@ -8451,7 +8451,7 @@
      "required": false,
      "default": 0.002,
      "min": 0,
-     "max": 0.05,
+     "max": 1000000000000000.0,
      "advanced": true,
      "doc": "Size of a grain, fraction of the layer height."
     },

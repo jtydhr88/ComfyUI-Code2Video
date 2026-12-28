@@ -112,6 +112,15 @@ def test_each_value_does_what_it_says():
     assert made(lined, softness=0.02)[45, 128, 0] > 0.5
 
 
+@pytest.mark.parametrize("name, on", [("glare_size", {"glare": 0.5}), ("halation_size", {"halation": 1.0}), ("softness", {}), ("chromatic_aberration", {}),
+                                      ("grain_size", {"grain": 0.3})])
+def test_a_size_far_beyond_the_picture_is_drawn(name, on):
+    card = {"v": 1, "kind": "shape", "params": {"shape": "rect", "width": 0.2, "height": 0.3, "fill": "#ff8800"}}
+    for made in (lambda *c: group([{"v": 1, "kind": "background", "params": {"fill": "#406080"}}, card], *c), lambda *c: {**card, "chain": list(c)}):
+        large, larger = (drawn(made(film(**{name: v}, **on))) for v in (1e6, 1e15))
+        assert np.abs(large - larger).max() <= 1 and 0 < larger[..., :3].max() and larger[..., :3].min() < 250
+
+
 def test_a_see_through_layer_keeps_its_edges_and_glows_beyond_them():
     ball = scene("pygfx", (film(glare=0.4, glare_size=0.3),), [o("primitive", **{**LAMP["params"], "size": [2.6, 2.6, 2.6]})], background="", width=0.4, height=0.7)
     white = {"v": 1, "kind": "background", "params": {"fill": "#000000"}}

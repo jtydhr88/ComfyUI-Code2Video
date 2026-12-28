@@ -334,8 +334,8 @@ Ready-made looks from several effects: glitch, light leaks, film, VHS.
 
 ### C2V_LensAndFilm (Lens and Film)
 One lens and one film stock for the whole film: glare, softness, colour fringes, distortion, vignette, halation, tone curve and grain, worked out on the light of the scene before it becomes a picture.
-- in: `layer`: C2V_LAYER; `exposure`?: float =0.0; `glare`?: float =0.0 [0..1]; `softness`?: float =0.0 [0..0.05]; `chromatic_aberration`?: float =0.0 [0..0.05]; `vignette`?: float =0.0 [0..1]; `halation`?: float =0.0; `contrast`?: float =1.0 [0.5..2]; `grain`?: float =0.0 [0..1]; `tone_mapping`?: scene|none|linear|reinhard|cineon|aces|agx|neutral =scene; `values.value<n>`: C2V_ANIM_VALUE ×0-100; `value_params`?: string =""
-- advanced: `glare_size`?: float =0.12 [0..1]; `distortion`?: float =0.0 [-1..1]; `halation_size`?: float =0.02 [0..1]; `halation_color`?: string ="#ff4a1c"; `shadows`?: float =0.0 [-2..2]; `highlights`?: float =0.0 [-2..2]; `grain_size`?: float =0.002 [0..0.05]
+- in: `layer`: C2V_LAYER; `exposure`?: float =0.0; `glare`?: float =0.0 [0..1]; `softness`?: float =0.0; `chromatic_aberration`?: float =0.0; `vignette`?: float =0.0 [0..1]; `halation`?: float =0.0; `contrast`?: float =1.0 [0.5..2]; `grain`?: float =0.0 [0..1]; `tone_mapping`?: scene|none|linear|reinhard|cineon|aces|agx|neutral =scene; `values.value<n>`: C2V_ANIM_VALUE ×0-100; `value_params`?: string =""
+- advanced: `glare_size`?: float =0.12; `distortion`?: float =0.0 [-1..1]; `halation_size`?: float =0.02; `halation_color`?: string ="#ff4a1c"; `shadows`?: float =0.0 [-2..2]; `highlights`?: float =0.0 [-2..2]; `grain_size`?: float =0.002
 - out: layer: C2V_LAYER
 - `{"class_type": "C2V_LensAndFilm", "inputs": {"layer": ["<C2V_LAYER node>", 0]}}`
 

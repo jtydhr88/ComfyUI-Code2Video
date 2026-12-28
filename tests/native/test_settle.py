@@ -45,7 +45,7 @@ def keys(comps, resolver):
 
 
 def test_a_longer_film_a_later_mark_and_the_words_of_another_section_keep_a_sections_key(resolver, monkeypatch):
-    monkeypatch.setattr(reuse, "renderer", list)
+    monkeypatch.setattr(reuse, "digest", str)
     first = keys(film(7, [1]), resolver)
     assert keys(film(30, [1]), resolver) == first
     assert keys(film(30, [1, 12, 20]), resolver) == first
