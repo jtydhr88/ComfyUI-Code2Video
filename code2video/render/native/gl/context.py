@@ -128,6 +128,7 @@ class Context:
         gl.glPixelStorei(gl.GL_PACK_ALIGNMENT, 1)
         self.tex: dict[str, int] = {}
         self.tsize: dict[str, tuple[int, int]] = {}
+        self.half: dict[str, bool] = {}
         self.fbo: dict[str, int] = {}
         self.images: OrderedDict[str, str] = OrderedDict()
         self.w = self.h = 0
@@ -148,54 +149,56 @@ class Context:
             self.tsize[name] = (1, 1)
         return t
 
-    def target(self, name: str, w: int, h: int) -> None:
+    def fill(self, name: str, w: int, h: int, half: bool, data=None) -> None:
+        gl = self.gl
+        gl.glBindTexture(gl.GL_TEXTURE_2D, self.texture(name))
+        gl.glTexImage2D(gl.GL_TEXTURE_2D, 0, gl.GL_RGBA16F if half else gl.GL_RGBA, w, h, 0, gl.GL_RGBA,
+                        gl.GL_HALF_FLOAT if half else gl.GL_UNSIGNED_BYTE, data)
+        self.tsize[name], self.half[name] = (w, h), half
+
+    def target(self, name: str, w: int, h: int, half: bool = False) -> None:
         gl = self.gl
         t = self.texture(name)
-        if self.tsize.get(name) != (w, h):
-            gl.glBindTexture(gl.GL_TEXTURE_2D, t)
-            gl.glTexImage2D(gl.GL_TEXTURE_2D, 0, gl.GL_RGBA, w, h, 0, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE, None)
-            self.tsize[name] = (w, h)
+        if self.tsize.get(name) != (w, h) or self.half.get(name, False) != half:
+            self.fill(name, w, h, half)
         if name not in self.fbo:
             self.fbo[name] = int(gl.glGenFramebuffers(1))
             gl.glBindFramebuffer(gl.GL_FRAMEBUFFER, self.fbo[name])
             gl.glFramebufferTexture2D(gl.GL_FRAMEBUFFER, gl.GL_COLOR_ATTACHMENT0, gl.GL_TEXTURE_2D, t, 0)
 
-    def size(self, w: int, h: int):
+    def size(self, w: int, h: int, half: bool = False):
         self.w, self.h = w, h
         for k in ("a", "b", "save"):
-            self.target(k, w, h)
+            self.target(k, w, h, half)
         self.gl.glViewport(0, 0, w, h)
 
     def upload(self, name: str, rgba: np.ndarray):
-        gl = self.gl
-        gl.glBindTexture(gl.GL_TEXTURE_2D, self.texture(name))
         a = np.ascontiguousarray(rgba[::-1])
-        gl.glTexImage2D(gl.GL_TEXTURE_2D, 0, gl.GL_RGBA, a.shape[1], a.shape[0], 0, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE, a)
-        self.tsize[name] = (a.shape[1], a.shape[0])
+        self.fill(name, a.shape[1], a.shape[0], a.dtype != np.uint8, a)
 
     def _flip(self, src: str, dst: str) -> None:
         w, h = self.tsize[src]
-        self.target(dst, w, h)
+        self.target(dst, w, h, self.half[src])
         p = self.program("#flip", FLIP)
         self.draw(p, dst, {"u_texture": src})
 
     def put(self, name: str, rgba: np.ndarray) -> None:
-        gl = self.gl
         a = np.ascontiguousarray(rgba)
-        gl.glBindTexture(gl.GL_TEXTURE_2D, self.texture("raw"))
-        gl.glTexImage2D(gl.GL_TEXTURE_2D, 0, gl.GL_RGBA, a.shape[1], a.shape[0], 0, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE, a)
-        self.tsize["raw"] = (a.shape[1], a.shape[0])
+        self.fill("raw", a.shape[1], a.shape[0], a.dtype != np.uint8, a)
         self._flip("raw", name)
 
     def take(self, target: str) -> np.ndarray:
         self._flip(target, "flipped")
-        gl = self.gl
-        gl.glBindFramebuffer(gl.GL_FRAMEBUFFER, self.fbo["flipped"])
-        w, h = self.tsize["flipped"]
-        a = np.empty((h, w, 4), np.uint8)
-        gl.glReadPixels(0, 0, w, h, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE, a)
-        gl.glFlush()
+        a = self.pixels("flipped")
+        self.gl.glFlush()
         return a
+
+    def pixels(self, target: str) -> np.ndarray:
+        gl, (w, h), half = self.gl, self.tsize[target], self.half[target]
+        gl.glBindFramebuffer(gl.GL_FRAMEBUFFER, self.fbo[target])
+        a = np.empty((h, w, 4), np.float32 if half else np.uint8)
+        gl.glReadPixels(0, 0, w, h, gl.GL_RGBA, gl.GL_FLOAT if half else gl.GL_UNSIGNED_BYTE, a)
+        return a.astype(np.float16) if half else a
 
     def image(self, key: str, load) -> str:
         name = "img:" + key
@@ -347,12 +350,7 @@ class Context:
         gl.glActiveTexture(gl.GL_TEXTURE0)
 
     def read(self, target: str) -> np.ndarray:
-        gl = self.gl
-        gl.glBindFramebuffer(gl.GL_FRAMEBUFFER, self.fbo[target])
-        w, h = self.tsize[target]
-        a = np.empty((h, w, 4), np.uint8)
-        gl.glReadPixels(0, 0, w, h, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE, a)
-        return a[::-1]
+        return self.pixels(target)[::-1]
 
 
 def context() -> Context:

@@ -9,6 +9,7 @@ adjustment layers, WebGL transitions between the scenes of a sequence, and motio
 | `C2V_CustomEffect` (Custom Effect) | Code2Video/Effects | glsl, params (JSON declarations), pad (JSON) | STRING (connect to Effect) |
 | `C2V_Mask` (Mask) | Code2Video/Effects | layer, mode (shape / layer / image), shape, x, y, width, height, rotation, radius, feather, invert, matte (alpha / luma), path, source (C2V_LAYER), mask (MASK), id | C2V_LAYER |
 | `C2V_AdjustmentLayer` (Adjustment Layer) | Code2Video/Effects | start, duration | C2V_LAYER |
+| `C2V_LensAndFilm` (Lens and Film) | Code2Video/Effects | layer (a 3D Scene, a Group, a Sequence), the settings below, values and value_params | C2V_LAYER |
 | `C2V_MotionBlur` (Motion Blur) | Code2Video/Effects | composition, samples, shutter, phase (per-layer switch: Transform `motion_blur`) | C2V_COMPOSITION |
 | `C2V_Sequence` (Sequence) | Code2Video/Composition | scenes.scene0..N (C2V_LAYER), transition, transition_duration, easing, transition_params (JSON), transitions (JSON, one per seam), start | C2V_LAYER |
 
@@ -144,6 +145,27 @@ nothing (animate effect params to fade a grade in). It takes effects and masks o
 validation errors. With a Mask in its chain (a shape, a picture, or another layer as track matte, in canvas
 coordinates) its effects show only inside the mask and the layers below stay unchanged outside it: a frosted card is
 an adjustment layer with a blur, masked by the card's shape, under the card layer.
+
+## Lens and Film
+
+Chain entry `lensFilm`. The layer's content is drawn on half-float surfaces. A 3D Scene in it hands over its picture from before tone mapping (its `exposure` applied), on
+pygfx, raycast and Blender alike; everything else is decoded from its display values to light. On that light, in this order:
+
+| Setting | What happens |
+|---|---|
+| `distortion`, `chromatic_aberration` | the picture is sampled again through the lens: `r (1 + 0.35 d r^2)`, scaled so that the frame stays filled; red and blue at other scales, `chromatic_aberration` layer heights apart in the corners |
+| `softness` | a gaussian of that radius |
+| `glare`, `glare_size` | that share of all light spread over gaussians at 1/16, 1/8, 1/4 and 1/2 of the reach; light is moved, not added |
+| `exposure` | stops |
+| `vignette` | `1 / (1 + v r^2)^2`, two stops in the corners at 1 |
+| `halation`, `halation_size`, `halation_color` | `L^2 / (1 + L)` of the light spread and added in that colour, so it grows with what is brighter than white |
+| `contrast`, `shadows`, `highlights` | a curve over stops from middle grey (0.18): slope `contrast`, plus up to that many stops towards the dark and the bright end |
+| `grain`, `grain_size` | noise in stops, a quarter of it per colour; the frame number is its seed |
+| `tone_mapping` | `scene`: as the first 3D Scene in the layer says, `none` where there is no 3D Scene; or one way for all |
+
+Then the sRGB curve. With nothing set the picture is the one without the node, except at the edges of things far brighter than white, which are smoothed after the tone mapping.
+Colours of 2D layers in the same Group go through the tone mapping with the scene; a title that has to keep its exact colour goes above the node. Effects before it in the chain work
+on the light, effects after it on the finished picture. One node after the Group or Sequence that holds all scenes is one description for the film. It needs the native renderer.
 
 ## Motion blur
 

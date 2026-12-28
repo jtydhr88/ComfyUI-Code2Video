@@ -1943,6 +1943,93 @@
       }
     }
   },
+  "C2V_LensAndFilm": {
+    "display_name": "镜头与胶片",
+    "description": "给整部片子用同一支镜头和同一种胶片：眩光、柔度、色差、畸变、暗角、光晕、影调曲线和颗粒，都在场景的光变成画面之前计算。在装着各个 3D 场景的分组或序列后面接一次，每个镜头看起来就出自同一台摄影机；改它的设置不会让 Blender 重画 3D 帧。接在单个 3D 场景或别的图层后面时，只处理那个图层。",
+    "inputs": {
+      "layer": {
+        "name": "图层",
+        "tooltip": "要处理的 3D 场景、分组或序列。"
+      },
+      "exposure": {
+        "name": "曝光（档）",
+        "tooltip": "像相机的光圈那样调亮或调暗整个画面，以档为单位：1 是两倍的光，-1 是一半。参数名：exposure"
+      },
+      "glare": {
+        "name": "眩光",
+        "tooltip": "镜头散开的光占多少：亮的地方发光，附近的暗部变浅。0.03 是干净的镜头，0.15 是有雾感的镜头。参数名：glare"
+      },
+      "glare_size": {
+        "name": "眩光范围（× 图层高度）",
+        "tooltip": "这层光能到多远，按图层高度的比例。参数名：glare_size"
+      },
+      "softness": {
+        "name": "柔度（× 图层高度）",
+        "tooltip": "老镜头或光圈全开时那种细微模糊的半径，按图层高度的比例；1080 高时 0.001 是一个像素。参数名：softness"
+      },
+      "chromatic_aberration": {
+        "name": "色差（× 图层高度）",
+        "tooltip": "画面四角红色和蓝色错开的距离，按图层高度的比例；画面中间没有。参数名：chromatic_aberration"
+      },
+      "distortion": {
+        "name": "畸变",
+        "tooltip": "让直线弯曲：大于 0 向外鼓，像广角镜头（桶形），小于 0 向里收（枕形）。画面始终填满图层。参数名：distortion"
+      },
+      "vignette": {
+        "name": "暗角",
+        "tooltip": "越靠近四角越暗；1 会让四角少两档光。参数名：vignette"
+      },
+      "halation": {
+        "name": "光晕",
+        "tooltip": "很亮的地方周围的一圈彩色光，来自穿过胶片又从片基反射回来的光。参数名：halation"
+      },
+      "halation_size": {
+        "name": "光晕范围（× 图层高度）",
+        "tooltip": "这圈光能到多远，按图层高度的比例。参数名：halation_size"
+      },
+      "halation_color": {
+        "name": "光晕颜色",
+        "tooltip": "这圈光的颜色。参数名：halation_color"
+      },
+      "contrast": {
+        "name": "对比度",
+        "tooltip": "影调曲线在中灰附近的陡峭程度；1 = 不变。参数名：contrast"
+      },
+      "shadows": {
+        "name": "暗部（档）",
+        "tooltip": "影调曲线在中灰以下的部分，以档为单位：大于 0 提亮暗部，小于 0 压暗。参数名：shadows"
+      },
+      "highlights": {
+        "name": "亮部（档）",
+        "tooltip": "影调曲线在中灰以上的部分，以档为单位：小于 0 收住亮处，大于 0 提亮。参数名：highlights"
+      },
+      "grain": {
+        "name": "颗粒",
+        "tooltip": "胶片颗粒，每帧都是新的图案，按光的比例：0.05 很细，0.2 较粗。参数名：grain"
+      },
+      "grain_size": {
+        "name": "颗粒大小（× 图层高度）",
+        "tooltip": "一颗颗粒的大小，按图层高度的比例。参数名：grain_size"
+      },
+      "tone_mapping": {
+        "name": "色调映射",
+        "tooltip": "最后怎样把光收进屏幕能显示的范围：scene = 按图层里第一个 3D 场景的设置，没有 3D 场景时为 none；也可以选 3D 场景里的一种方式，用在图层里的所有内容上。参数名：tone_mapping"
+      },
+      "values": {
+        "name": "数值标签",
+        "tooltip": "随时间变化的值（关键帧、音频特征等），按相同的顺序对应「驱动的参数」里写的设置。"
+      },
+      "value_params": {
+        "name": "驱动的参数",
+        "tooltip": "所连接的值改变哪些设置，用逗号分隔，顺序与连接顺序相同，例如「圆角半径」, intensity。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图层"
+      }
+    }
+  },
   "C2V_Sequence": {
     "display_name": "场景序列（转场）",
     "description": "按顺序播放各个场景（scene0 最先）。每个场景都要有时长。转场会让前后两个场景重叠相应的时间，所以序列的总长是各场景之和减去转场时间。有的转场移动场景，有的让一个画面融进下一个。",
@@ -4357,7 +4444,7 @@
   },
   "C2V_3DModel": {
     "display_name": "3D 模型",
-    "description": "供 3D 场景使用的模型文件（GLB、GLTF、BLEND、FBX、OBJ、STL、PLY），可以连接，也可以用文件，并带有它自己的动画。",
+    "description": "供 3D 场景使用的模型文件（GLB、GLTF、BLEND、ABC、USD、VDB、FBX、OBJ、STL、PLY），可以连接，也可以用文件，并带有它自己的动画；Blender、Alembic、USD 和 OpenVDB 文件里随时间变化的形状也会播放。",
     "inputs": {
       "model_3d": {
         "name": "3D 模型",
@@ -4433,7 +4520,7 @@
       },
       "animation": {
         "name": "动画片段",
-        "tooltip": "动画片段的名称或序号（\"0\"）；留空 = 不播放。参数名：animation"
+        "tooltip": "动画片段的名字或序号（\"0\"）。留空 = 不播放；随时间变化的 Blender、Alembic、USD 或 OpenVDB 文件留空时整个播放。参数名：animation"
       },
       "animation_speed": {
         "name": "动画速度",

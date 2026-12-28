@@ -3,6 +3,7 @@ from __future__ import annotations
 import atexit
 import sys
 import threading
+from contextlib import contextmanager
 
 import numpy as np
 import skia
@@ -11,6 +12,7 @@ RASTERS = ("auto", "gpu", "cpu")
 SURFACE_PROPS = skia.SurfaceProps(0, skia.PixelGeometry.kUnknown_PixelGeometry)
 MAX_SIDE = 8192
 GPU_CACHE_BYTES = 512 << 20
+EIGHT, HALF = skia.ColorType.kRGBA_8888_ColorType, skia.ColorType.kRGBA_F16_ColorType
 _tls = threading.local()
 _contexts: list[skia.GrDirectContext] = []
 
@@ -51,6 +53,7 @@ class Raster:
         if raster not in RASTERS:
             raise ValueError(f"raster must be one of {RASTERS}, got {raster!r}")
         self.gr = None
+        self.deep = False
         self.note = ""
         want = default_raster() if raster == "auto" else raster
         if want == "gpu":
@@ -63,8 +66,16 @@ class Raster:
                     else str(e)
         self.kind = "gpu" if self.gr is not None else "cpu"
 
-    def surface(self, w: int, h: int, color=skia.ColorType.kRGBA_8888_ColorType) -> skia.Surface:
-        w, h = max(1, int(w)), max(1, int(h))
+    @contextmanager
+    def floats(self, on: bool):
+        was, self.deep = self.deep, self.deep or on
+        try:
+            yield
+        finally:
+            self.deep = was
+
+    def surface(self, w: int, h: int, color=None) -> skia.Surface:
+        w, h, color = max(1, int(w)), max(1, int(h)), color or (HALF if self.deep else EIGHT)
         if max(w, h) > MAX_SIDE:
             raise ValueError(f"surface {w}x{h} is larger than {MAX_SIDE} px on a side")
         info = skia.ImageInfo.Make(w, h, color, skia.AlphaType.kPremul_AlphaType)
@@ -82,17 +93,18 @@ class Raster:
     def read(self, surface: skia.Surface, straight: bool = False) -> np.ndarray:
         self.flush()
         alpha = skia.AlphaType.kUnpremul_AlphaType if straight else skia.AlphaType.kPremul_AlphaType
-        return surface.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType, alphaType=alpha)
+        got = surface.makeImageSnapshot().toarray(colorType=HALF if self.deep else EIGHT, alphaType=alpha)
+        return got.astype(np.float32) * 255 if self.deep else got
 
 
 def image_from_array(a: np.ndarray, premultiplied: bool = True) -> skia.Image:
-    a = np.ascontiguousarray(a)
+    a = np.ascontiguousarray(a if a.dtype == np.uint8 else a.astype(np.float16, copy=False))
     if a.ndim == 3 and a.shape[2] == 3:
         a = np.concatenate([a, np.full(a.shape[:2] + (1,), 255, np.uint8)], axis=2)
-    return skia.Image.fromarray(a, colorType=skia.ColorType.kRGBA_8888_ColorType,
+    return skia.Image.fromarray(a, colorType=EIGHT if a.dtype == np.uint8 else HALF,
                                 alphaType=skia.AlphaType.kPremul_AlphaType if premultiplied
                                 else skia.AlphaType.kUnpremul_AlphaType)
 
 
 def to_array(img: skia.Image) -> np.ndarray:
-    return img.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType, alphaType=skia.AlphaType.kPremul_AlphaType)
+    return img.toarray(colorType=HALF if img.colorType() == HALF else EIGHT, alphaType=skia.AlphaType.kPremul_AlphaType)

@@ -1490,8 +1490,8 @@
    "id": "C2V_3DModel",
    "display": "3D Model",
    "category": "Code2Video/3D",
-   "purpose": "A model file (GLB, GLTF, BLEND, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, with the animation it brings.",
-   "description": "A model file (GLB, GLTF, BLEND, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, with the animation it brings.",
+   "purpose": "A model file (GLB, GLTF, BLEND, ABC, USD, VDB, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, with the animation it brings and, from Blender, Alembic, USD and OpenVDB files, the shapes that change over time.",
+   "description": "A model file (GLB, GLTF, BLEND, ABC, USD, VDB, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, with the animation it brings and, from Blender, Alembic, USD and OpenVDB files, the shapes that change over time.",
    "output_node": false,
    "inputs": [
     {
@@ -1659,7 +1659,7 @@
      "type": "STRING",
      "required": false,
      "default": "",
-     "doc": "Animation clip name or index (\"0\"); empty = none."
+     "doc": "Animation clip name or index (\"0\"). Empty = none; a Blender, Alembic, USD or OpenVDB file that changes over time then plays as a whole."
     },
     {
      "name": "animation_speed",
@@ -8022,6 +8022,213 @@
       0
      ],
      "stack": "gooey"
+    }
+   }
+  },
+  {
+   "id": "C2V_LensAndFilm",
+   "display": "Lens and Film",
+   "category": "Code2Video/Effects",
+   "purpose": "One lens and one film stock for the whole film: glare, softness, colour fringes, distortion, vignette, halation, tone curve and grain, worked out on the light of the scene before it becomes a picture.",
+   "description": "One lens and one film stock for the whole film: glare, softness, colour fringes, distortion, vignette, halation, tone curve and grain, worked out on the light of the scene before it becomes a picture. Connect it once after the Group or Sequence that holds the 3D Scenes, and every shot looks taken with the same camera; changing it leaves the 3D frames Blender has drawn as they are. On a single 3D Scene or any other layer it works on that layer.",
+   "output_node": false,
+   "inputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER",
+     "required": true,
+     "link": true,
+     "doc": "The 3D Scene, Group or Sequence it works on."
+    },
+    {
+     "name": "exposure",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": -1000000000000000.0,
+     "max": 1000000000000000.0,
+     "doc": "Brightens or darkens the whole picture as the aperture of a camera does, in stops: 1 is twice the light, -1 half of it."
+    },
+    {
+     "name": "glare",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "doc": "Share of the light the lens scatters around: bright places glow and the shadows near them lift. 0.03 is a clean lens, 0.15 a hazy one."
+    },
+    {
+     "name": "glare_size",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.12,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "How far that glow reaches, fraction of the layer height."
+    },
+    {
+     "name": "softness",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 0.05,
+     "doc": "Radius of the fine blur of an old or wide open lens, fraction of the layer height; 0.001 is one pixel at 1080."
+    },
+    {
+     "name": "chromatic_aberration",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 0.05,
+     "doc": "Distance between the red and the blue picture in the corners, fraction of the layer height; none in the middle."
+    },
+    {
+     "name": "distortion",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": -1,
+     "max": 1,
+     "advanced": true,
+     "doc": "Bends straight lines: above 0 outwards as a wide lens (barrel), below 0 inwards (pincushion). The picture keeps filling the layer."
+    },
+    {
+     "name": "vignette",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "doc": "Darkens towards the corners; 1 takes two stops of light from them."
+    },
+    {
+     "name": "halation",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "doc": "Coloured glow around very bright places, light that goes through the film and comes back from its base."
+    },
+    {
+     "name": "halation_size",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.02,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "How far that glow reaches, fraction of the layer height."
+    },
+    {
+     "name": "halation_color",
+     "type": "STRING",
+     "required": false,
+     "default": "#ff4a1c",
+     "advanced": true,
+     "doc": "Colour of that glow."
+    },
+    {
+     "name": "contrast",
+     "type": "FLOAT",
+     "required": false,
+     "default": 1.0,
+     "min": 0.5,
+     "max": 2,
+     "doc": "Steepness of the tone curve around middle grey; 1 = unchanged."
+    },
+    {
+     "name": "shadows",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": -2,
+     "max": 2,
+     "advanced": true,
+     "doc": "Tone curve below middle grey, in stops: above 0 opens the shadows, below 0 deepens them."
+    },
+    {
+     "name": "highlights",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": -2,
+     "max": 2,
+     "advanced": true,
+     "doc": "Tone curve above middle grey, in stops: below 0 holds the bright places back, above 0 lifts them."
+    },
+    {
+     "name": "grain",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.0,
+     "min": 0,
+     "max": 1,
+     "doc": "Film grain, a new pattern in every frame, as a share of the light: 0.05 is fine, 0.2 coarse."
+    },
+    {
+     "name": "grain_size",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.002,
+     "min": 0,
+     "max": 0.05,
+     "advanced": true,
+     "doc": "Size of a grain, fraction of the layer height."
+    },
+    {
+     "name": "tone_mapping",
+     "type": "COMBO",
+     "required": false,
+     "default": "scene",
+     "options": [
+      "scene",
+      "none",
+      "linear",
+      "reinhard",
+      "cineon",
+      "aces",
+      "agx",
+      "neutral"
+     ],
+     "doc": "How the light is brought into the range of the screen at the end: scene = as the first 3D Scene in the layer says, none where there is no 3D Scene; or one of the 3D Scene's ways for everything in the layer."
+    },
+    {
+     "name": "values",
+     "type": "autogrow",
+     "required": false,
+     "item_type": "C2V_ANIM_VALUE",
+     "prefix": "value",
+     "min": 0,
+     "max": 100,
+     "key": "values.value<n>",
+     "doc": "Changing values (Keyframes, Audio Feature, ...) for the settings named in value_params, in the same order."
+    },
+    {
+     "name": "value_params",
+     "type": "STRING",
+     "required": false,
+     "default": "",
+     "doc": "Which settings the connected values change, separated by commas, in the order they are connected: e.g. radius, intensity."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "layer",
+     "type": "C2V_LAYER"
+    }
+   ],
+   "snippet": {
+    "class_type": "C2V_LensAndFilm",
+    "inputs": {
+     "layer": [
+      "<C2V_LAYER node>",
+      0
+     ]
     }
    }
   },
@@ -18074,6 +18281,7 @@
     "effect": "A visual effect; its own params sit next to 'name'.",
     "mask": "Masks the layer by a shape, by another layer (track matte, in the parent's space, applied after the layer's transform) or by a picture.",
     "videoMatte": "A per-frame matte on a video layer, frame-aligned with the source (trim_start, loop and time remaps apply to both).",
+    "lensFilm": "The lens and the film stock of the whole picture.",
     "repeater": "Copies of the layer (any kind, groups included) with a transform step, a time offset and per-copy values, in a line, a circle or a grid.",
     "echo": "Draws the layer again at earlier (or later) times with fading opacity: trails and echoes."
    },
@@ -19221,6 +19429,18 @@
     "filmLook",
     "oldFilm",
     "vhs"
+   ]
+  },
+  "C2V_LensAndFilm": {
+   "tone_mapping": [
+    "scene",
+    "none",
+    "linear",
+    "reinhard",
+    "cineon",
+    "aces",
+    "agx",
+    "neutral"
    ]
   },
   "C2V_Mask": {

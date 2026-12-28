@@ -280,8 +280,8 @@ def extract_frames(path: str | Path, out_root: str | Path, *, trim_start: float 
                    max_size: tuple[int, int] | None = None, quality: int = 95) -> dict:
     import av
     from PIL import Image
+    from .render.reuse import content
     path = Path(path)
-    st = path.stat()
     info = probe_video(path)
     fps = info["fps"]
     w, h = info["width"], info["height"]
@@ -291,8 +291,7 @@ def extract_frames(path: str | Path, out_root: str | Path, *, trim_start: float 
     src_end = info["start"] + info["duration"]
     end = src_end if length is None else min(src_end, info["start"] + trim_start + length)
     ext, fmt = ("png", "rgba") if info["alpha"] else ("jpg", "rgb24")
-    key = hashlib.sha1(json.dumps([str(path.resolve()), st.st_size, st.st_mtime_ns, trim_start, length, w, h,
-                                   quality, ext]).encode()).hexdigest()[:20]
+    key = hashlib.sha1(json.dumps([content(path), trim_start, length, w, h, quality, ext]).encode()).hexdigest()[:20]
     out = Path(out_root) / key
     done = out / "frames.json"
     if done.is_file():

@@ -8,12 +8,21 @@ from functools import lru_cache
 from importlib import metadata
 from pathlib import Path
 
+from ..media import plain_ref
 from .blender.find import find_blender
 
 PACK = Path(__file__).resolve().parents[2]
-SOURCES = ("code2video/*.py", "code2video/render/**/*", "code2video/kinds/**/*", "code2video/schema/**/*",
-           "code2video/data/**/*", "code2video/vendor/**/*", "web/runtime/**/*")
+SOURCES = {"film": ("code2video/*.py", "code2video/render/**/*", "code2video/kinds/**/*", "code2video/schema/**/*",
+                    "code2video/data/**/*", "code2video/vendor/**/*", "web/runtime/**/*"),
+           "code": ("code2video/render/native/*.py", "code2video/render/native/code/**/*", "code2video/render/native/text/**/*",
+                    "code2video/data/**/*", "code2video/vendor/**/*"),
+           "blender": tuple(f"code2video/render/blender/{n}.py" for n in (
+               "apply", "build", "gltf_file", "handler", "instances", "lights", "living", "looks", "models", "nodes", "optics", "post",
+               "sprites", "stage")) + ("code2video/render/native/three_d/studio.py",),
+           "convert": tuple(f"code2video/render/blender/{n}.py" for n in ("export", "gltf_file", "moving", "source", "timed_file"))}
 LIBRARIES = ("av", "numpy", "pillow", "scipy", "torch")
+TEXT = (".py", ".js", ".json", ".glsl", ".frag", ".css", ".html", ".md", ".txt", ".svg")
+REF = re.compile(r"(?:input|output|temp|sha256|file):[^\x00]+")
 PROMPTS = 16
 BLENDER = re.compile(r'"engine": "blender"|\.blend\b', re.I)
 _held: dict[str, set[str]] = {}
@@ -26,13 +35,18 @@ def _version(name: str) -> str | None:
         return None
 
 
-@lru_cache(maxsize=1)
-def renderer() -> list:
-    files = sorted((p.relative_to(PACK).as_posix(), p.stat().st_size, p.stat().st_mtime_ns)
-                   for s in SOURCES for p in PACK.glob(s) if p.is_file() and p.suffix != ".pyc")
-    listed = [re.match(r"[\w.-]+", x).group()
-              for x in (PACK / "requirements.txt").read_text(encoding="utf-8").splitlines() if x[:1].isalpha()]
-    return [files, {n: _version(n) for n in (*LIBRARIES, *listed)}]
+@lru_cache(maxsize=None)
+def digest(of: str) -> str:
+    h = hashlib.sha256()
+    for p in sorted({p for s in SOURCES[of] for p in PACK.glob(s) if p.is_file() and p.suffix != ".pyc"}, key=lambda p: p.relative_to(PACK).as_posix()):
+        data = p.read_bytes()
+        data = data.replace(b"\r\n", b"\n") if p.suffix in TEXT else data
+        h.update(f"{p.relative_to(PACK).as_posix()} {len(data)}\n".encode() + data)
+    if of in ("film", "code"):
+        listed = [re.match(r"[\w.-]+", x).group()
+                  for x in (PACK / "requirements.txt").read_text(encoding="utf-8").splitlines() if x[:1].isalpha()]
+        h.update(json.dumps({n: _version(n) for n in (*LIBRARIES, *listed)}).encode())
+    return h.hexdigest()
 
 
 @lru_cache(maxsize=1024)
@@ -52,6 +66,27 @@ def content(path: str | Path) -> str | None:
     return _sha256(str(path), st.st_size, st.st_mtime_ns)
 
 
+def by_content(v, known: dict[str, str]):
+    if isinstance(v, str):
+        return known.get(v, v)
+    if isinstance(v, dict):
+        return {k: by_content(x, known) for k, x in v.items()}
+    return [by_content(x, known) for x in v] if isinstance(v, (list, tuple)) else v
+
+
+def known(prep) -> dict[str, str]:
+    return {ref: content(prep.files[url.lstrip("/")]) for ref, url in prep.options.get("media", {}).items()}
+
+
+def _refs(v):
+    if isinstance(v, str):
+        if REF.fullmatch(plain_ref(v)):
+            yield v
+    elif isinstance(v, (dict, list)):
+        for x in v.values() if isinstance(v, dict) else v:
+            yield from _refs(x)
+
+
 def blender(composition: dict) -> tuple[int, ...] | None:
     if not BLENDER.search(json.dumps(composition)):
         return None
@@ -62,8 +97,8 @@ def blender(composition: dict) -> tuple[int, ...] | None:
 
 
 def key(composition: dict, resolver, *settings) -> str:
-    folders = {k: str(v) for k, v in resolver.roots.items() if k != "temp"}
-    return hashlib.sha256(json.dumps([composition, settings, folders, renderer(), blender(composition)], sort_keys=True).encode()).hexdigest()
+    found = {ref: content(resolver.resolve(ref)) for ref in sorted(set(_refs(composition))) if resolver.exists(ref)}
+    return hashlib.sha256(json.dumps([by_content(composition, found), settings, digest("film"), blender(composition)], sort_keys=True).encode()).hexdigest()
 
 
 def _folder(name: str) -> Path:

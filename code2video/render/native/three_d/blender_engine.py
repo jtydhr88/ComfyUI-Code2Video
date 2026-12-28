@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from functools import cached_property
 from pathlib import Path
@@ -35,6 +36,7 @@ GPU_FULL = "the graphics card has no memory left for Blender to draw this scene 
 class BlenderLayer(Scene3DLayer):
     exposes = True
     store: Store | None = None
+    shot = None
     sprites = staticmethod(discs)
 
     def __init__(self, params: dict, label: str, media_path, video_frames, values: dict, node_path: str):
@@ -145,33 +147,44 @@ class BlenderLayer(Scene3DLayer):
             version = find_blender().version
         except FileNotFoundError as e:
             raise self.fault(e) from None
+        own = {f: self.known.get(f) or reuse.content(f) or "/".join(Path(f).parts[-2:]) for f in self.files}
         objects = [{k: v for k, v in o.items() if k != "label"} for o in self.desc["objects"]]
-        return Store.key(reuse.renderer(), version, objects, [reuse.content(f) for f in self.files], self.params["samples"])
+        return Store.key(reuse.digest("blender"), version, reuse.by_content(objects, own), list(own.values()), self.params["samples"])
+
+    def name(self, w: int, h: int, *states) -> str:
+        kept = [s and {**{k: v for k, v in s.items() if k != "post"},
+                       "lights": {**s["lights"], "env_map": s["lights"]["env_map"] and {**s["lights"]["env_map"], "src": None}}} for s in states]
+        return Store.key(self.group, w, h, *kept)
 
     def frame(self, t: float, w: int, h: int, opened: tuple[float, dict] | None = None) -> np.ndarray:
         before = self.before(opened, w, h) if opened else None
         st = self.state(max(t, 0.0), w, h, False)
+        seen = bool((st["lights"]["env_map"] or {}).get("background"))
         shown = [o for o in st["objects"] if o and o["vis"]]
         if any(o.get("toon") or o["wire"] for o in shown):
             self.warn(NOT_DRAWN)
         if st["shadows"] and not all(o["recv"] for o in shown):
             self.warn(ALWAYS_SHADED)
-        name = Store.key(self.group, w, h, st, before)
+        name = self.name(w, h, st, before)
         if name != self.last[0]:
-            kept = self.store and self.store.get(self.group, name, w, h).result()
-            self.last = name, kept[1] if kept else self.render(t, w, h, opened)
-            if self.store and not kept:
-                self.store.put(self.group, name, {}, self.last[1])
-        return self.last[1]
+            self.last = name, [self.light(op, Store.key(name, op), t, w, h, opened) for op in ("frame", "surroundings")[:1 + seen]]
+        return finished(*self.last[1], None, st, self.form) if not seen else finished(*self.last[1], st, self.form)
+
+    def light(self, op: str, name: str, t: float, w: int, h: int, opened: tuple | None) -> np.ndarray:
+        if self.shot and (img := self.shot.get(name, w, h)) is not None:
+            return img
+        kept = self.store and self.store.get(self.group, name, w, h).result()
+        img = kept[1] if kept else self.drawn(op, t, w, h, opened)[0].astype(np.float16)
+        if self.shot:
+            self.shot.put(name, img)
+        elif self.store and not kept:
+            self.store.put(self.group, name, {}, img)
+        return img
 
     def linear(self, t: float, w: int, h: int) -> np.ndarray:
         img = self.drawn("frame", t, w, h, None)[0]
         return np.maximum(img[..., :3], 0) / np.maximum(img[..., 3:], 1e-6)
 
-    def render(self, t: float, w: int, h: int, opened: tuple | None) -> np.ndarray:
-        img, st = self.drawn("frame", t, w, h, opened)
-        seen = (st["lights"]["env_map"] or {}).get("background")
-        return finished(img, st, self.drawn("surroundings", t, w, h, opened)[0] if seen else None)
 
     def passes(self, t: float, w: int, h: int, names=PASS_NAMES, normal_space: str = "world") -> dict:
         if self.raster is None:
@@ -180,11 +193,12 @@ class BlenderLayer(Scene3DLayer):
         return self.raster.passes(t, w, h, names, normal_space)
 
 
-def finished(img: np.ndarray, st: dict, behind: np.ndarray | None) -> np.ndarray:
+def finished(img: np.ndarray, behind: np.ndarray | None, st: dict, form: str) -> np.ndarray:
     import torch
     from ..raycast import api
     dev, post = api().device, st["post"]
-    img = torch.from_numpy(img).to(dev)
+    top = math.inf if form == "open" else 1.0
+    img = torch.from_numpy(img.astype(np.float32)).to(dev)
     rgb, a = img[..., :3].clamp_min(0), img[..., 3:].clamp(0, 1)
     glows = st["bloom"] or st["particles"] or (st["air"] or {}).get("volumes")
     if glows:
@@ -192,15 +206,17 @@ def finished(img: np.ndarray, st: dict, behind: np.ndarray | None) -> np.ndarray
     if behind is None:
         under, ground = (torch.tensor(post[k], dtype=torch.float32, device=dev) for k in ("under", "background"))
     else:
-        under = torch.from_numpy(behind).to(dev)
-        ground = torch.cat([encode(under[..., :3]), under[..., 3:]], -1)
+        under = torch.from_numpy(behind.astype(np.float32)).to(dev)
+        ground = torch.cat([encode(under[..., :3], top), under[..., 3:]], -1)
     whole = bool(st["bloom"] or st["particles"] or st["camera"]["dof"])
     if whole:
         rgb, a = rgb + under[..., :3] * (1 - a), a + under[..., 3:] * (1 - a)
-    rgb = encode(tone(rgb / a.clamp_min(1e-12), post["tone"], post["exposure"])) * a
+    rgb = encode(tone(rgb / a.clamp_min(1e-12), post["tone"], post["exposure"]), top) * a
     img = torch.cat([torch.where(a > 0, rgb, 0), a], -1)
     if not whole:
         img = img + ground * (1 - a)
     if st["camera"]["circle"] is not None:
         img = lens.masked(img, st["camera"])
+    if form:
+        return img.clamp_min(0).half().cpu().numpy()
     return (img.clamp(0, 1) * 255 + 0.5).to(torch.uint8).cpu().numpy()

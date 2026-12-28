@@ -5089,6 +5089,193 @@
      }
     ]
    },
+   "lensFilm": {
+    "family": "chain",
+    "name": "lensFilm",
+    "doc": "The lens and the film stock of the whole picture. It works on the light itself: 3D Scenes in the layer hand over their picture from before tone mapping, other layers are turned back into light, then come glare, softness, colour fringes, distortion, vignette, halation, tone curve and grain, and the tone mapping last. Effects before it in the chain work on that light too, effects after it on the finished picture.",
+    "engine": "runtime",
+    "script": "kinds/effects.js",
+    "children": false,
+    "targets": [
+     "layer"
+    ],
+    "params": [
+     {
+      "name": "exposure",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Brightens or darkens the whole picture as the aperture of a camera does, in stops: 1 is twice the light, -1 half of it.",
+      "animatable": true,
+      "required": false
+     },
+     {
+      "name": "glare",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Share of the light the lens scatters around: bright places glow and the shadows near them lift. 0.03 is a clean lens, 0.15 a hazy one.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "glare_size",
+      "type": "number",
+      "default": 0.12,
+      "doc": "How far that glow reaches, fraction of the layer height.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "lh"
+     },
+     {
+      "name": "softness",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Radius of the fine blur of an old or wide open lens, fraction of the layer height; 0.001 is one pixel at 1080.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 0.05,
+      "unit": "lh"
+     },
+     {
+      "name": "chromatic_aberration",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Distance between the red and the blue picture in the corners, fraction of the layer height; none in the middle.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 0.05,
+      "unit": "lh"
+     },
+     {
+      "name": "distortion",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Bends straight lines: above 0 outwards as a wide lens (barrel), below 0 inwards (pincushion). The picture keeps filling the layer.",
+      "animatable": true,
+      "required": false,
+      "min": -1,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "vignette",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Darkens towards the corners; 1 takes two stops of light from them.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "halation",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Coloured glow around very bright places, light that goes through the film and comes back from its base.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "unit": "times"
+     },
+     {
+      "name": "halation_size",
+      "type": "number",
+      "default": 0.02,
+      "doc": "How far that glow reaches, fraction of the layer height.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "lh"
+     },
+     {
+      "name": "halation_color",
+      "type": "color",
+      "default": "#ff4a1c",
+      "doc": "Colour of that glow.",
+      "animatable": true,
+      "required": false
+     },
+     {
+      "name": "contrast",
+      "type": "number",
+      "default": 1.0,
+      "doc": "Steepness of the tone curve around middle grey; 1 = unchanged.",
+      "animatable": true,
+      "required": false,
+      "min": 0.5,
+      "max": 2,
+      "unit": "times"
+     },
+     {
+      "name": "shadows",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Tone curve below middle grey, in stops: above 0 opens the shadows, below 0 deepens them.",
+      "animatable": true,
+      "required": false,
+      "min": -2,
+      "max": 2
+     },
+     {
+      "name": "highlights",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Tone curve above middle grey, in stops: below 0 holds the bright places back, above 0 lifts them.",
+      "animatable": true,
+      "required": false,
+      "min": -2,
+      "max": 2
+     },
+     {
+      "name": "grain",
+      "type": "number",
+      "default": 0.0,
+      "doc": "Film grain, a new pattern in every frame, as a share of the light: 0.05 is fine, 0.2 coarse.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "unit": "share"
+     },
+     {
+      "name": "grain_size",
+      "type": "number",
+      "default": 0.002,
+      "doc": "Size of a grain, fraction of the layer height.",
+      "animatable": true,
+      "required": false,
+      "min": 0,
+      "max": 0.05,
+      "unit": "lh"
+     },
+     {
+      "name": "tone_mapping",
+      "type": "enum",
+      "default": "scene",
+      "doc": "How the light is brought into the range of the screen at the end: scene = as the first 3D Scene in the layer says, none where there is no 3D Scene; or one of the 3D Scene's ways for everything in the layer.",
+      "animatable": false,
+      "required": false,
+      "options": [
+       "scene",
+       "none",
+       "linear",
+       "reinhard",
+       "cineon",
+       "aces",
+       "agx",
+       "neutral"
+      ]
+     }
+    ]
+   },
    "mask": {
     "family": "chain",
     "name": "mask",
@@ -7464,7 +7651,7 @@
       "name": "src",
       "type": "media",
       "default": null,
-      "doc": "Model file: GLB, GLTF (with its files beside it), BLEND (opened with the Blender installed on the machine), FBX, OBJ, STL or PLY.",
+      "doc": "Model file: GLB, GLTF (with its files beside it), BLEND, ABC (Alembic), USD, USDA, USDC, USDZ or VDB (OpenVDB, the first file of a numbered sequence stands for all of it), opened with the Blender installed on the machine, FBX, OBJ, STL or PLY.",
       "animatable": false,
       "required": true
      },
@@ -7590,7 +7777,7 @@
       "name": "animation",
       "type": "string",
       "default": "",
-      "doc": "Embedded animation clip: its name or index (\"0\"); empty = none.",
+      "doc": "Embedded animation clip: its name or index (\"0\"); empty = none, and for a file opened with Blender whose shapes or materials change over time everything in it, as Blender plays it.",
       "animatable": false,
       "required": false
      },

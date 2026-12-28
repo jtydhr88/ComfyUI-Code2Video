@@ -8,13 +8,10 @@ from pathlib import Path
 
 from ...kinds.core_3d import BLENDER_EXT
 from .. import shaders
-from ..reuse import content
+from ..reuse import content, digest
 from ..workers import WorkerError, watched
 from .find import find_blender
 from .pool import BLENDER
-
-VERSION = 2
-
 
 def _tag(*of) -> str:
     return hashlib.sha256(json.dumps(of).encode()).hexdigest()[:16]
@@ -22,6 +19,11 @@ def _tag(*of) -> str:
 
 def _listed(src: Path, folder: Path) -> Path:
     return folder / f"{src.stem}-{_tag(str(src), content(src))}.json"
+
+
+def identity(src: Path, folder: Path) -> str:
+    own = [content(f) for f in files_of(src, folder) if f != src]
+    return _tag(content(src), sorted(own, key=str), digest("convert"), list(find_blender().version))
 
 
 def files_of(src: Path, folder: Path) -> list[Path]:
@@ -39,7 +41,7 @@ def converted(src: Path, folder: Path) -> tuple[Path, Path, Path]:
     listed, text = _listed(src, folder), f"converting {src.name} with Blender"
 
     def named() -> tuple[Path, Path, Path]:
-        stem = f"{listed.stem}-{_tag([(str(f), content(f)) for f in files_of(src, folder)])}-{blender}-v{VERSION}"
+        stem = f"{listed.stem}-{_tag([(str(f), content(f)) for f in files_of(src, folder)], digest('convert'))}-{blender}"
         return folder / f"{stem}.glb", folder / f"{stem}.blend", folder / f"{stem}.time"
     if listed.is_file() and all(f.is_file() for f in named()):
         return named()

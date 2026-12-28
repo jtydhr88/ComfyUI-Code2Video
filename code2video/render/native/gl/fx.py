@@ -153,7 +153,7 @@ def run_chain(img: np.ndarray, steps: list[dict], time: float, frame: int) -> np
         return img
     c = context()
     h, w = img.shape[:2]
-    c.size(w, h)
+    c.size(w, h, img.dtype != np.uint8)
     c.put("in", img)
     cur = "in"
     for s in steps:

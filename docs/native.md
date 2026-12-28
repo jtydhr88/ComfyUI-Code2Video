@@ -125,8 +125,8 @@ blending like any other layer.
   - Such a render reads a layer whose set is whole and draws any other layer from its first frame. When a file of a whole
     set turns out damaged, the script is taken through the frames before it, then goes on drawing.
   - Render Frames, and Render Layer from the middle of a layer, read the pictures that are there and draw the others.
-  - The folder is trimmed to 4 GB when a render ends, whole sets at a time, least recently used first. The sets of the
-    current queue run stay, so the sections of one film keep each other's. When the sets of the run come to more than 4 GB,
+  - The folder is trimmed to a twentieth of the free disk space, at least 4 GB, when a render ends, whole sets at a time, least recently used first. The sets of the
+    current queue run stay, so the sections of one film keep each other's. When the sets of the run come to more than that,
     the largest one being written is removed and its layer is drawn on every render.
   - A file is the script's notes and text boxes and the premultiplied RGBA under zlib. Four threads read and write; the
     worker starts when a picture has to be drawn. The determinism check always draws. In Python the folder is `store=` of
@@ -644,12 +644,21 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
 - Motion blur is Cycles' own, one render per output frame. `NativeSession._open_shutter` evaluates the layers where the shutter opens and
   closes, `exposed` (`kinds/scene3d.py`) draws the first sub-frame and gives the others the same picture. The worker keys both states
   on frames 1 and 2 (`apply.moved`): objects, bones, shape keys, the camera. Everything else is the closing state's.
-  Changing geometry, particles and the layout of instances are sharp, and Cycles holds a moving lamp at the middle of the shutter.
-- **Kept frames.** A finished frame (after tone mapping, 8 bit) goes into the folder of the Code Layers' pictures (`code/store.py`) when
-  the session has a `store`. A set is one scene: the renderer, the Blender version, the description without its labels, the content of its files and
-  `samples`; a picture's name is the size and the state, with motion blur also the state where the shutter opens. So a change to a
-  title, a sound or a 2D layer draws no 3D frame, and a change to a stretch of a camera move draws that stretch. The layer also holds
-  its last frame, which draws a scene that stands still once. The determinism check compares the states: an equal state gives the kept picture.
+  Changing primitives, particles and the layout of instances are sharp, and Cycles holds a moving lamp at the middle of the shutter. The shapes of a model that changes over time
+  are blurred between their two states (a shape key), or by their `velocity` attribute when the number of points changes.
+- **Kept frames.** The light of a frame (scene-linear half float, before tone mapping, and the sky of `env_background` as a second picture) goes into the folder of the Code
+  Layers' pictures (`code/store.py`) when the session has a `store`. A set is one scene: the digest of the files that draw in Blender (`reuse.digest("blender")`), the Blender
+  version, the description without its labels, the content of its files and `samples`; a picture's name is the size and the state, with motion blur also the state where the
+  shutter opens. Tone mapping, exposure and background are left out. So a change to a title, a sound, a 2D layer, the tone mapping or Lens and Film draws no 3D frame, and a change to
+  a stretch of a camera move draws that stretch. The layer also holds its last frame, which draws a scene that stands still once. The determinism check compares the states: an
+  equal state gives the kept picture.
+- **Keys hold content only** (`reuse.py`). `digest(part)` hashes the text of the source files of that part (line ends evened out), `by_content` puts the hash of a file in the
+  place of its path, a file made from a `.blend` is known by its source (`convert.identity`). No path, date or node id is in a key, so the same film has the same keys in
+  another folder and on another computer, and a frame drawn there works when its file is put into the folder of its set.
+- **Frames of a finished shot** (`render/shots.py`). Render Composition at quality `final` or `high`, with a `filename_prefix` `code2video/<film>/<name>`, keeps the light of Blender's
+  frames in `output/code2video/<film>/shots/<part path>/v<n>/` (`<name>` where the node belongs to no part), one file per picture named by its key, and nothing removes them. `shot.json`
+  lists the names for every frame; `kept_in` says which other version or shot holds a file. A render that changes the picture writes the next version with its new files
+  only. A frame is looked for in the shot, then in the film's other shots, then among the kept working pictures. Drafts, Render Frames and checks use the working pictures alone.
 - **Cancel, hang, faults.** `watched` (`workers.py`) serves this worker as it does the 3D worker: ComfyUI's interrupt ends the Blender process
   once a call has taken 2 s, 120 s without processor time end it as hung, and the next frame starts a new one. A full
   graphics card and a machine without Blender are named with the scene (`BlenderLayer.fault`).
@@ -662,6 +671,14 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
   anything else (a skinned mesh, which goes with its armature, an object the file hides, the operand of a modifier) keeps its
   place relative to a node: `node now * node at rest^-1 * itself at rest`. Bones do the same, whatever axes the
   importer gave them: `P = armature^-1 * joint now * joint at rest^-1 * bone at rest`, set as `matrix_basis = (P_parent * R_parent^-1 * R)^-1 * P`.
+- What a file moves by itself (`blender/moving.py`, `living.py`). The conversion opens the file (`source.py`; `.abc`, `.usd*` and `.vdb` through Blender's importers), turns off
+  what has no bake, and steps through the scene's frames. An object whose evaluated shape changes for another reason than its skeleton or shape keys, a material with keyframes,
+  drivers or picture sequences, and a keyed `hide_render` go into a `.time` file beside the GLB (`timed_file.py`: every array once, per frame which ones; positions as
+  float32, normals as int16, copies made by geometry nodes and particles written out). The GLB gets a clip `file time` with everything the scene plays from its first
+  frame to its last; a model with an empty `animation` plays it. The state carries `time`, the frame in that file: pygfx and raycast put its shapes on the nodes and its
+  material values among the part changes, `bounds`, Anchor and the scene queries measure them, with positions interpolated between frames while the
+  number of points stays. In Blender the scene of the file is loaded a second time, evaluated at that moment, and its evaluated meshes, curves, points and volumes are
+  copied onto objects of the pack's scene, with the file's materials following their keyframes; a baked smoke domain becomes a volume object on its OpenVDB cache.
 - `convert.py` asks the worker (`convert`, `export.py`) for a GLB of a `.blend`, and a copy of the file with collection instances
   made real, linked data brought in and every object's world matrix written on it, which the worker appends from. The worker drops its
   scenes for it and loads them again when they are next drawn. Blender also lists the files the `.blend` uses (pictures, libraries, libraries
@@ -672,7 +689,8 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
 Tests: `tests/native/test_blender_scene.py`, scene from the nodes `tests/native/fixtures_blender.py`; `tests/native/test_blender_models.py`
 compares the vertices Blender evaluates (`blender_points.py`) with the pack's own for GLBs and for a `.blend` built by `blender_case.py`.
 `test_blender_copies.py` and `test_blender_lens.py` hold instances, particles, motion blur and depth of field against the pygfx
-engine; `test_blender_reuse.py` counts the frames Blender is asked for. They skip without a Blender.
+engine; `test_blender_reuse.py` counts the frames Blender is asked for; `test_blender_time.py` plays files made by `blender_timed.py` on the three engines;
+`test_shot_frames.py` holds the keys and the shot folders. They skip without a Blender.
 
 ### Vendoring core's code
 

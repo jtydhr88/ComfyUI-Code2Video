@@ -19,7 +19,7 @@ def transition_fragment(glsl: str) -> str:
 def transition(key: str, glsl: str, a: np.ndarray, b: np.ndarray, progress: float, values: dict) -> np.ndarray:
     c = context()
     h, w = a.shape[:2]
-    c.size(w, h)
+    c.size(w, h, a.dtype != np.uint8)
     c.put("in", a)
     c.put("in2", b)
     p = c.program("tr:" + key, transition_fragment(glsl))

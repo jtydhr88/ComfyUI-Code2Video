@@ -21,9 +21,9 @@ from .emitter import sprites
 from .geometry import primitive_geo
 from .instances import layout as instance_layout
 from .pictures import told
+from .rc_post import untoned
 from .studio import STUDIO
 
-BRIGHT = 16.0
 PASS_NAMES = ("depth", "normal", "object_id")
 PASS_BYTES = {"depth": 4, "normal": 12, "object_id": 4}
 POOL3D = KeptWorker("code2video.render.native.three_d.worker:Handler", "info", name="c2v-3d", start_timeout=120,
@@ -99,6 +99,7 @@ def material_desc(p: dict, media_path, files: list) -> dict:
 class Scene3DLayer:
     interrupt = None
     exposes = False
+    form = ""
     sprites = staticmethod(sprites)
 
     def primitive_desc(self, p: dict, ol: str, files: list, i: int, anim: bool) -> dict:
@@ -202,6 +203,7 @@ class Scene3DLayer:
         self.info: dict[int, dict] = {}
         self.fits: dict[int, np.ndarray] = {}
         self.timed: dict[int, Timed] = {}
+        self.known: dict[str, str] = {}
         self.srcs: dict[int, str] = {}
         self.geos: dict[int, dict] = {}
         self.looks: dict[int, object] = {}
@@ -252,6 +254,8 @@ class Scene3DLayer:
                     files.append(d["matcap"])
                 files.append(src)
                 d.update(self.model_desc(i, p, src, files))
+                if p.get("made_from"):
+                    self.known |= {f: p["made_from"] for f in (src, d.get("blend"), p.get("time_file")) if f}
             elif kind in ("group", "emitter"):
                 pass
             elif kind == "lights" and p.get("env_map"):
@@ -437,6 +441,8 @@ class Scene3DLayer:
             c = S.parse_color(p["background"])
             if c:
                 bg = [c[0] / 255 * c[3], c[1] / 255 * c[3], c[2] / 255 * c[3], c[3]]
+                if self.form == "open":
+                    bg = [x * c[3] for x in untoned(tuple(S.color_lin(p["background"])), p.get("tone_mapping", "neutral"))] + [c[3]]
                 under = [x * c[3] for x in S.color_lin(p["background"])] + [c[3]]
         self.lattice = 5 if cp.get("projection") == "fisheye" else 2
         lit = S.lights(lights, shadows)
@@ -447,7 +453,8 @@ class Scene3DLayer:
         return {"objects": objs, "camera": cam, "lights": lit, "air": air, "ao": S.ao(p), "particles": parts,
                 "bloom": S.bloom(p),
                 "shadows": shadows, "skin_shadow": p.get("ray_traced_shadows") or "auto",
-                "post": {"k": k, "tone": p.get("tone_mapping", "neutral"), "exposure": float(p.get("exposure", 1)),
+                "post": {"k": k, "tone": "open" if self.form == "open" else p.get("tone_mapping", "neutral"), "exposure": float(p.get("exposure", 1)),
+                         "deep": bool(self.form),
                          "background": bg, "under": under}}
 
     def frame(self, t: float, w: int, h: int, shadows_off: list[int] | None = None) -> np.ndarray:
@@ -456,20 +463,18 @@ class Scene3DLayer:
             if shadows_off is not None:
                 args["shadows_off"] = list(shadows_off)
             return args
-        res, img = self._call("frame", build, (h, w))
+        res, img = self._call("frame", build, (h, 2 * w if self.form else w))
         self.warnings += [x for x in res.get("warnings") or [] if x not in self.warnings]
-        return img
+        return img.reshape(-1).view(np.float16).reshape(h, w, 4) if self.form else img
 
     def linear(self, t: float, w: int, h: int) -> np.ndarray:
-        params, out = self.params, []
+        params, form = self.params, self.form
         try:
-            for exposure in (1.0, 1 / BRIGHT):
-                self.params = {**params, "background": "", "tone_mapping": "linear", "exposure": exposure}
-                img = self.frame(t, w, h) / 255
-                out.append(S.linear(img[..., :3] / np.maximum(img[..., 3:], 1 / 255)) / exposure)
+            self.params, self.form = {**params, "background": "", "exposure": 1.0}, "open"
+            img = self.frame(t, w, h).astype(np.float32)
         finally:
-            self.params = params
-        return np.where(out[0].max(-1, keepdims=True) < 0.99, *out)
+            self.params, self.form = params, form
+        return S.linear(img[..., :3] / np.maximum(img[..., 3:], 1 / 255))
 
     def light(self, t: float, w: int, h: int, i: int) -> np.ndarray:
         _, buf = self._call("light", lambda: {"state": self.state(max(t, 0.0), w, h), "w": w, "h": h, "light": i},

@@ -63,7 +63,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
             src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.cache / "blend"
             glb, blend, time = convert.converted(src, folder)
             ctx.resolver.used.update(convert.files_of(src, folder))
-            made = timed_file.opened(str(time))
+            made, op["made_from"] = timed_file.opened(str(time)), convert.identity(src, folder)
             ctx.warnings.extend(f"{src.name}: {text}" for text in made.notes(p.get("engine", "pygfx")))
             if made.moves:
                 op["time_file"], op["animation"] = str(time), op.get("animation") or timed_file.CLIP

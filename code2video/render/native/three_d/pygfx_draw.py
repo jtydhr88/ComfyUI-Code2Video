@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from . import lens as LN
-from .pass_wgsl import AIR_MAX, TONE
+from .pass_wgsl import AIR_MAX, OPEN, TONE
 from .pygfx_build import decode
 
 
@@ -24,7 +24,7 @@ class Drawing:
 
     def encode(self, post: dict | None) -> None:
         self.G.gfx.renderers.wgpu.get_shared().uniform_buffer.data["c2v_out"] = \
-            [1.0, post["exposure"], TONE.get(post["tone"], 5), 0.0] if post else [0.0] * 4
+            [1.0, post["exposure"], TONE.get(post["tone"], 5), OPEN if post["tone"] == "open" else 1.0] if post else [0.0] * 4
 
     def refracted(self, r, post: dict | None) -> None:
         from pygfx.renderers.wgpu.engine.mipmapsutil import generate_texture_mipmaps
@@ -100,18 +100,18 @@ class Drawing:
             self.turned(None)
             self.apply_camera(cam)
 
-    def renderer(self, w: int, h: int, k: int, role: str = "main"):
-        key = (w, h, k, role)
+    def renderer(self, w: int, h: int, k: int, role: str = "main", deep: bool = False):
+        key = (w, h, k, role, deep)
         r = self.renderers.get(key)
         if r is None:
             if len(self.renderers) >= 4:
                 self.renderers.pop(next(iter(self.renderers)))
-            r = self.renderers[key] = self.make_renderer(w, h, k)
+            r = self.renderers[key] = self.make_renderer(w, h, k, deep)
         return r
 
-    def make_renderer(self, w: int, h: int, k: float) -> SimpleNamespace:
+    def make_renderer(self, w: int, h: int, k: float, deep: bool = False) -> SimpleNamespace:
         gfx, wgpu = self.G.gfx, self.G.wgpu
-        target = gfx.Texture(dim=2, size=(w, h, 1), format="rgba8unorm")
+        target = gfx.Texture(dim=2, size=(w, h, 1), format="rgba16float" if deep else "rgba8unorm")
         target._wgpu_usage |= wgpu.TextureUsage.COPY_SRC
         ren = gfx.WgpuRenderer(target, pixel_scale=k, ppaa="none", color_precision="float16", enable_events=False)
         ren.sort_objects = True
@@ -132,7 +132,8 @@ class Drawing:
         from pygfx.renderers.wgpu.engine.update import ensure_wgpu_object
         post = state["post"]
         k = int(post["k"])
-        r = self.renderer(w, h, k)
+        deep = bool(post.get("deep"))
+        r = self.renderer(w, h, k, deep=deep)
         dof = state["camera"].get("dof")
         bloom = state.get("bloom")
         rows = decode(state["particles"]) if state.get("particles") else None
@@ -182,8 +183,8 @@ class Drawing:
         self.encode(None)
         dev = self.G.gfx.renderers.wgpu.get_shared().device
         data = dev.queue.read_texture({"texture": ensure_wgpu_object(r.target), "mip_level": 0, "origin": (0, 0, 0)},
-                                      {"offset": 0, "bytes_per_row": 4 * w, "rows_per_image": h}, (w, h, 1))
-        img = np.frombuffer(data, np.uint8).reshape(h, w, 4)
+                                      {"offset": 0, "bytes_per_row": (8 if deep else 4) * w, "rows_per_image": h}, (w, h, 1))
+        img = np.frombuffer(data, np.uint8).reshape(h, 2 * w if deep else w, 4)
         if out is not None:
             out[...] = img
             return out

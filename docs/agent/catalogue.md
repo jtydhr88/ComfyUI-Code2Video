@@ -42,7 +42,7 @@ Light for a 3D Scene: a lamp or the sun, soft light from sky and ground (fill), 
 - `{"class_type": "C2V_3DLights", "inputs": {"light": "directional"}}`
 
 ### C2V_3DModel (3D Model)
-A model file (GLB, GLTF, BLEND, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, with the animation it brings.
+A model file (GLB, GLTF, BLEND, ABC, USD, VDB, FBX, OBJ, STL, PLY) for a 3D Scene, connected or from a file, with the animation it brings and, from Blender, Alembic, USD and OpenVDB files, the shapes that change over time.
 - in: `model_3d`?: FILE_3D,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_PLY; `src`?: string =""; `position_x`?: float =0; `position_y`?: float =0; `position_z`?: float =0; `rotation_x`?: float =0; `rotation_y`?: float =0; `rotation_z`?: float =0; `scale`?: float =1.0; `fit`?: float =0.0; `animation`?: string =""; `animation_speed`?: float =1.0; `animation_offset`?: float =0.0; `animation_loop`?: boolean =true; `name`?: string =""; `parts_json`?: string =""; `explode`?: float =0.0; `shading`?: file|pbr|toon|unlit =file; `outline_width`?: float =0.0
 - advanced: `model_info`?: LOAD3D_MODEL_INFO; `model_index`?: int =0 [0..999]; `pivot_x`?: float =0; `pivot_y`?: float =0; `pivot_z`?: float =0; `cast_shadow`?: boolean =true; `receive_shadow`?: boolean =true; `opacity`?: float =1.0 [0..1]; `animation_time`?: float =-1.0; `tint`?: string =""; `metalness`?: float =1.0; `roughness`?: float =1.0; `wireframe`?: boolean =false; `animation2`?: string =""; `animation2_offset`?: float =0.0; `animation_mix`?: float =0.0 [0..1]; `surface`?: none|marble|stone =none; `surface_strength`?: float =1.0; `markers_json`?: string =""; `shade_color`?: string ="#999999"; `shade_threshold`?: float =0.0 [-1..1]; `shade_softness`?: float =0.05 [0..1]; `rim_color`?: string ="#ffffff"; `rim_width`?: float =0.3 [0..1]; `rim_strength`?: float =0.0; `rim_alpha`?: float =0.0 [0..1]; `matcap`?: IMAGE; `matcap_strength`?: float =1.0; `outline_color`?: string ="#1a1a1a"; `blend`?: auto|straight|premultiplied =auto; `alpha_cutoff`?: float =0.5 [0..1]
 - out: object3d: C2V_OBJECT3D
@@ -331,6 +331,13 @@ Ready-made looks from several effects: glitch, light leaks, film, VHS.
 - in: `layer`: C2V_LAYER; `stack`: gooey|glitchTitle|glitchLoop|lightLeakWarm|lightLeakCool|filmLook|oldFilm|vhs =gooey; `time_offset`?: float =0.0; `time_scale`?: float =1.0; `hold`?: int =0
 - out: layer: C2V_LAYER
 - `{"class_type": "C2V_EffectStack", "inputs": {"layer": ["<C2V_LAYER node>", 0], "stack": "gooey"}}`
+
+### C2V_LensAndFilm (Lens and Film)
+One lens and one film stock for the whole film: glare, softness, colour fringes, distortion, vignette, halation, tone curve and grain, worked out on the light of the scene before it becomes a picture.
+- in: `layer`: C2V_LAYER; `exposure`?: float =0.0; `glare`?: float =0.0 [0..1]; `softness`?: float =0.0 [0..0.05]; `chromatic_aberration`?: float =0.0 [0..0.05]; `vignette`?: float =0.0 [0..1]; `halation`?: float =0.0; `contrast`?: float =1.0 [0.5..2]; `grain`?: float =0.0 [0..1]; `tone_mapping`?: scene|none|linear|reinhard|cineon|aces|agx|neutral =scene; `values.value<n>`: C2V_ANIM_VALUE ×0-100; `value_params`?: string =""
+- advanced: `glare_size`?: float =0.12 [0..1]; `distortion`?: float =0.0 [-1..1]; `halation_size`?: float =0.02 [0..1]; `halation_color`?: string ="#ff4a1c"; `shadows`?: float =0.0 [-2..2]; `highlights`?: float =0.0 [-2..2]; `grain_size`?: float =0.002 [0..0.05]
+- out: layer: C2V_LAYER
+- `{"class_type": "C2V_LensAndFilm", "inputs": {"layer": ["<C2V_LAYER node>", 0]}}`
 
 ### C2V_Mask (Mask)
 Masks a layer by a shape in its box (rect, rounded rect, ellipse, SVG path; feather, invert), by another layer (connect source), or by a mask picture stretched over the layer.
@@ -687,7 +694,7 @@ Tells when a word is spoken, to start a layer with it, and when every sentence a
 **Kinds**
 
 - layer: scene3d, device, captions, chart, counter, lottie, shader, code, route, regions, cursor, callout, spectrum, text, image, video, shape, background, group, sequence, precomp, adjustment, particles
-- chain: textAnimator, timeRemap, motionPath, camera, transform, animate, enter, exit, effect, mask, videoMatte, repeater, echo
+- chain: textAnimator, timeRemap, motionPath, camera, transform, animate, enter, exit, effect, mask, videoMatte, lensFilm, repeater, echo
 - anim: math, keyframes, oscillator, spring, audio, ref
 - object3d: model, primitive, group, instances, emitter, camera, lights
 - audio: track
