@@ -124,11 +124,14 @@ def _film_props() -> dict:
                  "the user's ComfyUI page, with the changes made there by hand, as a film. delete: take away a film made in this session, a "
                  "test or a draft, with its renders; delivered videos and workflows stay.", enum=["list", "write", "edit", "get", "canvas", "delete"]),
         "papers": {"anyOf": [OBJECT, TEXTS], "description": (
-            "Texts kept with the film for everyone who works on it: a plan, what the parts agree on, a log, a part's report. For write and edit: "
-            "{\"<name>\": \"<text>\"}, null takes one away. An edit with part writes papers under that part, \"<part>/report\"; the others are written "
-            "without part or with part \"\". An edit of papers alone needs no rev and leaves the film's rev as it is. For get: the names of the papers "
-            "to read, [\"<name>\", ...], in full, instead of nodes (next_offset: a text goes on on the next page, at character from); [] lists them all. "
-            "Without papers, get lists them with rev and length beside the nodes.")},
+            "Texts kept with the film for everyone who works on it: a plan, what the parts agree on, a journal, a part's report. For write and edit: "
+            "{\"<name>\": \"<text>\"} writes the whole text, {\"<name>\": {\"append\": \"<lines>\"}} adds lines at its end without reading it (a journal), null takes one "
+            "away. A name begins with the path of the part it is about, \"<part>/report\": an edit with part writes the papers under that part and the parts inside it, "
+            "also before the part has nodes when a paper is already kept under it; the papers of the whole film are written without part or with part \"\". An edit "
+            "of papers alone needs no rev and leaves the film's rev as it is. Each write makes a new rev of the paper, and every rev stays. For get, instead of nodes: "
+            "[\"<name>\", ...] reads papers in full, {\"<name>\": {\"rev\": 3}} an earlier version, {\"<name>\": {\"last\": 40}} the last 40 lines (next_offset: a text "
+            "goes on on the next page, at character from); [] lists the papers with rev and length, with part those of that part. Without papers, get lists them "
+            "after the nodes.")},
         "allowance": _s("For edit without part or with part \"\": {\"<part>\": seconds} limits the time that checks, pictures and scripts asked for with that part "
                         "take, the parts inside it included, waiting for other work on this computer too. It counts from when it is first set; a new number "
                         "changes the limit and keeps the count, null ends both. Answers for the part then have left, the seconds that remain; at 0 its next "
