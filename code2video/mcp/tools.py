@@ -198,7 +198,8 @@ def table() -> dict[str, dict]:
         "c2v_render": _spec(
             "Render a Code2Video film", "代码视频：渲染", WORKS,
             "Renders the film to MP4 through ComfyUI's queue, or to a WebM with alpha when its Render Composition has transparent on. The answer has the video, a sheet of 16 frames, its checks (duration, "
-            "size, black or flat frames, frozen stretches) and, for a film of sections, which were rendered and which were reused: "
+            "size, black or flat frames, frozen stretches, flicker_s: noise that changes from frame to frame in still parts, jumps_s: moments the "
+            "picture jumps where the film has no cut) and, for a film of sections, which were rendered and which were reused: "
             "after a change only the changed sections render. When it says running, there is no video yet: call it again. "
             "What you write while it runs is in the user's language.",
             {"film": FILM, "quality": _s("From lowest to highest: draft, final, high. draft: fast, to look at. final: for delivery. high: above "

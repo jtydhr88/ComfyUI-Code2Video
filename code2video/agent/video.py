@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Callable
 
 import av
 import numpy as np
@@ -9,6 +10,7 @@ from PIL import Image, ImageDraw
 from ..loudness import Meter, quiet
 from ..media import decoded, probe_video
 from ..render.audio import decoded as decoded_sound
+from .steady import Expected, Steady
 
 SEEK = 5.0
 SQUARE = 24
@@ -26,7 +28,8 @@ def _shown(f: av.VideoFrame, below: Image.Image) -> Image.Image:
 
 class frames:
     def __init__(self, path: str | Path, times: list[float] | None = None, step: float | None = None,
-                 max_width: int | None = None, whole: int = 0):
+                 max_width: int | None = None, whole: int = 0, every: Callable[[float, av.VideoFrame], None] | None = None):
+        self.every = every
         self.path, self.times, self.step, self.max_width, self.whole = path, times, step, max_width, whole
         self.kept: list[tuple[float, np.ndarray]] = []
         self.info: dict = {}
@@ -52,6 +55,8 @@ class frames:
                 for f in decoded(c, vs):
                     t = float(f.pts * f.time_base) if f.pts is not None else n / fps
                     n += 1
+                    if self.every and not alpha:
+                        self.every(t, f)
                     take = False
                     if want is not None:
                         if t + 0.5 / fps < pos:
@@ -147,8 +152,9 @@ def _sound(video: str | Path) -> dict:
     return {**facts, **({"quiet": low[1]} if low else {})}
 
 
-def inspect(video: str | Path, still: float | None = None, out: Path | None = None, n: int = 16) -> dict:
-    it = frames(video, step=0.1, max_width=320, whole=n if out else 0)
+def inspect(video: str | Path, still: float | None = None, out: Path | None = None, n: int = 16, expected: Expected | None = None) -> dict:
+    steady = Steady()
+    it = frames(video, step=0.1, max_width=320, whole=n if out else 0, every=steady.add)
     info = it.info
     std, empty, black, frozen = [], [], [], []
     run0 = prev = t_prev = None
@@ -180,6 +186,12 @@ def inspect(video: str | Path, still: float | None = None, out: Path | None = No
     if info.get("transparent"):
         rep["problems"] = problems
         return rep
+    rep |= steady.found(info["fps"], expected)
+    if expected and rep["flicker_s"]:
+        problems.append(f"noise that changes from frame to frame in still parts of the picture at {rep['flicker_s']}: more samples on the 3D "
+                        "Scene drawn there")
+    if expected and rep["jumps_s"]:
+        problems.append(f"the picture jumps for one frame at {rep['jumps_s']}, where no layer, key or cut of the film changes it")
     held = [r for r in frozen if still is not None and r[1] - r[0] >= still]
     if held:
         problems.append(f"no change for {still:g} s or more at {held}")

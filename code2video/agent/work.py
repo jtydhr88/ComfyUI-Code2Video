@@ -19,6 +19,7 @@ from ..render.backend import PER_SCENE, drawn_with
 from ..speech import NotHeard, known_only, language_findings
 from .build import unknown_inputs
 from .client import TOOL, Comfy, film_renders, film_sections, root_composition, transparent_renders, ui_items, ui_text, upstream, with_tools
+from .steady import Expected
 from .workflow import render_engine, sections, unknown_findings
 
 
@@ -352,7 +353,7 @@ def _video(outputs: dict | None) -> dict:
 
 
 def _look_at(item: dict, place: Place, dest: Path | None, sheet: Path | None,
-             still: float | None = None) -> tuple[Path, Path, dict]:
+             still: float | None = None, expected: Expected | None = None) -> tuple[Path, Path, dict]:
     from .video import inspect
     if dest:
         video = place.comfy().fetch(item, dest)
@@ -362,14 +363,14 @@ def _look_at(item: dict, place: Place, dest: Path | None, sheet: Path | None,
         raise ValueError("a render without dest is read from ComfyUI's output folder: give the place a resolver")
     sheet = sheet or video.with_suffix(".sheet.jpg")
     sheet.parent.mkdir(parents=True, exist_ok=True)
-    return video, sheet, inspect(video, still=still, out=sheet)
+    return video, sheet, inspect(video, still=still, out=sheet, expected=expected)
 
 
 def render(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | None = None, quality: str | None = None,
            section: str | None = None, still: float | None = None, engine_3d: str | None = None) -> Rendered:
-    wf = film_of(wf, place).wf
-    own = [k for k, n in wf.items() if n["class_type"] == "C2V_RenderComposition"]
-    for k in own:
+    film = film_of(wf, place)
+    whole = wf = film.wf
+    for k in [k for k, n in wf.items() if n["class_type"] == "C2V_RenderComposition"]:
         wf[k]["inputs"].update({name: v for name, v in (("quality", quality), ("engine_3d", engine_3d)) if v})
     parts = sections(wf)
     if section is not None:
@@ -394,8 +395,10 @@ def render(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | No
     done = [{"n": p["n"], "name": p["name"], "reused": p["render"] in cached or
              list((outputs.get(p["render"]) or {}).get("reused") or []) == [True],
              "item": _video(outputs[p["render"]]) if outputs.get(p["render"]) else None} for p in shown]
-    item = _video(outputs.get(last))
-    return Rendered(item, *_look_at(item, place, dest, sheet, still), seconds, done)
+    item, renders = _video(outputs.get(last)), [p["render"] for p in shown]
+    made = compositions(whole, place, [dict(film.uses)[k] for k in renders]) if place.here else []
+    expected = Expected.of(zip(made, map(film.values, renders))) if made else None
+    return Rendered(item, *_look_at(item, place, dest, sheet, still, expected), seconds, done)
 
 
 def render_composition(wf: dict, place: Place, *, dest: Path | None = None, sheet: Path | None = None,

@@ -402,7 +402,7 @@ WORDS = {
     "human-ranges": "category_for_this_length data explainer human_pieces kinetic not_compared outside_what_human_pieces_do promo",
     "layout-colour": "bar0_2 char3 cx cy head last line0 point0_2 stops tail",
     "long-film": "complete_audio",
-    "looking": "also auto_fit camera checks early_share entrances error event_times events final_hold info largest_text last_event lamps linger longest_still looked_at "
+    "looking": "also auto_fit camera checks early_share entrances error event_times events final_hold flicker_s info jumps_s largest_text last_event lamps linger longest_still looked_at "
                "max_gap max_width measures page_gap problems shots sound still_there stills surroundings three_d warning",
     "numbers": "bar0_2 point0_2 trim_end",
     "plan": "rotation",
