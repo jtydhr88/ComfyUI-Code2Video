@@ -1,6 +1,6 @@
-# Beta: designing the shots of a 3D film
+# Beta: designing the shots of any film, also one drawn in a Shader Layer or Code Layer
 
-Beta: craft from books on directing, camera and editing, put into the terms of the 3D Camera and the 3D Scene. It is for a 3D film whose shots the request leaves to you; a 2D film and shots
+Beta: craft from books on directing, camera and editing, put into the terms of the 3D Camera and the 3D Scene. It is for a film whose shots the request leaves to you; shots
 the request dictates do without it. Topic `3d`, Shots, says how cameras, cuts and focus are made; here are the questions that decide them. Where authors disagree
 their views stand side by side: choose for this film and be able to say why. One unmoving camera for the whole film and many short shots are both answers.
 

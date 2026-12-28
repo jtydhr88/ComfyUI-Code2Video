@@ -280,6 +280,48 @@ def test_an_edit_against_the_version_before_the_users_change_names_the_change(pa
         asyncio.run(editing.run({"op": "edit", "film": "one", "rev": 1, "set": {"title.size": 0.2}}))
 
 
+@pytest.mark.parametrize("part", [None, "Words"])
+@pytest.mark.parametrize("nid, name, by_hand", [("title", "size", 0.9), ("title", "text", "By hand"), ("bg", "fill", "#ff0000")])
+def test_what_the_user_changes_while_an_edit_is_made_stays(page, monkeypatch, part, nid, name, by_hand):
+    opened(page, film() | {"title": films.in_part(film()["title"], "Words")})
+    real = editing.structure
+
+    def meanwhile(wf):
+        page.prompt[nid]["inputs"][name] = by_hand
+        return real(wf)
+    monkeypatch.setattr(editing, "structure", meanwhile)
+    out = asyncio.run(editing.run({"op": "edit", "film": "one", "rev": 1, "set": {"title.size": 0.25, "title.weight": 700}, **({"part": part} if part else {})}))
+    want = {"title.size": 0.25, "title.weight": 700, f"{nid}.{name}": by_hand}
+    f = films.open_film("one")
+    for wf in (page.prompt, f.workflow()):
+        assert {k: wf[k.split(".")[0]]["inputs"][k.split(".")[1]] for k in want} == want
+    assert f"the user changed film one on the page: {json.dumps({'set': {f'{nid}.{name}': by_hand}})[:-1]}" in out["page"] and "now at rev 3" in out["page"]
+    assert canvas.sync(f) == (f, {})
+
+
+@pytest.mark.parametrize("part", [None, "Words"])
+@pytest.mark.parametrize("name, by_hand", [("size", 0.9), ("text", "By hand")])
+def test_what_the_user_changed_between_a_get_and_an_edit_stays(page, part, name, by_hand):
+    opened(page, film() | {"title": films.in_part(film()["title"], "Words")})
+    at = {"film": "one", **({"part": part} if part else {})}
+    got = asyncio.run(editing.run({"op": "get", **at}))
+    page.prompt["title"]["inputs"][name] = by_hand
+    with pytest.raises(ValueError, match=f'"title.{name}": .*send your change again with rev=2'):
+        asyncio.run(editing.run({"op": "edit", **at, "rev": got["part"]["rev"] if part else got["rev"], "set": {"title.size": 0.25}}))
+    assert page.prompt["title"]["inputs"][name] == films.open_film("one").workflow()["title"]["inputs"][name] == by_hand
+
+
+def test_an_edit_mends_what_the_user_broke_on_the_page(page):
+    wf = film() | {"in": {"class_type": "C2V_Enter", "inputs": {"layer": ["title", 0], "preset": "slideUp", "duration": 0.5}}}
+    wf["comp"]["inputs"]["layers.layer1"] = ["in", 0]
+    f = opened(page, wf)
+    del page.prompt["title"], page.prompt["in"]["inputs"]["layer"]
+    f, said = canvas.sync(f)
+    assert said["changed_on_the_page"]["removed"] == ["title"]
+    out = asyncio.run(editing.run({"op": "edit", "film": "one", "rev": f.rev, "set": {"in.layer": ["bg", 0]}}))
+    assert out["page"].startswith("the change is on the page") and page.prompt["in"]["inputs"]["layer"] == ["bg", 0]
+
+
 def test_a_broken_film_stays_off_the_page_until_it_is_whole(page):
     f = opened(page, film())
     f = edited(f, set={"comp.layers.layer1": ["gone", 0]})
