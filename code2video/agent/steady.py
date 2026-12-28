@@ -1,22 +1,20 @@
 from __future__ import annotations
 
-from typing import Any
+import math
 
 import av
 import numpy as np
 from scipy.ndimage import uniform_filter
 
-from ..schema.timing import Clock, spans
-from ..schema.values import looks_like_anim, resolve_composition
+from ..schema.effects import effect
+from ..schema.timing import spans
+from ..schema.values import resolve_composition
 
 COLUMNS = 160
 SECONDS, LEAST, MOST = 0.5, 13, 61
 DRIFT, REACH = 1.5, 16.0
 NEAR, NOISE, WHITE, SHARE = 15, 0.4, 0.8, 0.25
 FLASH, BACK, ALONE = 1.0, 0.35, 3.0
-STEP, STANDS_OUT = 2.0, 4.0
-SUDDEN, QUICK = ("hold", "step"), 0.1
-RESTLESS_KINDS = {"code", "video", "shader", "lottie", "particles"}
 GRAINY = {"filmGrain", "fractalNoise", "grain", "noise", "scatter", "vhsDistortion", "flicker", "turbulentDisplace", "digitalBlocks",
           "datamoshSmear", "sliceGlitch", "custom"}
 
@@ -68,15 +66,8 @@ class Steady:
                 out.append(i + 1)
         return out
 
-    def steps(self) -> list[int]:
-        d = self.moved
-        return [i + 1 for i in range(3, len(d) - 3) if d[i] > STEP and d[i] > STANDS_OUT * max(*d[i - 3:i], *d[i + 1:i + 4])]
-
     def found(self, fps: float, expected: Expected | None) -> dict:
-        at = self.times
-        jumps = [at[i] for i in self.flashes()]
-        if expected:
-            jumps = [t for t in sorted({*jumps, *(at[i] for i in self.steps())}) if not expected.covers(t, 1 / fps)]
+        jumps = [t for t in (self.times[i] for i in self.flashes()) if not expected or not expected.covers(t, 1 / fps)]
         joined: list[list[float]] = []
         for a, b in [] if expected and expected.grainy else self.noisy:
             if joined and a - joined[-1][1] < 2 / fps:
@@ -95,58 +86,27 @@ class Expected:
     @classmethod
     def of(cls, comps) -> Expected:
         out = cls()
-        for comp, values in comps:
-            out.add(comp, values)
+        for comp in comps:
+            out.add(*comp)
         return out
 
     def add(self, comp: dict, values: dict | None = None) -> None:
         comp, _ = resolve_composition(comp, values)
-        for s in spans(comp, mattes=True):
-            if s.end <= s.start:
-                continue
-            chain = [e.get("params") or {} for e in s.layer.get("chain") or []]
-            names = {p.get("name") for e, p in zip(s.layer.get("chain") or [], chain) if e.get("kind") == "effect"}
-            grainy = bool(names & GRAINY)
-            self.grainy |= grainy
-            if grainy or s.layer["kind"] in RESTLESS_KINDS:
+        fps, shown = float(comp["canvas"]["fps"]), {s.path: s for s in spans(comp, mattes=True)}
+        self._open(0.0, 0.0)
+        for s in shown.values():
+            names = [e["params"].get("name") for e in s.layer.get("chain") or [] if e.get("kind") == "effect"]
+            frames = math.ceil(s.end * fps - 1e-6) - math.ceil(s.start * fps - 1e-6)
+            if s.layer["kind"] == "video" or frames == 1 or any((effect(n) or {}).get("group") == "glitch" for n in names):
                 self._open(s.start, s.end)
-            self._open(s.start, s.start)
-            self._open(s.end, s.end)
-            for e, p in zip(s.layer.get("chain") or [], chain):
-                if e.get("kind") in ("enter", "exit"):
-                    long = (float(p.get("delay") or 0) + float(p.get("duration") or 0.6)) * s.rate
-                    self._open(s.start, s.start + long) if e["kind"] == "enter" else self._open(s.end - long, s.end)
-            params = s.layer.get("params") or {}
-            for seam in params.get("transitions") or [] if s.layer["kind"] == "sequence" else ():
-                self._open(s.start, s.end) if seam.get("preset", "cut") != "cut" else None
-            self._keys({k: v for k, v in params.items() if k != "composition"}, s.inside)
-            self._keys([{k: v for k, v in p.items() if k != "source"} for p in chain], s.own)
+            if s.layer["kind"] == "sequence":
+                for i in range(1, len(s.layer.get("children") or [])):
+                    self._open(shown[f"{s.path}/{i}"].start, shown[f"{s.path}/{i - 1}"].end)
+            self.grainy |= bool(GRAINY.intersection(names))
         self.end += float(comp["canvas"]["duration"])
 
     def _open(self, a: float, b: float) -> None:
         self.ranges.append((self.end + a, self.end + b))
-
-    def _keys(self, v: Any, clock: Clock) -> None:
-        for x in v.values() if isinstance(v, dict) else v if isinstance(v, list) else ():
-            self._keys(x, clock)
-        if not looks_like_anim(v):
-            return
-        p = v.get("params") or {}
-        keys = p.get("keys") or [] if v["kind"] == "keyframes" else []
-        if v["kind"] == "audio" or p.get("wave") in ("square", "saw") or p.get("op") == "loop":
-            self._open(0.0, float("inf"))
-        for a, b in zip(keys, keys[1:]):
-            easing = a.get("easing")
-            if easing in SUDDEN or not isinstance(a["value"], (int, float, list)):
-                self._open(*self._film(clock, b["t"], b["t"]))
-            elif isinstance(easing, str) and easing.startswith("steps") or b["t"] - a["t"] < QUICK:
-                self._open(*self._film(clock, a["t"], b["t"]))
-
-    def _film(self, clock: Clock, a: float, b: float) -> tuple[float, float]:
-        if clock.shown is None:
-            return clock.zero + a * clock.rate, clock.zero + b * clock.rate
-        on = [t for (_, was), (t, now) in zip(clock.shown, clock.shown[1:]) if min(was, now) <= b and max(was, now) >= a]
-        return (on[0], on[-1]) if on else (0.0, 0.0)
 
     def covers(self, t: float, frame: float) -> bool:
         return any(a - 1.5 * frame <= t <= b + 1.5 * frame for a, b in self.ranges)

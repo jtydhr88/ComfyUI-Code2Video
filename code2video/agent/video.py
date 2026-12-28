@@ -191,7 +191,7 @@ def inspect(video: str | Path, still: float | None = None, out: Path | None = No
         problems.append(f"noise that changes from frame to frame in still parts of the picture at {rep['flicker_s']}: more samples on the 3D "
                         "Scene drawn there")
     if expected and rep["jumps_s"]:
-        problems.append(f"the picture jumps for one frame at {rep['jumps_s']}, where no layer, key or cut of the film changes it")
+        problems.append(f"one wrong frame, unlike the frames before and after it, which match each other, at {rep['jumps_s']}")
     held = [r for r in frozen if still is not None and r[1] - r[0] >= still]
     if held:
         problems.append(f"no change for {still:g} s or more at {held}")

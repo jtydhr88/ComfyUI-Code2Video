@@ -5,9 +5,12 @@ import pytest
 from scipy.ndimage import gaussian_filter
 
 from code2video.agent.steady import Expected
-from code2video.agent.video import inspect
+from code2video.agent.video import decode, inspect
+from code2video.render import render_video
 from code2video.render.encode import VideoWriter
-from code2video.schema.build import composition, keyframes, layer
+from code2video.schema.build import composition, layer
+from tests import fixtures_3d as F3
+from tests.scene_3d import cam, obj
 
 pytestmark = pytest.mark.neutral
 W, H, FPS = 960, 540, 24
@@ -46,6 +49,15 @@ def shifted(base, x):
     return np.roll(base, round(x), 1)
 
 
+def one_wrong(at, frames=48, speed=0):
+    base = picture()
+    return [shifted(base, 300 if i == at else speed * i) for i in range(frames)]
+
+
+def told(path, *comps):
+    return inspect(path, expected=Expected.of(comps))
+
+
 @pytest.mark.parametrize("quality", [{"crf": 18}, {"crf": 23, "preset": "veryfast"}])
 def test_noise_of_every_frame_is_flicker_and_a_still_picture_is_not(tmp_path, quality):
     rep = inspect(write(tmp_path / "n.mp4", noisy(picture(), 2.0), **quality), expected=Expected.of([(film(card()), None)]))
@@ -71,43 +83,69 @@ def test_grain_that_the_film_asks_for_is_no_flicker(tmp_path):
     assert unknown["flicker_s"] and unknown["problems"] == []
 
 
-def test_a_wrong_frame_is_a_jump(tmp_path):
-    base = picture()
-    for speed in (0, 4):
-        frames = [shifted(base, speed * i) for i in range(40)]
-        frames[20] = shifted(base, 300)
-        rep = inspect(write(tmp_path / f"{speed}.mp4", frames), expected=Expected.of([(film(card()), None)]))
-        assert rep["jumps_s"][0] == round(20 / FPS, 2) and "jumps" in rep["problems"][0]
-    assert inspect(write(tmp_path / "ok.mp4", [shifted(base, 4 * i) for i in range(40)]))["jumps_s"] == []
+@pytest.mark.parametrize("speed", [0, 4])
+def test_a_wrong_frame_is_a_jump(tmp_path, speed):
+    path = write(tmp_path / "w.mp4", one_wrong(20, speed=speed))
+    rep = told(path, (film(card()),))
+    assert rep["jumps_s"] == [round(20 / FPS, 2)] and "one wrong frame" in rep["problems"][0]
+    unknown = inspect(path)
+    assert unknown["jumps_s"] == rep["jumps_s"] and unknown["problems"] == []
+    assert told(write(tmp_path / "ok.mp4", one_wrong(-1, speed=speed)), (film(card()),))["jumps_s"] == []
 
 
-def test_a_cut_of_the_film_is_no_jump_and_a_step_elsewhere_is(tmp_path):
+def test_a_picture_that_changes_and_stays_is_no_jump(tmp_path):
     a, b = picture(1), picture(2)
-    path = write(tmp_path / "c.mp4", [a] * 24 + [b] * 24)
-    cut = film(card(duration=1.0), card(start=1.0))
-    camera = film(layer("scene3d", {"objects": [], "camera": keyframes((0, 0, "hold"), (1.0, 1, "hold"))}))
-    smooth = film(card(chain=[{"v": 1, "kind": "transform", "params": {"x": keyframes((0, 0.2), (2, 0.8))}}]))
-    for known, jumps in ((cut, []), (camera, []), (smooth, [1.0])):
-        assert inspect(path, expected=Expected.of([(known, None)]))["jumps_s"] == jumps
-    assert inspect(path)["jumps_s"] == []
-    halves = [(film(card(), duration=1.0), None)] * 2
-    assert inspect(path, expected=Expected.of(halves))["jumps_s"] == []
+    for n in (2, 24):
+        path = write(tmp_path / f"{n}.mp4", [a] * 24 + [b] * n + [a] * (24 - n))
+        assert told(path, (film(card()),))["jumps_s"] == inspect(path)["jumps_s"] == []
 
 
-def test_the_times_a_film_changes_at_once():
-    def covered(comp, *times, values=None):
-        ex = Expected.of([(comp, values)])
+def test_a_wrong_frame_of_a_later_section_has_the_time_of_the_film(tmp_path):
+    path = write(tmp_path / "w.mp4", one_wrong(36, frames=60))
+    flash = card(start=0.5, duration=1 / FPS)
+    one, two = film(card(), duration=1.0), film(card(), duration=1.5)
+    assert told(path, (one,), (two,))["jumps_s"] == [1.5]
+    assert told(path, (film(card(), flash, duration=1.0),), (two,))["jumps_s"] == [1.5]
+    assert told(path, (one,), (film(card(), flash, duration=1.5),))["jumps_s"] == []
+
+
+def test_the_single_frames_a_film_asks_for():
+    def covered(comp, *times):
+        ex = Expected.of([(comp,)])
         return [ex.covers(t, 1 / FPS) for t in times]
-    entered = card(chain=[{"v": 1, "kind": "enter", "params": {"preset": "pop", "duration": 0.4}}], start=0.5)
-    assert covered(film(entered), 0.5, 0.8, 1.2) == [True, True, False]
-    scenes = layer("sequence", {"transitions": [{"preset": "cut", "duration": 0}]}, children=[card(duration=0.7), card(duration=1.0)])
-    assert covered(film(scenes), 0.7, 1.2) == [True, False]
-    words = layer("text", {"text": keyframes((0, "one"), (1.2, "two"))})
-    assert covered(film(words), 1.2) == [True]
-    inner = film(card(duration=0.5), card(start=0.5), duration=1.0)
-    slow = layer("precomp", {"composition": inner}, duration=2.0, chain=[{"v": 1, "kind": "timeRemap", "params": {"speed": 0.5}}])
-    assert covered(film(slow), 0.5, 1.0) == [False, True]
-    late = {**film(card(chain=[{"v": 1, "kind": "transform", "params": {"x": {"$param": "way"}}}])),
-            "params": {"way": {"type": "json", "default": keyframes((0, 0), (0.6, 1, "hold"), (1.5, 0))}}}
-    assert covered(late, 0.3, 1.5) == [False, True]
-    assert covered(film(layer("code", {"code": "x"})), 1.3) == [True]
+    assert covered(film(card(start=0.5, duration=1 / FPS)), 0.5, 1.0) == [True, False]
+    assert covered(film(card(start=0.5, duration=0.5)), 0.5, 1.0) == [False, False]
+    assert covered(film(layer("video", {"src": "input:a.mp4"}, start=0.5, duration=0.5)), 0.2, 0.7, 1.3) == [False, True, False]
+    for name, flashes in (("sliceGlitch", True), ("vhsDistortion", True), ("filmGrain", False), ("blur", False)):
+        lay = card(chain=[{"v": 1, "kind": "effect", "params": {"name": name}}], start=0.5, duration=0.5)
+        assert covered(film(lay), 0.2, 0.7) == [False, flashes], name
+    for preset, seconds, there in (("cut", 0, [True, False, False]), ("circleIris", 0.4, [True, True, False])):
+        seq = layer("sequence", {"transitions": [{"preset": preset, "duration": seconds}]}, start=0.2, children=[card(duration=0.8), card(duration=0.8)])
+        joint = 1.0 - seconds
+        assert covered(film(seq), joint, joint + 0.2, joint - 0.2) == there
+
+
+SAID = [{"text": w, "start": t, "end": t + 0.3, "new_page": t == 1.2} for t, w in (
+    (0.2, "Every film"), (0.6, "starts small"), (1.2, "then grows"), (1.6, "far bigger"))]
+KINDS = {
+    "captions": layer("captions", {"words": SAID, "size": 0.14, "max_chars": 24}),
+    "counter": layer("counter", {"to": 100, "size": 0.6}),
+    "chart": layer("chart", {"width": 0.8, "height": 0.8, "data": {"labels": ["a", "b"], "series": [{"values": [3, 7]}]}}),
+    "cursor": layer("cursor", {"path": [[0, 0.2, 0.2], [1, 0.7, 0.6]], "clicks": [1.2], "size": 0.4}),
+    "device": layer("device", {"device": "browser", "width": 0.8}, children=[layer("background", {"fill": "#e0e0e0"}, duration=1.0),
+                                                                             layer("background", {"fill": "#40a060"}, start=1.0)]),
+    "route": layer("route", {"points": [[2, 48], [5, 43], [8, 50]], "bounds": [-5, 41, 10, 52]}),
+    "looping 3D": layer("scene3d", {"objects": [obj("model", src="input:arm.glb", animation="lift", animation_loop=True), cam(), obj("lights")]}),
+}
+
+
+@pytest.mark.native_only
+@pytest.mark.parametrize("kind", KINDS)
+def test_a_layer_that_changes_by_itself_does_not_jump(tmp_path, resolver, kind):
+    F3.animated_glb(resolver.roots["input"] / "arm.glb")
+    comp = composition([layer("background", {"fill": "#182030"}), KINDS[kind]], width=W // 2, height=H // 2, fps=FPS, duration=2.5)
+    render_video(comp, tmp_path / "k.mp4", resolver=resolver, backend="native", determinism=False)
+    rep = told(tmp_path / "k.mp4", (comp,))
+    assert rep["jumps_s"] == rep["problems"] == []
+    shown = [f.astype(int) for _, f in decode(tmp_path / "k.mp4")[0]]
+    assert max(np.abs(a - b).mean() for a, b in zip(shown, shown[1:])) > 0.1
