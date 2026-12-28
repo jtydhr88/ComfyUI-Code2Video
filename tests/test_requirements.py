@@ -11,7 +11,8 @@ COMFY = {"av", "aiohttp", "numpy", "pillow", "psutil", "scipy", "torch", "comfy-
 OPTIONAL = {"whisper", "librosa"}
 HOST = {"code2video", "comfy", "comfy_api", "comfy_extras", "comfy_execution", "execution", "folder_paths",
         "nodes", "server"}
-INSIDE_BLENDER = {"bpy", "mathutils", "worker_host"}
+INSIDE_BLENDER = {"bpy", "mathutils", "openvdb", "OpenImageIO", "pxr", "worker_host"}
+BLENDER_SCRIPTS = {ROOT / "code2video" / x / "blender" for x in ("render", "apps3d")}
 PIP = {"PIL": "pillow", "OpenGL": "pyopengl", "skia": "skia-python", "fontTools": "fonttools"}
 
 
@@ -31,7 +32,7 @@ def test_every_import_is_required():
                 found |= {a.name.split(".")[0] for a in n.names}
             elif isinstance(n, ast.ImportFrom) and not n.level:
                 found.add(n.module.split(".")[0])
-        used |= found - INSIDE_BLENDER if f.parent == ROOT / "code2video" / "render" / "blender" else found
+        used |= found - INSIDE_BLENDER if f.parent in BLENDER_SCRIPTS else found
     third = used - set(sys.stdlib_module_names) - HOST - OPTIONAL
     pip = {PIP.get(m, m).lower().replace("_", "-") for m in third}
     assert not sorted(pip - COMFY - {package(x) for x in REQUIREMENTS})
