@@ -195,7 +195,7 @@ class File:
             m = gltf_file.BARE if i is None else self.mats[i]
             key = None if row is None else self.order[row], i
             plan, uv = self.plans.get(key), bool(getattr(ob.data, "uv_layers", None))
-            look = Look(mat, plan=plan, uv=uv) if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"), plan, uv)
+            look = Look(mat, plan=plan, uv=uv, rest=box is not None and ob.type == "MESH") if self.blend else Look(mat, gltf_file.factors(m), not m.get("doubleSided"), plan, uv)
             look.ob, look.box = ob, box
             self.looks[mat] = look, key
             if self.source and self.given.get(plain) in self.source.alive:

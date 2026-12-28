@@ -16,6 +16,7 @@ BARE, BRIGHT, DUST = (0.52, 0.49, 0.45, 1.0), (0.95, 0.94, 0.92, 1.0), (0.4, 0.3
 LINES = ((3.1, 0.0, 0.0016), (5.7, 4.3, 0.0011), (9.3, 8.9, 0.0008))
 PRINTS = ((5.6, 2.1), (6.7, 6.7))
 SLOPE = 6 / 512
+REST = "c2v_rest"
 
 
 def turns(key: str, value):
@@ -28,16 +29,16 @@ def frame(tree, uv: bool):
 
 
 class Finish:
-    def __init__(self, tree, inputs, wear: list, relief: dict | None = None, raised: bool = False):
+    def __init__(self, tree, inputs, wear: list, relief: dict | None = None, raised: bool = False, rest: bool = False):
         self.tree, self.inputs, self.wear, self.held = tree, inputs, wear, {}
         self.dusty = self.shine = self.lift = None
         self.amount = {k: node(tree, "ShaderNodeValue").outputs[0] for k in wear}
         if not wear and not relief:
             return
         self.near, self.reach, self.wide, self.span, self.fine = (node(tree, "ShaderNodeValue").outputs[0] for _ in range(5))
-        self.at = node(tree, "ShaderNodeVectorMath", node(tree, "ShaderNodeTexCoord").outputs["Object"], operation="SCALE")
-        tree.links.new(self.near, self.at.inputs["Scale"])
-        self.at = self.at.outputs[0]
+        self.at = self.now = self.scaled(node(tree, "ShaderNodeTexCoord").outputs["Object"])
+        if rest:
+            self.at = self.scaled(node(tree, "ShaderNodeAttribute", attribute_name=REST).outputs["Vector"])
         rough = self.tap("Roughness", 0.0)
         if relief:
             rough = self.covered(relief, rough, raised)
@@ -45,6 +46,11 @@ class Finish:
             rough = self.worn(rough)
         tree.links.new(rough, inputs["Roughness"])
         self.shine = rough
+
+    def scaled(self, at):
+        n = node(self.tree, "ShaderNodeVectorMath", at, operation="SCALE")
+        self.tree.links.new(self.near, n.inputs["Scale"])
+        return n.outputs[0]
 
     def __getitem__(self, name: str):
         return self.held.get(name) or self.inputs[name]
@@ -170,7 +176,7 @@ class Finish:
 
     def covered(self, relief: dict, rough, raised: bool):
         t = self.tree
-        at = node(t, "ShaderNodeVectorMath", self.at, (0.5, 0.5, 0.5), operation="MULTIPLY_ADD")
+        at = node(t, "ShaderNodeVectorMath", self.now, (0.5, 0.5, 0.5), operation="MULTIPLY_ADD")
         self.tiles = node(t, "ShaderNodeCombineXYZ").inputs
         self.repeat = node(t, "ShaderNodeValue").outputs[0]
         for s in self.tiles:

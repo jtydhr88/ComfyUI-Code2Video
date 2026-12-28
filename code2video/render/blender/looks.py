@@ -28,7 +28,7 @@ class Dial:
 
 
 class Look:
-    def __init__(self, mat, factors: dict | None = None, single: bool = False, plan: dict | None = None, uv: bool = False):
+    def __init__(self, mat, factors: dict | None = None, single: bool = False, plan: dict | None = None, uv: bool = False, rest: bool = False):
         if not mat.use_nodes:
             mat.use_nodes = True
             main = mat.node_tree.nodes["Principled BSDF"].inputs
@@ -38,7 +38,7 @@ class Look:
         self.tree, self.fade = mat.node_tree, None
         self.tree.animation_data_clear()
         main = [n.inputs for n in self.tree.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled"]
-        self.finishes = [Finish(self.tree, s, plan["wear"], plan["relief"], plan["raised"]) for s in main] if plan else []
+        self.finishes = [Finish(self.tree, s, plan["wear"], plan["relief"], plan["raised"], rest) for s in main] if plan else []
         for s in main if plan and "anisotropy" in plan["coat"] else ():
             if not s["Tangent"].is_linked:
                 self.tree.links.new(frame(self.tree, uv), s["Tangent"])

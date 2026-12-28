@@ -129,6 +129,15 @@ def test_a_shape_made_while_the_film_runs_is_seen_under_its_name(files, name, pa
     assert by[part]["px"] > 100 and by[part]["pieces"] == pieces and (name == "nodes.blend" or by[part]["moving_px"] == by[part]["px"])
 
 
+def test_the_finishes_of_a_part_lie_on_a_cloth_and_fall_with_it(files):
+    above = o("camera", position=[0, 9, 0.01], target=[0, 0, 0], projection="orthographic", ortho_height=2.4)
+    at = lambda t, **kw: scene(files, "cloth.blend", "blender", above, parts=[{"name": "Sheet", "roughness": 0.6, **kw}])[0].frame(t, W, H).astype(int)  # noqa: E731
+    for kw in ({"marks": 1.0}, {"dust": 1.0}, {"clearcoat": 1.0, "edge_wear": 1.0}):
+        a, b, bare = at(0.1, **kw), at(0.6, **kw), at(0.6)
+        inside = np.s_[30:170, 30:170]
+        assert np.abs(b - bare)[inside].mean() > 10 * np.abs(a - b)[inside].mean(), kw
+
+
 @pytest.mark.parametrize("name, words", [("loose.blend", ["Sheet: its cloth is not baked"]), ("scripted.blend", ["startup.py", "written in Python"]),
                                          ("smoke_001.vdb", ["drawn by the blender engine only"]), ("cloth.blend", [])])
 def test_what_stands_still_is_told_by_the_check_and_the_render(files, name, words):

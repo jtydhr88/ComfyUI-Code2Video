@@ -7,6 +7,7 @@ import numpy as np
 from mathutils import Matrix
 
 from .apply import LEVEL, UPRIGHT, light_path, matrix
+from .finish import REST
 from .moving import curves, domain, gas, sequences
 
 SEEN_BY = ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "is_holdout",
@@ -106,6 +107,9 @@ class Living:
             old, ob.data = ob.data, data
             if not old.users:
                 getattr(bpy.data, {"VOLUME": "volumes", "CURVES": "hair_curves", "POINTCLOUD": "pointclouds"}.get(ob.type, "meshes")).remove(old)
+        if ob.type == "MESH" and REST not in data.attributes:
+            at = spots(data)
+            data.attributes.new(REST, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", self.rest if self.rest is not None and len(self.rest) == len(at) else at)
         for i, m in enumerate(data.materials):
             if m is None or m.original in self.source.names:
                 data.materials[i] = self.wear(m and self.source.names[m.original], ob, self.box(data))
