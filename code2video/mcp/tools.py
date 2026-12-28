@@ -6,7 +6,7 @@ from typing import Any, Callable
 from ..kinds.core_3d import ENGINES
 from ..render.backend import PER_SCENE
 from ..render.master import MASTERS
-from . import canvas, editing, films, guide, jobs, looking, media, nodes, rendering, scope, telling
+from . import canvas, editing, films, guide, jobs, looking, media, modelling, nodes, rendering, scope, telling
 from .args import checked
 
 S: dict[str, Any] = {"type": "string"}
@@ -101,7 +101,7 @@ async def _work(kind: str, a: dict, do: Callable, *also) -> dict:
         film, page = await canvas.current(film.name)
     wf = film.workflow()
     of, read, does = scope.of_work(wf, ask)
-    out = await jobs.settle(film.name, kind, films.version(read, *(x(film) for x in also)), ask, a.get("wait"),
+    out = await jobs.settle(film.name, kind, film.version(read, *(x(film) for x in also)), ask, a.get("wait"),
                             lambda job: do(film, wf, does, job), of, does)
     return {**looking.of_part(out, wf, a.get("part")), **page}
 
@@ -118,11 +118,33 @@ async def _render(a: dict) -> dict:
     return await _work("render", a, rendering.render)
 
 
+def _model_props() -> dict:
+    return {
+        "film": FILM,
+        "part": _s("The part of the film this script belongs to, one region or thing: one script, one part. A new name is fine. A thing that many scenes show has a part of its own, \"assets/<kind>/<name>\". \"\": the modules that "
+                   "every script of the film can import (measures, builders of things that come back), given in modules; nothing runs then."),
+        "name": _s("The model's name within its part: letters, digits, - and _. Left out, it is the part's only model."),
+        "app": _s("The 3D application, a name from applications_3d of c2v_guide's server facts; left out when there is one."),
+        "script": _s("The whole script, new or written again. It saves nothing itself. Give script, src, replace or back; none of them runs the kept script again, "
+                     "or joins its run."),
+        "replace": _list(_object({"old": S, "new": S}, ["old", "new"]), "Changes to the kept script and its modules: each old text is there exactly once."),
+        "modules": _s("Modules beside the script, which it can import: {\"<name>\": \"<text>\"}, null takes one away.", OBJECT),
+        "src": _s("Instead of script: input:<path> of a script file in ComfyUI's input folder."),
+        "read": _s("Run nothing: give back the kept script, modules, the runs so far and the last result. With part \"\": the shared modules and "
+                   "all models of the film.", YES),
+        "back": _s("Take the script and modules of this run (its number) and run them again.", {"type": "integer"}, minimum=1),
+        "publish": _s("The name of an asset: keeps the model of its last good run as the next version of that asset, input:code2video/assets/<asset>/<asset>.v<n>.blend with a .glb "
+                      "beside it. A version never changes and stays when the film is deleted; scenes, other films and apps name it in src. Give it with film, part and name alone."),
+        "pin": _s("With part \"\": the film goes on with the versions of the application and the pack that are here today. A run with others than "
+                  "the film began with says so.", YES),
+        "offset": OFFSET, "wait": WAIT}
+
+
 def _film_props() -> dict:
     return {
         "op": _s("list: the films here. write: a whole film. edit: change nodes. get: read it back. canvas: read the workflow in front on "
                  "the user's ComfyUI page, with the changes made there by hand, as a film. delete: take away a film made in this session, a "
-                 "test or a draft, with its renders; delivered videos and workflows stay.", enum=["list", "write", "edit", "get", "canvas", "delete"]),
+                 "test or a draft, with its renders and models; delivered videos and workflows stay.", enum=["list", "write", "edit", "get", "canvas", "delete"]),
         "papers": {"anyOf": [OBJECT, TEXTS], "description": (
             "Texts kept with the film for everyone who works on it: a plan, what the parts agree on, a journal, a part's report. For write and edit: "
             "{\"<name>\": \"<text>\"} writes the whole text, {\"<name>\": {\"append\": \"<lines>\"}} adds lines at its end without reading it (a journal), null takes one "
@@ -166,7 +188,7 @@ def table() -> dict[str, dict]:
             "beats, words or frames, motion graphics and animated titles over existing footage, a film whose values are changed and "
             "rendered again); for a 3D shot built from models and code (a product, a mechanism, a set with several cameras), drawn in real "
             "time or path traced by Blender Cycles; or when the effect asked for is one of its own (c2v_nodes finds them). Without topic: the work loop, the list of topics with when to read each, and facts "
-            "about this server (films, files, renderers, side_by_side: how many agents can work here at once, how to send a file). With topic: that text. Call it before the first film.",
+            "about this server (films, files, renderers, applications_3d, side_by_side: how many agents can work here at once, how to send a file). With topic: that text. Call it before the first film.",
             {"topic": _s("A topic from the list, e.g. workflow, motion.")}, [], lambda a: guide.guide(**a)),
         "c2v_nodes": _spec(
             "Code2Video nodes", "代码视频：查节点", READS,
@@ -195,6 +217,14 @@ def table() -> dict[str, dict]:
             "on the user's ComfyUI page is the version there: op canvas reads it, and edit changes it in place; each edit is one undo step for the user. "
             "papers keeps texts with the film, for work that several agents share or another session takes up.",
             _film_props(), ["op"], editing.run),
+        "c2v_model": _spec(
+            "Build a 3D model with a script", "代码视频：建模", WORKS,
+            "Runs your script in a 3D application on this machine (c2v_guide's server facts: applications_3d, with its script language) and keeps what it built "
+            "with the film: geometry, materials, textures, instances, baked animation. The answer has src, for the src of a C2V_3DModel node, and what is in "
+            "the file: objects with box, triangles and instances, what the film will not use. An error comes with its line and the last output. Look at "
+            "it through the film's camera with c2v_frames, then change the script with replace: the node reads the new file, src stays the same. Every run is kept (back). publish makes a version for other scenes to use. "
+            "Another script for the same part stops the one that runs; two run at once. A long bake goes on in the background: state running, call again.",
+            _model_props(), ["film", "part"], modelling.run),
         "c2v_check": _spec(
             "Check a Code2Video film", "代码视频：检查", WORKS,
             "Draws the film and looks for what a viewer would see as wrong: text cut off, overlapping, too small, too low in contrast "
@@ -249,7 +279,7 @@ def table() -> dict[str, dict]:
                           "words that ask for it.")}, ["film"], rendering.deliver),
         "c2v_cancel": _spec(
             "Stop work on a Code2Video film", "代码视频：停止", WORKS,
-            "Stops the check, frames or render that is running or waiting for this film. stopped: what ended early, and where it was. "
+            "Stops the check, frames, render or model script that is running or waiting for this film. stopped: what ended early, and where it was. "
             "finished: what was complete before the stop reached it, a render with its video: tell the user it finished, not that it was "
             "stopped. When the user asks to stop, call this before anything else.",
             {"film": FILM, "part": _s("Stop only the work asked for this part, or for the section it is, and for the parts inside it. Without part: all work of the film.")},

@@ -169,7 +169,7 @@ def _check(film: films.Film, wf: dict, a: dict, job: jobs.Job) -> dict:
                           "the film has errors and was not drawn" if whole else
                           "only a part of the film was looked at, call c2v_check without part, section and range")
     if whole:
-        film.put("check.json", {"version": films.version(wf), **out})
+        film.put("check.json", {"version": film.version(wf), **out})
     return out
 
 

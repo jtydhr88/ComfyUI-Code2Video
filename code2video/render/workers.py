@@ -17,6 +17,7 @@ from typing import Any, Callable
 import numpy as np
 import psutil
 
+from .tree import Tree
 from .worker_host import START, _read_exact, _recv, _send
 
 PACK = Path(__file__).resolve().parents[2]
@@ -51,10 +52,6 @@ def _reserve(nbytes: int):
     return shm
 
 
-if sys.platform == "win32":
-    from .winjob import CREATE_NO_WINDOW, CREATE_SUSPENDED, k32, new_job, resume_in
-
-
 def log_folder() -> Path:
     try:
         import folder_paths
@@ -84,7 +81,7 @@ class Worker:
         self.command = command
         self.start_timeout, self.call_timeout, self.exit_timeout = start_timeout, call_timeout, exit_timeout
         self.proc: subprocess.Popen | None = None
-        self._job = None
+        self._tree: Tree | None = None
         self._replies: queue.Queue = queue.Queue()
         self._shm = None
         self.pid: int | None = None
@@ -99,22 +96,8 @@ class Worker:
         log = folder / f"{self.name}-{os.getpid()}-{time.time_ns()}.log"
         self.log_file = log
         args = [*self.command(), str(log), str(os.getpid())]
-        if sys.platform == "win32":
-            self._job = new_job()
-            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.DEVNULL, creationflags=CREATE_SUSPENDED | CREATE_NO_WINDOW)
-            try:
-                resume_in(self._job, int(self.proc._handle))
-            except OSError:
-                self.proc.kill()
-                raise
-        else:
-            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.DEVNULL, start_new_session=True)
-            self._reaper = subprocess.Popen(
-                [sys.executable, "-I", "-c", "import os, sys\nsys.stdin.buffer.read()\ntry:\n os.killpg(int(sys.argv[1]),"
-                 " 9)\nexcept OSError:\n pass", str(self.proc.pid)],
-                stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        self._tree = Tree(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.proc = self._tree.proc
         LIVE[self.proc.pid] = self
         threading.Thread(target=self._reader, name=f"{self.name}-reader", daemon=True).start()
         try:
@@ -224,40 +207,12 @@ class Worker:
         if self.proc is None:
             return
         try:
-            if sys.platform == "win32":
-                if self._job:
-                    k32.TerminateJobObject(self._job, 1)
-            else:
-                import signal
-                try:
-                    os.killpg(self.proc.pid, signal.SIGKILL)
-                except (ProcessLookupError, PermissionError):
-                    self.proc.kill()
+            self._tree.kill()
         finally:
             self._finish(5.0)
 
     def _finish(self, wait: float) -> None:
-        try:
-            self.proc.wait(wait)
-        except subprocess.TimeoutExpired:
-            self.proc.kill()
-            self.proc.wait(5)
-        for f in (self.proc.stdin, self.proc.stdout):
-            try:
-                f.close()
-            except OSError:
-                pass
-        reaper = getattr(self, "_reaper", None)
-        if reaper is not None:
-            reaper.stdin.close()
-            try:
-                reaper.wait(5)
-            except subprocess.TimeoutExpired:
-                reaper.kill()
-            self._reaper = None
-        if sys.platform == "win32" and self._job:
-            k32.CloseHandle(self._job)
-            self._job = None
+        self._tree.finish(wait)
         self._release()
         LIVE.pop(self.proc.pid, None)
 
@@ -271,15 +226,7 @@ class Worker:
             except (OSError, subprocess.TimeoutExpired):
                 pass
         code = self.proc.poll()
-        if sys.platform == "win32":
-            if self._job:
-                k32.TerminateJobObject(self._job, 1)
-        else:
-            import signal
-            try:
-                os.killpg(self.proc.pid, signal.SIGKILL)
-            except (ProcessLookupError, PermissionError):
-                pass
+        self._tree.kill()
         self._finish(5.0)
         return code if code is not None else self.proc.returncode
 

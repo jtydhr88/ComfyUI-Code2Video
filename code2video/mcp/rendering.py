@@ -21,7 +21,7 @@ from ..nodes.render import ENCODE
 from ..preview.fields import path_of
 from ..render.backend import PER_SCENE
 from ..render.master import MASTERS
-from . import canvas, films, handed, in_app, jobs, kept, media, scope, server
+from . import canvas, films, handed, in_app, jobs, kept, media, models, scope, server
 from .editing import usable
 from .films import Film
 from .looking import compared, compared_looks, jpeg
@@ -61,7 +61,7 @@ def render(film: Film, wf: dict, a: dict, job: jobs.Job) -> dict:
         out |= _long(film, r.video) if kind in longform.HUMAN_LONG else compared_looks(
             film.brief(), (film.of_now("check.json") or {}).get("looked_at"), "",
             "c2v_check measures it and has not looked at this version")
-        film.put("render.json", {"version": films.version(wf), **out})
+        film.put("render.json", {"version": film.version(wf), **out})
     else:
         out |= compared(film.brief(), None, "only one section was rendered")
     return {**out, "video": server.file_link(r.item), "_images": [picture]}
@@ -211,7 +211,7 @@ MEANS = {"finished": "complete before the stop reached it: nothing of it was sto
 def cancel(a: dict) -> dict:
     film, part = films.open_film(a["film"]), a.get("part")
     comfy, mine, end = server.place(film.name).comfy(), jobs.stop(film.name, part), time.monotonic() + 10
-    if part is not None and not mine:
+    if part is not None and not mine and not models.of_film(film, part):
         scope.nodes(film.workflow(), part)
     while any(_outcome(j, comfy)[0] == "ending" for j in mine) and time.monotonic() < end:
         time.sleep(0.1)

@@ -41251,13 +41251,15 @@ const Code2Video_Editors_Easing = { "name": "Show the easing curve editor", "too
 const Code2Video_Editors_Fill = { "name": "Show the gradient editor", "tooltip": "On every fill input that takes a gradient. When off, the input has a colour picker and a gradient is text. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
 const Code2Video_Editors_Path = { "name": "Show the path editor", "tooltip": "On the path inputs of Motion Path, Text, Shape and Mask. When off, the path is a text field. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
 const Code2Video_Editors_Code = { "name": "Show the GLSL code editor", "tooltip": "On Shader Layer and Custom Effect. When off, the code is a plain text box. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
+const Code2Video_ModelScripts = { "name": "Let agents build models with scripts in 3D applications", "tooltip": "An agent hands a script to the tool c2v_model, which runs it in the Blender installed on this computer and keeps the model with the film. When off, the tool answers that it is turned off." };
 const texts$1 = {
   Code2Video_Editors_Composition,
   Code2Video_Editors_Keyframes,
   Code2Video_Editors_Easing,
   Code2Video_Editors_Fill,
   Code2Video_Editors_Path,
-  Code2Video_Editors_Code
+  Code2Video_Editors_Code,
+  Code2Video_ModelScripts
 };
 const EDITORS = {
   C2V_COMPOSITION_EDITOR: "Composition",
@@ -41275,6 +41277,13 @@ const EDITOR_SETTINGS = Object.values(EDITORS).map((name2, i, all) => ({
   defaultValue: false,
   sortOrder: all.length - i
 }));
+const MODEL_SCRIPTS = {
+  id: "Code2Video.ModelScripts",
+  category: ["Code2Video", "3D applications", "ModelScripts"],
+  ...texts$1.Code2Video_ModelScripts,
+  type: "boolean",
+  defaultValue: true
+};
 function editorShown(type2) {
   return setting(`Code2Video.Editors.${EDITORS[type2]}`, false);
 }
@@ -42466,7 +42475,7 @@ function showReport(node) {
 }
 app.registerExtension({
   name: "Code2Video.Editors",
-  settings: EDITOR_SETTINGS,
+  settings: [...EDITOR_SETTINGS, MODEL_SCRIPTS],
   getCustomWidgets: () => customWidgets(),
   beforeRegisterNodeDef(_type, def2) {
     giveWidgets(def2);

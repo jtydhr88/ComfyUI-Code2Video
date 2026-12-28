@@ -22,5 +22,9 @@
   "Code2Video_Editors_Code": {
     "name": "Show the GLSL code editor",
     "tooltip": "On Shader Layer and Custom Effect. When off, the code is a plain text box. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow."
+  },
+  "Code2Video_ModelScripts": {
+    "name": "Let agents build models with scripts in 3D applications",
+    "tooltip": "An agent hands a script to the tool c2v_model, which runs it in the Blender installed on this computer and keeps the model with the film. When off, the tool answers that it is turned off."
   }
 }

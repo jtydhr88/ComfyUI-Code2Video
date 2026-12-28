@@ -333,7 +333,7 @@ input 里已有的同名文件保持原样。`examples/api/` 里是同一批工�
 ## 接上你自己的 Agent
 
 想要什么片子，跟 AI Agent 说一声，由它来做，标题、人名条、图表、字幕、宣传片和长片都可以。节点包在 ComfyUI 里提供一个
-MCP 接口，共九个工具，用来查制作指南和节点、写片子、改片子、检查、看画面、渲染和交付。
+MCP 接口，共十个工具，用来查制作指南和节点、写片子、改片子、用脚本在 Blender 里建模、检查、看画面、渲染和交付。
 
 **在 ComfyUI 文件夹里用 Claude Code。** 装好节点包后第一次启动 ComfyUI，它会在 ComfyUI 文件夹里写一个 `.mcp.json`，里面是接口地址。
 在这个文件夹新开一个 Claude Code 会话，问到 `code2video` 服务器时选同意，再说你要什么，比如：“给 Ada Moreau 做一条 6 秒的人名条，
@@ -345,6 +345,8 @@ MCP 接口，共九个工具，用来查制作指南和节点、写片子、改�
 | 位置 | 内容 |
 |---|---|
 | `input/c2v_*` | 你打开过的示例用到的图片、视频、声音和模型 |
+| `input/code2video/<film>/models/` | Agent 给片子建的 `.blend` 模型 |
+| `input/code2video/assets/` | 已发布的模型版本，供多个场景或多部片子使用 |
 | `output/code2video/` | 渲染出的视频，以及交付的片子和它们的工作流 |
 | `user/default/code2video/` | Agent 正在做的片子，以及 `.mcp.json` 已写过的记录 |
 | `user/default/workflows/Code2Video/` | 已交付片子的工作流 |
@@ -379,6 +381,9 @@ approval_mode = "approve"
 使用时 ComfyUI 要开着。连好以后新开一个会话，就能看到这些工具。ComfyUI 启动时会在日志里打印地址
 （`[Code2Video] agent endpoint: ...`），换了端口就用日志里的那个。
 
+- **3D 模型**：同一台电脑上装了 Blender，Agent 就能写脚本搭出 3D 场景的几何、材质和动画。节点包在后台运行这些脚本，`.blend` 文件和每一版脚本都跟片子存在一起。
+  角色、布景、道具可以发布成带编号的版本，给别的场景、别的片子和别的应用用。
+  开关在 ComfyUI 设置的 **Code2Video > 3D 软件** 里，默认打开。
 - **你的素材**：视频、图片、声音放进 ComfyUI 的 `input` 文件夹，把文件名告诉 Agent。
 - **成片在哪**：视频在 ComfyUI 输出文件夹的 `code2video/<film>/` 下，叫 `<片名>_v1.mp4`。工作流会在你打开的 ComfyUI 页面里
   新开一个同名的标签页，按部件搭好：一张卡片、一个图表或一个场景各是一个带名字的子图节点，点节点底部的“进入子图”就能看到里面的节点。

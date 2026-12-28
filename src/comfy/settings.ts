@@ -21,6 +21,14 @@ export const EDITOR_SETTINGS = Object.values(EDITORS).map((name, i, all) => ({
   sortOrder: all.length - i,
 }))
 
+export const MODEL_SCRIPTS = {
+  id: 'Code2Video.ModelScripts',
+  category: ['Code2Video', '3D applications', 'ModelScripts'],
+  ...texts.Code2Video_ModelScripts,
+  type: 'boolean',
+  defaultValue: true,
+} as const
+
 export function editorShown (type: EditorType): boolean {
   return setting(`Code2Video.Editors.${EDITORS[type]}`, false)
 }

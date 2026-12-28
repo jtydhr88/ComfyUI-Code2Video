@@ -34,6 +34,11 @@ def root() -> Path:
     return user_folder() / "code2video" / "films"
 
 
+def produced(film: str) -> Path:
+    import folder_paths
+    return Path(folder_paths.get_input_directory()) / "code2video" / film / "models"
+
+
 def deliveries(film: str) -> Path:
     import folder_paths
     return Path(folder_paths.get_output_directory()) / "code2video" / film
@@ -93,7 +98,15 @@ class Film:
 
     def of_now(self, name: str) -> dict | None:
         d = self.read(name)
-        return d if d and d["version"] == version(self.workflow()) else None
+        return d if d and d["version"] == self.version(self.workflow()) else None
+
+    def version(self, *data) -> str:
+        return version(*data, *self.models(data[0]))
+
+    def models(self, wf: dict) -> list[tuple[str, int, int]]:
+        text = json.dumps(wf, ensure_ascii=False).replace("\\\\", "/")
+        used = sorted(set(re.findall(rf"code2video/{self.name}/models/([^\"\[\]\\]+\.\w+)", text)))
+        return [(name, (st := p.stat()).st_size, st.st_mtime_ns) for name in used if (p := produced(self.name) / name).is_file()]
 
 
 def version(*data) -> str:
@@ -370,6 +383,10 @@ def remove(film: Film) -> list[str]:
                     gone.append(file.name)
             if folder.is_dir() and not any(folder.iterdir()):
                 folder.rmdir()
+            if (models := produced(film.name)).is_dir():
+                shutil.rmtree(models)
+                if not any(models.parent.iterdir()):
+                    models.parent.rmdir()
         shutil.rmtree(film.folder)
     return gone
 

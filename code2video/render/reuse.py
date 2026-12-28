@@ -35,6 +35,14 @@ def renderer() -> list:
     return [files, {n: _version(n) for n in (*LIBRARIES, *listed)}]
 
 
+@lru_cache(maxsize=1)
+def digest() -> str:
+    h = hashlib.sha256()
+    for p in sorted({p for s in SOURCES for p in PACK.glob(s) if p.is_file() and p.suffix != ".pyc"}):
+        h.update(p.relative_to(PACK).as_posix().encode() + b"\0" + p.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
 @lru_cache(maxsize=1024)
 def _sha256(path: str, size: int, mtime_ns: int) -> str:
     h = hashlib.sha256()

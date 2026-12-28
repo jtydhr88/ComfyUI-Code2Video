@@ -21,7 +21,7 @@ from tests.native.api_frames import EXAMPLES
 from tests.native.preview_media import example_media
 
 pytestmark = [pytest.mark.native_only, pytest.mark.api]
-TOOLS = ["guide", "nodes", "media", "film", "check", "frames", "render", "deliver", "cancel"]
+TOOLS = ["guide", "nodes", "media", "film", "model", "check", "frames", "render", "deliver", "cancel"]
 
 
 class Refused(Exception):
@@ -77,7 +77,7 @@ def errors(r: dict) -> list[str]:
     return [f["problem"] for f in r["findings"] if f["level"] == "error"]
 
 
-def test_a_client_connects_and_sees_nine_tools(mcp):
+def test_a_client_connects_and_sees_ten_tools(mcp):
     r = mcp.rpc("initialize", protocolVersion="2025-06-18", capabilities={}, clientInfo={"name": "t", "version": "1"})["result"]
     assert r["serverInfo"]["name"] == "code2video" and len(r["instructions"]) < 1500 and "c2v_guide" in r["instructions"]
     tools = mcp.rpc("tools/list")["result"]["tools"]
