@@ -66,7 +66,7 @@ def whole_irradiance(img: np.ndarray, rotation_deg: float) -> np.ndarray:
 
 
 def env_irradiance(img: np.ndarray, rotation_deg: float, n: int = 4096) -> np.ndarray:
-    if img.dtype != np.uint8:
+    if img.dtype != np.uint8 and img is not picture():
         return whole_irradiance(img, rotation_deg)
     i = np.arange(n) + 0.5
     phi = np.arccos(1 - 2 * i / n)
