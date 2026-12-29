@@ -3449,6 +3449,26 @@
       "min": 0
      },
      {
+      "name": "volume_bounces",
+      "type": "int",
+      "default": 8,
+      "doc": "Engine blender: how many times light goes on inside fog, smoke and other volumes of the models; each time makes them brighter and softer. Thick white clouds take 32 and more, 0 = only light straight from the lamps and the surroundings.",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "max": 1024
+     },
+     {
+      "name": "noise_threshold",
+      "type": "number",
+      "default": 0.015,
+      "doc": "Engine blender: a pixel is finished before it has all its samples once its noise is below this; lower keeps fog and dark places exact and takes longer, 0 = every pixel takes all samples.",
+      "animatable": false,
+      "required": false,
+      "min": 0,
+      "max": 1
+     },
+     {
       "name": "fog",
       "type": "color",
       "default": "",
@@ -7606,6 +7626,14 @@
       "type": "media",
       "default": null,
       "doc": "Equirectangular image used as environment (reflections and image-based light).",
+      "animatable": false,
+      "required": false
+     },
+     {
+      "name": "env_maps",
+      "type": "json",
+      "default": [],
+      "doc": "Surroundings that change over time, in place of env_map: [{t, src, easing}, ...], t in layer seconds. Each map goes over into the next as light, the first holds before its time and the last after it; easing shapes the way from a map to the next.",
       "animatable": false,
       "required": false
      },

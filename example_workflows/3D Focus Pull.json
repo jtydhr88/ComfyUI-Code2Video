@@ -425,7 +425,7 @@
    ],
    "size": [
     360,
-    664
+    700
    ],
    "flags": {},
    "order": 3,
@@ -696,6 +696,33 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -741,7 +768,10 @@
     0.0,
     "none",
     false,
-    ""
+    "",
+    "",
+    "",
+    "sRGB"
    ],
    "showAdvanced": true,
    "title": "Lights"
@@ -755,7 +785,7 @@
    ],
    "size": [
     330,
-    946
+    1002
    ],
    "flags": {},
    "order": 8,
@@ -1070,6 +1100,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1114,7 +1162,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "3D scene"
@@ -1868,7 +1918,7 @@
    "type": "C2V_ShapeLayer",
    "pos": [
     0.0,
-    3254.0
+    3310.0
    ],
    "size": [
     360,
@@ -4258,7 +4308,7 @@
    "type": "C2V_Group",
    "pos": [
     450.0,
-    3254.0
+    3310.0
    ],
    "size": [
     320,
@@ -4418,7 +4468,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     450.0,
-    3476.0
+    3532.0
    ],
    "size": [
     400,
@@ -4512,7 +4562,7 @@
    "type": "C2V_Animate",
    "pos": [
     1000.0,
-    3254.0
+    3310.0
    ],
    "size": [
     278,
@@ -4575,7 +4625,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     1000.0,
-    3420.0
+    3476.0
    ],
    "size": [
     400,
@@ -4669,7 +4719,7 @@
    "type": "C2V_Animate",
    "pos": [
     1550.0,
-    3254.0
+    3310.0
    ],
    "size": [
     278,
@@ -4732,7 +4782,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     1550.0,
-    3420.0
+    3476.0
    ],
    "size": [
     400,
@@ -4826,7 +4876,7 @@
    "type": "C2V_Animate",
    "pos": [
     2100.0,
-    3254.0
+    3310.0
    ],
    "size": [
     278,
@@ -4889,7 +4939,7 @@
    "type": "C2V_Enter",
    "pos": [
     2468.0,
-    3254.0
+    3310.0
    ],
    "size": [
     270,
@@ -5920,7 +5970,7 @@
     120.0,
     2076.0,
     2638.0,
-    1042
+    1098
    ],
    "color": "#8a6d3b",
    "font_size": 24,
@@ -5931,7 +5981,7 @@
    "title": "Focus frame, on screen",
    "bounding": [
     -20.0,
-    3178.0,
+    3234.0,
     2778.0,
     910
    ],
@@ -5969,10 +6019,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 0.216,
+   "scale": 0.213,
    "offset": [
-    529.2592592592592,
-    509.25925925925924
+    536.4319248826291,
+    516.4319248826291
    ]
   }
  },

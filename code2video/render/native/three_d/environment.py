@@ -6,7 +6,7 @@ import numpy as np
 
 from . import radiance
 from .scene import linear
-from .studio import STUDIO, picture, pictured
+from .studio import STUDIO, encoded, picture, pictured
 
 
 def load_env(src: str) -> np.ndarray:
@@ -35,6 +35,17 @@ def env_sample(img: np.ndarray, d: np.ndarray, rotation_deg: float) -> np.ndarra
     fx, fy = (px - np.floor(px))[..., None], (py - y0)[..., None]
     at = lambda y, x: img[y, x].astype(np.float32)  # noqa: E731
     return (at(y0, x0) * (1 - fx) + at(y0, x1) * fx) * (1 - fy) + (at(y1, x0) * (1 - fx) + at(y1, x1) * fx) * fy
+
+
+def cube_size(img: np.ndarray) -> int:
+    return int(min(512, max(16, 2 ** round(math.log2(max(img.shape[1] // 4, 16))))))
+
+
+def between(a: np.ndarray, b: np.ndarray, blend: float) -> np.ndarray:
+    light = sum(linear(c[..., :3] / np.float32(255 if c.dtype == np.uint8 else 1)) * np.float32(k) for c, k in ((a, 1 - blend), (b, blend)))
+    out = np.ones((*light.shape[:3], 4), np.float16)
+    out[..., :3] = encoded(light)
+    return out
 
 
 def equirect_to_cube(img: np.ndarray, size: int, rotation_deg: float) -> np.ndarray:

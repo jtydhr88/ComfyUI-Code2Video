@@ -6,7 +6,7 @@ from pathlib import Path
 from ..fonts import known_font
 from ..input_paths import paths_of
 from ..media import plain_ref
-from ..schema.registry import REGISTRY
+from ..schema.registry import REGISTRY, Param
 from ..schema.report import _suggest
 from ..schema.validate import fields_of, register_check
 from ..schema.values import is_param_ref, looks_like_anim
@@ -14,7 +14,7 @@ from .core_3d import GROUPED, LIGHT_TYPES, MODEL_EXT, SURFACES, names
 
 TRANSFORM_3D = ("x", "y", "z", "rotation", "rotation_x", "rotation_y", "scale", "opacity")
 IGNORED_ON_3D = ("anchor", "perspective", "depth", "blend", "motion_blur")
-STRUCTURED = {"lights": ("lights", "environment"), "camera": ("keys",), "model": ("parts", "markers"), "instances": ("list",)}
+STRUCTURED = {"lights": ("lights", "environment", "env_maps"), "camera": ("keys",), "model": ("parts", "markers"), "instances": ("list",)}
 
 
 def scene_object_kinds() -> list[str]:
@@ -151,6 +151,19 @@ def _bodies(o: dict, path: str):
         yield from _items(p.get("parts"), f"{path}.parts")
 
 
+def _check_times(v, keys: list, path: str, what: str) -> None:
+    last = None
+    for j, k in enumerate(keys):
+        if not isinstance(k, dict) or not isinstance(k.get("t"), (int, float)):
+            v.err(f"{path}[{j}]", f"{what} is an object with t (seconds).")
+            continue
+        if last is not None and k["t"] < last:
+            v.err(f"{path}[{j}].t", f"key times must not decrease ({last} then {k['t']}).")
+        last = k["t"]
+        if "easing" in k:
+            v.easing(k["easing"], f"{path}[{j}].easing")
+
+
 def _check_scene(v, obj, path, _layer):
     params = obj.get("params") or {}
     path = f"{path}.params"
@@ -197,16 +210,12 @@ def _check_scene(v, obj, path, _layer):
                 if isinstance(f, (int, float)) and f > 179:
                     v.err(at, f"fov {f:g} is wider than a flat picture can show (179 at most); set projection to fisheye.")
         if o.get("kind") == "camera" and isinstance(p.get("keys"), list):
-            last = None
-            for j, k in enumerate(p["keys"]):
-                if not isinstance(k, dict) or not isinstance(k.get("t"), (int, float)):
-                    v.err(f"{op}.keys[{j}]", "a camera key is an object with t (seconds).")
-                    continue
-                if last is not None and k["t"] < last:
-                    v.err(f"{op}.keys[{j}].t", f"key times must not decrease ({last} then {k['t']}).")
-                last = k["t"]
-                if "easing" in k:
-                    v.easing(k["easing"], f"{op}.keys[{j}].easing")
+            _check_times(v, p["keys"], f"{op}.keys", "a camera key")
+        if o.get("kind") == "lights" and isinstance(p.get("env_maps"), list):
+            _check_times(v, p["env_maps"], f"{op}.env_maps", "a map of env_maps")
+            for j, k in enumerate(p["env_maps"]):
+                if isinstance(k, dict):
+                    v.value(k.get("src"), Param("src", "media", animatable=False), f"{op}.env_maps[{j}].src")
 
 
 for _k in ("model", "primitive", "camera", "lights", "group", "instances", "emitter"):

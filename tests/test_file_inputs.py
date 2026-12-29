@@ -46,7 +46,7 @@ def test_every_input_that_names_a_file_has_the_picker():
                 kinds[f"{name[4:]}.{i.id}"] = spec["files"]
     fonts = ("CalloutLayer", "CaptionsLayer", "ChartLayer", "CounterLayer", "RouteLayer", "SourceCode", "TextLayer")
     assert kinds == {"ImageLayer.src": "image", "VideoLayer.src": "video", "AudioTrack.src": "audio", "LottieLayer.src": "lottie",
-                     "CodeLayer.files": "any", "RouteLayer.map_src": "image", "RegionsLayer.src": "regions", "3DLights.environment_src": "image",
+                     "CodeLayer.files": "any", "RouteLayer.map_src": "image", "RegionsLayer.src": "regions", "3DLights.environment_src": "surroundings",
                      "3DModel.src": "model", "3DPrimitive.texture_src": "image", "Effect.image_src": "lut", **{f"{n}.font": "font" for n in fonts}}
 
 

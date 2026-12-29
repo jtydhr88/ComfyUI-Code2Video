@@ -1244,6 +1244,33 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1289,7 +1316,10 @@
     0.0,
     "none",
     false,
-    ""
+    "",
+    "",
+    "",
+    "sRGB"
    ],
    "title": "Lights"
   },
@@ -1587,6 +1617,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -1631,7 +1679,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "title": "3D scene"
   },

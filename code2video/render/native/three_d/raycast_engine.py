@@ -7,7 +7,7 @@ import numpy as np
 from ..raycast import api, kitchen_warning
 from . import finish, lens
 from .client import PASS_NAMES, Scene3DLayer, out_of_memory
-from .rc_env import EnvMap
+from .rc_env import EnvMap, Between
 from .rc_post import blur_ao, bokeh, encode, tone
 from .rc_scene import RCScene, hit_alpha, occlusion_fn
 from .rc_vectors import _hash, _onb, refract
@@ -37,25 +37,29 @@ class RaycastLayer(Scene3DLayer):
         self.warnings += [w for w in self.rc.warnings if w not in self.warnings]
         self.loaded = {"durations": self.rc.durations, "durations2": self.rc.durations2}
         self.mip = sampler(A)
-        self._env = None
+        self._env = {}
 
     def ensure(self) -> dict:
         return self.loaded
 
     def close(self) -> None:
-        self.rc = self.mip = self._env = None
+        self.rc = self.mip = None
+        self._env = {}
 
     def env(self, lights: dict):
         e = lights.get("env_map")
         if not e:
             return None
-        src = next((it["env_map"] for it in self.rc.items if it.get("kind") == "lights" and it.get("env_map")), None)
-        if src is None:
+        srcs = next((it["env_maps"] for it in self.rc.items if it.get("kind") == "lights" and it.get("env_maps")), None)
+        if srcs is None:
             return None
-        key = (src, round(e["rotation"], 6))
-        if self._env is None or self._env[0] != key:
-            self._env = (key, EnvMap(src, e["rotation"], self.A.device))
-        return self._env[1]
+        keys = [(srcs[i], round(e["rotation"], 6)) for i in e["maps"]]
+        self._env = {k: v for k, v in self._env.items() if k in keys}
+        for k in keys:
+            if k not in self._env:
+                self._env[k] = EnvMap(k[0], e["rotation"], self.A.device)
+        a, b = (self._env[k] for k in keys)
+        return Between(a, b, e["blend"]) if e["blend"] > 0 else a
 
     def camera(self, cam: dict):
         import torch

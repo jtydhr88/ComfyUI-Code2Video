@@ -12470,7 +12470,7 @@
    ],
    "size": [
     330,
-    986
+    1042
    ],
    "flags": {},
    "order": 36,
@@ -12797,6 +12797,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -12841,7 +12859,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "3D scene"
@@ -12851,7 +12871,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     8068.0,
-    2110.0
+    2166.0
    ],
    "size": [
     400,

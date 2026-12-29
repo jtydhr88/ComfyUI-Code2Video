@@ -13,6 +13,8 @@ from comfy_api.latest import InputImpl, Types, io
 from ..media import ANNOTATED, MediaError, MediaResolver, clear_png, plain_ref
 from ..plain import mistakes, said
 from ..render.blender.convert import files_of
+from ..render.native.three_d.radiance import FROM_SRGB
+from ..render.native.three_d.scene import linear
 from ..render.reuse import content
 from ..schema import NothingYet, build, registry, units  # noqa: F401
 from ..schema.validate import own_problems, value_problem
@@ -150,6 +152,14 @@ def image_ref(image, mask=None) -> str:
             m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize(arr.shape[1::-1])) / 255.0
         arr = np.concatenate([arr[..., :3], (1.0 - m)[..., None]], axis=-1)
     return resolver().store_image(arr)
+
+
+def surroundings_refs(images, color_space: str) -> list[str]:
+    r = resolver()
+    arrs = [x.detach().cpu().float().numpy()[..., :3] for x in images]
+    if color_space == "linear":
+        return [r.store_light(a) for a in arrs]
+    return [r.store_light(linear(a), FROM_SRGB) if a.max() > 1 else r.store_image(a) for a in arrs]
 
 
 def empty_layer(start: float, duration: float, box: dict) -> dict:

@@ -9,6 +9,18 @@ from .environment import env_irradiance, load_env
 ROWS = 256
 
 
+class Between:
+    def __init__(self, a: EnvMap, b: EnvMap, blend: float):
+        self.a, self.b, self.blend, self.levels = a, b, blend, a.levels
+        self.finer = math.log2(b.levels[0].shape[-1] / a.levels[0].shape[-1])
+
+    def irradiance(self, n):
+        return self.a.irradiance(n).lerp(self.b.irradiance(n), self.blend)
+
+    def sample(self, d, lod=None):
+        return self.a.sample(d, lod).lerp(self.b.sample(d, None if lod is None else lod + self.finer), self.blend)
+
+
 class EnvMap:
     def __init__(self, path: str, rotation: float, dev):
         import torch

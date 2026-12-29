@@ -15,6 +15,8 @@
   "C2V_3DInstances.tiles": [20, 28],
   "C2V_3DInstances.turn": [20, 28],
   "C2V_3DLights.color": [20, 28],
+  "C2V_3DLights.env_maps_json": [20, 28],
+  "C2V_3DLights.env_times": [20, 28],
   "C2V_3DLights.environment_src": [20, 28],
   "C2V_3DLights.fill_ground_color": [20, 28],
   "C2V_3DLights.ground_color": [20, 28],

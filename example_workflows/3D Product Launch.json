@@ -1934,7 +1934,7 @@
       ],
       "size": [
        360,
-       664
+       700
       ],
       "flags": {},
       "order": 8,
@@ -2205,6 +2205,33 @@
          "name": "only"
         },
         "shape": 7
+       },
+       {
+        "name": "env_times",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_times"
+        },
+        "shape": 7
+       },
+       {
+        "name": "env_maps_json",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_maps_json"
+        },
+        "shape": 7
+       },
+       {
+        "name": "environment_color_space",
+        "type": "COMBO",
+        "link": null,
+        "widget": {
+         "name": "environment_color_space"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -2250,7 +2277,10 @@
        0.0,
        "none",
        false,
-       ""
+       "",
+       "",
+       "",
+       "sRGB"
       ],
       "showAdvanced": true,
       "title": "Lights"
@@ -2264,7 +2294,7 @@
       ],
       "size": [
        330,
-       846
+       902
       ],
       "flags": {},
       "order": 9,
@@ -2549,6 +2579,24 @@
          "name": "clamp"
         },
         "shape": 7
+       },
+       {
+        "name": "volume_bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "volume_bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "noise_threshold",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "noise_threshold"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -2593,7 +2641,9 @@
        "auto",
        128,
        12,
-       10.0
+       10.0,
+       8,
+       0.015
       ],
       "showAdvanced": true,
       "title": "3D scene"
@@ -4316,7 +4366,7 @@
        -20.0,
        1200.0,
        2470.0,
-       1752
+       1788
       ],
       "color": "#8a6d3b",
       "font_size": 24,
@@ -4808,7 +4858,7 @@
       ],
       "size": [
        360,
-       1044
+       1080
       ],
       "flags": {},
       "order": 1,
@@ -5079,6 +5129,33 @@
          "name": "only"
         },
         "shape": 7
+       },
+       {
+        "name": "env_times",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_times"
+        },
+        "shape": 7
+       },
+       {
+        "name": "env_maps_json",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_maps_json"
+        },
+        "shape": 7
+       },
+       {
+        "name": "environment_color_space",
+        "type": "COMBO",
+        "link": null,
+        "widget": {
+         "name": "environment_color_space"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -5125,7 +5202,10 @@
        0.0,
        "none",
        false,
-       ""
+       "",
+       "",
+       "",
+       "sRGB"
       ],
       "showAdvanced": true,
       "title": "Lights"
@@ -5135,7 +5215,7 @@
       "type": "C2V_Effect",
       "pos": [
        390.0,
-       1210.0
+       1246.0
       ],
       "size": [
        380,
@@ -5245,7 +5325,7 @@
       "type": "C2V_Transform",
       "pos": [
        860.0,
-       1210.0
+       1246.0
       ],
       "size": [
        285,
@@ -6247,7 +6327,7 @@
       "type": "C2V_ShapeLayer",
       "pos": [
        1325.0,
-       1210.0
+       1246.0
       ],
       "size": [
        360,
@@ -6641,7 +6721,7 @@
       "type": "C2V_Effect",
       "pos": [
        1775.0,
-       1210.0
+       1246.0
       ],
       "size": [
        380,
@@ -6751,7 +6831,7 @@
       "type": "C2V_Transform",
       "pos": [
        2245.0,
-       1210.0
+       1246.0
       ],
       "size": [
        285,
@@ -6929,7 +7009,7 @@
       "type": "C2V_Oscillator",
       "pos": [
        2245.0,
-       1552.0
+       1588.0
       ],
       "size": [
        270,
@@ -7029,7 +7109,7 @@
       "type": "C2V_Animate",
       "pos": [
        2620.0,
-       1210.0
+       1246.0
       ],
       "size": [
        278,
@@ -7092,7 +7172,7 @@
       "type": "C2V_ShapeLayer",
       "pos": [
        3078.0,
-       1210.0
+       1246.0
       ],
       "size": [
        360,
@@ -7486,7 +7566,7 @@
       "type": "C2V_Effect",
       "pos": [
        3528.0,
-       1210.0
+       1246.0
       ],
       "size": [
        380,
@@ -7596,7 +7676,7 @@
       "type": "C2V_Transform",
       "pos": [
        3998.0,
-       1210.0
+       1246.0
       ],
       "size": [
        285,
@@ -7774,7 +7854,7 @@
       "type": "C2V_Oscillator",
       "pos": [
        3998.0,
-       1552.0
+       1588.0
       ],
       "size": [
        270,
@@ -7874,7 +7954,7 @@
       "type": "C2V_Animate",
       "pos": [
        4373.0,
-       1210.0
+       1246.0
       ],
       "size": [
        278,
@@ -7976,7 +8056,7 @@
       "type": "de2274db-7538-5061-abfd-e7d7f1858b87",
       "pos": [
        0.0,
-       1210.0
+       1246.0
       ],
       "size": [
        300,
@@ -8017,7 +8097,7 @@
       "title": "layer1: Letters",
       "bounding": [
        -20.0,
-       1134.0,
+       1170.0,
        1185.0,
        444
       ],
@@ -8030,7 +8110,7 @@
       "title": "Light beam, left",
       "bounding": [
        1305.0,
-       1134.0,
+       1170.0,
        1613.0,
        910
       ],
@@ -8043,7 +8123,7 @@
       "title": "Light beam, right",
       "bounding": [
        3058.0,
-       1134.0,
+       1170.0,
        1613.0,
        910
       ],
@@ -17160,7 +17240,7 @@
       ],
       "size": [
        330,
-       1022
+       1078
       ],
       "flags": {},
       "order": 43,
@@ -17481,6 +17561,24 @@
          "name": "clamp"
         },
         "shape": 7
+       },
+       {
+        "name": "volume_bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "volume_bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "noise_threshold",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "noise_threshold"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -17525,7 +17623,9 @@
        "auto",
        128,
        12,
-       10.0
+       10.0,
+       8,
+       0.015
       ],
       "showAdvanced": true,
       "title": "Reflection scene"
@@ -26371,6 +26471,24 @@
          "name": "clamp"
         },
         "shape": 7
+       },
+       {
+        "name": "volume_bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "volume_bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "noise_threshold",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "noise_threshold"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -26415,7 +26533,9 @@
        "auto",
        128,
        12,
-       10.0
+       10.0,
+       8,
+       0.015
       ],
       "title": "Letters scene"
      }
@@ -26888,7 +27008,7 @@
     "outputNode": {
      "id": -20,
      "bounding": [
-      4710.0,
+      3730.0,
       30.0,
       120,
       60
@@ -26911,7 +27031,7 @@
       "id": 400,
       "type": "C2V_3DPrimitive",
       "pos": [
-       3130.0,
+       2150.0,
        1268.0
       ],
       "size": [
@@ -27773,7 +27893,7 @@
       "id": 401,
       "type": "C2V_3DPrimitive",
       "pos": [
-       3130.0,
+       2150.0,
        1974.0
       ],
       "size": [
@@ -28635,8 +28755,8 @@
       "id": 402,
       "type": "C2V_3DPrimitive",
       "pos": [
-       2640.0,
-       1268.0
+       2150.0,
+       2680.0
       ],
       "size": [
        400,
@@ -29497,8 +29617,8 @@
       "id": 410,
       "type": "C2V_3DPrimitive",
       "pos": [
-       2640.0,
-       1974.0
+       1660.0,
+       1268.0
       ],
       "size": [
        400,
@@ -30359,8 +30479,8 @@
       "id": 411,
       "type": "C2V_3DPrimitive",
       "pos": [
-       2150.0,
-       1268.0
+       1660.0,
+       1974.0
       ],
       "size": [
        400,
@@ -31221,8 +31341,8 @@
       "id": 412,
       "type": "C2V_3DPrimitive",
       "pos": [
-       2150.0,
-       1974.0
+       1660.0,
+       2680.0
       ],
       "size": [
        400,
@@ -32083,7 +32203,7 @@
       "id": 420,
       "type": "C2V_3DPrimitive",
       "pos": [
-       1660.0,
+       1170.0,
        1268.0
       ],
       "size": [
@@ -32945,7 +33065,7 @@
       "id": 421,
       "type": "C2V_3DPrimitive",
       "pos": [
-       1660.0,
+       1170.0,
        1974.0
       ],
       "size": [
@@ -33808,7 +33928,7 @@
       "type": "C2V_3DPrimitive",
       "pos": [
        1170.0,
-       1268.0
+       2680.0
       ],
       "size": [
        400,
@@ -34669,8 +34789,8 @@
       "id": 450,
       "type": "C2V_3DCamera",
       "pos": [
-       1170.0,
-       1974.0
+       720.0,
+       1268.0
       ],
       "size": [
        360,
@@ -34925,11 +35045,11 @@
       "type": "C2V_3DLights",
       "pos": [
        720.0,
-       1268.0
+       2218.0
       ],
       "size": [
        360,
-       664
+       700
       ],
       "flags": {},
       "order": 16,
@@ -35200,6 +35320,33 @@
          "name": "only"
         },
         "shape": 7
+       },
+       {
+        "name": "env_times",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_times"
+        },
+        "shape": 7
+       },
+       {
+        "name": "env_maps_json",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_maps_json"
+        },
+        "shape": 7
+       },
+       {
+        "name": "environment_color_space",
+        "type": "COMBO",
+        "link": null,
+        "widget": {
+         "name": "environment_color_space"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -35245,7 +35392,10 @@
        0.0,
        "none",
        false,
-       ""
+       "",
+       "",
+       "",
+       "sRGB"
       ],
       "showAdvanced": true,
       "title": "Lights"
@@ -35254,12 +35404,12 @@
       "id": 452,
       "type": "C2V_3DScene",
       "pos": [
-       3620.0,
+       2640.0,
        1268.0
       ],
       "size": [
        330,
-       1006
+       1062
       ],
       "flags": {},
       "order": 17,
@@ -35592,6 +35742,24 @@
          "name": "clamp"
         },
         "shape": 7
+       },
+       {
+        "name": "volume_bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "volume_bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "noise_threshold",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "noise_threshold"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -35636,7 +35804,9 @@
        "auto",
        128,
        12,
-       10.0
+       10.0,
+       8,
+       0.015
       ],
       "showAdvanced": true,
       "title": "3D scene"
@@ -35645,8 +35815,8 @@
       "id": 453,
       "type": "C2V_Keyframes",
       "pos": [
-       3620.0,
-       2334.0
+       2640.0,
+       2390.0
       ],
       "size": [
        400,
@@ -35739,7 +35909,7 @@
       "id": 454,
       "type": "C2V_Effect",
       "pos": [
-       4170.0,
+       3190.0,
        1268.0
       ],
       "size": [
@@ -35855,7 +36025,7 @@
       "id": 455,
       "type": "C2V_BackgroundLayer",
       "pos": [
-       3870.0,
+       2890.0,
        30.0
       ],
       "size": [
@@ -35918,7 +36088,7 @@
       "id": 456,
       "type": "C2V_ParticlesLayer",
       "pos": [
-       3420.0,
+       2440.0,
        30.0
       ],
       "size": [
@@ -36489,7 +36659,7 @@
       "id": 457,
       "type": "C2V_Group",
       "pos": [
-       4230.0,
+       3250.0,
        30.0
       ],
       "size": [
@@ -36662,7 +36832,7 @@
       "type": "LoadImage",
       "pos": [
        360.0,
-       2414.0
+       1268.0
       ],
       "size": [
        270,
@@ -36712,7 +36882,7 @@
       "type": "LoadImage",
       "pos": [
        360.0,
-       1268.0
+       1650.0
       ],
       "size": [
        270,
@@ -36762,7 +36932,7 @@
       "type": "LoadImage",
       "pos": [
        360.0,
-       2796.0
+       2032.0
       ],
       "size": [
        270,
@@ -36812,7 +36982,7 @@
       "type": "LoadImage",
       "pos": [
        360.0,
-       1650.0
+       2414.0
       ],
       "size": [
        270,
@@ -36861,8 +37031,8 @@
       "id": 514,
       "type": "LoadImage",
       "pos": [
-       0.0,
-       1268.0
+       360.0,
+       2796.0
       ],
       "size": [
        270,
@@ -36911,8 +37081,8 @@
       "id": 515,
       "type": "LoadImage",
       "pos": [
-       360.0,
-       2032.0
+       0.0,
+       1268.0
       ],
       "size": [
        270,
@@ -36965,8 +37135,8 @@
       "bounding": [
        -20.0,
        1192.0,
-       4590.0,
-       1946
+       3610.0,
+       2154
       ],
       "color": "#3f789e",
       "font_size": 24,

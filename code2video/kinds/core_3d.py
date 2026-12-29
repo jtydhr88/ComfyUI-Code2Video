@@ -151,6 +151,11 @@ register("layer", "scene3d", [
       "glass behind glass turns black. Glossy and matt surfaces take a third of it.", min=0, max=1024, animatable=False),
     P("clamp", "number", 10.0, "Engine blender: the brightest one path of bounced light may add to a pixel; lower takes out single "
       "white dots and dims bounced light, 0 = no limit.", min=0, animatable=False),
+    P("volume_bounces", "int", 8, "Engine blender: how many times light goes on inside fog, smoke and other volumes of the models; each time makes "
+      "them brighter and softer. Thick white clouds take 32 and more, 0 = only light straight from the lamps and the surroundings.",
+      min=0, max=1024, animatable=False),
+    P("noise_threshold", "number", 0.015, "Engine blender: a pixel is finished before it has all its samples once its noise is below this; lower keeps "
+      "fog and dark places exact and takes longer, 0 = every pixel takes all samples.", min=0, max=1, animatable=False),
     P("fog", "color", "", "Colour of the fog; empty = no fog. Objects fade into it between fog_near and fog_far."),
     P("fog_near", "number", 5.0, "Distance where the fog starts.", min=0, unit="scene"),
     P("fog_far", "number", 30.0, "Distance where the fog is complete.", min=0, unit="scene"),
@@ -414,6 +419,9 @@ register("object3d", "lights", [
       "(ambient without ground_color) light."),
     P("env_map", "media", None, "Equirectangular image used as environment (reflections and image-based light).",
       animatable=False),
+    P("env_maps", "json", [], "Surroundings that change over time, in place of env_map: [{t, src, easing}, ...], t in layer seconds. Each map goes "
+      "over into the next as light, the first holds before its time and the last after it; easing shapes the way from a map to the next.",
+      animatable=False),
     P("env_preset", "enum", "none", "Ready-made surroundings that metal, glass and glossy things reflect: studio = "
       "a white photo studio with soft boxes, window = a room lit by one window, overcast = grey sky, sunny = sun and "
       "clouds, sunset = low warm sun, street_night = street lamps at night, indoor_lamps = warm lamps in a wooden room. "
@@ -428,6 +436,7 @@ register_fields("lights", "lights", ("type", "color", "intensity", "position", "
                                      "outer_cone_angle", "ground_color", "width", "height", "cast_shadow", "shadow_area", "radius", "volume",
                                      "caustics", "only"))
 register_fields("lights", "environment", ("color", "ground_color", "intensity"))
+register_fields("lights", "env_maps", ("t", "src", "easing"))
 register_fields("camera", "keys", ("t", "position", "target", "up", "roll", "quaternion", "fov", "near", "far", "ortho_height", "image_circle",
                                     "easing"))
 register_fields("model", "parts", ("name", "visible", "opacity", "color", "tint", "emissive", "metalness", "roughness", "position",

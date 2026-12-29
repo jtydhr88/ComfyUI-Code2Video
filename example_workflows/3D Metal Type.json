@@ -1994,7 +1994,7 @@
    ],
    "size": [
     360,
-    918
+    954
    ],
    "flags": {},
    "order": 3,
@@ -2265,6 +2265,33 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2310,7 +2337,10 @@
     0.0,
     "none",
     false,
-    ""
+    "",
+    "",
+    "",
+    "sRGB"
    ],
    "showAdvanced": true,
    "title": "Scene 1, lights"
@@ -2324,7 +2354,7 @@
    ],
    "size": [
     330,
-    866
+    922
    ],
    "flags": {},
    "order": 4,
@@ -2615,6 +2645,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2659,7 +2707,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "Scene 1, metal words"
@@ -2669,7 +2719,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     4450.0,
-    1830.0
+    1886.0
    ],
    "size": [
     400,
@@ -4756,7 +4806,7 @@
    "type": "C2V_3DPrimitive",
    "pos": [
     450.0,
-    1882.0
+    1918.0
    ],
    "size": [
     400,
@@ -5878,7 +5928,7 @@
    ],
    "size": [
     360,
-    918
+    954
    ],
    "flags": {},
    "order": 20,
@@ -6149,6 +6199,33 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -6194,7 +6271,10 @@
     0.0,
     "none",
     false,
-    ""
+    "",
+    "",
+    "",
+    "sRGB"
    ],
    "showAdvanced": true,
    "title": "Scene 2, lights"
@@ -6204,11 +6284,11 @@
    "type": "C2V_3DScene",
    "pos": [
     3900.0,
-    3112.0
+    3168.0
    ],
    "size": [
     330,
-    846
+    902
    ],
    "flags": {},
    "order": 21,
@@ -6493,6 +6573,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -6537,7 +6635,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "Scene 2, metal words"
@@ -9755,7 +9855,7 @@
    ],
    "size": [
     360,
-    918
+    954
    ],
    "flags": {},
    "order": 37,
@@ -10026,6 +10126,33 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -10071,7 +10198,10 @@
     0.0,
     "none",
     false,
-    ""
+    "",
+    "",
+    "",
+    "sRGB"
    ],
    "showAdvanced": true,
    "title": "Scene 3, lights"
@@ -10081,11 +10211,11 @@
    "type": "C2V_3DScene",
    "pos": [
     4450.0,
-    2280.0
+    2336.0
    ],
    "size": [
     330,
-    846
+    902
    ],
    "flags": {},
    "order": 38,
@@ -10370,6 +10500,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -10414,7 +10562,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "Scene 3, metal word"
@@ -10424,7 +10574,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     4450.0,
-    3186.0
+    3298.0
    ],
    "size": [
     400,
@@ -11426,7 +11576,7 @@
    "type": "C2V_ShapeLayer",
    "pos": [
     4450.0,
-    3636.0
+    3748.0
    ],
    "size": [
     360,
@@ -12680,7 +12830,7 @@
    "type": "C2V_3DPrimitive",
    "pos": [
     1880.0,
-    1882.0
+    1918.0
    ],
    "size": [
     400,
@@ -13802,7 +13952,7 @@
    ],
    "size": [
     360,
-    918
+    954
    ],
    "flags": {},
    "order": 56,
@@ -14073,6 +14223,33 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -14118,7 +14295,10 @@
     0.0,
     "none",
     false,
-    ""
+    "",
+    "",
+    "",
+    "sRGB"
    ],
    "showAdvanced": true,
    "title": "Scene 4, lights"
@@ -14132,7 +14312,7 @@
    ],
    "size": [
     330,
-    846
+    902
    ],
    "flags": {},
    "order": 57,
@@ -14417,6 +14597,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -14461,7 +14659,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "Scene 4, metal word"
@@ -14471,7 +14671,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     3900.0,
-    2236.0
+    2292.0
    ],
    "size": [
     400,
@@ -15472,7 +15672,7 @@
    "type": "C2V_ShapeLayer",
    "pos": [
     3900.0,
-    2686.0
+    2742.0
    ],
    "size": [
     360,

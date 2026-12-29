@@ -105,7 +105,7 @@ async function upload () {
         @pointerdown.capture.stop
       >
       <template #option="{ option }">
-        <img v-if="kind === 'image'" :src="host.thumbnail(option)" alt="" loading="lazy" class="cv:size-6 cv:shrink-0 cv:rounded-sm cv:object-cover">
+        <img v-if="kind === 'image' || kind === 'surroundings' && !/\.(hdr|exr)$/i.test(option)" :src="host.thumbnail(option)" alt="" loading="lazy" class="cv:size-6 cv:shrink-0 cv:rounded-sm cv:object-cover">
         <span class="cv:min-w-0 cv:flex-1 cv:truncate" :style="fonts && !option.startsWith('input:') ? { fontFamily: `'${option.replace('system: ', '')}'` } : undefined">{{ option }}</span>
       </template>
     </OptionPopover>

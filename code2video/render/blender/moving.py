@@ -112,6 +112,21 @@ def sequences(tree) -> list:
     return [n for n in tree.nodes if getattr(n, "image", None) and n.image.source in ("SEQUENCE", "MOVIE") and hasattr(n, "image_user")]
 
 
+def filled(mat) -> str:
+    end = mat and mat.node_tree and mat.node_tree.get_output_node("CYCLES")
+    if not end or not end.inputs["Volume"].is_linked:
+        return ""
+    face = end.inputs["Surface"]
+    return "inside" if face.is_linked and face.links[0].from_node.bl_idname != "ShaderNodeBsdfTransparent" else "open"
+
+
+def misty(ob) -> str:
+    if ob.type == "VOLUME" or gas(ob):
+        return "open"
+    found = {filled(s.material) for s in ob.material_slots}
+    return next((x for x in ("open", "inside") if x in found), "")
+
+
 def alive(mat) -> bool:
     return any(curves(t.animation_data) or sequences(t) for t in trees(mat.node_tree))
 
@@ -337,7 +352,9 @@ class Bake:
         self.mats = [m for m in bpy.data.materials if m.users and m.node_tree and alive(m)] if len(self.span) > 1 else []
         self.blinks = [o for o in sc.objects if any(c.data_path == "hide_render" for c in curves(o.animation_data))]
         self.only = [f"{m.name}: the material {OWN}" for m in self.mats if hidden_inside(m)]
-        self.only += [f"{o.name}: {VAPOUR}" for o in sc.objects if (o.type == "VOLUME" or gas(o)) and not o.hide_render]
+        mist = {o.name: air for o in sc.objects if not o.hide_render and (air := misty(o))}
+        self.only += [f"{name}: {VAPOUR}" for name, air in mist.items() if air == "open"]
+        self.air = next((x for x in ("open", "inside") if x in mist.values()), "")
         self.loose = any(loose(sc, o) for o in place)
         self.shapes: dict = {o.name: {"shapes": [], "order": [], "volume": o.type == "VOLUME" or gas(o)} for o in self.obs}
         self.dials: dict = {m.name: [] for m in self.mats}
@@ -465,7 +482,7 @@ def finish(bake: Bake, doc: dict | None, told: list[str]) -> dict:
     for name, rows in bake.changing().items():
         if name in index:
             dials[index[name]] = rows
-    head = {**bake.head, "nodes": nodes, "materials": dials, "shown": {names[k]: v for k, v in bake.seen.items() if k in names},
+    head = {**bake.head, "air": bake.air, "nodes": nodes, "materials": dials, "shown": {names[k]: v for k, v in bake.seen.items() if k in names},
             "told": told + bake.told, "only": bake.only + list(bake.crowded.values())}
     bake.writer.close(head)
     return head

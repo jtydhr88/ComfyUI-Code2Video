@@ -81,8 +81,8 @@ def test_clamp_holds_back_bounced_light():
 def test_other_engines_say_what_blender_alone_draws():
     objects = [o("primitive", seen_by_camera=False), o("lights", lights=[{**LAMP, "only": ["x"], "caustics": True}]), SIDE]
     for engine in ("pygfx", "raycast"):
-        said = [w for w in layer(engine, objects, bounces=30).warnings if "blender" in w]
-        assert said == ["3D: caustics, only, seen_by_camera, bounces: drawn by engine blender only"]
+        said = [w for w in layer(engine, objects, bounces=30, volume_bounces=9, noise_threshold=0.0).warnings if "blender" in w]
+        assert said == ["3D: caustics, only, seen_by_camera, bounces, volume_bounces, noise_threshold: drawn by engine blender only"]
         assert not [w for w in layer(engine, [o("primitive"), SIDE]).warnings if "blender" in w]
     assert layer("blender", objects, bounces=30).warnings == []
 
@@ -122,12 +122,12 @@ def test_the_nodes_pass_it_on():
     lamp = Lights3D.execute("spot", caustics=True, only="box, lid*").result[0]["params"]["lights"][0]
     assert lamp["caustics"] is True and lamp["only"] == ["box", "lid*"]
     assert not {"caustics", "only"} & set(Lights3D.execute("ambient", caustics=True, only="box").result[0]["params"]["lights"][0])
-    params = Scene3D.execute({"object0": box}, bounces=30, clamp=0.0).result[0]["params"]
-    assert (params["bounces"], params["clamp"]) == (30, 0.0)
+    params = Scene3D.execute({"object0": box}, bounces=30, clamp=0.0, volume_bounces=9, noise_threshold=0.0).result[0]["params"]
+    assert [params[k] for k in LP.LIMITS] == [30, 0.0, 9, 0.0]
     plain = Scene3D.execute({"object0": box}).result[0]["params"]
-    assert (plain["bounces"], plain["clamp"]) == (12, 10.0)
+    assert [plain[k] for k in LP.LIMITS] == [*LP.LIMITS.values()]
 
 
 def test_limits_keep_cycles_own_numbers_unless_told():
-    assert LP.limits({}) == {"bounces": 12, "clamp": 10.0}
-    assert np.allclose(list(LP.limits({"bounces": 3.0, "clamp": 0}).values()), [3, 0])
+    assert LP.limits({}) == {"bounces": 12, "clamp": 10.0, "volume_bounces": 8, "noise_threshold": 0.015}
+    assert np.allclose(list(LP.limits({"bounces": 3.0, "clamp": 0}).values()), [3, 0, 8, 0.015])

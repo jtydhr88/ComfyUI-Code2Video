@@ -1393,7 +1393,7 @@
      "type": "IMAGE",
      "required": false,
      "link": true,
-     "doc": "A 360 degree panorama that lights the scene and is mirrored in it, in place of env_preset."
+     "doc": "A 360 degree panorama that lights the scene and is mirrored in it, in place of env_preset. It is taken as an ordinary sRGB picture; for an .hdr or .exr file from Load Image set environment_color_space to linear. Several pictures with env_times are surroundings that change over time."
     },
     {
      "name": "environment_src",
@@ -1401,7 +1401,7 @@
      "required": false,
      "default": "",
      "advanced": true,
-     "doc": "The same from a picture in ComfyUI's input folder."
+     "doc": "The same from a picture, .hdr or .exr file in ComfyUI's input folder."
     },
     {
      "name": "env_intensity",
@@ -1470,6 +1470,33 @@
      "default": "",
      "advanced": true,
      "doc": "Engine blender: the lamp lights only the objects and groups with these names, e.g. bottle, label*; empty = everything."
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "required": false,
+     "default": "",
+     "advanced": true,
+     "doc": "Seconds at which each picture of environment is reached, e.g. 0, 5, 10: the surroundings go over from one to the next. Empty = the first picture all the time."
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "required": false,
+     "default": "",
+     "advanced": true,
+     "doc": "The same with files of ComfyUI's input folder, as text: [{t, src, easing}], e.g. [{\"t\": 0, \"src\": \"noon.hdr\"}, {\"t\": 10, \"src\": \"dusk.hdr\"}]."
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "required": false,
+     "default": "sRGB",
+     "options": [
+      "sRGB",
+      "linear"
+     ],
+     "doc": "What the values of the pictures in environment are. sRGB = an ordinary picture: png, jpg, webp or one made by a model. linear = light itself, as Load Image gives an .hdr or .exr file, dim or bright."
     }
    ],
    "outputs": [
@@ -3359,6 +3386,26 @@
      "max": 1000000000000000.0,
      "advanced": true,
      "doc": "Engine blender: the brightest one path of bounced light may add to a pixel; lower takes out single white dots and dims bounced light, 0 = no limit."
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "required": false,
+     "default": 8,
+     "min": 0,
+     "max": 1024,
+     "advanced": true,
+     "doc": "Engine blender: how many times light goes on inside fog, smoke and other volumes of the models; each time makes them brighter and softer. Thick white clouds take 32 and more, 0 = only light straight from the lamps and the surroundings."
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "required": false,
+     "default": 0.015,
+     "min": 0,
+     "max": 1,
+     "advanced": true,
+     "doc": "Engine blender: a pixel is finished before it has all its samples once its noise is below this; lower keeps fog and dark places exact and takes longer, 0 = every pixel takes all samples."
     }
    ],
    "outputs": [
@@ -18668,6 +18715,10 @@
     "sunset",
     "street_night",
     "indoor_lamps"
+   ],
+   "environment_color_space": [
+    "sRGB",
+    "linear"
    ]
   },
   "C2V_3DModel": {

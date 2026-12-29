@@ -266,11 +266,9 @@ class Scene3DLayer:
                     self.known |= {f: p["made_from"] for f in (src, d.get("blend"), p.get("time_file")) if f}
             elif kind in ("group", "emitter"):
                 pass
-            elif kind == "lights" and p.get("env_map"):
-                d["env_map"] = str(media_path(p["env_map"]))
-                files.append(d["env_map"])
-            elif kind == "lights" and p.get("env_preset") == STUDIO:
-                d["env_map"] = STUDIO
+            elif kind == "lights" and S.maps(p):
+                d["env_maps"] = [x if x == STUDIO else str(media_path(x)) for x in S.maps(p)]
+                files += [x for x in d["env_maps"] if x != STUDIO]
             elif kind not in ("camera", "lights"):
                 raise ValueError(f"{ol}: unknown 3D object kind")
             elif f["parent"] >= 0:
@@ -462,7 +460,7 @@ class Scene3DLayer:
                     bg = [x * c[3] for x in untoned(tuple(S.color_lin(p["background"])), p.get("tone_mapping", "neutral"))] + [c[3]]
                 under = [x * c[3] for x in S.color_lin(p["background"])] + [c[3]]
         self.lattice = 5 if cp.get("projection") == "fisheye" else 2
-        lit = S.lights(lights, shadows)
+        lit = S.lights(lights, shadows, t)
         cam, air = S.camera(cp, ctr, t, w / max(h, 1)), S.air(p, lit["lights"])
         rows = [self.sprites(op, t, m, a, cam, w * k, h * k, k, (air or {}).get("fog")) for op, m, a in emitters]
         parts = _b64(np.concatenate([np.zeros((0, 12), np.float32), *rows])) \

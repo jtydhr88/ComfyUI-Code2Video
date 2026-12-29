@@ -36,7 +36,7 @@ def studio_picture(light: np.ndarray):
 
 
 class Sky:
-    def __init__(self, scene, env: str | None, studio: dict | None):
+    def __init__(self, scene, env: list[str] | None, studio: dict | None):
         world = scene.world = bpy.data.worlds.new("c2v")
         world.use_nodes = True
         t = world.node_tree
@@ -52,16 +52,35 @@ class Sky:
         back = t.nodes["Background"]
         t.links.new(colour, back.inputs["Color"])
         t.links.new(math(t, "SUBTRACT", 1.0, seen), back.inputs["Strength"])
-        self.around = None
+        self.around, self.env, self.shown, self.kept = None, env, [], {}
         if env:
             around = node(t, "ShaderNodeMapping", way, vector_type="POINT")
-            img = studio_picture(decode(studio)) if env == STUDIO else picture(env)
-            tex = node(t, "ShaderNodeTexEnvironment", around.outputs[0], image=img)
+            self.studio = studio
+            self.shown = [node(t, "ShaderNodeTexEnvironment", around.outputs[0], image=self.map(0)) for _ in env[:2]]
+            seen_map = self.shown[0].outputs["Color"]
+            if len(env) > 1:
+                over = node(t, "ShaderNodeMix", 0.0, data_type="RGBA")
+                for n, i in zip(self.shown, (6, 7)):
+                    t.links.new(n.outputs["Color"], over.inputs[i])
+                seen_map, self.blend = over.outputs[2], over.inputs[0]
             strength = node(t, "ShaderNodeMix", seen, None, 1.0, 1.0)
-            glow = node(t, "ShaderNodeBackground", tex.outputs["Color"], strength.outputs[0])
+            glow = node(t, "ShaderNodeBackground", seen_map, strength.outputs[0])
             both = node(t, "ShaderNodeAddShader", back.outputs[0], glow.outputs[0])
             t.links.new(both.outputs[0], t.nodes["World Output"].inputs["Surface"])
             self.around, self.strength = around.inputs["Rotation"], strength.inputs["A"]
+
+    def map(self, i: int):
+        if i not in self.kept:
+            self.kept[i] = studio_picture(decode(self.studio)) if self.env[i] == STUDIO else picture(self.env[i])
+        return self.kept[i]
+
+    def show(self, maps: list[int], blend: float) -> None:
+        for n, i in zip(self.shown, maps):
+            if n.image != self.map(i):
+                n.image = self.map(i)
+        for i in [i for i in self.kept if i not in maps]:
+            bpy.data.images.remove(self.kept.pop(i))
+        put(self.blend, blend)
 
     def apply(self, L: dict) -> None:
         for dot, level, mean, slope in zip(self.dots, self.levels, L["ambient"], np.reshape(L["hemi"], (3, 3))):
@@ -72,6 +91,8 @@ class Sky:
         if self.around:
             put(self.around, (0.0, 0.0, -m.radians(L["env_map"]["rotation"])))
             put(self.strength, L["env_map"]["intensity"])
+        if len(self.shown) > 1:
+            self.show(L["env_map"]["maps"], L["env_map"]["blend"])
 
 
 class Lamps:

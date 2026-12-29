@@ -12,6 +12,7 @@ from comfy_api.latest import InputImpl, io, ui
 from ..families import font_findings
 from ..findings import LAYER, Finding, of_issues
 from ..kinds.core_3d import ENGINES
+from ..kinds.core_3d_checks import walk_objects
 from ..legible import small_text
 from ..placed import sight
 from ..plain import in_words, nowhere, report, told
@@ -19,6 +20,8 @@ from ..media import MediaError
 from ..render import render_frames, render_range, render_video, reuse
 from ..render.backend import PER_SCENE, drawn_with
 from ..render.blender.needed import blender_findings
+from ..render.native.three_d.passes import mirrored
+from ..render.native.three_d.radiance import FROM_SRGB
 from ..render.chrome import find_chrome
 from ..render.master import MASTERS, files
 from ..render.renderer import frame_count
@@ -278,6 +281,25 @@ class RenderLayer(io.ComfyNode):
         return io.NodeOutput(torch.from_numpy(rgb.copy()), torch.from_numpy(1.0 - rgba[..., 3]))
 
 
+def surroundings_findings(comp: dict) -> list[Finding]:
+    r, out = resolver(), []
+
+    def bright(ref) -> bool:
+        if not str(ref).endswith(".hdr") or not r.exists(ref):
+            return False
+        with open(r.resolve(ref), "rb") as f:
+            return FROM_SRGB.encode() in f.read(64)
+    for s in spans(comp, on_screen=False, mattes=True):
+        if s.layer.get("kind") != "scene3d" or mirrored(s.layer):
+            continue
+        for o, where in walk_objects((s.layer.get("params") or {}).get("objects")):
+            p = o.get("params") or {}
+            if o.get("kind") == "lights" and any(map(bright, [p.get("env_map"), *(k["src"] for k in p.get("env_maps") or [])])):
+                out.append(Finding("warning", s.start, f"layers[{s.path}].params.{where}.params.environment_color_space",
+                                   "a picture in environment is read as sRGB and has values above 1", "set environment_color_space to linear for an .hdr or .exr file"))
+    return out
+
+
 def look_findings(comp: dict) -> list[Finding]:
     out = []
     dur = float(comp["canvas"]["duration"])
@@ -296,7 +318,7 @@ def look_findings(comp: dict) -> list[Finding]:
         if ins and s.end > s.start and (s.end - s.start) / s.rate < busy - 1e-6:
             out.append(Finding("warning", s.start, where, f"is on screen {s.end - s.start:.2f}s, shorter than its enter "
                                f"+ exit ({busy * s.rate:.2f}s)", "longer duration or shorter animations"))
-    out += small_text(comp) + font_findings(comp)
+    out += small_text(comp) + font_findings(comp) + surroundings_findings(comp)
     if not comp.get("audio") and not any(s.layer.get("kind") == "video" and (s.layer.get("params") or {}).get("audio")
                                          for s in spans(comp)):
         out.append(Finding("info", None, "audio", f"no audio; the {dur:g}s video is silent", ""))

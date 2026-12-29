@@ -4,16 +4,19 @@
   const { DEG, vec } = c2v.scene3d;
 
   const KEY_FIELDS = ['position', 'target', 'up', 'roll', 'fov', 'near', 'far', 'ortho_height', 'image_circle'];
+  const between = (keys, t) => {
+    let i = 0;
+    while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
+    const j = Math.min(i + 1, keys.length - 1), a = keys[i], b = keys[j];
+    return [i, j, j === i || t <= a.t ? 0 : U.easingFn(a.easing || 'linear')(U.clamp01((t - a.t) / Math.max(b.t - a.t, 1e-9)))];
+  };
   const camState = (T, p, t) => {
     const s = {};
     for (const f of KEY_FIELDS) s[f] = p[f];
     s.quaternion = p.quaternion;
     const keys = Array.isArray(p.keys) ? p.keys.filter(k => k && typeof k.t === 'number') : [];
     if (!keys.length) return s;
-    let i = 0;
-    while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
-    const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
-    const k = b === a || t <= a.t ? 0 : U.easingFn(a.easing || 'linear')(U.clamp01((t - a.t) / Math.max(b.t - a.t, 1e-9)));
+    const [i, j, k] = between(keys, t), a = keys[i], b = keys[j];
     for (const f of KEY_FIELDS) {
       if (a[f] != null && b[f] != null) s[f] = U.lerp(a[f], b[f], k);
       else if (a[f] != null) s[f] = a[f];
@@ -57,5 +60,5 @@
     };
   };
 
-  Object.assign(c2v.scene3d, { buildCamera });
+  Object.assign(c2v.scene3d, { between, buildCamera });
 })();

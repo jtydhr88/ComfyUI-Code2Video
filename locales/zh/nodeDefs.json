@@ -5221,11 +5221,11 @@
       },
       "environment": {
         "name": "环境图",
-        "tooltip": "照亮场景并映在物体上的 360 度全景图，代替「内置环境」。参数名：environment"
+        "tooltip": "照亮场景并映在物体上的 360 度全景图，代替「内置环境」。接入的图片按普通 sRGB 图片读取；用加载图像节点读 .hdr 或 .exr 文件时，把「环境图色彩空间」设为 linear。一次接入多张图片并填写「环境图时间」，环境就会随时间变化。参数名：environment"
       },
       "environment_src": {
         "name": "环境图文件",
-        "tooltip": "同上，来自 ComfyUI 的 input 文件夹里的图片。参数名：environment_src"
+        "tooltip": "同上，来自 ComfyUI 的 input 文件夹里的图片、.hdr 或 .exr 文件。参数名：environment_src"
       },
       "env_intensity": {
         "name": "环境强度",
@@ -5254,6 +5254,18 @@
       "only": {
         "name": "只照这些对象",
         "tooltip": "blender 引擎：这盏灯只照这些名字的对象和组，例如 bottle, label*；留空 = 照所有对象。参数名：only"
+      },
+      "env_times": {
+        "name": "环境图时间（秒）",
+        "tooltip": "「环境图」里每张图片在第几秒出现，例如 0, 5, 10：环境从一张逐渐变到下一张。留空 = 一直用第一张。参数名：env_times"
+      },
+      "env_maps_json": {
+        "name": "随时间变化的环境（JSON）",
+        "tooltip": "同上，用 input 文件夹里的文件，写成文本：[{t, src, easing}]，例如 [{\"t\": 0, \"src\": \"noon.hdr\"}, {\"t\": 10, \"src\": \"dusk.hdr\"}]。参数名：env_maps_json"
+      },
+      "environment_color_space": {
+        "name": "环境图色彩空间",
+        "tooltip": "「环境图」里图片的数值代表什么。sRGB = 普通图片：png、jpg、webp 文件或模型生成的图；linear = 光的强度，用加载图像节点读 .hdr 或 .exr 文件时都选这一项，画面偏暗的也一样。参数名：environment_color_space"
       }
     },
     "outputs": {
@@ -5381,6 +5393,14 @@
       "clamp": {
         "name": "亮度钳制",
         "tooltip": "blender 引擎：一条反弹光最多给一个像素加多少亮度；调低能去掉零星的白点，反弹光也会变暗，0 = 不限制。参数名：clamp"
+      },
+      "volume_bounces": {
+        "name": "体积内反弹次数",
+        "tooltip": "blender 引擎：光在模型的雾、烟等体积里最多接着散射多少次；次数越多，体积越亮、越柔和。很厚的白云要 32 次以上，0 = 只有灯和环境直接照进来的光。参数名：volume_bounces"
+      },
+      "noise_threshold": {
+        "name": "噪点阈值",
+        "tooltip": "blender 引擎：一个像素的噪点低于这个值，就不再用完全部采样；调低后雾和暗处更准确，也更慢，0 = 每个像素都用完全部采样。参数名：noise_threshold"
       }
     },
     "outputs": {
