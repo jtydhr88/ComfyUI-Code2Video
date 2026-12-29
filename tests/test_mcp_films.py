@@ -102,7 +102,7 @@ def test_every_file_of_a_film_has_its_title(home):
     wf |= {"t": _film()["t"], "join": {"class_type": "ConcatenateVideo", "inputs": {"videos.video0": ["r1", 0], "videos.video1": ["r2", 0]}},
            "save": {"class_type": "SaveVideo", "inputs": {"video": ["join", 0], "filename_prefix": "video/ComfyUI"}}}
     editing.film({"op": "write", "film": "long", "title": "Long", "workflow": wf})
-    assert [prefix("long", k) for k in ("r1", "r2", "save")] == ["code2video/long/Long - 1 A", "code2video/long/Long - 2 End", "code2video/long/Long"]
+    assert [prefix("long", k) for k in ("r1", "r2", "save")] == ["code2video/long/Long - 1 A-B", "code2video/long/Long - 2 End", "code2video/long/Long"]
     assert films.file_name(' .."?*" ', "tea") == "tea"
 
 
