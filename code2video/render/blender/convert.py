@@ -6,6 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
+from ... import modelcache
 from .. import shaders
 from ..reuse import content
 from ..workers import WorkerError, watched
@@ -30,7 +31,7 @@ def files_of(src: Path, folder: Path) -> list[Path]:
     return [Path(f) for f in json.loads(listed.read_text(encoding="utf-8"))] if listed.is_file() else []
 
 
-def converted(src: Path, folder: Path) -> tuple[Path, Path]:
+def converted(src: Path, folder: Path, owner=None) -> tuple[Path, Path]:
     try:
         blender = ".".join(map(str, find_blender().version))
     except FileNotFoundError as e:
@@ -40,7 +41,7 @@ def converted(src: Path, folder: Path) -> tuple[Path, Path]:
     def named() -> tuple[Path, Path]:
         stem = f"{listed.stem}-{_tag([(str(f), content(f)) for f in files_of(src, folder)])}-{blender}-v{VERSION}"
         return folder / f"{stem}.glb", folder / f"{stem}.blend"
-    if listed.is_file() and all(f.is_file() for f in named()):
+    if listed.is_file() and modelcache.hold(named(), owner):
         return named()
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
@@ -57,6 +58,9 @@ def converted(src: Path, folder: Path) -> tuple[Path, Path]:
             BLENDER.lock.release()
         made[2].write_text(json.dumps(files), encoding="utf-8")
         os.replace(made[2], listed)
-        for f, dst in zip(made, named()):
+        out = named()
+        modelcache.hold(out, owner)
+        for f, dst in zip(made, out):
             os.replace(f, dst)
-    return named()
+    modelcache.trim(folder)
+    return out

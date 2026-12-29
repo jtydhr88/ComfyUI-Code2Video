@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from . import modelcache
 from .render.native.raycast import api
 
 SIZE = 512
@@ -137,11 +138,11 @@ def split(att: dict[str, np.ndarray], idx: np.ndarray, longest: float) -> tuple[
         idx = np.concatenate(parts)
 
 
-def model(src: Path, kind: str, strength: float, folder: Path) -> Path:
+def model(src: Path, kind: str, strength: float, folder: Path, owner=None) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     tag = hashlib.sha1(f"{src.resolve()}|{src.stat().st_mtime_ns}".encode()).hexdigest()[:12]
     out = folder / f"c2v-model-{src.stem}-{tag}-{kind}-{round(strength, 3)}-v{VERSION}.glb"
-    if out.is_file():
+    if modelcache.hold((out,), owner):
         return out
     if src.suffix.lower() != ".glb":
         raise ValueError(f"surface {kind!r} needs a GLB model; {src.name} is {src.suffix} (convert it with "
@@ -224,6 +225,7 @@ def model(src: Path, kind: str, strength: float, folder: Path) -> Path:
     tmp = out.with_suffix(".tmp")
     tmp.write_bytes(blob)
     tmp.replace(out)
+    modelcache.trim(folder)
     return out
 
 

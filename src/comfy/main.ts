@@ -13,13 +13,13 @@ import { followParticlePreset } from './particlePreset'
 import { openAsSaved, opened } from './nodeSize'
 import { showPromotedWidgets } from './promotedWidgets'
 import { showReport } from './report'
-import { EDITOR_SETTINGS } from './settings'
+import { EDITOR_SETTINGS, MODEL_CACHE } from './settings'
 import { followChoices } from './shownInputs'
 import { customWidgets } from './vueWidgets'
 
 app.registerExtension({
   name: 'Code2Video.Editors',
-  settings: EDITOR_SETTINGS as ComfyExtension['settings'],
+  settings: [...EDITOR_SETTINGS, MODEL_CACHE] as unknown as ComfyExtension['settings'],
   getCustomWidgets: () => customWidgets(),
   beforeRegisterNodeDef (_type, def) {
     giveWidgets(def as Parameters<typeof giveWidgets>[0])

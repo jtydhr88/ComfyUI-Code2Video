@@ -666,6 +666,10 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
   made real, linked data brought in and every object's world matrix written on it, which the worker appends from. The worker drops its
   scenes for it and loads them again when they are next drawn. Blender also lists the files the `.blend` uses (pictures, libraries, libraries
   of libraries); the list is kept beside the conversion, and their contents are in its name, in `reuse.keep` and in the fingerprints of the nodes and the preview.
+  The one copy of each conversion is in `<media store>/cache/blend/`, with the GLBs `surface3d.model` makes; a prepared composition names it by its hash
+  (`MediaResolver.refer`). When a model is added and when ComfyUI starts, `modelcache.trim` deletes the conversions used longest ago (access time, set at each use)
+  until the folder fits the setting `Code2Video.ModelCache`. A `.hold` file per user, named with its process, keeps a conversion for as long as the resolver that
+  asked for it lives, which a prepared composition and its session hold.
 - `looks.py` sets tint, metalness, roughness, emission and part colours on the Principled nodes, as a factor on whatever is linked there;
   opacity mixes the whole surface with a transparent one, and so are the backs of a GLB's single-sided materials to camera rays. OBJ, STL and PLY get the raycast engine's materials.
 

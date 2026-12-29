@@ -107,7 +107,7 @@ def _stamps(made) -> list:
 def keep(key: str, video: str | Path, resolver, made=()) -> None:
     f = _entry(key)
     f.parent.mkdir(parents=True, exist_ok=True)
-    read = [p for p in resolver.used if p.parent != resolver.store]
+    read = [p for p in resolver.used if not p.is_relative_to(resolver.store)]
     tmp = f.with_suffix(f".{os.getpid()}")
     tmp.write_text(json.dumps({"video": str(video), "files": {str(p): content(p) for p in (Path(video), *read)},
                                "made": [str(p) for p in made], "stamps": _stamps(made)}), encoding="utf-8")

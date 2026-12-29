@@ -55,21 +55,21 @@ def _prepare_scene(layer: dict, ctx) -> None:
             made = surface3d.ensure(op["surface"], float(op.get("surface_strength", 1.0)), ctx.resolver.cache / "surface")
             for key, f in made.items():
                 if not op.get(key):
-                    ref = ctx.resolver.store_file(f)
+                    ref = ctx.resolver.refer(f)
                     op[key] = ref
             o["params"] = op
         if o.get("kind") == "model" and ctx.resolver.resolve(op["src"]).suffix.lower() == ".blend":
             src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.cache / "blend"
-            glb, blend = convert.converted(src, folder)
+            glb, blend = convert.converted(src, folder, ctx.resolver)
             ctx.resolver.used.update(convert.files_of(src, folder))
             if p.get("engine") == "blender" and op.get("surface", "none") == "none":
-                op["blend_file"] = ctx.resolver.store_file(blend)
+                op["blend_file"] = ctx.resolver.refer(blend)
                 ctx.url_for(op["blend_file"])
-            op["src"] = ctx.resolver.store_file(glb)
+            op["src"] = ctx.resolver.refer(glb)
         if o.get("kind") == "model" and op.get("surface", "none") != "none":
             made = surface3d.model(ctx.resolver.resolve(op["src"]), op["surface"], float(op.get("surface_strength", 1.0)),
-                                   ctx.resolver.cache / "surface")
-            op["src"] = ctx.resolver.store_file(made)
+                                   ctx.resolver.cache / "blend", ctx.resolver)
+            op["src"] = ctx.resolver.refer(made)
             o["params"] = op
         kind = REGISTRY.get("object3d", o.get("kind"))
         for prm in kind.params if kind else ():
@@ -106,7 +106,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
     for (family, weight), chars in fonts.items():
         made = typeface.ensure(family, weight, chars, ctx.resolver.cache / "typeface", ctx.resolver)
         if made is not None:
-            ref = ctx.resolver.store_file(made)
+            ref = ctx.resolver.refer(made)
             ctx.url_for(ref)
             p["typefaces"] = {**(p.get("typefaces") or {}), f"{family}:{weight}": ref}
 

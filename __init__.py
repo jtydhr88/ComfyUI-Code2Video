@@ -4,14 +4,16 @@ WEB_DIRECTORY = "./web/js"
 def _add_routes() -> None:
     from server import PromptServer
 
-    from .code2video import example_media, forms, input_files
+    from .code2video import example_media, forms, input_files, modelcache
     from .code2video.mcp import register
+    from .code2video.media import MediaResolver
     from .code2video.preview.routes import add_routes
     add_routes(PromptServer.instance.routes)
     example_media.add_routes(PromptServer.instance.routes)
     input_files.add_routes(PromptServer.instance.routes)
     forms.add_routes(PromptServer.instance.routes)
     register(PromptServer.instance)
+    modelcache.trim(MediaResolver().cache / "blend")
 
 
 async def comfy_entrypoint():

@@ -40,6 +40,7 @@ code2video/
     build.py                     helpers that build entries; append() for modifier nodes
     export.py                    writes web/runtime/schema.json
   media.py                       media references, media store, video probing and frame extraction
+  modelcache.py                  size limit of the converted 3D models, least recently used first
   animeval.py                    every anim kind sampled in Python (the runtime's functions), for audio automation
   audiofeatures.py               envelopes, bands, waveform peaks, beat tracking
   speech.py                      word lookup, sentence / phrase starts, Whisper transcription

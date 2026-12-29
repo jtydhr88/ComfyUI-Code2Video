@@ -46,6 +46,15 @@ def kept(name: str) -> Path:
     return Path(folder_paths.get_system_user_directory("code2video")) / name
 
 
+def settings() -> dict:
+    try:
+        import folder_paths
+    except ImportError:
+        return {}
+    file = Path(folder_paths.get_public_user_directory("default")) / "comfy.settings.json"
+    return json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+
+
 def plain_ref(ref: str) -> str:
     m = ANNOTATED.fullmatch(ref)
     return f"{m[2]}:{m[1].replace(os.sep, '/')}" if m else ref
@@ -61,6 +70,7 @@ class MediaResolver:
         self.store = Path(store)
         self.allow_files = allow_files
         self.used: set[Path] = set()
+        self.made: dict[str, Path] = {}
 
     @property
     def cache(self) -> Path:
@@ -77,7 +87,7 @@ class MediaResolver:
             raise MediaError(f"not a media reference: {ref!r}")
         scheme, rest = ref.split(":", 1)
         if scheme == "sha256":
-            p = self.store / rest
+            p = self.made.get(rest) or self.store / rest
             if "/" in rest or "\\" in rest or not p.is_file():
                 raise MediaError(f"media {ref} is not in the media store {self.store}")
             return p
@@ -133,6 +143,12 @@ class MediaResolver:
                 h.update(chunk)
         name = f"{h.hexdigest()}{path.suffix.lower()}"
         self._keep(name, lambda part: shutil.copyfile(path, part))
+        return f"sha256:{name}"
+
+    def refer(self, path: Path) -> str:
+        from .render.reuse import content
+        name = f"{content(path)}{path.suffix.lower()}"
+        self.made[name] = path
         return f"sha256:{name}"
 
     def ref_for_path(self, path: str | Path) -> str:

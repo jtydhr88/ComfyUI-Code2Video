@@ -52,6 +52,7 @@ class Prepared:
     warnings: list[str]
     report: Any = None
     drawn: dict[str, Any] = field(default_factory=dict)
+    resolver: MediaResolver | None = None
 
 
 MEDIA_TYPES = ("media", "media_list")
@@ -170,7 +171,7 @@ def prepare(comp: dict, *, values: dict | None = None, resolver: MediaResolver |
     def url_for(ref: str) -> str:
         if ref not in media:
             path = resolver.resolve(ref)
-            rel = f"m/{len(media)}/{path.name}"
+            rel = f"m/{len(media)}/{ref.removeprefix('sha256:') if ref.startswith('sha256:') else path.name}"
             files[rel] = path
             media[ref] = "/" + rel
         return media[ref]
@@ -213,4 +214,4 @@ def prepare(comp: dict, *, values: dict | None = None, resolver: MediaResolver |
         url_for(ref)
     audio = plan_audio(resolved, resolver, warnings)
     options = {"media": media, "videoFrames": frames, "fonts": fonts}
-    return Prepared(resolved, options, files, {"vf": resolver.cache / "frames"}, audio, warnings, report, ctx.drawn)
+    return Prepared(resolved, options, files, {"vf": resolver.cache / "frames"}, audio, warnings, report, ctx.drawn, resolver)

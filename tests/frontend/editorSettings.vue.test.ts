@@ -14,7 +14,7 @@ vi.mock('../../src/comfy/app', () => ({
 
 import type { ComfyApp, ComfyNode, Widget } from '../../src/comfy/app'
 import { openAsSaved, refit } from '../../src/comfy/nodeSize'
-import { EDITOR_SETTINGS } from '../../src/comfy/settings'
+import { EDITOR_SETTINGS, MODEL_CACHE } from '../../src/comfy/settings'
 import { customWidgets, VUE_WIDGETS } from '../../src/comfy/vueWidgets'
 
 const VALUES: Record<string, string> = {
@@ -68,6 +68,11 @@ describe('editor settings', () => {
       expect(s).toMatchObject({ type: 'boolean', defaultValue: false, name: expect.any(String), tooltip: expect.any(String) })
       expect(zh).toHaveProperty(s.id.replaceAll('.', '_'))
     }
+  })
+
+  it('the space for converted models is a number of GB, translated', () => {
+    expect(MODEL_CACHE).toMatchObject({ id: 'Code2Video.ModelCache', type: 'number', defaultValue: 10, name: expect.any(String), tooltip: expect.any(String) })
+    expect(zh).toHaveProperty('Code2Video_ModelCache')
   })
 
   it.each(Object.keys(VALUES).filter((t) => t !== 'C2V_FILL'))('%s off: the native widget holds the value, no editor element', (type) => {
