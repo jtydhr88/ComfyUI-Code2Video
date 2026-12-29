@@ -3,7 +3,7 @@ from __future__ import annotations
 from ....kinds.core_3d import names
 from .parts import matches
 
-LIMITS = {"bounces": 12, "clamp": 10.0}
+LIMITS = {"bounces": 12, "clamp": 10.0, "volume_bounces": 8, "noise_threshold": 0.015}
 
 
 def of(p: dict) -> dict:

@@ -28,6 +28,7 @@ from .studio import STUDIO, light
 
 NOT_DRAWN = "toon and unlit shading, matcaps, outlines, the blend option and wireframes are drawn by the pygfx engine; " \
             "blender draws those surfaces as the standard material"
+HAZE = ("inside", "open")
 ALWAYS_SHADED = "receive_shadow off has no effect with the blender engine: light that is blocked does not arrive"
 FULL = re.compile(r"out[ _]of[ _].*memory", re.I)
 GPU_FULL = "the graphics card has no memory left for Blender to draw this scene with. Free the memory that ComfyUI's models take, " \
@@ -92,7 +93,15 @@ class BlenderLayer(Scene3DLayer):
                 o["inst"] = self.copies(i, o["inst"])
         for x in (*st["lights"]["lights"], *st["lights"]["rects"]):
             x["only"] = LP.chosen(self.flat, x["only"])
-        return {**st, "paths": LP.limits(self.params)}
+        return {**st, **self.haze(st)}
+
+    def haze(self, st: dict) -> dict:
+        seen = [(d, o.get("params") or {}) for d, o, s in zip(self.desc["objects"], self.objects, st["objects"]) if s and s["vis"]]
+        haze = max((p.get("air", "") for _, p in seen), key=("", *HAZE).index, default="")
+        clear = not (st["air"] or {}).get("fog") and not any(d.get("material") == "shadow" for d, _ in seen)
+        paths = LP.limits(self.params)
+        return {"haze": haze, "sky_inside": haze == "open" and clear and bool((st["lights"]["env_map"] or {}).get("background")),
+                "paths": paths if haze else {**paths, "volume_bounces": 0}}
 
     def copies(self, i: int, inst: dict) -> dict:
         key = json.dumps(inst, sort_keys=True)
@@ -137,15 +146,13 @@ class BlenderLayer(Scene3DLayer):
         finally:
             self.params = params
 
-    def drawn(self, op: str, t: float, w: int, h: int, opened: tuple | None) -> tuple[np.ndarray, dict]:
-        box = {}
-
+    def drawn(self, op: str, layers: int, t: float, w: int, h: int, opened: tuple | None) -> np.ndarray:
         def build():
             before = self.before(opened, w, h) if opened else None
-            st = box["st"] = self.state(max(t, 0.0), w, h)
+            st = self.state(max(t, 0.0), w, h)
             return {"state": st, "opened": before, "w": w, "h": h, "samples": int(self.params["samples"])}
-        _, buf = self._call(op, build, (h, w * 4))
-        return buf.reshape(-1).view(np.float32).reshape(h, w, 4).copy(), box["st"]
+        _, buf = self._call(op, build, (layers * h, w * 4))
+        return buf.reshape(-1).view(np.float32).reshape(layers, h, w, 4).copy()
 
     @cached_property
     def sky(self) -> list[str]:
@@ -175,7 +182,7 @@ class BlenderLayer(Scene3DLayer):
     def frame(self, t: float, w: int, h: int, opened: tuple[float, dict] | None = None) -> np.ndarray:
         before = self.before(opened, w, h) if opened else None
         st = self.state(max(t, 0.0), w, h, False)
-        seen = bool((st["lights"]["env_map"] or {}).get("background"))
+        behind = bool((st["lights"]["env_map"] or {}).get("background")) and not st["sky_inside"]
         shown = [o for o in st["objects"] if o and o["vis"]]
         if any(o.get("toon") or o["wire"] for o in shown):
             self.warn(NOT_DRAWN)
@@ -183,22 +190,27 @@ class BlenderLayer(Scene3DLayer):
             self.warn(ALWAYS_SHADED)
         name = self.name(w, h, st, before)
         if name != self.last[0]:
-            self.last = name, [self.light(op, Store.key(name, op), t, w, h, opened) for op in ("frame", "surroundings")[:1 + seen]]
-        return finished(*self.last[1], None, st, self.form) if not seen else finished(*self.last[1], st, self.form)
+            front = self.light(("frame", "volume") if st["haze"] else ("frame",), name, t, w, h, opened)[0]
+            self.last = name, [front, self.light(("surroundings",), name, t, w, h, opened)[0] if behind else None]
+        return finished(*self.last[1], st, self.form)
 
-    def light(self, op: str, name: str, t: float, w: int, h: int, opened: tuple | None) -> np.ndarray:
-        if self.shot and (img := self.shot.get(name, w, h)) is not None:
-            return img
-        kept = self.store and self.store.get(self.group, name, w, h).result()
-        img = kept[1] if kept else self.drawn(op, t, w, h, opened)[0].astype(np.float16)
-        if self.shot:
-            self.shot.put(name, img)
-        elif self.store and not kept:
-            self.store.put(self.group, name, {}, img)
-        return img
+    def light(self, layers: tuple, name: str, t: float, w: int, h: int, opened: tuple | None) -> list[np.ndarray]:
+        names = [Store.key(name, x) for x in layers]
+        finished_before = [self.shot and self.shot.get(n, w, h) for n in names]
+        if all(x is not None for x in finished_before):
+            return finished_before
+        kept = [self.store and self.store.get(self.group, n, w, h).result() for n in names]
+        whole = all(kept)
+        imgs = [k[1] for k in kept] if whole else [*self.drawn(layers[0], len(layers), t, w, h, opened).astype(np.float16)]
+        for layer, n, img in zip(layers, names, imgs):
+            if self.shot:
+                self.shot.put(n, img, layer)
+            elif self.store and not whole:
+                self.store.put(self.group, n, {"layer": layer}, img)
+        return imgs
 
     def linear(self, t: float, w: int, h: int) -> np.ndarray:
-        img = self.drawn("frame", t, w, h, None)[0]
+        img = self.drawn("frame", 1 + bool(self.state(max(t, 0.0), w, h, False)["haze"]), t, w, h, None)[0]
         return np.maximum(img[..., :3], 0) / np.maximum(img[..., 3:], 1e-6)
 
 
@@ -241,7 +253,7 @@ def finished(img: np.ndarray, behind: np.ndarray | None, st: dict, form: str) ->
     else:
         under = torch.from_numpy(behind.astype(np.float32)).to(dev)
         ground = torch.cat([encode(under[..., :3], top), under[..., 3:]], -1)
-    whole = bool(st["bloom"] or st["particles"] or st["camera"]["dof"])
+    whole = bool(st["bloom"] or st["particles"] or st["camera"]["dof"] or st["haze"] == "open")
     if whole:
         rgb, a = rgb + under[..., :3] * (1 - a), a + under[..., 3:] * (1 - a)
     rgb = encode(tone(rgb / a.clamp_min(1e-12), post["tone"], post["exposure"]), top) * a

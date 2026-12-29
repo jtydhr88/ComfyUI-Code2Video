@@ -82,6 +82,13 @@ def plain(doc: dict, dials: dict) -> None:
             m.setdefault("pbrMetallicRoughness", {}).setdefault("baseColorFactor", [1, 1, 1, 1])[3] = 1.0
 
 
+def unseen(doc: dict) -> bool:
+    mist = [m for m in doc.get("materials") or [] if moving.filled(bpy.data.materials.get(m.get("name", ""))) == "open"]
+    for m in mist:
+        m.update(pbrMetallicRoughness={"baseColorFactor": [1, 1, 1, 0]}, alphaMode="MASK")
+    return bool(mist)
+
+
 def write_moving(bake, glb: str, told: list[str], how: dict) -> None:
     bake.stand()
     write_glb(glb, **how)
@@ -94,6 +101,7 @@ def write_moving(bake, glb: str, told: list[str], how: dict) -> None:
     if not clip.moves["channels"]:
         clip.still(head["count"] / head["fps"])
     plain(doc, head["materials"])
+    unseen(doc)
     gltf_file.write(doc, clip.close(), Path(glb).with_suffix(""))
 
 
@@ -107,6 +115,9 @@ def convert(src: str, glb: str, blend: str, time: str) -> list[str]:
         sc = opened(src)[0]
     else:
         write_glb(glb, **how)
+        doc, chunks = gltf_file.read(glb)
+        if unseen(doc):
+            gltf_file.write(doc, chunks, Path(glb).with_suffix(""))
         moving.finish(bake, None, told)
     loosen(sc)
     absolute()

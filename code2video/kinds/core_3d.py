@@ -151,6 +151,11 @@ register("layer", "scene3d", [
       "glass behind glass turns black. Glossy and matt surfaces take a third of it.", min=0, max=1024, animatable=False),
     P("clamp", "number", 10.0, "Engine blender: the brightest one path of bounced light may add to a pixel; lower takes out single "
       "white dots and dims bounced light, 0 = no limit.", min=0, animatable=False),
+    P("volume_bounces", "int", 8, "Engine blender: how many times light goes on inside fog, smoke and other volumes of the models; each time makes "
+      "them brighter and softer. Thick white clouds take 32 and more, 0 = only light straight from the lamps and the surroundings.",
+      min=0, max=1024, animatable=False),
+    P("noise_threshold", "number", 0.015, "Engine blender: a pixel is finished before it has all its samples once its noise is below this; lower keeps "
+      "fog and dark places exact and takes longer, 0 = every pixel takes all samples.", min=0, max=1, animatable=False),
     P("fog", "color", "", "Colour of the fog; empty = no fog. Objects fade into it between fog_near and fog_far."),
     P("fog_near", "number", 5.0, "Distance where the fog starts.", min=0, unit="scene"),
     P("fog_far", "number", 30.0, "Distance where the fog is complete.", min=0, unit="scene"),

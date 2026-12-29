@@ -9,7 +9,7 @@ import numpy as np
 from . import apply, build, instances
 from .lights import Lamps, Sky
 from .models import Model
-from .post import Post
+from .post import Post, pixels
 from .sprites import Sprites
 
 ENOUGH = 0.015
@@ -32,18 +32,14 @@ def render(sc, w: int, h: int, samples: int) -> np.ndarray:
     r = sc.render
     r.resolution_x, r.resolution_y, r.filepath, sc.cycles.samples = w, h, str(path), samples
     bpy.ops.render.render(write_still=True, scene=sc.name)
-    img = bpy.data.images.load(str(path))
-    out = np.empty(w * h * 4, np.float32)
-    img.pixels.foreach_get(out)
-    bpy.data.images.remove(img)
-    path.unlink()
-    return out.reshape(h, w, 4)[::-1]
+    return pixels(path, w, h)
 
 
-def limit(c, bounces: int, clamp: float) -> None:
+def limit(c, bounces: int, clamp: float, volume_bounces: int, noise_threshold: float) -> None:
     c.max_bounces = c.transmission_bounces = bounces
     c.diffuse_bounces = c.glossy_bounces = ceil(bounces / 3)
     c.transparent_max_bounces, c.sample_clamp_indirect = max(8, ceil(2 * bounces / 3)), clamp
+    c.volume_bounces, c.use_adaptive_sampling, c.adaptive_threshold = volume_bounces, noise_threshold > 0, noise_threshold
 
 
 def shapes(it: dict) -> list:
@@ -99,7 +95,7 @@ class Stage:
         self.sky.apply(lights)
         self.lamps.apply(lights, air.get("volumes") or [], [shapes(it) for it in self.items])
         limit(self.scene.cycles, **state["paths"])
-        self.post.apply(air.get("fog"), state["bloom"], shadow or 1.0)
+        self.post.apply(air.get("fog"), state["bloom"], shadow or 1.0, bool(state["haze"]))
         if self.sprites:
             self.sprites.apply(state["particles"], state["camera"])
         apply.camera(self.scene.camera, state["camera"], w, h)
@@ -125,7 +121,9 @@ class Stage:
     def frame(self, state: dict, w: int, h: int, samples: int, opened: dict | None) -> np.ndarray:
         self.expose(state, w, h, opened)
         self.scene.cycles.film_transparent_glass = not (state["lights"]["env_map"] or {}).get("background")
-        return render(self.scene, w, h, samples)
+        self.scene.render.film_transparent = not state["sky_inside"]
+        img = render(self.scene, w, h, samples)
+        return np.stack([img, self.post.volume(w, h)]) if state["haze"] else img
 
     def surroundings(self, state: dict, w: int, h: int, samples: int, opened: dict | None) -> np.ndarray:
         self.expose(state, w, h, opened)

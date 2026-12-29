@@ -97,7 +97,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
                 if op.pop("surface", "none") != "none":
                     ctx.warnings.append(f"{src.name}: surface covers models that stand still; this one moves by itself and keeps its own materials")
             if p.get("engine") == "blender" and op.get("surface", "none") == "none":
-                op["blend_file"] = ctx.resolver.store_file(blend)
+                op["blend_file"], op["air"] = ctx.resolver.store_file(blend), made.head["air"]
                 ctx.url_for(op["blend_file"])
             op["src"] = ctx.resolver.store_file(glb)
         if o.get("kind") == "model" and op.get("surface", "none") != "none":

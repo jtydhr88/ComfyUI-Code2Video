@@ -290,14 +290,16 @@ class Scene3D(io.ComfyNode):
                     o("fog"), o("fog_near"), o("fog_far"),
                     o("ambient_occlusion"), o("ao_radius", advanced=True),
                     o("bloom"), o("bloom_threshold"), o("bloom_radius"), o("ray_traced_shadows", advanced=True),
-                    o("samples", advanced=True), o("bounces", advanced=True), o("clamp", advanced=True)],
+                    o("samples", advanced=True), o("bounces", advanced=True), o("clamp", advanced=True),
+                    o("volume_bounces", advanced=True), o("noise_threshold", advanced=True)],
             outputs=[Layer.Output("layer")])
 
     @classmethod
     def execute(cls, objects, start=0.0, duration=0.0, tone_mapping="neutral", shadows="off", shadow_map_size=2048,
                 engine="pygfx", reflection=0.0, reflection_y=0.0, reflection_blur=0.004,
                 fog="", fog_near=5.0, fog_far=30.0, ambient_occlusion=0.0, ao_radius=0.25, bloom=0.0,
-                bloom_threshold=1.0, bloom_radius=0.04, samples=128, bounces=12, clamp=10.0, **kw) -> io.NodeOutput:
+                bloom_threshold=1.0, bloom_radius=0.04, samples=128, bounces=12, clamp=10.0,
+                volume_bounces=8, noise_threshold=0.015, **kw) -> io.NodeOutput:
         objs = ordered(objects)
         if not objs:
             raise ValueError("3D Scene: connect at least one object")
@@ -310,7 +312,8 @@ class Scene3D(io.ComfyNode):
             p.update(bloom=bloom, bloom_threshold=bloom_threshold, bloom_radius=bloom_radius)
         for k, v, d in (("tone_mapping", tone_mapping, "neutral"), ("shadows", shadows, "off"),
                         ("shadow_map_size", shadow_map_size, 2048),
-                        ("engine", engine, "pygfx"), ("samples", samples, 128), ("bounces", bounces, 12), ("clamp", clamp, 10.0)):
+                        ("engine", engine, "pygfx"), ("samples", samples, 128), ("bounces", bounces, 12), ("clamp", clamp, 10.0),
+                        ("volume_bounces", volume_bounces, 8), ("noise_threshold", noise_threshold, 0.015)):
             if v != d:
                 p[k] = v
         if reflection <= 0:
