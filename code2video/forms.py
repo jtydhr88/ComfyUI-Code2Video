@@ -67,7 +67,7 @@ def model_names(src: str) -> dict[str, list[str]]:
     media = MediaResolver(allow_files=False)
     path = media.resolve(src)
     if path.suffix.lower() in BLENDER_EXT:
-        path = converted(path, media.cache / "blend")[0]
+        path = converted(path, media.cache / "blend", media)[0]
     if path.suffix.lower() not in (".glb", ".gltf"):
         return {"clips": [], "parts": []}
     d = _doc(str(path))

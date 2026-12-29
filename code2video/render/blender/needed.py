@@ -12,11 +12,11 @@ CHANGE = "bake it in Blender and save the file, set engine to blender where only
 INSTEAD = "install Blender, or draw it with pygfx or raycast: engine of the 3D Scene, engine_3d of Render Composition"
 
 
-def standing(src, folder, engine: str) -> list[str]:
+def standing(src, resolver, engine: str) -> list[str]:
     from .convert import converted
     from .timed_file import opened
     try:
-        return opened(str(converted(src, folder)[2])).notes(engine)
+        return opened(str(converted(src, resolver.cache / "blend", resolver)[2])).notes(engine)
     except ValueError as e:
         return [str(e)]
 
@@ -43,4 +43,4 @@ def blender_findings(comp: dict, resolver=None) -> list[Finding]:
     if resolver is None:
         return []
     return [Finding("warning", t, at, f"{plain_ref(src)}: {note}", CHANGE) for t, at, src, engine in models if resolver.exists(src)
-            for note in standing(resolver.resolve(src), resolver.cache / "blend", engine)]
+            for note in standing(resolver.resolve(src), resolver, engine)]

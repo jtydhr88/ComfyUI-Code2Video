@@ -41260,6 +41260,7 @@ const Code2Video_Editors_Fill = { "name": "Show the gradient editor", "tooltip":
 const Code2Video_Editors_Path = { "name": "Show the path editor", "tooltip": "On the path inputs of Motion Path, Text, Shape and Mask. When off, the path is a text field. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
 const Code2Video_Editors_Code = { "name": "Show the GLSL code editor", "tooltip": "On Shader Layer and Custom Effect. When off, the code is a plain text box. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
 const Code2Video_ModelScripts = { "name": "Let agents build models with scripts in 3D applications", "tooltip": "An agent hands a script to the tool c2v_model, which runs it in the Blender installed on this computer and keeps the model with the film. When off, the tool answers that it is turned off." };
+const Code2Video_ModelCache = { "name": "Disk space for converted 3D models (GB)", "tooltip": "3D scenes draw .blend and other 3D files from copies that Blender makes in ComfyUI's temp folder. Above this size the copies used longest ago are deleted; a model that needs its copy again gets a new one. Copies in use stay." };
 const texts$1 = {
   Code2Video_Editors_Composition,
   Code2Video_Editors_Keyframes,
@@ -41267,7 +41268,8 @@ const texts$1 = {
   Code2Video_Editors_Fill,
   Code2Video_Editors_Path,
   Code2Video_Editors_Code,
-  Code2Video_ModelScripts
+  Code2Video_ModelScripts,
+  Code2Video_ModelCache
 };
 const EDITORS = {
   C2V_COMPOSITION_EDITOR: "Composition",
@@ -41291,6 +41293,14 @@ const MODEL_SCRIPTS = {
   ...texts$1.Code2Video_ModelScripts,
   type: "boolean",
   defaultValue: true
+};
+const MODEL_CACHE = {
+  id: "Code2Video.ModelCache",
+  category: ["Code2Video", "3D applications", "ModelCache"],
+  ...texts$1.Code2Video_ModelCache,
+  type: "number",
+  defaultValue: 10,
+  attrs: { min: 1, step: 1 }
 };
 function editorShown(type2) {
   return setting(`Code2Video.Editors.${EDITORS[type2]}`, false);
@@ -42483,7 +42493,7 @@ function showReport(node) {
 }
 app.registerExtension({
   name: "Code2Video.Editors",
-  settings: [...EDITOR_SETTINGS, MODEL_SCRIPTS],
+  settings: [...EDITOR_SETTINGS, MODEL_SCRIPTS, MODEL_CACHE],
   getCustomWidgets: () => customWidgets(),
   beforeRegisterNodeDef(_type, def2) {
     giveWidgets(def2);

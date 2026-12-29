@@ -14,7 +14,7 @@ vi.mock('../../src/comfy/app', () => ({
 
 import type { ComfyApp, ComfyNode, Widget } from '../../src/comfy/app'
 import { openAsSaved, refit } from '../../src/comfy/nodeSize'
-import { EDITOR_SETTINGS, MODEL_SCRIPTS } from '../../src/comfy/settings'
+import { EDITOR_SETTINGS, MODEL_CACHE, MODEL_SCRIPTS } from '../../src/comfy/settings'
 import { customWidgets, VUE_WIDGETS } from '../../src/comfy/vueWidgets'
 
 const VALUES: Record<string, string> = {
@@ -73,6 +73,11 @@ describe('editor settings', () => {
   it('scripts in 3D applications are on by default, translated', () => {
     expect(MODEL_SCRIPTS).toMatchObject({ id: 'Code2Video.ModelScripts', type: 'boolean', defaultValue: true, name: expect.any(String), tooltip: expect.any(String) })
     expect(zh).toHaveProperty('Code2Video_ModelScripts')
+  })
+
+  it('the space for converted models is a number of GB, translated', () => {
+    expect(MODEL_CACHE).toMatchObject({ id: 'Code2Video.ModelCache', type: 'number', defaultValue: 10, name: expect.any(String), tooltip: expect.any(String) })
+    expect(zh).toHaveProperty('Code2Video_ModelCache')
   })
 
   it.each(Object.keys(VALUES).filter((t) => t !== 'C2V_FILL'))('%s off: the native widget holds the value, no editor element', (type) => {

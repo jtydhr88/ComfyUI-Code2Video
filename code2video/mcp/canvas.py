@@ -10,6 +10,7 @@ from urllib.parse import quote
 from ..agent import workflow
 from ..agent.api_to_workflow import canvas_numbers, convert
 from ..agent.client import Comfy
+from ..media import settings
 from . import changes, films, kept, pages, server
 from .films import Film
 
@@ -35,11 +36,6 @@ def object_info(*workflows: dict) -> dict:
     for ct in kinds - set(_info):
         _info.update(json.loads(comfy.get(f"/object_info/{quote(ct, safe='')}")))
     return {ct: _info[ct] for ct in kinds if ct in _info}
-
-
-def settings() -> dict:
-    file = films.user_folder() / "comfy.settings.json"
-    return json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
 
 
 def editors_on() -> frozenset:

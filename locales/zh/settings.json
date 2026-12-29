@@ -26,5 +26,9 @@
   "Code2Video_ModelScripts": {
     "name": "允许 Agent 用脚本在 3D 软件里建模",
     "tooltip": "Agent 把脚本交给 c2v_model 工具，由这台电脑上的 Blender 运行，建好的模型和片子放在一起。关闭后，工具会回答它已在设置里关闭。"
+  },
+  "Code2Video_ModelCache": {
+    "name": "转换后的 3D 模型最多占用的磁盘空间（GB）",
+    "tooltip": "画 3D 场景时，.blend 等 3D 文件会先由 Blender 转换一份，存在 ComfyUI 的临时文件夹里。总大小超过这个值，就删掉最久没用过的；以后再用到时会重新转换。正在使用的不会删。"
   }
 }

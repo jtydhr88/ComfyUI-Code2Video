@@ -96,7 +96,8 @@ def publish(m: Model, asset: str, job: jobs.Job) -> dict:
         job.beat(f"writing {stem}")
         outside = results.publish(made, draft, own_files, files, job)
         draft.replace(file)
-        shutil.copyfile(convert.converted(file, MediaResolver(allow_files=False).cache / "blend")[0], glb)
+        media = MediaResolver(allow_files=False)
+        shutil.copyfile(convert.converted(file, media.cache / "blend", media)[0], glb)
         facts = {"asset": asset, "version": n, "format": made.suffix, **{k: last[k] for k in FACTS if k in last},
                  "made_from": {"film": m.film.name, "part": m.part, "name": m.name, "run": run["run"], "script": run["script"], "shared": run["shared"],
                                "app": last["app"], "app_version": run["app_version"], "sha256": sha},

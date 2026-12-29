@@ -55,7 +55,7 @@ def _surroundings(ref: str, ctx) -> str:
         part = made.with_suffix(f".{uuid.uuid4().hex}")
         part.write_bytes(radiance.encoded(radiance.load_exr(src)))
         os.replace(part, made)
-    return ctx.resolver.store_file(made)
+    return ctx.resolver.refer(made)
 
 
 def _prepare_scene(layer: dict, ctx) -> None:
@@ -76,19 +76,19 @@ def _prepare_scene(layer: dict, ctx) -> None:
             made.pop("normal_map" if lifted else "height_map")
             for key, f in made.items():
                 if not op.get(key):
-                    op[key] = ctx.resolver.store_file(f)
+                    op[key] = ctx.resolver.refer(f)
                     ctx.url_for(op[key])
             o["params"] = op
         if o.get("kind") == "model" and p.get("engine") == "blender":
             for e in finish.part_entries(o):
                 if e.get("surface", "none") != "none":
                     made = surface3d.ensure(e["surface"], float(e.get("surface_strength", 1.0)), ctx.resolver.cache / "surface")
-                    e["surface_maps"] = {k: ctx.resolver.store_file(made[k]) for k in ("roughness_map", "height_map")}
+                    e["surface_maps"] = {k: ctx.resolver.refer(made[k]) for k in ("roughness_map", "height_map")}
                     for ref in e["surface_maps"].values():
                         ctx.url_for(ref)
         if o.get("kind") == "model" and ctx.resolver.resolve(op["src"]).suffix.lower() in BLENDER_EXT:
             src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.cache / "blend"
-            glb, blend, time = convert.converted(src, folder)
+            glb, blend, time = convert.converted(src, folder, ctx.resolver)
             ctx.resolver.used.update(convert.files_of(src, folder))
             made, op["made_from"] = timed_file.opened(str(time)), convert.identity(src, folder)
             ctx.warnings.extend(f"{src.name}: {text}" for text in made.notes(p.get("engine", "pygfx")))
@@ -97,13 +97,13 @@ def _prepare_scene(layer: dict, ctx) -> None:
                 if op.pop("surface", "none") != "none":
                     ctx.warnings.append(f"{src.name}: surface covers models that stand still; this one moves by itself and keeps its own materials")
             if p.get("engine") == "blender" and op.get("surface", "none") == "none":
-                op["blend_file"], op["air"] = ctx.resolver.store_file(blend), made.head["air"]
+                op["blend_file"], op["air"] = ctx.resolver.refer(blend), made.head["air"]
                 ctx.url_for(op["blend_file"])
-            op["src"] = ctx.resolver.store_file(glb)
+            op["src"] = ctx.resolver.refer(glb)
         if o.get("kind") == "model" and op.get("surface", "none") != "none":
             made = surface3d.model(ctx.resolver.resolve(op["src"]), op["surface"], float(op.get("surface_strength", 1.0)),
-                                   ctx.resolver.cache / "surface")
-            op["src"] = ctx.resolver.store_file(made)
+                                   ctx.resolver.cache / "blend", ctx.resolver)
+            op["src"] = ctx.resolver.refer(made)
             o["params"] = op
         if o.get("kind") == "lights" and op.get("env_maps"):
             op["env_maps"] = [{**k, "src": _surroundings(k["src"], ctx)} for k in op["env_maps"]]
@@ -113,7 +113,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
         elif o.get("kind") == "lights" and op.get("env_map"):
             op["env_map"] = _surroundings(op["env_map"], ctx)
         elif o.get("kind") == "lights" and op.get("env_preset", "none") not in ("none", "studio"):
-            op["env_map"] = ctx.resolver.store_file(ENV_FOLDER / f"{op['env_preset']}.hdr")
+            op["env_map"] = ctx.resolver.refer(ENV_FOLDER / f"{op['env_preset']}.hdr")
             o["params"] = op
         kind = REGISTRY.get("object3d", o.get("kind"))
         for prm in kind.params if kind else ():
@@ -150,7 +150,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
     for (family, weight), chars in fonts.items():
         made = typeface.ensure(family, weight, chars, ctx.resolver.cache / "typeface", ctx.resolver)
         if made is not None:
-            ref = ctx.resolver.store_file(made)
+            ref = ctx.resolver.refer(made)
             ctx.url_for(ref)
             p["typefaces"] = {**(p.get("typefaces") or {}), f"{family}:{weight}": ref}
 

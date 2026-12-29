@@ -26,5 +26,9 @@
   "Code2Video_ModelScripts": {
     "name": "Let agents build models with scripts in 3D applications",
     "tooltip": "An agent hands a script to the tool c2v_model, which runs it in the Blender installed on this computer and keeps the model with the film. When off, the tool answers that it is turned off."
+  },
+  "Code2Video_ModelCache": {
+    "name": "Disk space for converted 3D models (GB)",
+    "tooltip": "3D scenes draw .blend and other 3D files from copies that Blender makes in ComfyUI's temp folder. Above this size the copies used longest ago are deleted; a model that needs its copy again gets a new one. Copies in use stay."
   }
 }

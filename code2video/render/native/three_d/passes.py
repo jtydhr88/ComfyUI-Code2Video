@@ -65,7 +65,8 @@ def scene_passes(comp: dict, times: list[float], names: tuple, *, layer: str = "
     from ....media import MediaResolver
     from ...prepare import prepare
     from .. import thread
-    prep = prepare(comp, values=values, resolver=resolver or MediaResolver())
+    resolver = resolver or MediaResolver()
+    prep = prepare(comp, values=values, resolver=resolver)
     target = pick(prep.composition, layer)
 
     def run():
@@ -79,7 +80,7 @@ def scene_passes(comp: dict, times: list[float], names: tuple, *, layer: str = "
             from ....schema.build import composition
             c = prep.composition["canvas"]
             sub = prepare(composition([target], width=c["width"], height=c["height"], fps=c["fps"],
-                                      duration=c["duration"]), values=values, resolver=resolver or MediaResolver())
+                                      duration=c["duration"]), values=values, resolver=resolver)
             return scene_passes_in(NativeSession(sub, True), pick(sub.composition, ""), times, names, normal_space,
                                    ao_radius, object_index, RaycastLayer, evaluate_frame)
         return scene_passes_in(s, target, times, names, normal_space, ao_radius, object_index, RaycastLayer,

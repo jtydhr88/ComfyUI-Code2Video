@@ -29,6 +29,15 @@ export const MODEL_SCRIPTS = {
   defaultValue: true,
 } as const
 
+export const MODEL_CACHE = {
+  id: 'Code2Video.ModelCache',
+  category: ['Code2Video', '3D applications', 'ModelCache'],
+  ...texts.Code2Video_ModelCache,
+  type: 'number',
+  defaultValue: 10,
+  attrs: { min: 1, step: 1 },
+} as const
+
 export function editorShown (type: EditorType): boolean {
   return setting(`Code2Video.Editors.${EDITORS[type]}`, false)
 }

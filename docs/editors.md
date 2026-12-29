@@ -21,7 +21,7 @@ workflow. Values, `widgets_values` and the API prompt are the same in both state
 lists, colour pickers and file pickers below are always there.
 
 `Code2Video.ModelScripts` (Code2Video > 3D applications, on by default) lets agents run scripts in Blender through `c2v_model`; the server reads it from
-`comfy.settings.json`.
+`comfy.settings.json`. `Code2Video.ModelCache` (same group, a number of GB, 10 by default) is the size `code2video/modelcache.py` holds converted models to.
 
 ## In ComfyUI
 
