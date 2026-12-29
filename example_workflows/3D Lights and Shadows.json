@@ -2644,12 +2644,12 @@
    "id": 5,
    "type": "C2V_3DLights",
    "pos": [
-    360.0,
+    910.0,
     1518.0
    ],
    "size": [
     360,
-    804
+    876
    ],
    "flags": {},
    "order": 4,
@@ -2920,6 +2920,24 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2965,6 +2983,8 @@
     0.0,
     "none",
     false,
+    "",
+    "",
     ""
    ],
    "showAdvanced": true,
@@ -2975,7 +2995,7 @@
    "type": "C2V_Keyframes",
    "pos": [
     360.0,
-    2382.0
+    1518.0
    ],
    "size": [
     400,
@@ -3068,7 +3088,7 @@
    "id": 7,
    "type": "C2V_Animate",
    "pos": [
-    910.0,
+    1360.0,
     1518.0
    ],
    "size": [
@@ -3131,7 +3151,7 @@
    "id": 8,
    "type": "C2V_Keyframes",
    "pos": [
-    910.0,
+    1360.0,
     1684.0
    ],
    "size": [
@@ -3225,7 +3245,7 @@
    "id": 9,
    "type": "C2V_Animate",
    "pos": [
-    1460.0,
+    1910.0,
     1518.0
    ],
    "size": [
@@ -3844,6 +3864,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -3888,7 +3926,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "title": "3D scene"
   },
@@ -4276,8 +4316,8 @@
    "bounding": [
     -20.0,
     1442.0,
-    1778.0,
-    1350
+    2228.0,
+    972
    ],
    "color": "#3f789e",
    "font_size": 24,
@@ -4287,10 +4327,10 @@
  "config": {},
  "extra": {
   "ds": {
-   "scale": 0.313,
+   "scale": 0.361,
    "offset": [
-    371.4376996805112,
-    351.4376996805112
+    324.7091412742382,
+    304.7091412742382
    ]
   }
  },

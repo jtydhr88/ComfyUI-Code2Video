@@ -9026,7 +9026,7 @@ const MODEL = [TOON, SOLID_BLEND, ["surface_strength", (i) => !i.is("surface", "
 const DRIVEN = ["value_params", (i) => i.linked("values")];
 const TRACK = ["start", (i) => !i.from("audio", "C2V_AUDIO_TRACK")];
 const params$3 = (i) => !i.is("transition", "cut");
-const lit = (i) => i.linked("environment") || !!i.text("environment_src") || !i.is("env_preset", "none");
+const lit = (i) => i.linked("environment") || !!i.text("environment_src") || !!i.text("env_maps_json") || !i.is("env_preset", "none");
 const flips = (i) => i.is("style", "roll", "flap");
 const spells = (i) => flips(i) && !!i.text("text");
 const highlighted = (i) => i.number("highlight") >= 0;
@@ -9057,8 +9057,9 @@ const SHOWN = {
     ["ground_color", (i) => i.is("light", "hemisphere")],
     ["cast_shadow radius", (i) => i.is("light", "directional", "point", "spot")],
     ["caustics only", (i) => i.is("light", "directional", "point", "spot", "rectArea")],
-    ["environment_src", (i) => !i.linked("environment")],
-    ["env_preset", (i) => !i.linked("environment") && !i.text("environment_src")],
+    ["environment_src", (i) => !i.linked("environment") && !i.text("env_maps_json")],
+    ["env_preset", (i) => !i.linked("environment") && !i.text("environment_src") && !i.text("env_maps_json")],
+    ["env_times", (i) => i.linked("environment")],
     ["env_intensity env_rotation env_background", lit]
   ],
   C2V_3DModel: [
@@ -37858,7 +37859,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
           onPick: pick2
         }, {
           option: withCtx(({ option }) => [
-            unref(kind) === "image" ? (openBlock(), createElementBlock("img", {
+            unref(kind) === "image" || unref(kind) === "surroundings" && !/\.(hdr|exr)$/i.test(option) ? (openBlock(), createElementBlock("img", {
               key: 0,
               src: unref(host).thumbnail(option),
               alt: "",

@@ -42,7 +42,7 @@ With Blender on the same computer, 3D scenes can be path traced by Cycles.
 - **3D**: glTF / GLB (with animation clips, skinning and morph targets), OBJ, STL, PLY, primitives, extruded text and
   SVG, lights with shadows (soft contact shadows from a light's size), ambient occlusion in creases and contacts,
   built-in surroundings for metal and glass to reflect (a photo studio, a room with a window, overcast, sunny and sunset skies, a street at
-  night, a room with lamps) or your own environment maps, a fisheye lens with a field
+  night, a room with lamps) or your own environment maps, HDR files with their full brightness and skies that change over the scene's time, a fisheye lens with a field
   of view up to 360 degrees, depth of field, bloom (emissive materials and particles glow), tone mapping; the 3D Passes node
   gives depth, normals, object ids, ambient occlusion and shadow passes for generative models. With Blender installed,
   Cycles can path trace the same scene: objects mirrored in each other, bounced light, glass and liquids that refract, soft
@@ -371,6 +371,8 @@ second or more.
   for every change of its picture; they stay until you delete them.
 - **Light and glass**: a lamp can gather a bright patch behind glass (`caustics`), light only the objects you name (`only`), and a window frame or blinds can throw their
   shadow without being in the picture (`seen_by_camera`). `bounces` keeps stacked glass clear, `clamp` takes out stray white dots.
+- **Fog, haze and smoke**: volumes in your `.blend` and OpenVDB files are lit by the lamps and the surroundings of the scene and dim what is behind them, the sky too. `volume_bounces` sets how far light
+  goes on inside them, `noise_threshold` how clean they are drawn. The light of the volumes is kept beside every frame as a layer of its own, so a script can regrade the haze of a finished shot.
 - **Surfaces for close-ups**: light that glows through skin or wax (`subsurface`), real relief (`displacement`), and signs of use on any object: worn edges, dust, fingerprints and
   scratches, uneven gloss.
 - **Your `.blend` files**: 3D Model takes them like GLB files, with named parts and baked animation. With Blender as the engine they keep their own materials and modifiers; camera and

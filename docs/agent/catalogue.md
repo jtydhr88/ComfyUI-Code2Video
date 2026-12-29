@@ -37,7 +37,7 @@ Many copies of one 3D Primitive as one object: a grid of tiles, a random field o
 ### C2V_3DLights (3D Lights)
 Light for a 3D Scene: a lamp or the sun, soft light from sky and ground (fill), and surroundings that shiny things reflect: a photo studio (env_preset) or a 360 degree panorama.
 - in: `light`: none|ambient|hemisphere|directional|point|spot|rectArea =directional; `color`?: string ="#ffffff"; `intensity`?: float =3.0; `position_x`?: float =2; `position_y`?: float =4; `position_z`?: float =3; `volume`?: float =0.0; `cast_shadow`?: boolean =true; `fill`?: float =0.6; `environment`?: IMAGE; `env_intensity`?: float =1.0; `env_background`?: boolean =false; `radius`?: float =0.0; `env_preset`?: none|studio|window|overcast|sunny|sunset|street_night|indoor_lamps =none
-- advanced: `target_x`?: float =0; `target_y`?: float =0; `target_z`?: float =0; `range`?: float =0.0; `outer_cone_angle`?: float =30.0 [1..90]; `inner_cone_angle`?: float =20.0 [0..90]; `rect_width`?: float =2.0; `rect_height`?: float =1.0; `ground_color`?: string ="#444444"; `sky_color`?: string ="#ffffff"; `fill_ground_color`?: string ="#606060"; `lights_json`?: string =""; `environment_src`?: string =""; `env_rotation`?: float =0.0; `caustics`?: boolean =false; `only`?: string =""
+- advanced: `target_x`?: float =0; `target_y`?: float =0; `target_z`?: float =0; `range`?: float =0.0; `outer_cone_angle`?: float =30.0 [1..90]; `inner_cone_angle`?: float =20.0 [0..90]; `rect_width`?: float =2.0; `rect_height`?: float =1.0; `ground_color`?: string ="#444444"; `sky_color`?: string ="#ffffff"; `fill_ground_color`?: string ="#606060"; `lights_json`?: string =""; `environment_src`?: string =""; `env_rotation`?: float =0.0; `caustics`?: boolean =false; `only`?: string =""; `env_times`?: string =""; `env_maps_json`?: string =""
 - out: object3d: C2V_OBJECT3D
 - `{"class_type": "C2V_3DLights", "inputs": {"light": "directional"}}`
 
@@ -65,7 +65,7 @@ A box, sphere, plane, cylinder, cone, torus, extruded text or extruded SVG path 
 ### C2V_3DScene (3D Scene)
 Puts 3D objects, a camera and lights together as one layer.
 - in: `objects.object<n>`: C2V_OBJECT3D ×1-100; `start`?: float =0.0; `duration`?: float =0.0; `width`?: float =1.0; `height`?: float =1.0; `background`?: string =""; `camera`?: int =0; `tone_mapping`?: none|linear|reinhard|cineon|aces|agx|neutral =neutral; `exposure`?: float =1.0; `shadows`?: off|basic|pcf|vsm =off; `reflection`?: float =0.0 [0..1]; `reflection_y`?: float =0.0; `reflection_blur`?: float =0.004; `fog`?: string =""; `fog_near`?: float =5.0; `fog_far`?: float =30.0; `ambient_occlusion`?: float =0.0 [0..1]; `bloom`?: float =0.0; `bloom_threshold`?: float =1.0; `bloom_radius`?: float =0.04
-- advanced: `shadow_map_size`?: int =2048 [256..8192]; `antialias`?: boolean =true; `supersample`?: float =1.0 [1..4]; `engine`?: pygfx|raycast|blender =pygfx; `ao_radius`?: float =0.25; `ray_traced_shadows`?: auto|on|off =auto; `samples`?: int =128 [1..65536]; `bounces`?: int =12 [0..1024]; `clamp`?: float =10.0
+- advanced: `shadow_map_size`?: int =2048 [256..8192]; `antialias`?: boolean =true; `supersample`?: float =1.0 [1..4]; `engine`?: pygfx|raycast|blender =pygfx; `ao_radius`?: float =0.25; `ray_traced_shadows`?: auto|on|off =auto; `samples`?: int =128 [1..65536]; `bounces`?: int =12 [0..1024]; `clamp`?: float =10.0; `volume_bounces`?: int =8 [0..1024]; `noise_threshold`?: float =0.015 [0..1]
 - out: layer: C2V_LAYER
 - `{"class_type": "C2V_3DScene", "inputs": {"objects.object0": ["<C2V_OBJECT3D node>", 0]}}`
 

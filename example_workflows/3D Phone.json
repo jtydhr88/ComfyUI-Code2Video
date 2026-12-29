@@ -4101,7 +4101,7 @@
    ],
    "size": [
     360,
-    720
+    756
    ],
    "flags": {},
    "order": 17,
@@ -4372,6 +4372,24 @@
       "name": "only"
      },
      "shape": 7
+    },
+    {
+     "name": "env_times",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_times"
+     },
+     "shape": 7
+    },
+    {
+     "name": "env_maps_json",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "env_maps_json"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -4417,6 +4435,8 @@
     0.0,
     "none",
     false,
+    "",
+    "",
     ""
    ],
    "showAdvanced": true,
@@ -4431,7 +4451,7 @@
    ],
    "size": [
     330,
-    922
+    978
    ],
    "flags": {},
    "order": 18,
@@ -4722,6 +4742,24 @@
       "name": "clamp"
      },
      "shape": 7
+    },
+    {
+     "name": "volume_bounces",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "volume_bounces"
+     },
+     "shape": 7
+    },
+    {
+     "name": "noise_threshold",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "noise_threshold"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -4766,7 +4804,9 @@
     "auto",
     128,
     12,
-    10.0
+    10.0,
+    8,
+    0.015
    ],
    "showAdvanced": true,
    "title": "3D scene"
@@ -6452,7 +6492,7 @@
    "type": "C2V_TextLayer",
    "pos": [
     4413.0,
-    3946.0
+    3982.0
    ],
    "size": [
     400,
@@ -6814,7 +6854,7 @@
    "type": "C2V_Transform",
    "pos": [
     4903.0,
-    3946.0
+    3982.0
    ],
    "size": [
     285,
@@ -6992,7 +7032,7 @@
    "type": "C2V_TextAnimator",
    "pos": [
     5278.0,
-    3946.0
+    3982.0
    ],
    "size": [
     380,
@@ -7177,7 +7217,7 @@
    "type": "C2V_TextLayer",
    "pos": [
     3923.0,
-    3946.0
+    3982.0
    ],
    "size": [
     400,
@@ -7539,7 +7579,7 @@
    "type": "C2V_Transform",
    "pos": [
     4903.0,
-    4288.0
+    4324.0
    ],
    "size": [
     285,
@@ -7717,7 +7757,7 @@
    "type": "C2V_TextAnimator",
    "pos": [
     5278.0,
-    4316.0
+    4352.0
    ],
    "size": [
     380,
@@ -7902,7 +7942,7 @@
    "type": "C2V_Group",
    "pos": [
     5748.0,
-    3946.0
+    3982.0
    ],
    "size": [
     320,
@@ -8068,7 +8108,7 @@
    "type": "C2V_Exit",
    "pos": [
     6158.0,
-    3946.0
+    3982.0
    ],
    "size": [
     270,
@@ -8842,7 +8882,7 @@
     1988.0,
     888.0,
     4460.0,
-    2922
+    2958
    ],
    "color": "#4b7a4b",
    "font_size": 24,
@@ -8853,7 +8893,7 @@
    "title": "Headline and text",
    "bounding": [
     3903.0,
-    3870.0,
+    3906.0,
     2545.0,
     1304
    ],

@@ -633,7 +633,13 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
 - Fog takes the Mist pass (distance to the camera) without the share of the empty pixels; bloom is the Glare node's Bloom. Blender 5
   has the compositor in `scene.compositing_node_group`, 4.5 in `scene.node_tree`.
 - `env_background` is a second render, of the sky alone; the layer puts it behind the scene, outside tone mapping and fog, as the
-  other engines do.
+  other engines do. With a volume in the open air (`haze` `open` in the state) the sky is in the scene's own render (`sky_inside`), except beside `fog` or a shadow
+  catcher, where the two are blended in linear light.
+- Volumes: the conversion notes in the `.time` file whether the file has one (`air`: `open`, or `inside` a surface such as milky glass; `moving.misty`) and gives a mesh of nothing but
+  volume a clear material in the GLB. `Post.keep` adds Volume Direct and Volume Indirect, denoises them with the albedo and normal passes and writes them through a File Output node;
+  `Stage.frame` hands them out as a second picture. A scene without a volume keeps `volume_bounces` 0 and renders as before.
+- Surroundings over time (`env_maps`): the state carries the two maps in use and the share of the second (`scene.shown_maps`). Blender mixes two environment textures in the world and swaps their
+  pictures, raycast mixes its two lookups (`rc_env.Between`), pygfx mixes two cube maps as light every frame, Chrome draws the mix into an equirectangular target.
 - Depth of field: a lens opening of `0.8 growth aspect focus^2 tan(fov / 2)`, from the disc the other engines' blur pass draws. A lens
   blurs by `growth focus |depth - focus| / depth` where that pass blurs by `min(aperture |depth - focus|, max_blur)`: `growth` is
   `aperture`, at most `2 max_blur / focus`, so the largest blur is met at twice the focus distance and a perspective lens goes to
@@ -647,10 +653,10 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
   on frames 1 and 2 (`apply.moved`): objects, bones, shape keys, the camera. Everything else is the closing state's.
   Changing primitives, particles and the layout of instances are sharp, and Cycles holds a moving lamp at the middle of the shutter. The shapes of a model that changes over time
   are blurred between their two states (a shape key), or by their `velocity` attribute when the number of points changes.
-- **Kept frames.** The light of a frame (scene-linear half float, before tone mapping, and the sky of `env_background` as a second picture) goes into the folder of the Code
+- **Kept frames.** The light of a frame (scene-linear half float, before tone mapping, the sky of `env_background` as a second picture and the light of volumes as another) goes into the folder of the Code
   Layers' pictures (`code/store.py`) when the session has a `store`. A set is one scene: the digest of the files that draw in Blender (`reuse.digest("blender")`), the Blender
   version, the description without its labels, the content of its files and `samples`; a picture's name is the size and the state, with motion blur also the state where the
-  shutter opens. Tone mapping, exposure and background are left out. So a change to a title, a sound, a 2D layer, the tone mapping or Lens and Film draws no 3D frame, and a change to
+  shutter opens. The maps of `env_maps` are left out of the set, and a picture's name has the contents of the two that light it and their share. Tone mapping, exposure and background are left out. So a change to a title, a sound, a 2D layer, the tone mapping or Lens and Film draws no 3D frame, and a change to
   a stretch of a camera move draws that stretch. The layer also holds its last frame, which draws a scene that stands still once. The determinism check compares the states: an
   equal state gives the kept picture.
 - **Keys hold content only** (`reuse.py`). `digest(part)` hashes the text of the source files of that part (line ends evened out), `by_content` puts the hash of a file in the
@@ -658,7 +664,8 @@ background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the p
   another folder and on another computer, and a frame drawn there works when its file is put into the folder of its set.
 - **Frames of a finished shot** (`render/shots.py`). Render Composition at quality `final` or `high`, with a `filename_prefix` `code2video/<film>/<name>`, keeps the light of Blender's
   frames in `output/code2video/<film>/shots/<part path>/v<n>/` (`<name>` where the node belongs to no part), one file per picture named by its key, and nothing removes them. `shot.json`
-  lists the names for every frame; `kept_in` says which other version or shot holds a file. A render that changes the picture writes the next version with its new files
+  lists the names for every frame, `layers` says what each file is (`frame`, `surroundings`, `volume`); `kept_in` says which other version or shot holds a file. `code2video.render.native.code.store.unpacked(file, width, height)`
+  gives a file's head and its picture as half floats, premultiplied, red, green, blue, alpha. A render that changes the picture writes the next version with its new files
   only. A frame is looked for in the shot, then in the film's other shots, then among the kept working pictures. Drafts, Render Frames and checks use the working pictures alone.
 - **Cancel, hang, faults.** `watched` (`workers.py`) serves this worker as it does the 3D worker: ComfyUI's interrupt ends the Blender process
   once a call has taken 2 s, 120 s without processor time end it as hung, and the next frame starts a new one. A full

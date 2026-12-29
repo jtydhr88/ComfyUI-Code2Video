@@ -2062,7 +2062,7 @@
       ],
       "size": [
        360,
-       1174
+       1210
       ],
       "flags": {},
       "order": 2,
@@ -2333,6 +2333,24 @@
          "name": "only"
         },
         "shape": 7
+       },
+       {
+        "name": "env_times",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_times"
+        },
+        "shape": 7
+       },
+       {
+        "name": "env_maps_json",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_maps_json"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -2378,6 +2396,8 @@
        0.0,
        "none",
        false,
+       "",
+       "",
        ""
       ],
       "showAdvanced": true,
@@ -2392,7 +2412,7 @@
       ],
       "size": [
        330,
-       1542
+       1598
       ],
       "flags": {},
       "order": 7,
@@ -2869,6 +2889,24 @@
          "name": "clamp"
         },
         "shape": 7
+       },
+       {
+        "name": "volume_bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "volume_bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "noise_threshold",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "noise_threshold"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -2913,7 +2951,9 @@
        "auto",
        128,
        12,
-       10.0
+       10.0,
+       8,
+       0.015
       ],
       "showAdvanced": true,
       "title": "Stone letters"
@@ -3729,7 +3769,7 @@
       "type": "2d6dd60d-cacc-5dc1-b29c-cd13f24f0ed2",
       "pos": [
        390.0,
-       2412.0
+       2448.0
       ],
       "size": [
        300,
@@ -4069,7 +4109,7 @@
        -20.0,
        1102.0,
        2150.0,
-       1638
+       1694
       ],
       "color": "#3f789e",
       "font_size": 24,
@@ -58758,7 +58798,7 @@
       ],
       "size": [
        360,
-       1230
+       1266
       ],
       "flags": {},
       "order": 6,
@@ -59029,6 +59069,24 @@
          "name": "only"
         },
         "shape": 7
+       },
+       {
+        "name": "env_times",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_times"
+        },
+        "shape": 7
+       },
+       {
+        "name": "env_maps_json",
+        "type": "STRING",
+        "link": null,
+        "widget": {
+         "name": "env_maps_json"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -59074,6 +59132,8 @@
        0.0,
        "none",
        false,
+       "",
+       "",
        ""
       ],
       "showAdvanced": true,
@@ -59084,7 +59144,7 @@
       "type": "C2V_Keyframes",
       "pos": [
        0.0,
-       1638.0
+       1674.0
       ],
       "size": [
        400,
@@ -59245,7 +59305,7 @@
       ],
       "size": [
        330,
-       982
+       1038
       ],
       "flags": {},
       "order": 9,
@@ -59554,6 +59614,24 @@
          "name": "clamp"
         },
         "shape": 7
+       },
+       {
+        "name": "volume_bounces",
+        "type": "INT",
+        "link": null,
+        "widget": {
+         "name": "volume_bounces"
+        },
+        "shape": 7
+       },
+       {
+        "name": "noise_threshold",
+        "type": "FLOAT",
+        "link": null,
+        "widget": {
+         "name": "noise_threshold"
+        },
+        "shape": 7
        }
       ],
       "outputs": [
@@ -59598,7 +59676,9 @@
        "auto",
        128,
        12,
-       10.0
+       10.0,
+       8,
+       0.015
       ],
       "showAdvanced": true,
       "title": "Metal letters"

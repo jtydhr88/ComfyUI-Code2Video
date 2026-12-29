@@ -143,7 +143,9 @@
   "radius",
   "env_preset",
   "caustics",
-  "only"
+  "only",
+  "env_times",
+  "env_maps_json"
  ],
  "C2V_3DModel": [
   "src",
@@ -318,7 +320,9 @@
   "ray_traced_shadows",
   "samples",
   "bounces",
-  "clamp"
+  "clamp",
+  "volume_bounces",
+  "noise_threshold"
  ],
  "C2V_3DScriptModel": [
   "script",
