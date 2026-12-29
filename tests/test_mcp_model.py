@@ -161,7 +161,7 @@ def library(paper, monkeypatch, tmp_path):
         asked.append((method, path.split("?")[0], body))
         return asked.status, {"assets": [{"id": "7", "name": "x", "loader_path": f"code2video/assets/lamp/{path.split('name_contains=')[-1].split('&')[0]}", "user_metadata": {"own": 1}}]}
     monkeypatch.setattr(results, "PUBLISHERS", {".blend": written})
-    monkeypatch.setattr(publishing.convert, "converted", lambda src, folder: (glb, glb))
+    monkeypatch.setattr(publishing.convert, "converted", lambda src, folder, media: (glb, glb))
     monkeypatch.setattr(publishing, "_ask", ask)
     return asked
 
