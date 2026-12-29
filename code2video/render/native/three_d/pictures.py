@@ -6,9 +6,10 @@ from pathlib import Path
 from weakref import WeakValueDictionary
 
 from ..raycast import gltf_read as R
+from . import radiance
 from .studio import STUDIO
 
-MAPS = ("texture", "roughness_map", "metalness_map", "normal_map", "matcap", "env_map")
+MAPS = ("texture", "roughness_map", "metalness_map", "normal_map", "matcap")
 NAMED = 8
 HELD: WeakValueDictionary = WeakValueDictionary()
 
@@ -26,6 +27,8 @@ def digest(raw) -> bytes:
 
 def _size(raw) -> tuple[int, int]:
     from PIL import Image
+    if m := bytes(raw[:2]) == b"#?" and radiance.SIZE.search(raw):
+        return int(m[2]), int(m[1])
     with Image.open(BytesIO(raw)) as im:
         return im.size
 
@@ -42,6 +45,7 @@ def sizes(desc: dict) -> list[tuple[str, int, int]]:
     out, seen = [], set()
     for o in desc["objects"]:
         files = [(Path(o[k]).name, Path(o[k]).read_bytes()) for k in MAPS if o.get(k) and o[k] != STUDIO]
+        files += [(Path(f).name, Path(f).read_bytes()) for f in o.get("env_maps", ()) if f != STUDIO]
         if Path(o.get("path") or "").suffix.lower() in (".glb", ".gltf"):
             files += _model(Path(o["path"]))
         for name, raw in files:

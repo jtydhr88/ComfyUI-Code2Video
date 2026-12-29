@@ -106,7 +106,7 @@ class RCScene:
             elif kind == "model":
                 self.items.append(self.model(o))
             else:
-                self.items.append({"kind": kind, "env_map": o.get("env_map")})
+                self.items.append({"kind": kind, "env_maps": o.get("env_maps")})
         self.durations = [it.get("duration", 0.0) for it in self.items]
         self.durations2 = [it.get("duration2", 0.0) for it in self.items]
         self._key = None

@@ -167,18 +167,24 @@ def video_index(p: dict, t: float, vf: dict) -> int:
     return min(max(idx, 0), vf["count"] - 1)
 
 
+def between(keys: list, t: float) -> tuple[int, int, float]:
+    i = 0
+    while i < len(keys) - 1 and keys[i + 1]["t"] <= t:
+        i += 1
+    j = min(i + 1, len(keys) - 1)
+    a, b = keys[i], keys[j]
+    return i, j, 0.0 if j == i or t <= a["t"] else easing_fn(a.get("easing") or "linear")(
+        min(max((t - a["t"]) / max(b["t"] - a["t"], 1e-9), 0.0), 1.0))
+
+
 def cam_state(p: dict, t: float) -> dict:
     s = {f: p.get(f) for f in KEY_FIELDS}
     s["quaternion"] = p.get("quaternion")
     keys = [k for k in (p.get("keys") or []) if isinstance(k, dict) and isinstance(k.get("t"), (int, float))]
     if not keys:
         return s
-    i = 0
-    while i < len(keys) - 1 and keys[i + 1]["t"] <= t:
-        i += 1
-    a, b = keys[i], keys[min(i + 1, len(keys) - 1)]
-    k = 0.0 if b is a or t <= a["t"] else easing_fn(a.get("easing") or "linear")(
-        min(max((t - a["t"]) / max(b["t"] - a["t"], 1e-9), 0.0), 1.0))
+    i, j, k = between(keys, t)
+    a, b = keys[i], keys[j]
     for f in KEY_FIELDS:
         if a.get(f) is not None and b.get(f) is not None:
             s[f] = lerp(a[f], b[f], k)
@@ -253,7 +259,18 @@ def _xyz(d, default) -> np.ndarray:
     return np.array([float(d.get(k) or 0) for k in "xyz"])
 
 
-def lights(objs: list[tuple[dict, dict]], shadows: bool) -> dict:
+def maps(p: dict) -> list[str]:
+    one = p.get("env_map") or (STUDIO if p.get("env_preset") == STUDIO else None)
+    return [k["src"] for k in p.get("env_maps") or []] or ([one] if one else [])
+
+
+def shown_maps(p: dict, t: float) -> dict:
+    i, j, k = between(p["env_maps"], t) if p.get("env_maps") else (0, 0, 0.0)
+    k = min(max(float(k), 0.0), 1.0)
+    return {"maps": [j if k == 1 else i, i if k == 0 else j], "blend": k % 1}
+
+
+def lights(objs: list[tuple[dict, dict]], shadows: bool, t: float) -> dict:
     out, rects, a, M = [], [], np.zeros(3), np.zeros((3, 3))
     env_map = None
 
@@ -302,9 +319,8 @@ def lights(objs: list[tuple[dict, dict]], shadows: bool) -> dict:
                 hemi(E.get("color"), E["ground_color"], inten, xf(np.array([0.0, 1.0, 0.0])))
             else:
                 a = a + np.array(color_lin(E.get("color"))) * inten
-        src = p.get("env_map") or (STUDIO if p.get("env_preset") == STUDIO else None)
-        if src and env_map is None:
-            env_map = {"src": src, "intensity": float(p.get("env_intensity", 1)),
+        if env_map is None and maps(p):
+            env_map = {**shown_maps(p, t), "intensity": float(p.get("env_intensity", 1)),
                        "rotation": float(p.get("env_rotation", 0) or 0), "background": bool(p.get("env_background"))}
     return {"lights": out, "rects": rects, "ambient": a.tolist(), "hemi": M.reshape(-1).tolist(), "env_map": env_map}
 

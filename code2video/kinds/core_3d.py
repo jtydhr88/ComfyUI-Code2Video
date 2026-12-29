@@ -414,6 +414,9 @@ register("object3d", "lights", [
       "(ambient without ground_color) light."),
     P("env_map", "media", None, "Equirectangular image used as environment (reflections and image-based light).",
       animatable=False),
+    P("env_maps", "json", [], "Surroundings that change over time, in place of env_map: [{t, src, easing}, ...], t in layer seconds. Each map goes "
+      "over into the next as light, the first holds before its time and the last after it; easing shapes the way from a map to the next.",
+      animatable=False),
     P("env_preset", "enum", "none", "Ready-made surroundings that metal, glass and glossy things reflect: studio = "
       "a white photo studio with soft boxes, window = a room lit by one window, overcast = grey sky, sunny = sun and "
       "clouds, sunset = low warm sun, street_night = street lamps at night, indoor_lamps = warm lamps in a wooden room. "
@@ -428,6 +431,7 @@ register_fields("lights", "lights", ("type", "color", "intensity", "position", "
                                      "outer_cone_angle", "ground_color", "width", "height", "cast_shadow", "shadow_area", "radius", "volume",
                                      "caustics", "only"))
 register_fields("lights", "environment", ("color", "ground_color", "intensity"))
+register_fields("lights", "env_maps", ("t", "src", "easing"))
 register_fields("camera", "keys", ("t", "position", "target", "up", "roll", "quaternion", "fov", "near", "far", "ortho_height", "image_circle",
                                     "easing"))
 register_fields("model", "parts", ("name", "visible", "opacity", "color", "tint", "emissive", "metalness", "roughness", "position",

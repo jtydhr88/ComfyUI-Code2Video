@@ -109,7 +109,7 @@ class BlenderLayer(Scene3DLayer):
         return self.send(op, args, frame)
 
     def send(self, op: str, args: dict, frame=None):
-        if op == "load" and any(o.get("env_map") == STUDIO for o in self.desc["objects"]):
+        if op == "load" and any(STUDIO in o.get("env_maps", ()) for o in self.desc["objects"]):
             args = {**args, "studio": _b64(light().astype(np.float32))}
         with BLENDER.lock:
             BLENDER.start()
@@ -148,18 +148,28 @@ class BlenderLayer(Scene3DLayer):
         return buf.reshape(-1).view(np.float32).reshape(h, w, 4).copy(), box["st"]
 
     @cached_property
+    def sky(self) -> list[str]:
+        return next((o["env_maps"] for o in self.desc["objects"] if o.get("env_maps")), [])
+
+    @cached_property
+    def own(self) -> dict[str, str]:
+        return {f: self.known.get(f) or reuse.content(f) or "/".join(Path(f).parts[-2:]) for f in self.files}
+
+    @cached_property
     def group(self) -> str:
         try:
             version = find_blender().version
         except FileNotFoundError as e:
             raise self.fault(e) from None
-        own = {f: self.known.get(f) or reuse.content(f) or "/".join(Path(f).parts[-2:]) for f in self.files}
-        objects = [{k: v for k, v in o.items() if k != "label"} for o in self.desc["objects"]]
-        return Store.key(reuse.digest("blender"), version, reuse.by_content(objects, own), list(own.values()), self.params["samples"])
+        turning = self.sky if len(self.sky) > 1 else []
+        objects = [{k: v for k, v in o.items() if k != "label" and not (k == "env_maps" and turning)} for o in self.desc["objects"]]
+        return Store.key(reuse.digest("blender"), version, reuse.by_content(objects, self.own), [c for f, c in self.own.items() if f not in turning],
+                         self.params["samples"])
 
     def name(self, w: int, h: int, *states) -> str:
         kept = [s and {**{k: v for k, v in s.items() if k != "post"},
-                       "lights": {**s["lights"], "env_map": s["lights"]["env_map"] and {**s["lights"]["env_map"], "src": None}}} for s in states]
+                       "lights": {**s["lights"], "env_map": s["lights"]["env_map"] and {
+                           **s["lights"]["env_map"], "maps": [self.own.get(self.sky[i], self.sky[i]) for i in s["lights"]["env_map"]["maps"]]}}} for s in states]
         return Store.key(self.group, w, h, *kept)
 
     def frame(self, t: float, w: int, h: int, opened: tuple[float, dict] | None = None) -> np.ndarray:

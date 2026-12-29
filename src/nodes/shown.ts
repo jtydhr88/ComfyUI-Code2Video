@@ -19,7 +19,7 @@ const DRIVEN: Rule = ['value_params', (i) => i.linked('values')]
 const TRACK: Rule = ['start', (i) => !i.from('audio', 'C2V_AUDIO_TRACK')]
 const params = (i: Inputs) => !i.is('transition', 'cut')
 
-const lit = (i: Inputs) => i.linked('environment') || !!i.text('environment_src') || !i.is('env_preset', 'none')
+const lit = (i: Inputs) => i.linked('environment') || !!i.text('environment_src') || !!i.text('env_maps_json') || !i.is('env_preset', 'none')
 const flips = (i: Inputs) => i.is('style', 'roll', 'flap')
 const spells = (i: Inputs) => flips(i) && !!i.text('text')
 const highlighted = (i: Inputs) => i.number('highlight') >= 0
@@ -51,8 +51,9 @@ export const SHOWN: Record<string, Rule[]> = {
     ['ground_color', (i) => i.is('light', 'hemisphere')],
     ['cast_shadow radius', (i) => i.is('light', 'directional', 'point', 'spot')],
     ['caustics only', (i) => i.is('light', 'directional', 'point', 'spot', 'rectArea')],
-    ['environment_src', (i) => !i.linked('environment')],
-    ['env_preset', (i) => !i.linked('environment') && !i.text('environment_src')],
+    ['environment_src', (i) => !i.linked('environment') && !i.text('env_maps_json')],
+    ['env_preset', (i) => !i.linked('environment') && !i.text('environment_src') && !i.text('env_maps_json')],
+    ['env_times', (i) => i.linked('environment')],
     ['env_intensity env_rotation env_background', lit],
   ],
   C2V_3DModel: [

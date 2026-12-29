@@ -57,7 +57,7 @@ class Stage:
         self.items = [self.build(o) for o in desc["objects"]]
         self.sprites = Sprites(sc) if any(o["kind"] == "emitter" for o in desc["objects"]) else None
         self.keyed: list = []
-        env = next((o["env_map"] for o in desc["objects"] if o.get("env_map")), None)
+        env = next((o["env_maps"] for o in desc["objects"] if o.get("env_maps")), None)
         self.sky, self.lamps, self.post = Sky(sc, env, studio), Lamps(sc), Post(sc)
         sc.camera = self.link(bpy.data.objects.new("c2v", bpy.data.cameras.new("c2v")))
         sc.camera.rotation_mode = "QUATERNION"

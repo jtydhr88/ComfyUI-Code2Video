@@ -1,9 +1,13 @@
+import av
 import numpy as np
 import pytest
 from PIL import Image
 
-from code2video.render import check_determinism, render_frames
+from code2video.render import check_determinism, prepare, render_frames
+from code2video.render.native.three_d import radiance
+from code2video.render.native.three_d.scene import linear
 from code2video.schema.build import entry, keyframes
+from code2video.schema.validate import validate
 from tests import fixtures_3d as F3
 from tests.media_fixtures import make_video, read_code
 from tests.scene_3d import H, W, cam, frames, near, obj, scene
@@ -42,6 +46,21 @@ def test_lights_shadows_and_environment(resolver):
 
 
 @pytest.mark.parametrize("engine", ["pygfx", "raycast"])
+def test_the_surroundings_go_over_from_one_map_to_the_next_as_light(resolver, engine):
+    folder, light = resolver.roots["input"], lambda img: linear(img[..., :3] / 255)
+    y = np.linspace(1, 0, 64)[:, None, None]
+    Image.fromarray(np.broadcast_to((y * [200, 80, 20]).astype(np.uint8), (64, 128, 3))).save(folder / "warm.png")
+    (folder / "cool.hdr").write_bytes(radiance.encoded(np.broadcast_to(y * [0.05, 0.2, 0.7], (64, 128, 3))))
+    balls = [obj("primitive", shape="sphere", size=[1.6] * 3, position=[x, 0, 0], metalness=m, roughness=r) for x, m, r in ((-1, 0, 1), (1, 1, 0.1))]
+    drawn = lambda t, **kw: light(frames(scene(*balls, obj("lights", env_background=True, **kw), cam(), bg=None, engine=engine, tone_mapping="none"),  # noqa: E731
+                                         [t], resolver=resolver)[0])
+    keys = [{"t": 0.5, "src": "input:warm.png"}, {"t": 1.5, "src": "input:cool.hdr"}]
+    a, b = (drawn(0, env_map=k["src"]) for k in keys)
+    for t, share in ((0, 0), (0.75, 0.25), (1.25, 0.75), (1.75, 1)):
+        assert np.abs(drawn(t, env_maps=keys) - (a * (1 - share) + b * share)).max() < 0.02, t
+
+
+@pytest.mark.parametrize("engine", ["pygfx", "raycast"])
 def test_metal_reflects_the_built_in_studio(engine):
     ball = obj("primitive", shape="sphere", size=[3, 3, 3], metalness=1, roughness=0.05, color="#ffffff")
     plain, studio, turned, room = (frames(scene(ball, obj("lights", **p), cam(), bg=None, engine=engine), [0])[0] for p in (
@@ -64,6 +83,49 @@ def test_the_studio_is_chosen_on_the_lights_node_and_a_picture_wins():
         "lights": [], "environment": {"color": "#ffffff", "ground_color": "#606060", "intensity": 0.6}, "env_preset": "studio", "env_intensity": 0.5}
     both = Lights3D.execute("none", env_preset="studio", environment=torch.zeros(1, 8, 16, 3)).result[0]["params"]
     assert "env_map" in both and "env_preset" not in both
+
+
+@pytest.mark.neutral
+def test_every_input_of_the_surroundings_keeps_the_light_above_white(monkeypatch, resolver):
+    import torch
+
+    from code2video.catalogue import _comfy_on_path
+    _comfy_on_path()
+    from code2video.nodes import common, three_d
+    for m in (common, three_d):
+        monkeypatch.setattr(m, "resolver", lambda: resolver)
+    light = np.random.default_rng(1).random((8, 16, 3)).astype(np.float32)
+    light[2, 3] = [60000, 900, 3]
+    (resolver.roots["input"] / "sun.hdr").write_bytes(radiance.encoded(light))
+    with av.open(str(resolver.roots["input"] / "sun.exr"), "w", format="image2", options={"update": "1"}) as f:
+        s = f.add_stream("exr", rate=1)
+        s.width, s.height, s.pix_fmt = 16, 8, "gbrpf32le"
+        f.mux([*s.encode(av.VideoFrame.from_ndarray(light, format="gbrpf32le")), *s.encode(None)])
+    two, dull = torch.from_numpy(np.stack([light, light / 1e5])), torch.rand(1, 8, 16, 3)
+    given = lambda **kw: three_d.Lights3D.execute("none", **kw).result[0]  # noqa: E731
+    keys = '[{"t": 2, "src": "sun.exr"}, {"t": 0, "src": "sun.hdr", "easing": "hold"}]'
+    lamps = {k: given(**kw) for k, kw in {"picture": {"environment": two}, "file": {"environment_src": "sun.hdr"}, "exr": {"environment_src": "sun.exr"},
+                                          "times": {"environment": two, "env_times": "0, 5"}, "keys": {"env_maps_json": keys}}.items()}
+    assert [k["t"] for k in lamps["times"]["params"]["env_maps"]] == [0, 5] and [k["t"] for k in lamps["keys"]["params"]["env_maps"]] == [0, 2]
+    for name, lamp in lamps.items():
+        p = prepare(scene(lamp, cam()), resolver=resolver).composition["layers"][-1]["params"]["objects"][0]["params"]
+        maps = [k["src"] for k in p.get("env_maps") or [{"src": p["env_map"]}]]
+        got = [radiance.load(str(resolver.resolve(m))) for m in maps]
+        assert np.allclose(got[0], light, rtol=0.004, atol=light.max(-1, keepdims=True) / 200), name
+        assert name != "times" or got[1].max() < 0.61
+    assert given(environment=dull)["params"]["env_map"] == resolver.store_image(dull[0].numpy())
+    with pytest.raises(ValueError, match="env_times has 3 entries and environment 2"):
+        given(environment=two, env_times="0, 1, 2")
+
+
+@pytest.mark.neutral
+@pytest.mark.parametrize("keys, said", [([{"t": 1, "src": "input:sky.png"}, {"t": 0, "src": "input:sky.png"}], "must not decrease"), ([{"src": "input:sky.png"}], "t (seconds)"),
+                                        ([{"t": 0, "src": "input:gone.hdr"}], "not found"), ([{"t": 0}], "must be a media reference"),
+                                        ([{"t": 0, "src": "input:sky.png", "easing": "wobble"}], "easing")])
+def test_a_list_of_surroundings_is_checked(resolver, keys, said):
+    F3.equirect(resolver.roots["input"] / "sky.png")
+    issues = validate(scene(obj("lights", env_maps=keys), cam()), media_exists=resolver.exists).issues
+    assert len(issues) == 1 and said in issues[0].message, issues
 
 
 def test_ambient_occlusion_darkens_contacts_of_still_and_moving_objects():

@@ -122,8 +122,9 @@ def _fill(x: Sample) -> float:
 
 
 def _surroundings(x: Sample) -> dict | None:
-    p = next((p for p in x.lights if p.get("env_map") or p.get("env_preset", "none") != "none"), None)
-    return p and {"env": "panorama" if p.get("env_preset", "none") == "none" else p["env_preset"], "env_intensity": p.get("env_intensity", 1.0)}
+    p = next((p for p in x.lights if p.get("env_maps") or p.get("env_map") or p.get("env_preset", "none") != "none"), None)
+    return p and {"env": "panorama" if p.get("env_preset", "none") == "none" else p["env_preset"], "env_intensity": p.get("env_intensity", 1.0),
+                  **({"changes_at": [k["t"] for k in p["env_maps"]]} if p.get("env_maps") else {})}
 
 
 def _motion_blur(comp: dict, node) -> dict | None:

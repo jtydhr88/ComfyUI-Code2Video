@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 from comfy_api.latest import io
 
@@ -8,10 +9,13 @@ from ..input_files import file_widget
 from ..kinds.core_3d import ENGINES, LIGHT_TYPES, SHADOWS, TONE_MAPPING, names
 from ..schema.build import entry, layer
 from ..schema.constants import BLEND_MODES, EASINGS
-from .common import (CAT, Layer, Object3D, chain_in, complete, easing_widget, image_ref, layer_out, norm_src, ordered,
-                     param_input, parse_json, resolver, timing_inputs)
+from .common import (CAT, Layer, Object3D, chain_in, complete, easing_widget, image_ref, layer_out, norm_src, ordered, param_input, parse_json,
+                     resolver, src_mtime, surroundings_refs, timing_inputs)
 from .three_d_inputs import CAT3, _f, _obj, _vec, _vec_inputs, _xyz
 from .three_d_objects import Emitter3D, Group3D, Instances3D, Model3D, Primitive3D
+
+
+SRC = re.compile(r'"src"\s*:\s*"([^"]+)"')
 
 
 def camera_key(info: dict, t: float, easing: str | None) -> dict:
@@ -119,6 +123,18 @@ class Camera3D(io.ComfyNode):
         return io.NodeOutput(_obj("camera", p))
 
 
+def env_keys(environment, env_times: str, env_maps_json: str) -> list[dict]:
+    times = parse_json(f"[{env_times.strip().strip('[]')}]", "env_times", [])
+    if times and (environment is None or len(times) != len(environment)):
+        raise ValueError(f"3D Lights: env_times has {len(times)} entries and environment {0 if environment is None else len(environment)} picture(s)")
+    given = parse_json(env_maps_json, "env_maps_json", [])
+    if not isinstance(given, list) or not all(isinstance(k, dict) and isinstance(k.get("src"), str) for k in given):
+        raise ValueError("3D Lights: env_maps_json must be a JSON list of {t, src}")
+    keys = [{"t": t, "src": src} for t, src in zip(times, surroundings_refs(environment) if times else [])]
+    keys += [{**k, "src": norm_src(k["src"])} for k in given]
+    return sorted(keys, key=lambda k: k.get("t", 0))
+
+
 class Lights3D(io.ComfyNode):
     @classmethod
     def define_schema(cls):
@@ -156,9 +172,12 @@ class Lights3D(io.ComfyNode):
                                             "target as {x, y, z}, only as a list of names."),
                     io.Image.Input("environment", optional=True,
                                    tooltip="A 360 degree panorama that lights the scene and is mirrored in it, in "
-                                           "place of env_preset."),
+                                           "place of env_preset. Load Image gives an .hdr or .exr file with all its light: a "
+                                           "picture with values above 1 is taken as light. Several pictures with env_times "
+                                           "are surroundings that change over time."),
                     io.String.Input("environment_src", default="", optional=True, advanced=True,
-                                    tooltip="The same from a picture in ComfyUI's input folder.", extra_dict=file_widget("image")),
+                                    tooltip="The same from a picture, .hdr or .exr file in ComfyUI's input folder.",
+                                    extra_dict=file_widget("surroundings")),
                     _f("env_intensity", 1.0, "How brightly the surroundings light the scene and show in reflections.", 0.0),
                     _f("env_rotation", 0.0, "Turns the surroundings round the scene, degrees.", adv=True),
                     io.Boolean.Input("env_background", default=False, optional=True,
@@ -171,7 +190,13 @@ class Lights3D(io.ComfyNode):
                                              "with receive_caustics on."),
                     io.String.Input("only", default="", optional=True, advanced=True,
                                     tooltip="Engine blender: the lamp lights only the objects and groups with these names, e.g. bottle, "
-                                            "label*; empty = everything.")],
+                                            "label*; empty = everything."),
+                    io.String.Input("env_times", default="", optional=True, advanced=True,
+                                    tooltip="Seconds at which each picture of environment is reached, e.g. 0, 5, 10: the surroundings go over "
+                                            "from one to the next. Empty = the first picture all the time."),
+                    io.String.Input("env_maps_json", default="", optional=True, advanced=True,
+                                    tooltip="The same with files of ComfyUI's input folder, as text: [{t, src, easing}], e.g. "
+                                            '[{"t": 0, "src": "noon.hdr"}, {"t": 10, "src": "dusk.hdr"}].')],
             outputs=[Object3D.Output("object3d")])
 
     @classmethod
@@ -180,7 +205,7 @@ class Lights3D(io.ComfyNode):
                 fill=0.6,
                 sky_color="#ffffff", fill_ground_color="#606060", lights_json="", environment=None,
                 environment_src="", env_intensity=1.0, env_rotation=0.0, env_background=False,
-                env_preset="none", caustics=False, only="", **kw) -> io.NodeOutput:
+                env_preset="none", caustics=False, only="", env_times="", env_maps_json="", **kw) -> io.NodeOutput:
         pos, tgt = _vec(kw, "position", (2, 4, 3)), _vec(kw, "target", (0, 0, 0))
         lights = []
         if light != "none":
@@ -211,17 +236,25 @@ class Lights3D(io.ComfyNode):
         p: dict = {"lights": lights}
         if fill > 0:
             p["environment"] = {"color": sky_color, "ground_color": fill_ground_color, "intensity": fill}
-        if environment is not None:
-            p["env_map"] = image_ref(environment)
+        maps = env_keys(environment, env_times, env_maps_json)
+        if maps:
+            p["env_maps"] = maps
+        elif environment is not None:
+            p["env_map"] = surroundings_refs(environment[:1])[0]
         elif environment_src.strip():
             p["env_map"] = norm_src(environment_src)
             resolver().resolve(p["env_map"])
         elif env_preset != "none":
             p["env_preset"] = env_preset
-        if "env_map" in p or "env_preset" in p:
+        if p.keys() & {"env_map", "env_maps", "env_preset"}:
             p.update({k: v for k, v, d in (("env_intensity", env_intensity, 1.0), ("env_rotation", env_rotation, 0.0),
                                            ("env_background", env_background, False)) if v != d})
         return io.NodeOutput(_obj("lights", p))
+
+    @classmethod
+    def fingerprint_inputs(cls, environment=None, environment_src="", env_maps_json="", **kw):
+        files = [environment_src] if environment is None and (environment_src or "").strip() else []
+        return [src_mtime(f) for f in (*files, *SRC.findall(env_maps_json or ""))] or None
 
 
 class Scene3D(io.ComfyNode):

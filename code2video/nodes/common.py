@@ -152,6 +152,12 @@ def image_ref(image, mask=None) -> str:
     return resolver().store_image(arr)
 
 
+def surroundings_refs(images) -> list[str]:
+    arrs = [x.detach().cpu().float().numpy() for x in images]
+    r = resolver()
+    return [(r.store_light if max(a.max() for a in arrs) > 1 else r.store_image)(a) for a in arrs]
+
+
 def empty_layer(start: float, duration: float, box: dict) -> dict:
     clear = resolver().store_bytes(clear_png(), "png")
     return layer_out("image", {"src": clear, **{k: v for k, v in box.items() if k in ("fit", "width", "height")}}, start, duration)

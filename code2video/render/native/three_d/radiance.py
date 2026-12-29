@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+BRIGHTEST = 2.0 ** 126
 SIZE = re.compile(rb"\n\n-Y (\d+) \+X (\d+)\n")
 
 
@@ -21,6 +22,22 @@ def _row(raw: np.ndarray, at: int, w: int) -> tuple[np.ndarray, int]:
                 line[x:x + n] = raw[at + 1:at + 1 + n]
                 x, at = x + n, at + 1 + n
     return out.T, at
+
+
+def encoded(light: np.ndarray) -> bytes:
+    light = np.clip(np.nan_to_num(light[..., :3]), 0, BRIGHTEST).astype(np.float32)
+    top = np.frexp(light.max(-1))[1]
+    rgbe = np.dstack([np.minimum(np.rint(np.ldexp(light, (8 - top)[..., None])), 255), np.where(light.max(-1) > 1e-32, top + 128, 0)]).astype(np.uint8)
+    return f"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y {light.shape[0]} +X {light.shape[1]}\n".encode() + rgbe.tobytes()
+
+
+def load_exr(path: str | Path) -> np.ndarray:
+    import av
+    with av.open(str(path)) as f:
+        frame = next(f.decode(video=0))
+        kind = "grayf32le" if frame.format.name.startswith("gray") else "gbrapf32le" if any(c.is_alpha for c in frame.format.components) else "gbrpf32le"
+        light = frame.to_ndarray(format=kind)
+    return np.repeat(light[..., None], 3, 2) if light.ndim == 2 else light[..., :3]
 
 
 def load(path: str) -> np.ndarray:

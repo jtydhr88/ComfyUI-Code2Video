@@ -25,6 +25,7 @@ class Scene(Building, Looks, FrameState, Drawing):
         self.renderers: dict = {}
         self.env = None
         self.env_key = None
+        self.env_pair = (None, None)
         self.env_bg = None
         self.cam = G.ThreeCamera()
         self.post = G.PostPass()
@@ -59,7 +60,7 @@ class Scene(Building, Looks, FrameState, Drawing):
             elif kind == "model":
                 it.update(self.build_model(o))
             elif kind == "lights":
-                it["env_map"] = o.get("env_map")
+                it["env_maps"] = o.get("env_maps")
             if "holder" in it:
                 self.scene.add(it["holder"])
             it["rays"] = any(ray_caster(m.material) for m in it.get("meshes", ()))

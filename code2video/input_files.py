@@ -14,7 +14,7 @@ from .media import _comfy_roots
 IMAGES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".avif")
 VIDEOS = (".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v")
 SOUNDS = (".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac", ".opus")
-FILES = {"image": IMAGES, "video": VIDEOS, "audio": SOUNDS + VIDEOS, "model": MODEL_EXT, "lottie": (".json",),
+FILES = {"image": IMAGES, "surroundings": (*IMAGES, ".hdr", ".exr"), "video": VIDEOS, "audio": SOUNDS + VIDEOS, "model": MODEL_EXT, "lottie": (".json",),
          "regions": (".geojson", ".json", ".svg"), "lut": (".cube", *IMAGES), "font": FONT_FILES, "any": ("",)}
 FOLDERS = {"model": "3d", "font": "fonts"}
 

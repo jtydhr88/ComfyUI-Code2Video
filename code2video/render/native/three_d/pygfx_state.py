@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .environment import env_irradiance, equirect_to_cube, load_env, load_rgba
+from .environment import between, cube_size, env_irradiance, equirect_to_cube, load_env, load_rgba
 from .mesh_wgsl import RECT_MAX
 from .pygfx_build import decode
 
@@ -221,18 +221,28 @@ class FrameState:
         if text not in self.frame_warnings:
             self.frame_warnings.append(text)
 
+    def surroundings(self, srcs: tuple, turn: float, blend: float) -> tuple[np.ndarray, np.ndarray]:
+        if self.env_pair[0] != (srcs, turn):
+            imgs = [load_env(src) for src in dict.fromkeys(srcs)]
+            size = max(map(cube_size, imgs))
+            self.env_pair = (srcs, turn), [(equirect_to_cube(img, size, turn), env_irradiance(img, turn).astype(np.float32)) for img in imgs]
+        pair = self.env_pair[1]
+        if blend == 0:
+            self.env_pair = (None, None)
+            return pair[0]
+        (a, light), (b, other) = pair[0], pair[-1]
+        return between(a, b, blend), light * np.float32(1 - blend) + other * np.float32(blend)
+
     def apply_env(self, e: dict | None) -> None:
         gfx = self.G.gfx
-        src = next((it["env_map"] for it in self.items if it["kind"] == "lights" and it.get("env_map")), None)
-        if e is None or src is None:
+        srcs = next((it["env_maps"] for it in self.items if it["kind"] == "lights" and it.get("env_maps")), None)
+        if e is None or srcs is None:
             return
-        key = (src, round(e["rotation"], 6))
+        key = (tuple(srcs[i] for i in e["maps"]), round(e["rotation"], 6), e["blend"])
         if key != self.env_key:
-            img = load_env(src)
-            size = int(min(512, max(16, 2 ** round(math.log2(max(img.shape[1] // 4, 16))))))
-            cube = equirect_to_cube(img, size, e["rotation"])
+            cube, irr = self.surroundings(*key[:2], e["blend"])
+            size = cube.shape[1]
             tex = self.G.SentOnce(cube, dim=2, size=(size, size, 6), colorspace="srgb", generate_mipmaps=True)
-            irr = env_irradiance(img, e["rotation"]).astype(np.float32)
             self.env, self.env_key = tex, key
             for m in self.pbr:
                 m.env_map = tex

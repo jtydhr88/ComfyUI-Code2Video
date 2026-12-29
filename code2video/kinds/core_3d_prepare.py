@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import uuid
 from pathlib import Path
 
 from ..schema.registry import REGISTRY
@@ -39,6 +41,21 @@ def _draw_layer(op: dict, ctx, key: str) -> dict:
     op.update(video=f"layer:{made.folder.name}", video_loop=False)
     ctx.video_frames[key] = {"url": f"/vf/{made.folder.name}/{{i}}.png", "fps": ctx.fps, "count": made.count, "t0": 0.0}
     return prep.composition["layers"][0]
+
+
+def _surroundings(ref: str, ctx) -> str:
+    from ..render.native.three_d import radiance
+    from ..render.reuse import content
+    src = ctx.resolver.resolve(ref)
+    if src.suffix.lower() != ".exr":
+        return ref
+    made = ctx.resolver.cache / "env" / f"{content(src)}.hdr"
+    if not made.is_file():
+        made.parent.mkdir(parents=True, exist_ok=True)
+        part = made.with_suffix(f".{uuid.uuid4().hex}")
+        part.write_bytes(radiance.encoded(radiance.load_exr(src)))
+        os.replace(part, made)
+    return ctx.resolver.store_file(made)
 
 
 def _prepare_scene(layer: dict, ctx) -> None:
@@ -88,7 +105,14 @@ def _prepare_scene(layer: dict, ctx) -> None:
                                    ctx.resolver.cache / "surface")
             op["src"] = ctx.resolver.store_file(made)
             o["params"] = op
-        if o.get("kind") == "lights" and not op.get("env_map") and op.get("env_preset", "none") not in ("none", "studio"):
+        if o.get("kind") == "lights" and op.get("env_maps"):
+            op["env_maps"] = [{**k, "src": _surroundings(k["src"], ctx)} for k in op["env_maps"]]
+            op.pop("env_map", None)
+            for k in op["env_maps"]:
+                ctx.url_for(k["src"])
+        elif o.get("kind") == "lights" and op.get("env_map"):
+            op["env_map"] = _surroundings(op["env_map"], ctx)
+        elif o.get("kind") == "lights" and op.get("env_preset", "none") not in ("none", "studio"):
             op["env_map"] = ctx.resolver.store_file(ENV_FOLDER / f"{op['env_preset']}.hdr")
             o["params"] = op
         kind = REGISTRY.get("object3d", o.get("kind"))

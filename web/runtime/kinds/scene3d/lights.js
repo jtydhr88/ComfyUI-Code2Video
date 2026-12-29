@@ -1,6 +1,44 @@
 (() => {
   'use strict';
   const { DEG, addon, color, place } = c2v.scene3d;
+  const MIX = 'uniform sampler2D a, b; uniform float k; varying vec2 vUv; void main() { gl_FragColor = vec4(mix(texture2D(a, vUv).rgb, texture2D(b, vUv).rgb, k), 1.0); }';
+  const FLAT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+
+  const loadEnv = async (T, src, ctx) => {
+    const hdr = /\.hdr$/i.test(src);
+    const tex = await (hdr ? new (await addon('hdr')).HDRLoader() : new T.TextureLoader()).loadAsync(ctx.media(src));
+    tex.mapping = T.EquirectangularReflectionMapping;
+    if (!hdr) tex.colorSpace = T.SRGBColorSpace;
+    return tex;
+  };
+
+  const changingEnv = async (T, keys, ctx) => {
+    const maps = await Promise.all(keys.map(k => loadEnv(T, k.src, ctx)));
+    const { FullScreenQuad } = await addon('pass');
+    const most = side => Math.max(...maps.map(m => m.image[side]));
+    const both = new T.WebGLRenderTarget(most('width'), most('height'), { type: T.HalfFloatType, depthBuffer: false });
+    both.texture.mapping = T.EquirectangularReflectionMapping;
+    const cube = new T.WebGLCubeRenderTarget(both.height, { type: T.HalfFloatType });
+    const quad = new FullScreenQuad(new T.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } }, vertexShader: FLAT, fragmentShader: MIX, depthTest: false, depthWrite: false }));
+    let shown = null, lit = null;
+    return (renderer, t, background) => {
+      const [i, j, k] = c2v.scene3d.between(keys, t);
+      const name = [i, j, k].join();
+      if (name !== shown) {
+        const u = quad.material.uniforms, was = renderer.getRenderTarget(), g = new T.PMREMGenerator(renderer);
+        [u.a.value, u.b.value, u.k.value] = [maps[i], maps[j], Math.min(Math.max(k, 0), 1)];
+        renderer.setRenderTarget(both);
+        quad.render(renderer);
+        renderer.setRenderTarget(was);
+        if (lit) lit.dispose();
+        lit = g.fromEquirectangular(both.texture);
+        g.dispose();
+        if (background) cube.fromEquirectangularTexture(renderer, both.texture);
+        shown = name;
+      }
+      return [lit.texture, cube.texture];
+    };
+  };
 
   const buildLights = async (T, o, p, ctx, scene) => {
     const holder = new T.Group();
@@ -24,17 +62,14 @@
     for (const L of p.lights || []) lights.push(make(L));
     const env = p.environment ? (p.environment.ground_color ? new T.HemisphereLight() : new T.AmbientLight()) : null;
     if (env) holder.add(env);
-    let envTex = null, envMap = null;
-    if (p.env_map) {
-      const hdr = /\.hdr$/i.test(p.env_map);
-      envTex = await (hdr ? new (await addon('hdr')).HDRLoader() : new T.TextureLoader()).loadAsync(ctx.media(p.env_map));
-      envTex.mapping = T.EquirectangularReflectionMapping;
-      if (!hdr) envTex.colorSpace = T.SRGBColorSpace;
-    }
-    const studio = !p.env_map && p.env_preset === 'studio' ? new (await addon('room')).RoomEnvironment() : null;
+    let envTex = null, envMap = null, drawer = null;
+    const changing = (p.env_maps || []).length ? await changingEnv(T, p.env_maps, ctx) : null;
+    if (!changing && p.env_map) envTex = await loadEnv(T, p.env_map, ctx);
+    const studio = !changing && !p.env_map && p.env_preset === 'studio' ? new (await addon('room')).RoomEnvironment() : null;
     return {
       holder,
       prepareEnv(renderer) {
+        drawer = renderer;
         if (envMap || !envTex && !studio) return;
         const g = new T.PMREMGenerator(renderer);
         envMap = (envTex ? g.fromEquirectangular(envTex) : g.fromScene(studio)).texture;
@@ -91,6 +126,7 @@
           if (env.groundColor) env.groundColor.copy(color(T, E.ground_color, '#444444'));
           env.intensity = E.intensity ?? 1;
         }
+        if (changing) [envMap, envTex] = changing(drawer, t, p.env_background);
         if (envMap) {
           scene.environment = envMap;
           scene.environmentIntensity = p.env_intensity;
