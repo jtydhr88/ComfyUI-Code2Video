@@ -139,6 +139,23 @@ def test_a_picture_of_the_surroundings_is_what_its_color_space_says_at_any_brigh
 
 
 @pytest.mark.neutral
+@pytest.mark.parametrize("peak, space, times, warned", [(4.0, "sRGB", "", True), (4.0, "sRGB", "0, 1", True), (4.0, "linear", "", False), (0.9, "sRGB", "", False)])
+def test_the_check_tells_of_an_srgb_picture_with_values_above_white(monkeypatch, resolver, peak, space, times, warned):
+    import torch
+
+    from code2video.catalogue import _comfy_on_path
+    _comfy_on_path()
+    from code2video.nodes import common, render, three_d
+    for m in (common, render, three_d):
+        monkeypatch.setattr(m, "resolver", lambda: resolver)
+    light = torch.full((2, 8, 16, 3), 0.4)
+    light[1, 2, 3] = peak
+    lamp = three_d.Lights3D.execute("none", environment=light if times else light[1:], environment_color_space=space, env_times=times).result[0]
+    text, ok = render.CheckComposition.execute(scene(lamp, obj("primitive"), cam())).result
+    assert ok and ("Set environment_color_space to linear for an .hdr or .exr file." in text) == warned, text
+
+
+@pytest.mark.neutral
 @pytest.mark.parametrize("keys, said", [([{"t": 1, "src": "input:sky.png"}, {"t": 0, "src": "input:sky.png"}], "must not decrease"), ([{"src": "input:sky.png"}], "t (seconds)"),
                                         ([{"t": 0, "src": "input:gone.hdr"}], "not found"), ([{"t": 0}], "must be a media reference"),
                                         ([{"t": 0, "src": "input:sky.png", "easing": "wobble"}], "easing")])

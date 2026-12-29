@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 BRIGHTEST = 2.0 ** 126
+FROM_SRGB = "C2V=sRGB"
 SIZE = re.compile(rb"\n\n-Y (\d+) \+X (\d+)\n")
 
 
@@ -24,11 +25,11 @@ def _row(raw: np.ndarray, at: int, w: int) -> tuple[np.ndarray, int]:
     return out.T, at
 
 
-def encoded(light: np.ndarray) -> bytes:
+def encoded(light: np.ndarray, note: str = "") -> bytes:
     light = np.clip(np.nan_to_num(light[..., :3]), 0, BRIGHTEST).astype(np.float32)
     top = np.frexp(light.max(-1))[1]
     rgbe = np.dstack([np.minimum(np.rint(np.ldexp(light, (8 - top)[..., None])), 255), np.where(light.max(-1) > 1e-32, top + 128, 0)]).astype(np.uint8)
-    return f"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y {light.shape[0]} +X {light.shape[1]}\n".encode() + rgbe.tobytes()
+    return f"#?RADIANCE\n{note and note + chr(10)}FORMAT=32-bit_rle_rgbe\n\n-Y {light.shape[0]} +X {light.shape[1]}\n".encode() + rgbe.tobytes()
 
 
 def load_exr(path: str | Path) -> np.ndarray:

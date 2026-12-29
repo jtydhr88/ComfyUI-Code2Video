@@ -13,6 +13,7 @@ from comfy_api.latest import InputImpl, Types, io
 from ..media import ANNOTATED, MediaError, MediaResolver, clear_png, plain_ref
 from ..plain import mistakes, said
 from ..render.blender.convert import files_of
+from ..render.native.three_d.radiance import FROM_SRGB
 from ..render.native.three_d.scene import linear
 from ..render.reuse import content
 from ..schema import NothingYet, build, registry, units  # noqa: F401
@@ -158,7 +159,7 @@ def surroundings_refs(images, color_space: str) -> list[str]:
     arrs = [x.detach().cpu().float().numpy()[..., :3] for x in images]
     if color_space == "linear":
         return [r.store_light(a) for a in arrs]
-    return [r.store_light(linear(a)) if a.max() > 1 else r.store_image(a) for a in arrs]
+    return [r.store_light(linear(a), FROM_SRGB) if a.max() > 1 else r.store_image(a) for a in arrs]
 
 
 def empty_layer(start: float, duration: float, box: dict) -> dict:

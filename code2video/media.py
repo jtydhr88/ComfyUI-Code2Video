@@ -154,9 +154,9 @@ class MediaResolver:
         return self.store_bytes(buf.getvalue(), "png")
 
 
-    def store_light(self, light: np.ndarray) -> str:
+    def store_light(self, light: np.ndarray, note: str = "") -> str:
         from .render.native.three_d.radiance import encoded
-        return self.store_bytes(encoded(light), "hdr")
+        return self.store_bytes(encoded(light, note), "hdr")
 
 
 @lru_cache(maxsize=1)
