@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from code2video.render import check_determinism, prepare, render_frames
-from code2video.render.native.three_d import radiance
+from code2video.render.native.three_d import environment, radiance
 from code2video.render.native.three_d.scene import linear
 from code2video.schema.build import entry, keyframes
 from code2video.schema.validate import validate
@@ -103,9 +103,10 @@ def test_every_input_of_the_surroundings_keeps_the_light_above_white(monkeypatch
         f.mux([*s.encode(av.VideoFrame.from_ndarray(light, format="gbrpf32le")), *s.encode(None)])
     two, dull = torch.from_numpy(np.stack([light, light / 1e5])), torch.rand(1, 8, 16, 3)
     given = lambda **kw: three_d.Lights3D.execute("none", **kw).result[0]  # noqa: E731
+    light_itself = {"environment_color_space": "linear"}
     keys = '[{"t": 2, "src": "sun.exr"}, {"t": 0, "src": "sun.hdr", "easing": "hold"}]'
-    lamps = {k: given(**kw) for k, kw in {"picture": {"environment": two}, "file": {"environment_src": "sun.hdr"}, "exr": {"environment_src": "sun.exr"},
-                                          "times": {"environment": two, "env_times": "0, 5"}, "keys": {"env_maps_json": keys}}.items()}
+    lamps = {k: given(**kw) for k, kw in {"picture": {"environment": two, **light_itself}, "file": {"environment_src": "sun.hdr"}, "exr": {"environment_src": "sun.exr"},
+                                          "times": {"environment": two, "env_times": "0, 5", **light_itself}, "keys": {"env_maps_json": keys}}.items()}
     assert [k["t"] for k in lamps["times"]["params"]["env_maps"]] == [0, 5] and [k["t"] for k in lamps["keys"]["params"]["env_maps"]] == [0, 2]
     for name, lamp in lamps.items():
         p = prepare(scene(lamp, cam()), resolver=resolver).composition["layers"][-1]["params"]["objects"][0]["params"]
@@ -116,6 +117,25 @@ def test_every_input_of_the_surroundings_keeps_the_light_above_white(monkeypatch
     assert given(environment=dull)["params"]["env_map"] == resolver.store_image(dull[0].numpy())
     with pytest.raises(ValueError, match="env_times has 3 entries and environment 2"):
         given(environment=two, env_times="0, 1, 2")
+
+
+@pytest.mark.neutral
+def test_a_picture_of_the_surroundings_is_what_its_color_space_says_at_any_brightness(monkeypatch, resolver):
+    import torch
+
+    from code2video.catalogue import _comfy_on_path
+    _comfy_on_path()
+    from code2video.nodes import common, three_d
+    for m in (common, three_d):
+        monkeypatch.setattr(m, "resolver", lambda: resolver)
+    shade = np.random.default_rng(2).random((8, 16, 3)).astype(np.float32)
+
+    def lit(peak, space):
+        ref = three_d.Lights3D.execute("none", environment=torch.from_numpy(shade * peak)[None], environment_color_space=space).result[0]["params"]["env_map"]
+        return linear(environment.load_env(str(resolver.resolve(ref)))[..., :3] / 255)
+    for peak in (0.3, 0.999, 1.02, 4.0):
+        for space, want in {"linear": shade * peak, "sRGB": linear(shade * peak)}.items():
+            assert np.allclose(lit(peak, space), want, atol=0.006 * max(1, want.max())), (peak, space)
 
 
 @pytest.mark.neutral

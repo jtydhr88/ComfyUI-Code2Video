@@ -9059,7 +9059,7 @@ const SHOWN = {
     ["caustics only", (i) => i.is("light", "directional", "point", "spot", "rectArea")],
     ["environment_src", (i) => !i.linked("environment") && !i.text("env_maps_json")],
     ["env_preset", (i) => !i.linked("environment") && !i.text("environment_src") && !i.text("env_maps_json")],
-    ["env_times", (i) => i.linked("environment")],
+    ["env_times environment_color_space", (i) => i.linked("environment")],
     ["env_intensity env_rotation env_background", lit]
   ],
   C2V_3DModel: [

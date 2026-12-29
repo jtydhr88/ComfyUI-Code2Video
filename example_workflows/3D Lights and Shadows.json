@@ -2938,6 +2938,15 @@
       "name": "env_maps_json"
      },
      "shape": 7
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "environment_color_space"
+     },
+     "shape": 7
     }
    ],
    "outputs": [
@@ -2985,7 +2994,8 @@
     false,
     "",
     "",
-    ""
+    "",
+    "sRGB"
    ],
    "showAdvanced": true,
    "title": "Spotlight"

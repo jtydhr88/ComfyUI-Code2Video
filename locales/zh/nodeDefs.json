@@ -5221,7 +5221,7 @@
       },
       "environment": {
         "name": "环境图",
-        "tooltip": "照亮场景并映在物体上的 360 度全景图，代替「内置环境」。用加载图像节点读 .hdr 或 .exr 文件，亮度会完整保留：数值超过 1 的图片按光的强度读取。一次接入多张图片并填写「环境图时间」，环境就会随时间变化。参数名：environment"
+        "tooltip": "照亮场景并映在物体上的 360 度全景图，代替「内置环境」。接入的图片按普通 sRGB 图片读取；用加载图像节点读 .hdr 或 .exr 文件时，把「环境图色彩空间」设为 linear。一次接入多张图片并填写「环境图时间」，环境就会随时间变化。参数名：environment"
       },
       "environment_src": {
         "name": "环境图文件",
@@ -5262,6 +5262,10 @@
       "env_maps_json": {
         "name": "随时间变化的环境（JSON）",
         "tooltip": "同上，用 input 文件夹里的文件，写成文本：[{t, src, easing}]，例如 [{\"t\": 0, \"src\": \"noon.hdr\"}, {\"t\": 10, \"src\": \"dusk.hdr\"}]。参数名：env_maps_json"
+      },
+      "environment_color_space": {
+        "name": "环境图色彩空间",
+        "tooltip": "「环境图」里图片的数值代表什么。sRGB = 普通图片：png、jpg、webp 文件或模型生成的图；linear = 光的强度，用加载图像节点读 .hdr 或 .exr 文件时都选这一项，画面偏暗的也一样。参数名：environment_color_space"
       }
     },
     "outputs": {

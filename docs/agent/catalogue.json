@@ -1393,7 +1393,7 @@
      "type": "IMAGE",
      "required": false,
      "link": true,
-     "doc": "A 360 degree panorama that lights the scene and is mirrored in it, in place of env_preset. Load Image gives an .hdr or .exr file with all its light: a picture with values above 1 is taken as light. Several pictures with env_times are surroundings that change over time."
+     "doc": "A 360 degree panorama that lights the scene and is mirrored in it, in place of env_preset. It is taken as an ordinary sRGB picture; for an .hdr or .exr file from Load Image set environment_color_space to linear. Several pictures with env_times are surroundings that change over time."
     },
     {
      "name": "environment_src",
@@ -1486,6 +1486,17 @@
      "default": "",
      "advanced": true,
      "doc": "The same with files of ComfyUI's input folder, as text: [{t, src, easing}], e.g. [{\"t\": 0, \"src\": \"noon.hdr\"}, {\"t\": 10, \"src\": \"dusk.hdr\"}]."
+    },
+    {
+     "name": "environment_color_space",
+     "type": "COMBO",
+     "required": false,
+     "default": "sRGB",
+     "options": [
+      "sRGB",
+      "linear"
+     ],
+     "doc": "What the values of the pictures in environment are. sRGB = an ordinary picture: png, jpg, webp or one made by a model. linear = light itself, as Load Image gives an .hdr or .exr file, dim or bright."
     }
    ],
    "outputs": [
@@ -18704,6 +18715,10 @@
     "sunset",
     "street_night",
     "indoor_lamps"
+   ],
+   "environment_color_space": [
+    "sRGB",
+    "linear"
    ]
   },
   "C2V_3DModel": {
