@@ -76,3 +76,20 @@ def test_examples_write_only_characters_the_bundled_fonts_have():
         return [(p.name, c) for p in root.rglob("*.json") for c in sorted(set(json.dumps(json.loads(p.read_text("utf-8")), ensure_ascii=False)))
                 if ord(c) > 126 and not any(f.covers(ord(c)) for f in faces)]
     assert call(missing) == []
+
+
+@pytest.mark.neutral
+def test_a_font_whose_axes_the_system_cannot_read_has_none(monkeypatch):
+    import skia
+    from code2video.render.native.text.fontbook import Face, book
+    from code2video.render.native.thread import call
+
+    def refuse(tf):
+        raise RuntimeError("Failed to get; Likely no parameter")
+
+    def made():
+        tf = book().bundled_faces("Bebas Neue")[0].tf
+        monkeypatch.setattr(skia.Typeface, "getVariationDesignParameters", refuse)
+        face = Face(tf)
+        return face.axes, face.wght, face.upem
+    assert call(made) == ({}, False, 1000)
