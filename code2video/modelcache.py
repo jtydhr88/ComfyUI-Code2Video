@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import os
 import threading
 import time
@@ -49,6 +50,9 @@ def trim(folder: Path) -> None:
     with _lock:
         models, held = _models(folder)
         over = sum(st.st_size for files in models.values() for *_, st in files) - settings().get(SETTING, GB) * (1 << 30)
+        if over > 0:
+            gc.collect()
+            held = _models(folder)[1]
         for name, files in sorted(models.items(), key=lambda m: max(st.st_atime_ns for *_, st in m[1])):
             if over <= 0:
                 return
