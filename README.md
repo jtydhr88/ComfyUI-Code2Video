@@ -453,7 +453,8 @@ ComfyUI has to be running, and the tools appear in the next session you open. Th
   changed sections are rendered again. A workflow you saved in the editor stays as you saved it; the next one is written beside
   it as `<title> (2)`. When the agent built the film with a script, the script is kept with the film and lies beside each delivered video
   as `<title>_v1.py`.
-- **Tidying up**: the agent can take away the test films it made in its session. Delivered videos stay.
+- **Tidying up**: the agent can take away the test films it made in its session, and films of a session that has ended once nobody has worked on them for an hour.
+  Delivered videos stay.
 
 An agent that reads skills finds the same guide in `skills/code2video/`.
 

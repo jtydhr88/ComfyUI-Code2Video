@@ -27,9 +27,13 @@ def register(prompt_server) -> None:
             server.leave(token)
 
     async def none(request: web.Request) -> web.Response:
-        return web.Response(status=405, headers={"Allow": "POST"})
+        return web.Response(status=405, headers={"Allow": "POST, DELETE"})
     prompt_server.routes.get(server.ROUTE)(none)
-    prompt_server.routes.delete(server.ROUTE)(none)
+
+    @prompt_server.routes.delete(server.ROUTE)
+    async def end(request: web.Request) -> web.Response:
+        server.ended(request.headers.get("Mcp-Session-Id", ""))
+        return web.Response(status=204)
     pages.add_routes(prompt_server.routes)
     handed.add_routes(prompt_server.routes)
     edit_route.add_routes(prompt_server.routes)

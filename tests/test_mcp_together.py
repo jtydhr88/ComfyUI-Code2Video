@@ -74,6 +74,18 @@ def test_two_sessions_edit_two_parts_from_the_same_version(two):
         b("film", op="edit", film="both", rev=1, set={"s1_words.text": "Late"})
 
 
+def test_a_session_that_ended_leaves_its_film_to_the_others(two):
+    a, b = two
+    a("film", op="write", film="left", workflow=joined(1, 1))
+    with pytest.raises(Refused, match="still open works on it"):
+        b("film", op="delete", film="left", rev=1)
+    end = urllib.request.Request(a.url, method="DELETE", headers={"Mcp-Session-Id": a.id})
+    assert urllib.request.urlopen(end, timeout=30).status == 204
+    with pytest.raises(Refused, match="delete it with rev=1"):
+        b("film", op="delete", film="left")
+    assert b("film", op="delete", film="left", rev=1)["deleted"]
+
+
 def test_two_sessions_edit_two_parts_at_the_same_moment(two):
     a, _ = two
     a("film", op="write", film="race", workflow=joined(1, 1))

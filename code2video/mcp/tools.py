@@ -6,7 +6,7 @@ from typing import Any, Callable
 from ..kinds.core_3d import ENGINES
 from ..render.backend import PER_SCENE
 from ..render.master import MASTERS
-from . import canvas, editing, films, guide, jobs, looking, media, modelling, nodes, rendering, scope, telling
+from . import canvas, editing, films, guide, jobs, looking, media, modelling, nodes, rendering, scope, server, telling
 from .args import checked
 
 S: dict[str, Any] = {"type": "string"}
@@ -88,6 +88,7 @@ def _spec(title: str, zh: str, hints: dict, description: str, props: dict, requi
     async def handler(arguments: dict) -> dict:
         try:
             a = checked(schema, arguments)
+            server.seen(a.get("film"))
             return await run(a) if asyncio.iscoroutinefunction(run) else await asyncio.to_thread(run, a)
         except (RuntimeError, OSError, SyntaxError) as e:
             raise ValueError(str(e) or type(e).__name__) from e
@@ -147,7 +148,8 @@ def _film_props() -> dict:
     return {
         "op": _s("list: the films here. write: a whole film. edit: change nodes. get: read it back. canvas: read the workflow in front on "
                  "the user's ComfyUI page, with the changes made there by hand, as a film. delete: take away a film made in this session, a "
-                 "test or a draft, with its renders and models; delivered videos and workflows stay.", enum=["list", "write", "edit", "get", "canvas", "delete"]),
+                 "test or a draft, with its renders and models; delivered videos and workflows stay. A film whose maker's session is over goes too, with "
+                 "rev, once no other session has worked on it for an hour (can_be_deleted in op list).", enum=["list", "write", "edit", "get", "canvas", "delete"]),
         "papers": {"anyOf": [OBJECT, TEXTS], "description": (
             "Texts kept with the film for everyone who works on it: a plan, what the parts agree on, a journal, a part's report. For write and edit: "
             "{\"<name>\": \"<text>\"} writes the whole text, {\"<name>\": {\"append\": \"<lines>\"}} adds lines at its end without reading it (a journal), null takes one "
@@ -170,7 +172,7 @@ def _film_props() -> dict:
                        "(fill, data, params) may be given as an object.", OBJECT),
         "src": _s("For write, instead of workflow: input:<path> of a workflow JSON file in ComfyUI's input folder. The script beside it "
                   "(<file>.py, written by the builder) is kept with the film."),
-        "rev": _s("The rev your change was made against. Required by edit (with part: part.rev), and by write when the film exists.", {"type": "integer"}),
+        "rev": _s("The rev your change was made against. Required by edit (with part: part.rev), by write when the film exists, and by delete of a film another session made.", {"type": "integer"}),
         **EDITS,
         "brief": BRIEF,
         "values": _s("Values of the film's fields (Composition Params) {name: value}, written where each one lives; <node>.<name> "

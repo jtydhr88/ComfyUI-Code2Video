@@ -86,10 +86,9 @@ def test_a_client_connects_and_sees_ten_tools(mcp):
     hints = {t["name"][4:]: t["annotations"] for t in tools}
     assert [t for t in TOOLS if hints[t]["readOnlyHint"]] == ["guide", "nodes", "media"]
     assert [t for t in TOOLS if hints[t]["destructiveHint"]] == ["film", "model"] and not any(h["openWorldHint"] for h in hints.values())
-    for method in ("GET", "DELETE"):
-        with pytest.raises(urllib.error.HTTPError) as e:
-            urllib.request.urlopen(urllib.request.Request(mcp.url, method=method), timeout=30)
-        assert e.value.code == 405
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(mcp.url, timeout=30)
+    assert e.value.code == 405
     if mcp.comfy.proc:
         entry = json.loads((mcp.comfy.base / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["code2video"]
         assert entry["type"] == "http" and entry["url"].endswith("/api/code2video/mcp")
