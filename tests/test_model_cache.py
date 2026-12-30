@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import json
 import os
 
@@ -116,6 +117,19 @@ def test_a_model_in_use_stays_until_its_user_is_gone(media, blender, tmp_path):
     del second
     modelcache.trim(folder)
     assert names(folder) == [] and not list(folder.glob("*.hold"))
+
+
+def test_a_model_whose_user_is_done_and_waits_for_the_garbage_collector_goes(media, blender, tmp_path):
+    gc.disable()
+    cap(tmp_path, 1)
+    first = shown("a.blend", tmp_path)
+    first.drawn["itself"] = first
+    del first
+    try:
+        shown("b.blend", tmp_path)
+    finally:
+        gc.enable()
+    assert [n[0] for n in names(media / "cache/blend")] == ["b"]
 
 
 def test_a_model_another_process_uses_stays_and_one_left_by_a_dead_process_goes(media, tmp_path):
