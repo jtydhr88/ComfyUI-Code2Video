@@ -62,6 +62,7 @@ def _film(text="Hi") -> dict:
 def test_a_session_takes_away_only_the_films_it_made(home, monkeypatch):
     now = {"id": "one"}
     monkeypatch.setattr(server, "session", lambda: now["id"])
+    monkeypatch.setattr(server, "STARTED", server.time.monotonic())
     for name in ("draft", "given"):
         editing.film({"op": "write", "film": name, "title": "片头 " + name, "workflow": _film()})
         folder = films.deliveries(name)
