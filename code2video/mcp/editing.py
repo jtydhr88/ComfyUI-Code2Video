@@ -203,10 +203,20 @@ def _mine(film: Film) -> bool:
     return film.meta.get("made_by") is not None and film.meta["made_by"] == server.session()
 
 
-def _delete(film: Film) -> dict:
-    if not _mine(film):
-        raise ValueError(f"film {film.name} was not made in this session, so it stays; op list names the films that were "
-                         "(made_in_this_session)")
+def _held(film: Film) -> str | None:
+    if _mine(film):
+        return None
+    if film.meta.get("made_by") is None:
+        return "no session of an agent made it"
+    return "a session that is still open works on it" if server.in_use(film.name, film.meta["made_by"]) else None
+
+
+def _delete(film: Film, rev: int | None = None) -> dict:
+    if held := _held(film):
+        raise ValueError(f"film {film.name} was not made in this session and {held}, so it stays; op list names the films that can go (can_be_deleted)")
+    if not _mine(film) and rev != film.rev:
+        raise ValueError(f"film {film.name} ({film.title}) was made in another session, which is over: read it with c2v_film op get, and when nothing "
+                         f"in it is needed, delete it with rev={film.rev}")
     for j in jobs.stop(film.name):
         j.done.exception(60)
     return {"film": film.name, "deleted": True, "deleted_renders": films.remove(film),
@@ -218,7 +228,7 @@ def listed() -> list[dict]:
     for name in films.names():
         f = Film(name)
         folder = films.deliveries(name)
-        out.append({"film": name, "title": f.title, "rev": f.rev, "made_in_this_session": _mine(f),
+        out.append({"film": name, "title": f.title, "rev": f.rev, "made_in_this_session": _mine(f), "can_be_deleted": _held(f) is None,
                     "changed": time.strftime("%Y-%m-%d %H:%M", time.localtime(f.meta.get("changed", 0))),
                     "delivered": sorted(p.name for p in folder.glob("*_v*.*") if p.suffix in (".mp4", ".webm")) if folder.is_dir() else []})
     return out
@@ -347,7 +357,7 @@ def film(a: dict) -> dict:
         raise ValueError(f"op {op} needs film; films: {', '.join(films.names()) or 'none'}")
     now = films.open_film(name)
     if op == "delete":
-        return _delete(now)
+        return _delete(now, a.get("rev"))
     if op == "get":
         return _get(now, a)
     if op == "canvas":

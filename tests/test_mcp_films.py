@@ -4,6 +4,7 @@ import asyncio
 import json
 import runpy
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -73,17 +74,49 @@ def test_a_session_takes_away_only_the_films_it_made(home, monkeypatch):
     films.remember("given", delivered="片头 given")
     now["id"] = "two"
     editing.film({"op": "write", "film": "draft", "rev": 1, "workflow": _film("Changed")})
-    with pytest.raises(ValueError, match="not made in this session"):
+    with pytest.raises(ValueError, match="not made in this session and a session that is still open works on it"):
         editing.film({"op": "delete", "film": "draft"})
     now["id"] = None
     films.save(films.Film("old"), _film(), None)
     assert [f["made_in_this_session"] for f in editing.listed()] == [False] * 3
+    with pytest.raises(ValueError, match="no session of an agent made it"):
+        editing.film({"op": "delete", "film": "old", "rev": 1})
     now["id"] = "one"
     assert [f["film"] for f in editing.listed() if f["made_in_this_session"]] == ["draft", "given"]
     assert editing.film({"op": "delete", "film": "draft"})["deleted_renders"] == ["mine_00001_.mp4", "mine_00001_"]
     assert "stays" in editing.film({"op": "delete", "film": "given"}) and films.names() == ["old"]
     assert sorted(p.name for p in films.deliveries("draft").iterdir()) == ["by hand_00001_.mp4", "x_v1.mp4"]
     assert len(list(films.deliveries("given").iterdir())) == 4
+
+
+def test_a_film_goes_when_its_makers_session_is_over_and_nobody_works_on_it(home, monkeypatch):
+    now = {"id": "maker", "at": 0.0}
+    monkeypatch.setattr(server, "session", lambda: now["id"])
+    monkeypatch.setattr(server, "time", SimpleNamespace(monotonic=lambda: now["at"]))
+    monkeypatch.setattr(server, "STARTED", 0.0)
+    monkeypatch.setattr(server, "_seen", {})
+    monkeypatch.setattr(server, "_on", {})
+
+    def call(who, op, film="draft", at=None, **a):
+        now.update({"id": who} | ({} if at is None else {"at": at}))
+        server.seen(film)
+        return editing.film({"op": op, "film": film, **a})
+    call("maker", "write", workflow=_film())
+    call("maker", "write", "second", workflow=_film())
+    with pytest.raises(ValueError, match="still open works on it"):
+        call("other", "delete", rev=1)
+    call("helper", "get", at=3000.0)
+    with pytest.raises(ValueError, match="still open works on it"):
+        call("other", "delete", at=4000.0, rev=1)
+    assert {f["film"]: f["can_be_deleted"] for f in editing.listed()} == {"draft": False, "second": True}
+    with pytest.raises(ValueError, match="delete it with rev=1"):
+        call("other", "delete", at=7000.0)
+    assert call("other", "delete", rev=1)["deleted"] and films.names() == ["second"]
+    call("maker", "get", "second")
+    with pytest.raises(ValueError, match="still open works on it"):
+        call("other", "delete", "second", rev=1)
+    server.ended("maker")
+    assert call("other", "delete", "second", rev=1)["deleted"]
 
 
 def test_every_file_of_a_film_has_its_title(home):
