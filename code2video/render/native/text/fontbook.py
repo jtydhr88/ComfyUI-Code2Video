@@ -56,7 +56,11 @@ class Face:
             self._tables = tables
             self.hb_face = hb.Face.create_for_tables(table, None)
         self.upem = tf.getUnitsPerEm()
-        self.axes = {a.tag: (a.min, a.max) for a in tf.getVariationDesignParameters() or []}
+        try:
+            axes = tf.getVariationDesignParameters() or []
+        except RuntimeError:
+            axes = []
+        self.axes = {a.tag: (a.min, a.max) for a in axes}
         self.wght = WGHT in self.axes
         self.weight = tf.fontStyle().weight()
         self.ranges = ranges
