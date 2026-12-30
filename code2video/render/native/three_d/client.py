@@ -331,21 +331,26 @@ class Scene3DLayer:
                                "or morphed mesh casts its shadow in the bind pose (ray_traced_shadows is off)")
         self.warnings += [w for w in out if w not in self.warnings]
 
+    def _asked(self, op: str, args: dict, frame):
+        try:
+            return self.ask(op, {"key": self.key, **args}, frame)
+        except Exception as e:
+            self.pool.stop()
+            raise self.fault(e) from None
+
     def _call(self, op: str, build, frame):
-        for _ in range(2):
-            self.ensure()
-            args = build()
-            try:
-                res, img = self.ask(op, {"key": self.key, **args}, frame)
-            except Exception as e:
-                self.pool.stop()
-                raise self.fault(e) from None
-            if not res.get("missing"):
-                return res, img
-            self.pool.loaded.pop(self.key, None)
-            self.loaded = None
-            self.sent = {}
-        raise RuntimeError(f"{self.label}: the 3D worker lost the scene twice")
+        self.ensure()
+        args = build()
+        with self.pool.lock:
+            res, img = self._asked(op, args, frame)
+            if res.get("missing"):
+                self.pool.loaded.pop(self.key, None)
+                self.loaded, self.sent = None, {}
+                self.ensure()
+                res, img = self._asked(op, build(), frame)
+        if res.get("missing"):
+            raise RuntimeError(f"{self.label}: the 3D worker lost the scene twice")
+        return res, img
 
     def durations(self, key: str) -> list[float]:
         out = [0.0] * len(self.objects)

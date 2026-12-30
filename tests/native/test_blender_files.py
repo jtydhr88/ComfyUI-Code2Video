@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from code2video.render import prepare, render_frames, reuse, shaders, workers
 from code2video.render.blender.convert import converted
 from code2video.render.blender.find import find_blender
 from code2video.render.blender.pool import BLENDER
+from code2video.render.native.three_d.client import Scene3DLayer
 from tests.native.scenes import comp
 from tests.native.scenes_3d import o, s3d
 from tests.native.test_blender_models import blender
@@ -103,6 +105,32 @@ def test_blender_draws_on_after_it_converted_a_file(room, tmp_path):
     converted(room / "room.blend", tmp_path / "made")
     lay.last = (None, None)
     assert before.any() and np.abs(lay.frame(0, 240, 136) - before).max() <= 3
+
+
+def test_a_conversion_between_the_load_and_the_frame_of_a_scene_costs_no_look(room, tmp_path, monkeypatch):
+    glb = converted(room / "room.blend", tmp_path / "made")[0]
+    lay, load = layer("blender", [o("model", src=str(glb)), VIEW, DAY]), Scene3DLayer.ensure
+    before = lay.frame(0, 240, 136).astype(int)
+
+    def convert():
+        with BLENDER.lock:
+            BLENDER.start()
+            made = {k: str(tmp_path / f"other.{k}") for k in ("glb", "blend", "time")}
+            BLENDER.call("convert", {"src": str(room / "room.blend"), **made}, 60)
+
+    def loaded(self):
+        load(self)
+        other = threading.Thread(target=convert)
+        other.start()
+        other.join(5)
+        others.append(other)
+    others = []
+    monkeypatch.setattr(Scene3DLayer, "ensure", loaded)
+    lay.last = (None, None)
+    after = lay.frame(0, 240, 136)
+    for other in others:
+        other.join(60)
+    assert len(others) == 2 and np.abs(after - before).max() <= 3
 
 
 def test_a_cancelled_conversion_ends_blender(room, tmp_path, monkeypatch):
