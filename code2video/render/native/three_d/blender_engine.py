@@ -12,7 +12,7 @@ import numpy as np
 from ....kinds.core_3d_prepare import _gltf_files
 from ... import reuse
 from ...blender.find import find_blender
-from ...blender.pool import BLENDER
+from ...blender.pool import BLENDER, make_room
 from ...workers import KeptWorker, watched
 from ..code.store import Store
 from . import lens
@@ -48,6 +48,7 @@ class BlenderLayer(Scene3DLayer):
         self.raster: Scene3DLayer | None = None
         self.laid: dict[int, dict] = {}
         self.last: tuple = (None, None)
+        self.begun = False
 
     @property
     def pool(self) -> KeptWorker:
@@ -121,6 +122,9 @@ class BlenderLayer(Scene3DLayer):
         if op == "load" and any(STUDIO in o.get("env_maps", ()) for o in self.desc["objects"]):
             args = {**args, "studio": _b64(light().astype(np.float32))}
         with BLENDER.lock:
+            if op == "load" and not self.begun:
+                make_room()
+            self.begun = True
             BLENDER.start()
             return watched(BLENDER, "Blender", op, args, frame, self.interrupt)
 

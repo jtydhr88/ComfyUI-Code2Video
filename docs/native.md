@@ -617,7 +617,9 @@ its plane within 1e-3.
 `BlenderLayer` (`three_d/blender_engine.py`, a `Scene3DLayer` with the same description and per-frame state) sends the state to the
 kept Blender process and gets a scene-linear float frame back, premultiplied, through shared memory; tone mapping, encoding and the
 background are `rc_post.py`'s, the raycast engine's. `passes()` stays with the pygfx worker. In Blender a `Stage` holds one
-`bpy` scene per description (the last 4 are kept). Conventions:
+`bpy` scene per description. The last 4 are kept while the process holds less than a sixteenth of the machine's memory (4 GB at least,
+`pool.make_room`); above that a scene not drawn before starts in a new process, because Blender gives freed memory back only when it closes.
+Blender's own cache of volume files is held to 1 GB (`blender/worker.py`). Conventions:
 
 - The pack's Y-up space turns by +90 degrees about X: vertices as `C v`, objects as `C M C^-1`, cameras and lamps as `C M`.
   What location, rotation and scale cannot hold of a matrix (the shear of a stretched group with turned children) goes to the parent inverse.
