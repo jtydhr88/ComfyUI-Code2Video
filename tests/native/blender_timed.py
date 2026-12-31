@@ -105,6 +105,15 @@ def exchanged():
     stretched(ob, 25)
     bpy.ops.wm.alembic_export(filepath=str(OUT / "bar.abc"), start=1, end=25, as_background_job=False)
     bpy.ops.wm.usd_export(filepath=str(OUT / "bar.usdc"), export_animation=True)
+    fresh(3)
+    ob, _ = box("Bar")
+    ob.shape_key_add()
+    tall = ob.shape_key_add(name="Tall")
+    for v in tall.data:
+        v.co.z *= 4
+    for f, tall.value in ((1, 0.0), (3, 1.0)):
+        tall.keyframe_insert("value", frame=f)
+    bpy.ops.wm.alembic_export(filepath=str(OUT / "leap.abc"), start=1, end=3, as_background_job=False)
     import openvdb
     for f in range(1, 9):
         g = openvdb.FloatGrid()

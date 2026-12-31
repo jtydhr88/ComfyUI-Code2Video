@@ -77,6 +77,8 @@ def imported(src: str) -> None:
     kind, sc = Path(src).suffix.lower(), bpy.context.scene
     if kind == ".abc":
         bpy.ops.wm.alembic_import(filepath=src, as_background_job=False, set_frame_range=True, relative_path=False)
+        for m in [m for o in sc.objects for m in o.modifiers if m.type == "MESH_SEQUENCE_CACHE"]:
+            m.use_vertex_interpolation = True
     elif kind == ".vdb":
         _volumes(src, sc)
     else:

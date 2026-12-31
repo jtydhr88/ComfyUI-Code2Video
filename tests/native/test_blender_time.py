@@ -185,6 +185,18 @@ def test_a_changing_shape_is_blurred_over_the_shutter(files, frames):  # noqa: F
     assert len(frames) == 1 and edge[0] <= 4 and edge[1] > edge[0] + 4
 
 
+
+def test_an_alembic_file_with_one_sample_a_frame_moves_between_them(files):
+    a, b = (tall(scene(files, "leap.abc", e)[0].frame(0.5 / 24, W, H)) for e in ("pygfx", "blender"))
+    assert abs(a - b) <= 2
+    c = film("leap.abc", "blender")
+    c["canvas"].update(fps=48)
+    sharp, soft = (render_range({**c, "canvas": {**c["canvas"], **more}}, [1], transparent=True, resolver=files, backend="native").images[0][:, 100, 3]
+                   for more in ({}, {"motion_blur": {"samples": 8, "shutter": 180.0, "phase": -90.0}}))
+    edge = [int(((x > 20) & (x < 235)).sum()) for x in (sharp, soft)]
+    assert edge[0] <= 4 and edge[1] > edge[0] + 4
+
+
 def test_the_kept_frames_know_the_moment(files, frames, tmp_path):  # noqa: F811
     c = film("bar.abc", "blender")
     slow = copy.deepcopy(c)
