@@ -197,6 +197,15 @@ def test_an_alembic_file_with_one_sample_a_frame_moves_between_them(files):
     assert edge[0] <= 4 and edge[1] > edge[0] + 4
 
 
+
+def test_a_shape_with_other_faces_and_as_many_points_is_not_torn_by_the_shutter(files):
+    c = film("swap.abc", "blender")
+    c["canvas"].update(fps=24)
+    sharp, soft = (render_range({**c, "canvas": {**c["canvas"], **more}}, [2], transparent=True, resolver=files, backend="native").images[0][..., 3].astype(int)
+                   for more in ({}, {"motion_blur": {"samples": 8, "shutter": 180.0, "phase": -90.0}}))
+    assert (sharp > 235).sum() > 1000 and np.abs(sharp - soft).max() <= 20
+
+
 def test_the_kept_frames_know_the_moment(files, frames, tmp_path):  # noqa: F811
     c = film("bar.abc", "blender")
     slow = copy.deepcopy(c)

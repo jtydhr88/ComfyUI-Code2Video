@@ -21,6 +21,12 @@ def spots(me) -> np.ndarray:
     return out
 
 
+def corners(me) -> np.ndarray:
+    out = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", out)
+    return out
+
+
 def _picture_at(user, frame: int) -> int:
     n = frame - user.frame_start + 1
     if user.use_cyclic and user.frame_duration:
@@ -88,7 +94,7 @@ class Living:
         self.source, self.ob, self.place, self.wear, self.link = source, source.objects[name], place, wear, link
         self.name, self.parts, self.titles = name, {}, {}
         self.shown: list = []
-        self.was, self.flows, self.rest = None, False, None
+        self.was, self.faces, self.flows, self.rest = None, None, False, None
         self.gas = gas(self.ob)
         if self.ob.type in AS_MESH and not self.gas:
             me = self.mesh(source.seek(0.0))
@@ -152,7 +158,7 @@ class Living:
             me.vertices.foreach_set("co", self.rest)
             ob.shape_key_add(name="c2v").data.foreach_set("co", now)
             me.update()
-        self.was = now
+        self.was, self.faces = now, corners(me)
         self.shown.append((ob, Matrix()))
 
     def other(self, e) -> None:
@@ -234,11 +240,12 @@ class Living:
         me.attributes["velocity"].data.foreach_set("vector", way * seconds * render.fps / render.fps_base)
         me.update()
 
-    def blurred(self, opened: np.ndarray | None, seconds: float) -> list:
+    def blurred(self, opened: np.ndarray | None, faces: np.ndarray | None, seconds: float) -> list:
         ob = self.parts.get("mesh")
         if self.flows and seconds > 0:
             self.drift(ob.data, seconds)
-        if ob is None or opened is None or self.was is None or len(opened) != len(self.was) or not ob.data.shape_keys or np.array_equal(opened, self.was):
+        if ob is None or opened is None or self.was is None or len(opened) != len(self.was) or not ob.data.shape_keys or np.array_equal(opened, self.was) or \
+                not np.array_equal(faces, self.faces):
             return []
         key = ob.shape_key_add(name="c2v_open")
         key.data.foreach_set("co", opened)

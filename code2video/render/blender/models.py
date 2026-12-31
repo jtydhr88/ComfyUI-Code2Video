@@ -263,14 +263,14 @@ class Model:
         return {x.parts["mesh"]: x.was for x in self.living if "mesh" in x.parts}
 
     def marks(self) -> tuple:
-        return self.source and self.source.now, [x.was for x in self.living]
+        return self.source and self.source.now, [(x.was, x.faces) for x in self.living]
 
     def flows(self) -> bool:
         return any(x.flows for x in self.living)
 
     def blurred(self, marks: tuple) -> list:
         then, was = marks
-        return [k for x, a in zip(self.living, was) for k in x.blurred(a, (self.source.now - then) / self.source.rate)]
+        return [k for x, a in zip(self.living, was) for k in x.blurred(*a, (self.source.now - then) / self.source.rate)]
 
     def apply(self, st: dict) -> None:
         gone = st.get("gone") or ()

@@ -78,6 +78,26 @@ def nodes():
     save("nodes.blend")
 
 
+def swapped():
+    fresh(6)
+    ob = bpy.data.objects.new("Swap", bpy.data.meshes.new("Swap"))
+    bpy.context.collection.objects.link(ob)
+    g = bpy.data.node_groups.new("Swap", "GeometryNodeTree")
+    g.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    time, odd, swap, turn, out = (g.nodes.new(k) for k in ("GeometryNodeInputSceneTime", "ShaderNodeMath", "GeometryNodeSwitch", "GeometryNodeTransform", "NodeGroupOutput"))
+    odd.operation, odd.inputs[1].default_value, swap.input_type = "MODULO", 2, "GEOMETRY"
+    turn.inputs["Rotation"].default_value = (math.pi / 2, 0, 0)
+    for i, (x, y) in enumerate(((4, 9), (9, 4)), 1):
+        grid = g.nodes.new("GeometryNodeMeshGrid")
+        for socket, v in zip(grid.inputs, (2, 2, x, y)):
+            socket.default_value = v
+        g.links.new(grid.outputs[0], swap.inputs[i])
+    for a, b in ((time.outputs["Frame"], odd.inputs[0]), (odd.outputs[0], swap.inputs[0]), (swap.outputs[0], turn.inputs[0]), (turn.outputs[0], out.inputs[0])):
+        g.links.new(a, b)
+    ob.modifiers.new("Nodes", "NODES").node_group = g
+    bpy.ops.wm.alembic_export(filepath=str(OUT / "swap.abc"), start=1, end=6, as_background_job=False)
+
+
 def soft():
     sc = fresh()
     bpy.ops.mesh.primitive_grid_add(size=2, x_subdivisions=8, y_subdivisions=8, location=(0, 0, 2))
@@ -139,5 +159,5 @@ def rigged():
     save("rigged.blend")
 
 
-for make in (values, nodes, soft, scripted, exchanged, rigged):
+for make in (values, nodes, swapped, soft, scripted, exchanged, rigged):
     make()
