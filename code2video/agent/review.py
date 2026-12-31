@@ -222,7 +222,7 @@ def measures_of_looks(looks: list[dict]) -> dict:
     big, end = max((x["measures"] for x in looks), key=lambda m: m.get("max_text") or 0), looks[-1]
     last = end["motion"].get("last_event")
     return {"duration": round(sum(x["duration"] for x in looks), 2), "largest_text": big.get("max_text"),
-            "largest_text_label": big.get("max_text_label", ""), "longest_still": max(x["motion"]["max_gap"] for x in looks),
+            "largest_text_label": big.get("max_text_label", ""), "longest_still": max(x["motion"].get("max_gap", x["duration"]) for x in looks),
             "final_hold": None if last is None else end["duration"] - last}
 
 

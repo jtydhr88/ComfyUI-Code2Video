@@ -238,6 +238,12 @@ def test_the_answer_says_what_it_did_not_compare_and_why():
     assert "'logo-sting'" in compared({"category": "logo-sting"}, check, "")["not_compared"]
 
 
+def test_a_film_of_two_frames_has_measures():
+    rep = look.run(composition([BG, _text("Hello", 0.2, 0.5, 0.5)], width=640, height=360, fps=10, duration=0.2))
+    got = review.measures_of_looks([{"motion": rep.motion, "measures": rep.measures, "duration": 0.2}])
+    assert got["longest_still"] == got["duration"] == 0.2 and got["largest_text"] == 0.2 and got["final_hold"] is None
+
+
 def test_text_no_human_piece_goes_below_is_named_once_and_only_at_its_largest():
     from code2video.catalogue import _comfy_on_path
     _comfy_on_path()
