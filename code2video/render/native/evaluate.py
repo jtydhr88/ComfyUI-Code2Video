@@ -82,6 +82,7 @@ class Item:
 RefPass = Callable[[Any, list], None]
 REF_PASS: list[RefPass] = []
 EPOCH = [0]
+STEPS = 360_000_000
 CURRENT: list = [None]
 
 
@@ -99,7 +100,7 @@ def _evaluate(session, node: Node, vf: float, parent_st: State | None, held: dic
     fps = node.scope.fps
     frame = math.floor(vf + 1e-6)
     time = vf / fps
-    t = time - node.start
+    t = round((vf - node.start * fps) * STEPS) / STEPS / fps
     sc = node.scope
     resolved = []
     for e in node.chain:

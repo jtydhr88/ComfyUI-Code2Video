@@ -7,10 +7,13 @@ import pytest
 
 from code2video.catalogue import _comfy_on_path
 from code2video.media import MediaResolver
-from code2video.render import render_range, render_video, renderer, reuse, workers
+from code2video.render import prepare, render_range, render_video, renderer, reuse, workers
 from code2video.render.backend import PER_SCENE, drawn_with
 from code2video.render.blender import find
 from code2video.render.blender.pool import BLENDER
+from code2video.render.native import NativeSession
+from code2video.render.native.evaluate import evaluate_frame
+from code2video.render.native.thread import call
 from code2video.render.native.three_d import client
 from code2video.render.workers import WorkerError
 from tests.native.scenes import comp, kf, text, tr
@@ -72,6 +75,36 @@ def test_only_the_changed_end_of_a_camera_move_is_drawn_again(tmp_path, frames):
     before = drawn(film(), tmp_path)
     after = drawn(film(view=camera(end=2.7)), tmp_path)
     assert len(frames) == 14 and same(before, after) == [True] * 6 + [False] * 4
+
+
+@needs_blender
+@pytest.mark.parametrize("canvas", [{}, {"motion_blur": {"samples": 6, "shutter": 180, "phase": 0}}], ids=["sharp", "blur"])
+def test_a_scene_moved_inside_its_film_finds_its_frames(tmp_path, frames, canvas):
+    first = drawn(film(**canvas), tmp_path)
+    c = film(**canvas)
+    c["canvas"]["duration"] = 4.3
+    c["layers"] = [{"v": 1, "kind": "group", "start": 3.3, "duration": 1.0, "params": {}, "children": c["layers"]}]
+    moved = render_range(c, list(range(33, 43)), transparent=False, store=tmp_path, backend="native").images
+    assert len(frames) == 10 and all(same(first, moved))
+
+
+@pytest.mark.parametrize("fps", [24, 30, 60, 120])
+def test_a_time_of_a_scene_is_the_same_wherever_it_starts_and_no_other_time(fps):
+    lay = layer("blender", [BOX, camera(), DAY])
+
+    def states(start, frames):
+        c = comp([s3d([BOX])], w=W, h=H, duration=start + 1.0)
+        c["canvas"]["fps"], c["layers"][0]["start"] = fps, start
+        s = call(NativeSession, prepare(c))
+        times = [call(evaluate_frame, s, s.roots, start * fps + f)[0].st.ct for f in frames]
+        call(s.close)
+        return [json.dumps(lay.state(t, W, H, False)) for t in times]
+    whole, near = range(fps // 2), [5 + k / 1000 for k in range(20)]
+    first, close = states(0, whole), states(0, near)
+    assert first == [json.dumps(lay.state(n / fps, W, H, False)) for n in whole]
+    assert len({*first, *close}) == len(whole) + len(near) - 1
+    for start in (2, 5.5, 61.5, 3600):
+        assert states(start, whole) == first and states(start, near) == close
 
 
 @needs_blender
