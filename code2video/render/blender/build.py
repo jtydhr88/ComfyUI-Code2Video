@@ -99,8 +99,8 @@ class Surface:
     def own(self, name: str):
         return node(self.tree, "ShaderNodeAttribute", attribute_type="INSTANCER", attribute_name=name)
 
-    def map(self, path: str, data: bool = True):
-        return node(self.tree, "ShaderNodeTexImage", self.uv, image=picture(path, data), extension=self.wrap)
+    def map(self, path: str, data: bool = True, **kw):
+        return node(self.tree, "ShaderNodeTexImage", self.uv, image=picture(path, data), extension=self.wrap, **kw)
 
     def standard(self, inputs, d: dict) -> None:
         t = self.tree
@@ -117,7 +117,7 @@ class Surface:
             t.links.new(frame(t, True), inputs["Tangent"])
         if d["raised"] and d.get("height_map"):
             self.mat.displacement_method = "BOTH"
-            self.finish.raised(self.map(d["height_map"]).outputs["Color"])
+            self.finish.raised(self.map(d["height_map"], interpolation="Cubic").outputs["Color"])
         if d.get("normal_map"):
             bump = node(t, "ShaderNodeNormalMap", None, self.map(d["normal_map"]).outputs["Color"])
             t.links.new(bump.outputs[0], inputs["Normal"])

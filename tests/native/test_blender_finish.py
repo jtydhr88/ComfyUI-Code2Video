@@ -82,6 +82,22 @@ def test_displacement_moves_the_outline(tmp_path):
     assert (box[110:160, 200:280, 3] == 255).all(), "the faces of a box stay joined"
 
 
+
+@needs_blender
+@pytest.mark.parametrize("part", [False, True])
+def test_relief_near_the_camera_shows_no_squares_of_its_map(tmp_path, part):
+    maps = {k: str(p) for k, p in surface3d.ensure("noise", 1.0, tmp_path).items() if k != "normal_map"}
+    if part:
+        pos, nrm, idx = F3.sphere(96, 48)
+        F3.write_glb(tmp_path / "p.glb", [{"pos": pos, "nrm": nrm, "idx": idx, "color": (1, 1, 1, 1)}])
+        thing = o("model", src=str(tmp_path / "p.glb"), fit=2.6, parts=[{"name": "*", "color": "#b9a48c", "surface": "noise", "surface_maps": maps, "surface_repeat": 0.4, "displacement": 0.1}])
+    else:
+        thing = ball(color="#b9a48c", surface="noise", texture_repeat=[1, 0.5], displacement=0.1, **maps)
+    a = linear(drawn("blender", [thing, o("camera", position=[0, 0, 2.2], fov=20), ROOM], 480, 272)).mean(-1)
+    step = np.abs(np.diff(a, axis=1))
+    assert np.percentile(step, 99) < 11 * np.median(step)
+
+
 @needs_blender
 def test_a_part_of_a_model_takes_them_all(tmp_path):
     F3.product_glb(tmp_path / "p.glb")

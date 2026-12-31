@@ -183,8 +183,8 @@ class Finish:
             t.links.new(self.repeat, s)
         t.links.new(self.tiles[0].node.outputs[0], at.inputs[1])
         at.inputs[2].default_value = (0.5, 0.5, 0.5)
-        look = lambda path: node(t, "ShaderNodeTexImage", at.outputs[0], image=picture(path, True), projection="BOX", projection_blend=0.25)  # noqa: E731
-        height = look(relief["height_map"]).outputs["Color"]
+        look = lambda path, **kw: node(t, "ShaderNodeTexImage", at.outputs[0], image=picture(path, True), projection="BOX", projection_blend=0.25, **kw)  # noqa: E731
+        height = look(relief["height_map"], interpolation="Cubic").outputs["Color"]
         self.strength = node(t, "ShaderNodeValue").outputs[0]
         if raised:
             self.raised(height)
