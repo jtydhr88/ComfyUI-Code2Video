@@ -3,6 +3,8 @@ from __future__ import annotations
 import gc
 import json
 import os
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pytest
@@ -166,6 +168,26 @@ def test_the_setting_is_the_size_in_gb_and_ten_without_it(media, tmp_path, monke
     cap(tmp_path, 3)
     modelcache.trim(folder)
     assert names(folder) == ["a"]
+
+
+def test_films_that_need_a_new_model_at_once_wait_for_one_conversion(media, blender, tmp_path, monkeypatch):
+    call = convert.watched
+    monkeypatch.setattr(convert, "watched", lambda *a: time.sleep(0.5) or call(*a))
+    (tmp_path / "input/a.blend").write_bytes(b"a")
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(lambda _: convert.converted(tmp_path / "input/a.blend", media / "cache/blend"), range(4)))
+    assert len(blender) == 1 and len(set(got)) == 1 and all(f.is_file() for f in got[0])
+
+
+def test_films_that_give_a_new_glb_a_surface_at_once_wait_for_one_copy(media, tmp_path, monkeypatch):
+    from code2video import surface3d
+    from tests.fixtures_3d import product_glb
+    made, api, src = [], surface3d.api, tmp_path / "input/m.glb"
+    product_glb(src)
+    monkeypatch.setattr(surface3d, "api", lambda: made.append(src) or time.sleep(0.5) or api())
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(lambda _: surface3d.model(src, "marble", 1.0, media / "cache/blend"), range(4)))
+    assert len(made) == 1 and len(set(got)) == 1 and got[0].is_file()
 
 
 def test_glbs_given_a_surface_count_too(media, tmp_path):

@@ -286,9 +286,10 @@ def _one_at_a_time(fn):
 
     @wraps(fn)
     def run(path, *args, **kw):
+        from .render.shaders import asked
         lock = locks.setdefault(str(path), threading.Lock())
         while not lock.acquire(timeout=0.2):
-            reading.get()(f"waiting for {Path(path).name}, another film is reading it")
+            asked(f"waiting for {Path(path).name}, another film is reading it")
         try:
             return fn(path, *args, **kw)
         finally:

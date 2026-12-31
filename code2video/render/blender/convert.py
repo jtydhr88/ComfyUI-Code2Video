@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ... import modelcache
 from ...kinds.core_3d import BLENDER_EXT
+from ...media import _one_at_a_time
 from .. import shaders
 from ..reuse import content, digest
 from ..workers import WorkerError, watched
@@ -34,6 +35,7 @@ def files_of(src: Path, folder: Path) -> list[Path]:
     return [Path(f) for f in json.loads(listed.read_text(encoding="utf-8"))] if listed.is_file() else []
 
 
+@_one_at_a_time
 def converted(src: Path, folder: Path, owner=None) -> tuple[Path, Path, Path]:
     try:
         blender = ".".join(map(str, find_blender().version))

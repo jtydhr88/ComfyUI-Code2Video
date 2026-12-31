@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 
 from . import modelcache
+from .media import _one_at_a_time
 from .render.blender.dense import split
 from .render.native.raycast import api
 
@@ -116,6 +117,7 @@ def stone_colour(kind: str, q: np.ndarray, strength: float) -> np.ndarray:
     return np.clip(rgb, 0, 1).astype(np.float32)
 
 
+@_one_at_a_time
 def model(src: Path, kind: str, strength: float, folder: Path, owner=None) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     tag = hashlib.sha1(f"{src.resolve()}|{src.stat().st_mtime_ns}".encode()).hexdigest()[:12]
