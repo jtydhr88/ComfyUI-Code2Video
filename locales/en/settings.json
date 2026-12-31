@@ -29,6 +29,6 @@
   },
   "Code2Video_ModelCache": {
     "name": "Disk space for converted 3D models (GB)",
-    "tooltip": "3D scenes draw .blend and other 3D files from copies that Blender makes in ComfyUI's temp folder. Above this size the copies used longest ago are deleted; a model that needs its copy again gets a new one. Copies in use stay."
+    "tooltip": "3D scenes draw .blend and other 3D files from copies that Blender makes once and keeps in user/__code2video/models in ComfyUI's folder. Above this size the copies used longest ago are deleted; a model that needs its copy again gets a new one. Copies in use stay."
   }
 }

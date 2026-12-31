@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import tempfile
 from pathlib import Path
 
 from ... import modelcache
@@ -49,7 +48,7 @@ def converted(src: Path, folder: Path, owner=None) -> tuple[Path, Path, Path]:
     if listed.is_file() and modelcache.hold(named(), owner):
         return named()
     folder.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+    with modelcache.making(folder) as tmp:
         made = [Path(tmp, name) for name in ("made.glb", "made.blend", "made.time", "files.json")]
         while not BLENDER.lock.acquire(timeout=0.1):
             shaders.asked(text)

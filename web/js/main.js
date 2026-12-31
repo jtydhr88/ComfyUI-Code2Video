@@ -41260,7 +41260,7 @@ const Code2Video_Editors_Fill = { "name": "Show the gradient editor", "tooltip":
 const Code2Video_Editors_Path = { "name": "Show the path editor", "tooltip": "On the path inputs of Motion Path, Text, Shape and Mask. When off, the path is a text field. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
 const Code2Video_Editors_Code = { "name": "Show the GLSL code editor", "tooltip": "On Shader Layer and Custom Effect. When off, the code is a plain text box. Applies to nodes you add and workflows you open from now on; reload the page to update the open workflow." };
 const Code2Video_ModelScripts = { "name": "Let agents build models with scripts in 3D applications", "tooltip": "An agent hands a script to the tool c2v_model, which runs it in the Blender installed on this computer and keeps the model with the film. When off, the tool answers that it is turned off." };
-const Code2Video_ModelCache = { "name": "Disk space for converted 3D models (GB)", "tooltip": "3D scenes draw .blend and other 3D files from copies that Blender makes in ComfyUI's temp folder. Above this size the copies used longest ago are deleted; a model that needs its copy again gets a new one. Copies in use stay." };
+const Code2Video_ModelCache = { "name": "Disk space for converted 3D models (GB)", "tooltip": "3D scenes draw .blend and other 3D files from copies that Blender makes once and keeps in user/__code2video/models in ComfyUI's folder. Above this size the copies used longest ago are deleted; a model that needs its copy again gets a new one. Copies in use stay." };
 const texts$1 = {
   Code2Video_Editors_Composition,
   Code2Video_Editors_Keyframes,

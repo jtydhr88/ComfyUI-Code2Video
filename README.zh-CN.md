@@ -360,7 +360,7 @@ MCP 接口，共十个工具，用来查制作指南和节点、写片子、改�
 | `output/code2video/` | 渲染出的视频，以及交付的片子和它们的工作流 |
 | `user/default/code2video/` | Agent 正在做的片子，以及 `.mcp.json` 已写过的记录 |
 | `user/default/workflows/Code2Video/` | 已交付片子的工作流 |
-| `user/__code2video/` | 缓存：画好的代码图层、渲染记录、语音转写结果、解压后的字体、编译好的节拍分析代码 |
+| `user/__code2video/` | 缓存：转换后的 3D 模型（`models/`，最多 10 GB，可在设置 > Code2Video > 3D 软件里改）、画好的代码图层、渲染记录、语音转写结果、解压后的字体、编译好的节拍分析代码 |
 | `temp/code2video/` | 本次运行的素材和预览；ComfyUI 启动时会清空 `temp` |
 
 **在任何文件夹里用 Claude Code**，每台电脑执行一次：

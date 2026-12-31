@@ -87,7 +87,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
                     for ref in e["surface_maps"].values():
                         ctx.url_for(ref)
         if o.get("kind") == "model" and ctx.resolver.resolve(op["src"]).suffix.lower() in BLENDER_EXT:
-            src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.cache / "blend"
+            src, folder = ctx.resolver.resolve(op["src"]), ctx.resolver.models
             glb, blend, time = convert.converted(src, folder, ctx.resolver)
             ctx.resolver.used.update(convert.files_of(src, folder))
             made, op["made_from"] = timed_file.opened(str(time)), convert.identity(src, folder)
@@ -102,7 +102,7 @@ def _prepare_scene(layer: dict, ctx) -> None:
             op["src"] = ctx.resolver.refer(glb)
         if o.get("kind") == "model" and op.get("surface", "none") != "none":
             made = surface3d.model(ctx.resolver.resolve(op["src"]), op["surface"], float(op.get("surface_strength", 1.0)),
-                                   ctx.resolver.cache / "blend", ctx.resolver)
+                                   ctx.resolver.models, ctx.resolver)
             op["src"] = ctx.resolver.refer(made)
             o["params"] = op
         if o.get("kind") == "lights" and op.get("env_maps"):

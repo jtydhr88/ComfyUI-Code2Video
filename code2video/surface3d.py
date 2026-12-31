@@ -202,9 +202,10 @@ def model(src: Path, kind: str, strength: float, folder: Path, owner=None) -> Pa
     js += b" " * (-len(js) % 4)
     blob = struct.pack("<4sII", b"glTF", 2, 28 + len(js) + len(data)) + struct.pack("<I4s", len(js), b"JSON") + js + \
         struct.pack("<I4s", len(data), b"BIN\0") + bytes(data)
-    tmp = out.with_suffix(".tmp")
-    tmp.write_bytes(blob)
-    tmp.replace(out)
+    with modelcache.making(folder) as tmp:
+        made = Path(tmp, "made.glb")
+        made.write_bytes(blob)
+        made.replace(out)
     modelcache.trim(folder)
     return out
 

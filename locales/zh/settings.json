@@ -29,6 +29,6 @@
   },
   "Code2Video_ModelCache": {
     "name": "转换后的 3D 模型最多占用的磁盘空间（GB）",
-    "tooltip": "画 3D 场景时，.blend 等 3D 文件会先由 Blender 转换一份，存在 ComfyUI 的临时文件夹里。总大小超过这个值，就删掉最久没用过的；以后再用到时会重新转换。正在使用的不会删。"
+    "tooltip": "画 3D 场景时，.blend 等 3D 文件会先由 Blender 转换一份，存在 ComfyUI 目录下的 user/__code2video/models 里，重启后接着用。总大小超过这个值，就删掉最久没用过的；以后再用到时会重新转换。正在使用的不会删。"
   }
 }

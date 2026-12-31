@@ -68,6 +68,7 @@ class MediaResolver:
             store = (self.roots["temp"] / "code2video" / "media" if "temp" in self.roots
                      else Path(tempfile.gettempdir()) / "c2v-media")
         self.store = Path(store)
+        self.models = kept("models") if roots is None else self.cache / "blend"
         self.allow_files = allow_files
         self.used: set[Path] = set()
         self.made: dict[str, Path] = {}

@@ -16,7 +16,7 @@ def standing(src, resolver, engine: str) -> list[str]:
     from .convert import converted
     from .timed_file import opened
     try:
-        return opened(str(converted(src, resolver.cache / "blend", resolver)[2])).notes(engine)
+        return opened(str(converted(src, resolver.models, resolver)[2])).notes(engine)
     except ValueError as e:
         return [str(e)]
 

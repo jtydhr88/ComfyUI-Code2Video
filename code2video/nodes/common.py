@@ -137,7 +137,7 @@ def src_mtime(src: str) -> float | list | None:
     try:
         media = resolver()
         path = media.resolve(norm_src(src))
-        files = files_of(path, media.cache / "blend")
+        files = files_of(path, media.models)
         return [os.path.getmtime(path), *map(content, files)] if files else os.path.getmtime(path)
     except (MediaError, OSError):
         return None

@@ -49,7 +49,7 @@ def fingerprints(obj, resolver: MediaResolver) -> list:
         try:
             p = resolver.resolve(ref)
             st = os.stat(p)
-            out.append([ref, st.st_size, st.st_mtime_ns, *map(content, files_of(p, resolver.cache / "blend"))])
+            out.append([ref, st.st_size, st.st_mtime_ns, *map(content, files_of(p, resolver.models))])
         except (MediaError, OSError):
             out.append([ref, None, None])
     return out

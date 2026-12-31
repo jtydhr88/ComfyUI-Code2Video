@@ -13,7 +13,7 @@ def _add_routes() -> None:
     input_files.add_routes(PromptServer.instance.routes)
     forms.add_routes(PromptServer.instance.routes)
     register(PromptServer.instance)
-    modelcache.trim(MediaResolver().cache / "blend")
+    modelcache.tidy(MediaResolver().models)
 
 
 async def comfy_entrypoint():

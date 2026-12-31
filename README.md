@@ -404,7 +404,7 @@ by hand.
 | `output/code2video/` | rendered videos, and the delivered films with their workflows |
 | `user/default/code2video/` | the films your agent works on, and the note that `.mcp.json` was written |
 | `user/default/workflows/Code2Video/` | the workflows of delivered films |
-| `user/__code2video/` | caches: finished Code Layers, render records, transcripts, unpacked fonts, compiled beat tracking code |
+| `user/__code2video/` | caches: converted 3D models (`models/`, up to 10 GB; the size is in Settings > Code2Video > 3D applications), finished Code Layers, render records, transcripts, unpacked fonts, compiled beat tracking code |
 | `temp/code2video/` | media and previews of the running session; ComfyUI empties `temp` when it starts |
 
 **Claude Code in any folder**, once per computer:
